@@ -5,9 +5,17 @@ name: Stage E - narration test
 # its licence before any public use.
 on:
   workflow_dispatch:
+    inputs:
+      voice:
+        description: "Piper voice name"
+        required: false
+        default: "en_US-ljspeech-medium"
 
 permissions:
   contents: read
+
+env:
+  VOICE: ${{ github.event.inputs.voice || 'en_US-ljspeech-medium' }}
 
 jobs:
   narration:
@@ -26,24 +34,28 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --quiet piper-tts
-          .venv/bin/pip show piper-tts | head -n 3
+          .venv/bin/pip show piper-tts > out_pip.txt; head -n 3 out_pip.txt
 
       - name: Download voice
         run: |
           mkdir -p voices out
-          .venv/bin/python3 -m piper.download_voices en_US-lessac-medium --data-dir voices
+          .venv/bin/python3 -m piper.download_voices "$VOICE" --data-dir voices
           ls -l voices/
 
       - name: Save voice licence info
         run: |
-          curl -fsSL "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/MODEL_CARD" -o out/MODEL_CARD.txt || echo "MODEL_CARD not found at that URL" > out/MODEL_CARD.txt
-          head -n 40 out/MODEL_CARD.txt
+          IFS='-' read -r LOC NAME QUAL <<< "$VOICE"
+          LANGFAM="${LOC%%_*}"
+          URL="https://huggingface.co/rhasspy/piper-voices/resolve/main/${LANGFAM}/${LOC}/${NAME}/${QUAL}/MODEL_CARD"
+          echo "Model card URL: $URL"
+          curl -fsSL "$URL" -o out/MODEL_CARD.txt || echo "MODEL_CARD not found at that URL" > out/MODEL_CARD.txt
+          cat out/MODEL_CARD.txt
 
       - name: Make narration
         run: |
           set -euo pipefail
           echo "Octopuses have three hearts, and two of them stop beating when the octopus swims." \
-            | .venv/bin/python3 -m piper -m en_US-lessac-medium --data-dir voices -f out/narration.wav
+            | .venv/bin/python3 -m piper -m "$VOICE" --data-dir voices -f out/narration.wav
           ls -l out/
 
       - name: Check the audio (technical test)
@@ -51,7 +63,7 @@ jobs:
           set -euo pipefail
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/narration.wav)
           C=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate -of csv=p=0 out/narration.wav)
-          echo "duration: $D s | codec,rate: $C"
+          echo "voice: $VOICE | duration: $D s | codec,rate: $C"
           awk -v d="$D" 'BEGIN { exit !(d > 2.0 && d < 15.0) }' || { echo "FAIL: unexpected duration"; exit 1; }
           echo "PASS"
 
