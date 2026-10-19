@@ -1,0 +1,54 @@
+name: Stage E - male voice samples
+
+# Manual trigger only. Makes the same short warm line in several male Piper
+# voices and saves each voice's model card, so we can pick a voice by ear AND
+# check its licence. No secrets, no uploads.
+on:
+  workflow_dispatch:
+    inputs:
+      voices:
+        description: "Space-separated Piper voice names"
+        required: false
+        default: "en_US-ryan-medium en_US-joe-medium en_US-john-medium en_US-norman-medium en_US-bryce-medium en_US-kusal-medium en_US-hfc_male-medium en_GB-alan-medium"
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      VOICES: ${{ github.event.inputs.voices || 'en_US-ryan-medium en_US-joe-medium en_US-john-medium en_US-norman-medium en_US-bryce-medium en_US-kusal-medium en_US-hfc_male-medium en_GB-alan-medium' }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Install Piper
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet piper-tts
+
+      - name: Make a sample and fetch the licence card for each voice
+        run: |
+          mkdir -p voices out
+          for V in $VOICES; do
+            echo "=================== $V"
+            IFS='-' read -r LOC NAME QUAL <<< "$V"
+            LANGFAM="${LOC%%_*}"
+            if ! .venv/bin/python3 -m piper.download_voices "$V" --data-dir voices >/dev/null 2>&1; then
+              echo "SKIPPED: $V could not be downloaded (name may not exist)"; continue
+            fi
+            URL="https://huggingface.co/rhasspy/piper-voices/resolve/main/${LANGFAM}/${LOC}/${NAME}/${QUAL}/MODEL_CARD"
+            curl -fsSL "$URL" -o "out/${V}_MODEL_CARD.txt" || echo "MODEL_CARD not found" > "out/${V}_MODEL_CARD.txt"
+            grep -iE "license|licence|speakers|URL" "out/${V}_MODEL_CARD.txt" || true
+            echo "Hey, here is something that surprised me. Octopuses have three hearts, and two of them actually stop beating when they swim. Wild, right?" \
+              | .venv/bin/python3 -m piper -m "$V" --data-dir voices -f "out/${V}.wav" 2>/dev/null && echo "sample made: $V" || echo "SAMPLE FAILED: $V"
+          done
+          ls -l out/
+
+      - name: Save samples as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: male-voice-samples
+          path: out/
