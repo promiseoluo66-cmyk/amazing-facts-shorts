@@ -1,0 +1,48 @@
+name: Stage A - test job
+
+# Manual trigger only. Costs nothing meaningful: runs for about a minute.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Optional note for this test run"
+        required: false
+        default: "stage A test"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Show environment
+        run: |
+          echo "Note: ${{ github.event.inputs.note }}"
+          uname -a
+          free -h
+          df -h /
+          ffmpeg -version | head -n 1 || echo "ffmpeg not found"
+
+      - name: Write job status file
+        run: |
+          mkdir -p out
+          cat > out/job-status.json <<EOF
+          {
+            "stage": "A",
+            "status": "success",
+            "run_id": "${{ github.run_id }}",
+            "time_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+          cat out/job-status.json
+
+      - name: Save status file as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-status
+          path: out/job-status.json
