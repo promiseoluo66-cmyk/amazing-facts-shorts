@@ -1,0 +1,61 @@
+name: Stage F - render test
+
+# Manual trigger only. Makes a 5-second vertical test video with a tone and
+# burned-in captions. No outside footage, no secrets, no uploads.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and a font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Render 5-second vertical test video
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cat > out/captions.srt <<'EOF'
+          1
+          00:00:00,000 --> 00:00:02,500
+          Amazing Facts Explained
+
+          2
+          00:00:02,500 --> 00:00:05,000
+          Render test, no real footage
+          EOF
+          ffmpeg -y -loglevel error \
+            -f lavfi -i "color=c=0x1a2a6c:s=1080x1920:d=5:r=30" \
+            -f lavfi -i "sine=frequency=440:duration=5" \
+            -vf "subtitles=out/captions.srt:force_style='Fontname=DejaVu Sans,Fontsize=12,Alignment=2,MarginV=300,PrimaryColour=&H00FFFFFF&,Outline=2'" \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest \
+            out/test-short.mp4
+          ls -l out/
+
+      - name: Check the video (technical test)
+        run: |
+          set -euo pipefail
+          V=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 out/test-short.mp4)
+          A=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 out/test-short.mp4)
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/test-short.mp4)
+          S=$(stat -c %s out/test-short.mp4)
+          echo "video: $V | audio: $A | duration: $D s | size: $S bytes"
+          [ "$V" = "h264,1080,1920" ] || { echo "FAIL: video is not 1080x1920 h264"; exit 1; }
+          [ -n "$A" ] || { echo "FAIL: no audio track"; exit 1; }
+          echo "PASS"
+
+      - name: Save video as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-short
+          path: out/test-short.mp4
