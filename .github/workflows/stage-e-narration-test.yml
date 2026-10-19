@@ -1,0 +1,64 @@
+name: Stage E - narration test
+
+# Manual trigger only. Makes a short narration with Piper (free, offline TTS).
+# No secrets, no uploads. Also saves the voice's model card so we can check
+# its licence before any public use.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Piper
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet piper-tts
+          .venv/bin/pip show piper-tts | head -n 3
+
+      - name: Download voice
+        run: |
+          mkdir -p voices out
+          .venv/bin/python3 -m piper.download_voices en_US-lessac-medium --data-dir voices
+          ls -l voices/
+
+      - name: Save voice licence info
+        run: |
+          curl -fsSL "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/MODEL_CARD" -o out/MODEL_CARD.txt || echo "MODEL_CARD not found at that URL" > out/MODEL_CARD.txt
+          head -n 40 out/MODEL_CARD.txt
+
+      - name: Make narration
+        run: |
+          set -euo pipefail
+          echo "Octopuses have three hearts, and two of them stop beating when the octopus swims." \
+            | .venv/bin/python3 -m piper -m en_US-lessac-medium --data-dir voices -f out/narration.wav
+          ls -l out/
+
+      - name: Check the audio (technical test)
+        run: |
+          set -euo pipefail
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/narration.wav)
+          C=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate -of csv=p=0 out/narration.wav)
+          echo "duration: $D s | codec,rate: $C"
+          awk -v d="$D" 'BEGIN { exit !(d > 2.0 && d < 15.0) }' || { echo "FAIL: unexpected duration"; exit 1; }
+          echo "PASS"
+
+      - name: Save narration as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: narration-test
+          path: |
+            out/narration.wav
+            out/MODEL_CARD.txt
