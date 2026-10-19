@@ -14,11 +14,16 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
 
       - name: Show environment
         run: |
@@ -26,7 +31,7 @@ jobs:
           uname -a
           free -h
           df -h /
-          ffmpeg -version | head -n 1 || echo "ffmpeg not found"
+          ffmpeg -version | head -n 1
 
       - name: Write job status file
         run: |
@@ -36,6 +41,7 @@ jobs:
             "stage": "A",
             "status": "success",
             "run_id": "${{ github.run_id }}",
+            "ffmpeg": "$(ffmpeg -version | head -n 1)",
             "time_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           }
           EOF
