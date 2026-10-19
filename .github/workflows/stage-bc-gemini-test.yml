@@ -1,0 +1,101 @@
+name: Stage B-C - Gemini fact and script test
+
+# Manual trigger only. Asks Gemini (free tier) for ONE original educational
+# fact plus a short script, as structured JSON. Needs the GEMINI_API_KEY
+# repository secret. Nothing is published or uploaded.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Gemini model name"
+        required: false
+        default: "gemini-2.5-flash"
+      topic:
+        description: "Optional topic hint (leave blank for any)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  gemini:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MODEL: ${{ github.event.inputs.model || 'gemini-2.5-flash' }}
+      TOPIC: ${{ github.event.inputs.topic }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Check the secret exists (never prints it)
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "FAIL: GEMINI_API_KEY secret is empty or missing"; exit 1; fi
+          echo "Secret present (length ${#GEMINI_API_KEY})"
+
+      - name: List available Flash models
+        run: |
+          curl -sS "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" > out_models.json || true
+          if jq -e '.error' out_models.json >/dev/null 2>&1; then
+            echo "API error:"; jq -r '.error.message' out_models.json; exit 1
+          fi
+          jq -r '.models[].name' out_models.json | grep -i flash | head -20
+
+      - name: Ask Gemini for a fact and script
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          cat > out/prompt.txt <<'EOF'
+          You write for a YouTube Shorts channel called "Amazing Facts Explained".
+          Task: pick ONE genuinely surprising, true, educational fact and write an ORIGINAL short script about it.
+          Rules:
+          - The fact must be well established and checkable. If you are not highly confident it is true, choose a different fact.
+          - No medical, legal or financial advice. No politics. No claims about living people.
+          - Warm, friendly, conversational spoken style, like a curious friend telling a story. NOT a documentary voice. Short sentences. No jargon.
+          - Script length 90 to 120 words (about 35 to 45 seconds spoken).
+          - Open with a strong hook in the first sentence.
+          - Return ONLY JSON with exactly these keys:
+            fact (string, one sentence),
+            why_it_is_true (string, 1 to 2 sentences explaining the evidence),
+            sources_to_verify (array of 2 to 3 objects with keys "name" and "what_to_check"; do not invent URLs),
+            confidence (number 0 to 1),
+            hook (string),
+            narration_text (string, the full script to be read aloud, plain text, no stage directions),
+            title (string, under 70 characters),
+            description (string, 2 to 3 sentences),
+            hashtags (array of 3 strings),
+            search_queries_for_footage (array of 4 short phrases for stock-footage search),
+            risk_flags (array of strings, empty if none)
+          EOF
+          if [ -n "$TOPIC" ]; then echo "Topic hint: $TOPIC" >> out/prompt.txt; fi
+          jq -n --rawfile p out/prompt.txt \
+            '{contents:[{parts:[{text:$p}]}], generationConfig:{responseMimeType:"application/json", temperature:0.9}}' > out/request.json
+          CODE=$(curl -sS -o out/response.json -w "%{http_code}" \
+            "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+            -d @out/request.json)
+          echo "HTTP status: $CODE"
+          if [ "$CODE" != "200" ]; then
+            jq -r '.error.message // .' out/response.json; exit 1
+          fi
+          jq -r '.candidates[0].content.parts[0].text' out/response.json > out/result.json
+          echo "---- RESULT ----"
+          cat out/result.json
+
+      - name: Check the result (technical test)
+        run: |
+          set -euo pipefail
+          jq -e 'has("fact") and has("narration_text") and has("title") and has("description") and has("sources_to_verify") and has("confidence")' out/result.json >/dev/null
+          WORDS=$(jq -r '.narration_text' out/result.json | wc -w)
+          echo "narration words: $WORDS"
+          [ "$WORDS" -ge 70 ] && [ "$WORDS" -le 150 ] || { echo "FAIL: script length out of range"; exit 1; }
+          echo "PASS (format only; the fact itself is NOT verified)"
+
+      - name: Save result as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-test
+          path: out/result.json
