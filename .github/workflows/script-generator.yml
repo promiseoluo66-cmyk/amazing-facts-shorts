@@ -1,0 +1,86 @@
+name: Script generator
+
+# Step 3: topic in, Short script JSON out (written to output/script.json)
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Topic for the Short'
+        required: false
+        default: 'Why octopuses have three hearts'
+      facts:
+        description: 'Optional source facts (from Tavily)'
+        required: false
+        default: ''
+  push:
+    paths:
+      - '.github/workflows/script-generator.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate script with DeepSeek
+        env:
+          GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
+          TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
+          FACTS: ${{ github.event.inputs.facts || '' }}
+        run: |
+          mkdir -p output
+          if [ -z "$GONKA_API_KEY" ]; then
+            echo "SECRET MISSING" > output/script-status.txt
+            exit 0
+          fi
+
+          SYSTEM='You write scripts for YouTube Shorts on the channel Amazing Facts Explained. Output exactly one JSON object and nothing else. Keys: title (under 60 characters), hook (first spoken line, under 15 words), narration (the full spoken script, 90 to 120 words, plain spoken English, no emojis, no stage directions, ends with a short closing line), visual_terms (array of 6 short stock-footage search phrases in the order they are needed), hashtags (array of 4), claims_to_verify (array of the specific factual claims a human should check before posting). Only state facts you are confident are true. If source facts are provided, base the script on them.'
+          USER="Topic: $TOPIC"
+          if [ -n "$FACTS" ]; then USER="$USER"$'\n\n'"Source facts:"$'\n'"$FACTS"; fi
+
+          jq -n --arg sys "$SYSTEM" --arg usr "$USER" '{
+            model: "deepseek-ai/DeepSeek-V4-Flash-0731",
+            messages: [{role:"system",content:$sys},{role:"user",content:$usr}],
+            max_tokens: 2000
+          }' > body.json
+
+          touch resp.json
+          code=$(curl -sS -m 120 -o resp.json -w "%{http_code}" \
+            -X POST "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions" \
+            -H "Authorization: Bearer $GONKA_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d @body.json) || code="curl failed"
+          echo "HTTP status: $code" > output/script-status.txt
+          cp resp.json output/raw-response.json
+
+          python3 - <<'PY'
+          import json
+          status = open("output/script-status.txt").read()
+          try:
+              resp = json.load(open("resp.json"))
+              content = resp["choices"][0]["message"]["content"]
+              start = content.find("{")
+              # the model sometimes repeats the object; take the first complete one
+              obj, _ = json.JSONDecoder().raw_decode(content[start:])
+              needed = ["title", "hook", "narration", "visual_terms", "hashtags", "claims_to_verify"]
+              missing = [k for k in needed if k not in obj]
+              if missing:
+                  status += "Parsed JSON but missing keys: %s\n" % missing
+              else:
+                  status += "Parsed OK. Narration words: %d\n" % len(obj["narration"].split())
+              json.dump(obj, open("output/script.json", "w"), indent=2, ensure_ascii=False)
+          except Exception as e:
+              status += "Parse failed: %r\n" % e
+          open("output/script-status.txt", "w").write(status)
+          PY
+
+      - name: Save result to repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add output
+          git commit -m "Script generator result" || echo "nothing to commit"
+          git push
