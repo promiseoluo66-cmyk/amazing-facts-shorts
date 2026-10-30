@@ -38,20 +38,20 @@ jobs:
             exit 0
           fi
 
-          SYSTEM='You write scripts for YouTube Shorts on the channel Amazing Facts Explained. Output exactly one JSON object and nothing else. Keys: title (under 60 characters), hook (the first spoken line, under 12 words), narration (the full spoken script including the hook as its first sentence, 90 to 120 words, plain spoken English, no emojis, no stage directions), visual_terms (array of 6 short stock-footage search phrases in the order they are needed), hashtags (array of 4), claims_to_verify (array of the specific factual claims a human should check before posting). Hook rules: open with a specific surprising claim or an open question the viewer wants answered. Never start with "Did you know", "Have you ever wondered", or "Here is why". Body rules: short sentences, one idea each, concrete details and numbers over adjectives. Do not use the words fascinating, amazing, incredible or wonder. Ending rules: finish on one last concrete fact or a callback to the hook. Never end with a question to the viewer and never end with a line like "Pretty amazing, right?". Only state facts you are confident are true. If source facts are provided, base the script on them.'
+          SYSTEM='You write scripts for YouTube Shorts on the channel Amazing Facts Explained. Output exactly one JSON object and nothing else. Keys: title (under 60 characters), hook (the first spoken line, under 12 words), narration (the full spoken script including the hook as its first sentence, 90 to 120 words, plain spoken English, no emojis, no stage directions), visual_terms (array of 6 short stock-footage search phrases in the order they are needed), hashtags (array of 4), claims_to_verify (array of the specific factual claims a human should check before posting). Hook rules: open with a specific surprising claim or an open question the viewer wants answered. Never start with "Did you know", "Have you ever wondered", or "Here is why". The hook must be exactly true and must not exaggerate or contradict anything in the body. Body rules: short sentences, one idea each, concrete details and numbers over adjectives. Do not use the words fascinating, amazing, incredible or wonder. Ending rules: finish on one last concrete fact or a callback to the hook. Never end with a question to the viewer and never end with a line like "Pretty amazing, right?". Only state facts you are confident are true. If source facts are provided, base the script on them. Keep your private reasoning short and write the final JSON promptly.'
           USER="Topic: $TOPIC"
           if [ -n "$FACTS" ]; then USER="$USER"$'\n\n'"Source facts:"$'\n'"$FACTS"; fi
 
           jq -n --arg sys "$SYSTEM" --arg usr "$USER" '{
             model: "deepseek-ai/DeepSeek-V4-Flash-0731",
             messages: [{role:"system",content:$sys},{role:"user",content:$usr}],
-            max_tokens: 2000
+            max_tokens: 8000
           }' > body.json
 
           touch resp.json
           code="none"
           for attempt in 1 2 3 4 5; do
-            code=$(curl -sS -m 120 -o resp.json -w "%{http_code}" \
+            code=$(curl -sS -m 180 -o resp.json -w "%{http_code}" \
               -X POST "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions" \
               -H "Authorization: Bearer $GONKA_API_KEY" \
               -H "Content-Type: application/json" \
@@ -68,7 +68,9 @@ jobs:
           status = open("output/script-status.txt").read()
           try:
               resp = json.load(open("resp.json"))
-              content = resp["choices"][0]["message"]["content"]
+              choice = resp["choices"][0]
+              status += "finish_reason: %s\n" % choice.get("finish_reason")
+              content = choice["message"]["content"]
               start = content.find("{")
               # the model sometimes repeats the object; take the first complete one
               obj, _ = json.JSONDecoder().raw_decode(content[start:])
