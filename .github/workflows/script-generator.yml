@@ -1,6 +1,7 @@
 name: Script generator
 
 # Step 3: topic in, Short script JSON out (written to output/script.json)
+# Retries up to 5 times because GonkaRouter sometimes returns 503 for a few seconds.
 on:
   workflow_dispatch:
     inputs:
@@ -48,12 +49,18 @@ jobs:
           }' > body.json
 
           touch resp.json
-          code=$(curl -sS -m 120 -o resp.json -w "%{http_code}" \
-            -X POST "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions" \
-            -H "Authorization: Bearer $GONKA_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d @body.json) || code="curl failed"
-          echo "HTTP status: $code" > output/script-status.txt
+          code="none"
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -sS -m 120 -o resp.json -w "%{http_code}" \
+              -X POST "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions" \
+              -H "Authorization: Bearer $GONKA_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d @body.json) || code="curl failed"
+            echo "attempt $attempt: $code"
+            if [ "$code" = "200" ]; then break; fi
+            sleep 20
+          done
+          echo "HTTP status: $code (attempts used: $attempt)" > output/script-status.txt
           cp resp.json output/raw-response.json
 
           python3 - <<'PY'
