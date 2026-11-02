@@ -1,0 +1,692 @@
+[
+ {
+  "word": "An",
+  "start": 0.0,
+  "end": 0.167
+ },
+ {
+  "word": "octopus",
+  "start": 0.167,
+  "end": 0.613
+ },
+ {
+  "word": "has",
+  "start": 0.613,
+  "end": 0.836
+ },
+ {
+  "word": "three",
+  "start": 0.836,
+  "end": 1.171
+ },
+ {
+  "word": "hearts\u2014and",
+  "start": 1.171,
+  "end": 1.784
+ },
+ {
+  "word": "two",
+  "start": 1.784,
+  "end": 2.007
+ },
+ {
+  "word": "of",
+  "start": 2.007,
+  "end": 2.175
+ },
+ {
+  "word": "them",
+  "start": 2.175,
+  "end": 2.454
+ },
+ {
+  "word": "stop",
+  "start": 2.454,
+  "end": 2.732
+ },
+ {
+  "word": "when",
+  "start": 2.732,
+  "end": 3.011
+ },
+ {
+  "word": "it",
+  "start": 3.011,
+  "end": 3.179
+ },
+ {
+  "word": "swims.",
+  "start": 3.179,
+  "end": 3.569
+ },
+ {
+  "word": "Weird,",
+  "start": 3.749,
+  "end": 4.197
+ },
+ {
+  "word": "right?",
+  "start": 4.197,
+  "end": 4.644
+ },
+ {
+  "word": "Here\u2019s",
+  "start": 4.824,
+  "end": 5.36
+ },
+ {
+  "word": "why.",
+  "start": 5.36,
+  "end": 5.743
+ },
+ {
+  "word": "Two",
+  "start": 5.923,
+  "end": 6.144
+ },
+ {
+  "word": "hearts",
+  "start": 6.144,
+  "end": 6.531
+ },
+ {
+  "word": "pump",
+  "start": 6.531,
+  "end": 6.808
+ },
+ {
+  "word": "blood",
+  "start": 6.808,
+  "end": 7.14
+ },
+ {
+  "word": "to",
+  "start": 7.14,
+  "end": 7.306
+ },
+ {
+  "word": "the",
+  "start": 7.306,
+  "end": 7.527
+ },
+ {
+  "word": "gills,",
+  "start": 7.527,
+  "end": 7.914
+ },
+ {
+  "word": "where",
+  "start": 7.914,
+  "end": 8.246
+ },
+ {
+  "word": "it",
+  "start": 8.246,
+  "end": 8.412
+ },
+ {
+  "word": "picks",
+  "start": 8.412,
+  "end": 8.744
+ },
+ {
+  "word": "up",
+  "start": 8.744,
+  "end": 8.91
+ },
+ {
+  "word": "oxygen.",
+  "start": 8.91,
+  "end": 9.352
+ },
+ {
+  "word": "The",
+  "start": 9.533,
+  "end": 9.735
+ },
+ {
+  "word": "third",
+  "start": 9.735,
+  "end": 10.037
+ },
+ {
+  "word": "heart",
+  "start": 10.037,
+  "end": 10.34
+ },
+ {
+  "word": "pumps",
+  "start": 10.34,
+  "end": 10.643
+ },
+ {
+  "word": "that",
+  "start": 10.643,
+  "end": 10.896
+ },
+ {
+  "word": "oxygen-rich",
+  "start": 10.896,
+  "end": 11.502
+ },
+ {
+  "word": "blood",
+  "start": 11.502,
+  "end": 11.804
+ },
+ {
+  "word": "to",
+  "start": 11.804,
+  "end": 11.956
+ },
+ {
+  "word": "the",
+  "start": 11.956,
+  "end": 12.158
+ },
+ {
+  "word": "rest",
+  "start": 12.158,
+  "end": 12.41
+ },
+ {
+  "word": "of",
+  "start": 12.41,
+  "end": 12.562
+ },
+ {
+  "word": "the",
+  "start": 12.562,
+  "end": 12.764
+ },
+ {
+  "word": "body.",
+  "start": 12.764,
+  "end": 13.067
+ },
+ {
+  "word": "Octopus",
+  "start": 13.247,
+  "end": 13.734
+ },
+ {
+  "word": "blood",
+  "start": 13.734,
+  "end": 14.1
+ },
+ {
+  "word": "uses",
+  "start": 14.1,
+  "end": 14.405
+ },
+ {
+  "word": "a",
+  "start": 14.405,
+  "end": 14.527
+ },
+ {
+  "word": "copper-based",
+  "start": 14.527,
+  "end": 15.319
+ },
+ {
+  "word": "protein",
+  "start": 15.319,
+  "end": 15.807
+ },
+ {
+  "word": "called",
+  "start": 15.807,
+  "end": 16.234
+ },
+ {
+  "word": "hemocyanin",
+  "start": 16.234,
+  "end": 16.904
+ },
+ {
+  "word": "to",
+  "start": 16.904,
+  "end": 17.087
+ },
+ {
+  "word": "carry",
+  "start": 17.087,
+  "end": 17.453
+ },
+ {
+  "word": "oxygen,",
+  "start": 17.453,
+  "end": 17.941
+ },
+ {
+  "word": "which",
+  "start": 17.941,
+  "end": 18.306
+ },
+ {
+  "word": "works",
+  "start": 18.306,
+  "end": 18.672
+ },
+ {
+  "word": "better",
+  "start": 18.672,
+  "end": 19.099
+ },
+ {
+  "word": "in",
+  "start": 19.099,
+  "end": 19.282
+ },
+ {
+  "word": "cold,",
+  "start": 19.282,
+  "end": 19.648
+ },
+ {
+  "word": "low-oxygen",
+  "start": 19.648,
+  "end": 20.318
+ },
+ {
+  "word": "water.",
+  "start": 20.318,
+  "end": 20.745
+ },
+ {
+  "word": "But",
+  "start": 20.925,
+  "end": 21.125
+ },
+ {
+  "word": "it\u2019s",
+  "start": 21.125,
+  "end": 21.375
+ },
+ {
+  "word": "thicker",
+  "start": 21.375,
+  "end": 21.775
+ },
+ {
+  "word": "than",
+  "start": 21.775,
+  "end": 22.025
+ },
+ {
+  "word": "our",
+  "start": 22.025,
+  "end": 22.225
+ },
+ {
+  "word": "hemoglobin-based",
+  "start": 22.225,
+  "end": 23.075
+ },
+ {
+  "word": "blood.",
+  "start": 23.075,
+  "end": 23.424
+ },
+ {
+  "word": "So",
+  "start": 23.605,
+  "end": 23.784
+ },
+ {
+  "word": "it",
+  "start": 23.784,
+  "end": 23.963
+ },
+ {
+  "word": "needs",
+  "start": 23.963,
+  "end": 24.322
+ },
+ {
+  "word": "extra",
+  "start": 24.322,
+  "end": 24.68
+ },
+ {
+  "word": "pressure",
+  "start": 24.68,
+  "end": 25.218
+ },
+ {
+  "word": "to",
+  "start": 25.218,
+  "end": 25.397
+ },
+ {
+  "word": "move.",
+  "start": 25.397,
+  "end": 25.755
+ },
+ {
+  "word": "That\u2019s",
+  "start": 25.936,
+  "end": 26.276
+ },
+ {
+  "word": "where",
+  "start": 26.276,
+  "end": 26.567
+ },
+ {
+  "word": "the",
+  "start": 26.567,
+  "end": 26.761
+ },
+ {
+  "word": "third",
+  "start": 26.761,
+  "end": 27.053
+ },
+ {
+  "word": "heart",
+  "start": 27.053,
+  "end": 27.345
+ },
+ {
+  "word": "comes",
+  "start": 27.345,
+  "end": 27.636
+ },
+ {
+  "word": "in.",
+  "start": 27.636,
+  "end": 27.83
+ },
+ {
+  "word": "But",
+  "start": 28.011,
+  "end": 28.243
+ },
+ {
+  "word": "here\u2019s",
+  "start": 28.243,
+  "end": 28.648
+ },
+ {
+  "word": "the",
+  "start": 28.648,
+  "end": 28.88
+ },
+ {
+  "word": "catch:",
+  "start": 28.88,
+  "end": 29.286
+ },
+ {
+  "word": "when",
+  "start": 29.286,
+  "end": 29.576
+ },
+ {
+  "word": "an",
+  "start": 29.576,
+  "end": 29.75
+ },
+ {
+  "word": "octopus",
+  "start": 29.75,
+  "end": 30.213
+ },
+ {
+  "word": "swims,",
+  "start": 30.213,
+  "end": 30.619
+ },
+ {
+  "word": "the",
+  "start": 30.619,
+  "end": 30.851
+ },
+ {
+  "word": "main",
+  "start": 30.851,
+  "end": 31.141
+ },
+ {
+  "word": "heart",
+  "start": 31.141,
+  "end": 31.489
+ },
+ {
+  "word": "stops",
+  "start": 31.489,
+  "end": 31.837
+ },
+ {
+  "word": "beating.",
+  "start": 31.837,
+  "end": 32.358
+ },
+ {
+  "word": "That\u2019s",
+  "start": 32.539,
+  "end": 32.886
+ },
+ {
+  "word": "why",
+  "start": 32.886,
+  "end": 33.085
+ },
+ {
+  "word": "they",
+  "start": 33.085,
+  "end": 33.333
+ },
+ {
+  "word": "prefer",
+  "start": 33.333,
+  "end": 33.681
+ },
+ {
+  "word": "to",
+  "start": 33.681,
+  "end": 33.83
+ },
+ {
+  "word": "crawl.",
+  "start": 33.83,
+  "end": 34.178
+ },
+ {
+  "word": "Swimming",
+  "start": 34.358,
+  "end": 34.84
+ },
+ {
+  "word": "is",
+  "start": 34.84,
+  "end": 35.001
+ },
+ {
+  "word": "exhausting\u2014it",
+  "start": 35.001,
+  "end": 35.751
+ },
+ {
+  "word": "triggers",
+  "start": 35.751,
+  "end": 36.233
+ },
+ {
+  "word": "the",
+  "start": 36.233,
+  "end": 36.448
+ },
+ {
+  "word": "heart",
+  "start": 36.448,
+  "end": 36.769
+ },
+ {
+  "word": "to",
+  "start": 36.769,
+  "end": 36.93
+ },
+ {
+  "word": "pause,",
+  "start": 36.93,
+  "end": 37.305
+ },
+ {
+  "word": "and",
+  "start": 37.305,
+  "end": 37.519
+ },
+ {
+  "word": "they",
+  "start": 37.519,
+  "end": 37.787
+ },
+ {
+  "word": "rely",
+  "start": 37.787,
+  "end": 38.055
+ },
+ {
+  "word": "on",
+  "start": 38.055,
+  "end": 38.216
+ },
+ {
+  "word": "stored",
+  "start": 38.216,
+  "end": 38.591
+ },
+ {
+  "word": "oxygen.",
+  "start": 38.591,
+  "end": 39.02
+ },
+ {
+  "word": "So",
+  "start": 39.2,
+  "end": 39.359
+ },
+ {
+  "word": "next",
+  "start": 39.359,
+  "end": 39.624
+ },
+ {
+  "word": "time",
+  "start": 39.624,
+  "end": 39.89
+ },
+ {
+  "word": "you",
+  "start": 39.89,
+  "end": 40.102
+ },
+ {
+  "word": "see",
+  "start": 40.102,
+  "end": 40.314
+ },
+ {
+  "word": "an",
+  "start": 40.314,
+  "end": 40.473
+ },
+ {
+  "word": "octopus",
+  "start": 40.473,
+  "end": 40.898
+ },
+ {
+  "word": "glide",
+  "start": 40.898,
+  "end": 41.216
+ },
+ {
+  "word": "through",
+  "start": 41.216,
+  "end": 41.641
+ },
+ {
+  "word": "water,",
+  "start": 41.641,
+  "end": 42.012
+ },
+ {
+  "word": "know",
+  "start": 42.012,
+  "end": 42.278
+ },
+ {
+  "word": "it\u2019s",
+  "start": 42.278,
+  "end": 42.543
+ },
+ {
+  "word": "holding",
+  "start": 42.543,
+  "end": 42.968
+ },
+ {
+  "word": "its",
+  "start": 42.968,
+  "end": 43.18
+ },
+ {
+  "word": "breath,",
+  "start": 43.18,
+  "end": 43.605
+ },
+ {
+  "word": "kind",
+  "start": 43.605,
+  "end": 43.87
+ },
+ {
+  "word": "of.",
+  "start": 43.87,
+  "end": 44.082
+ },
+ {
+  "word": "That\u2019s",
+  "start": 44.262,
+  "end": 44.653
+ },
+ {
+  "word": "the",
+  "start": 44.653,
+  "end": 44.876
+ },
+ {
+  "word": "cost",
+  "start": 44.876,
+  "end": 45.154
+ },
+ {
+  "word": "of",
+  "start": 45.154,
+  "end": 45.322
+ },
+ {
+  "word": "being",
+  "start": 45.322,
+  "end": 45.656
+ },
+ {
+  "word": "a",
+  "start": 45.656,
+  "end": 45.768
+ },
+ {
+  "word": "three-hearted",
+  "start": 45.768,
+  "end": 46.548
+ },
+ {
+  "word": "genius.",
+  "start": 46.548,
+  "end": 46.994
+ }
+]
