@@ -1,35 +1,39 @@
 {
-  "title": "Why Octopuses Have Three Hearts",
-  "hook": "An octopus has three hearts; two stop when it swims.",
-  "narration": "An octopus has three hearts; two stop when it swims. Two branchial hearts sit near the gills. They push blood through the gills to pick up oxygen. The third heart is the systemic heart. It pumps oxygenated blood to the rest of the body. The systemic heart shuts down during swimming. That is why an octopus tires quickly and prefers to crawl. Octopus blood is blue. The blue color comes from hemocyanin, a copper-based protein. Hemocyanin carries oxygen less efficiently than hemoglobin. That makes three hearts useful. Each gill has its own pump, and a central heart delivers blood to the organs. The system works best when the animal moves slowly.",
+  "title": "Why Honey Never Spoils",
+  "hook": "Three-thousand-year-old honey is still edible.",
+  "narration": "Three-thousand-year-old honey is still edible. Honey has less than 18 percent water. This leaves little moisture for microbes. It is also about 80 percent sugar. The sugar creates osmotic pressure. Water gets pulled out of microbial cells. This dehydrates and kills them. Bees add an enzyme called glucose oxidase. When diluted with moisture, it produces hydrogen peroxide. This is a strong antimicrobial. Honey's acidity adds another barrier. Its pH is between 3 and 4.5. Bacteria cannot survive such an environment. Together, these mechanisms preserve honey. That is why sealed honey can last for thousands of years.",
   "visual_terms": [
-    "octopus close-up underwater",
-    "octopus gills anatomy",
-    "octopus internal organs diagram",
-    "octopus swimming in ocean",
-    "blue liquid in laboratory vial",
-    "octopus on seabed with arms"
+    "ancient honey jar",
+    "honey texture close-up",
+    "microorganisms under microscope",
+    "bees producing honey",
+    "hydrogen peroxide reaction in honey",
+    "sealed honey jar"
   ],
   "hashtags": [
-    "#Octopus",
-    "#MarineBiology",
-    "#AnimalFacts",
-    "#OceanLife"
+    "honeyneverspoils",
+    "foodscience",
+    "naturalpreservation",
+    "ancientscience"
   ],
   "claims_to_verify": [
-    "Octopuses have exactly three hearts: two branchial hearts and one systemic heart.",
-    "The two branchial hearts pump blood through the gills to oxygenate it.",
-    "The systemic heart pumps oxygenated blood to the rest of the body.",
-    "The systemic heart stops beating while an octopus swims, causing it to tire quickly.",
-    "Octopus blood is blue because it uses hemocyanin, a copper-based protein.",
-    "Hemocyanin carries oxygen less efficiently than hemoglobin."
+    "Three-thousand-year-old honey is still edible.",
+    "Honey has less than 18 percent water.",
+    "Honey is about 80 percent sugar.",
+    "Sugar creates osmotic pressure that pulls water from microbial cells.",
+    "This dehydrates and kills microbes.",
+    "Bees add glucose oxidase enzyme.",
+    "When diluted with moisture, honey produces hydrogen peroxide.",
+    "Honey's pH is between 3 and 4.5.",
+    "Sealed honey can last for thousands of years."
   ],
   "used_sources": [
-    "Octopuses have three hearts: two branchial hearts and one systemic heart.",
-    "Branchial hearts pump blood through the gills to collect oxygen.",
-    "The systemic heart sends oxygenated blood to the rest of the body.",
-    "The systemic heart stops beating during swimming, so octopuses tire quickly and prefer crawling.",
-    "Octopus blood is blue due to hemocyanin, a copper-based oxygen-transport protein.",
-    "Hemocyanin is less efficient at carrying oxygen than hemoglobin."
+    "3,000-year-old honey samples were found perfectly preserved and still edible.",
+    "Honey typically contains less than 18% water.",
+    "Honey is composed of approximately 80% natural sugars.",
+    "Lack of free water creates osmotic pressure, dehydrating and killing microbes.",
+    "Bees introduce glucose oxidase, which produces hydrogen peroxide when exposed to small amounts of water; this inhibits bacteria and fungi.",
+    "Honey's acidity (pH 3-4.5) inhibits bacterial growth.",
+    "Properly sealed honey can remain edible indefinitely."
   ]
 }
