@@ -1,7 +1,7 @@
 name: Script generator
 
 # Step 3: topic (and optional source facts from Tavily) in, Short script JSON out (output/script.json)
-# Retries up to 5 times because GonkaRouter sometimes returns 503 for a few seconds.
+# Retries on 503 from GonkaRouter, and asks for a rewrite if the narration is outside 85-125 words.
 on:
   workflow_dispatch:
     inputs:
@@ -33,59 +33,82 @@ jobs:
           FACTS: ${{ github.event.inputs.facts || '' }}
         run: |
           mkdir -p output
-          if [ -z "$GONKA_API_KEY" ]; then
-            echo "SECRET MISSING" > output/script-status.txt
-            exit 0
-          fi
-
-          SYSTEM='You write scripts for YouTube Shorts on the channel Amazing Facts Explained. The goal is to entertain and make viewers curious, not to lecture. Output exactly one JSON object and nothing else. Keys: title (under 60 characters), hook (the first spoken line, under 12 words), narration (the full spoken script including the hook as its first sentence, 90 to 120 words, plain spoken English, no emojis, no stage directions), visual_terms (array of 6 short stock-footage search phrases in the order they are needed), hashtags (array of 4, each starting with #), claims_to_verify (array of the specific factual claims a human should check before posting), used_sources (array of the facts from the source text that the narration relies on, each as a short paraphrase). Tone rules: write like a sharp, curious friend telling someone something they will not believe. Conversational, punchy and a little playful. Open a curiosity loop in the first two lines and pay it off near the end. Speak to the viewer with you where it fits. This is not a nature documentary: no grand or poetic phrasing, no phrases like "in the vast", "nature has", or "a testament to". Hook rules: open with a specific surprising claim or an open question the viewer wants answered. Never start with "Did you know", "Have you ever wondered", or "Here is why". The hook must be exactly true and must not exaggerate or contradict anything in the body. Body rules: short sentences, one idea each, concrete details and numbers over adjectives. Use complete sentences with proper articles. Never use filler transitions such as "Another fact". Do not use the words fascinating, amazing, incredible or wonder. Ending rules: finish on one last concrete fact or a callback to the hook. Never end with a question to the viewer and never end with a line like "Pretty amazing, right?". Source rules: when source facts are provided, every claim in the narration must be supported by them. Leave out anything they do not support, even if you believe it is true, and do not guess or generalize beyond them. Match the strength of the sources: if they say something inhibits or reduces, do not write that it prevents or cannot happen. If the source facts are too thin for 90 words, write a shorter script rather than adding unsupported claims. Keep your private reasoning short and write the final JSON promptly.'
-          USER="Topic: $TOPIC"
-          if [ -n "$FACTS" ]; then USER="$USER"$'\n\n'"Source facts:"$'\n'"$FACTS"; fi
-
-          jq -n --arg sys "$SYSTEM" --arg usr "$USER" '{
-            model: "deepseek-ai/DeepSeek-V4-Flash-0731",
-            messages: [{role:"system",content:$sys},{role:"user",content:$usr}],
-            max_tokens: 8000
-          }' > body.json
-
-          touch resp.json
-          code="none"
-          for attempt in 1 2 3 4 5; do
-            code=$(curl -sS -m 180 -o resp.json -w "%{http_code}" \
-              -X POST "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions" \
-              -H "Authorization: Bearer $GONKA_API_KEY" \
-              -H "Content-Type: application/json" \
-              -d @body.json) || code="curl failed"
-            echo "attempt $attempt: $code"
-            if [ "$code" = "200" ]; then break; fi
-            sleep 20
-          done
-          echo "HTTP status: $code (attempts used: $attempt)" > output/script-status.txt
-          echo "Source facts provided: $([ -n "$FACTS" ] && echo yes || echo no)" >> output/script-status.txt
-          cp resp.json output/raw-response.json
-
           python3 - <<'PY'
-          import json
-          status = open("output/script-status.txt").read()
-          try:
-              resp = json.load(open("resp.json"))
+          import json, os, subprocess, time
+
+          URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
+          MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
+          key = os.environ.get("GONKA_API_KEY", "")
+          topic = os.environ["TOPIC"]
+          facts = os.environ.get("FACTS", "")
+          status = []
+
+          if not key:
+              open("output/script-status.txt", "w").write("SECRET MISSING\n")
+              raise SystemExit(0)
+
+          SYSTEM = '''You write scripts for YouTube Shorts on the channel Amazing Facts Explained. The goal is to entertain and make viewers curious, not to lecture. Output exactly one JSON object and nothing else. Keys: title (under 60 characters), hook (the first spoken line, under 12 words), narration (the full spoken script including the hook as its first sentence, 95 to 115 words, plain spoken English, no emojis, no stage directions), visual_terms (array of 6 short stock-footage search phrases in the order they are needed), hashtags (array of 4, each starting with #), claims_to_verify (array of the specific factual claims a human should check before posting), used_sources (array of the facts from the source text that the narration relies on, each as a short paraphrase). Tone rules: write like a sharp, curious friend telling someone something they will not believe. Conversational, punchy and a little playful. Open a curiosity loop in the first two lines and pay it off near the end. Speak to the viewer with you where it fits. This is not a nature documentary: no grand or poetic phrasing, no phrases like "in the vast", "nature has", or "a testament to". Hook rules: open with a specific surprising claim or an open question the viewer wants answered. Never start with "Did you know", "Have you ever wondered", or "Here is why". The hook must be exactly true and must not exaggerate or contradict anything in the body. Body rules: short sentences, one idea each, concrete details and numbers over adjectives. Use complete sentences with proper articles. Never use filler transitions such as "Another fact". Do not use the words fascinating, amazing, incredible or wonder. Ending rules: finish on one last concrete fact or a callback to the hook. Never end with a question to the viewer and never end with a line like "Pretty amazing, right?". Source rules: when source facts are provided, every claim in the narration must be supported by them. Leave out anything they do not support, even if you believe it is true, and do not guess or generalize beyond them. Match the strength of the sources: if they say something inhibits or reduces, do not write that it prevents or cannot happen. If the source facts are too thin for 95 words, write a shorter script rather than adding unsupported claims. Keep your private reasoning short and write the final JSON promptly.'''
+
+          user = "Topic: " + topic
+          if facts:
+              user += "\n\nSource facts:\n" + facts
+
+          def call(messages):
+              open("body.json", "w").write(json.dumps({"model": MODEL, "messages": messages, "max_tokens": 8000}))
+              code = "none"
+              for attempt in range(1, 6):
+                  r = subprocess.run(
+                      ["curl", "-sS", "-m", "180", "-o", "resp.json", "-w", "%{http_code}", "-X", "POST", URL,
+                       "-H", "Authorization: Bearer " + key, "-H", "Content-Type: application/json",
+                       "-d", "@body.json"], capture_output=True, text=True)
+                  code = r.stdout.strip() or "curl failed"
+                  if code == "200":
+                      break
+                  time.sleep(20)
+              return code, attempt
+
+          def parse(path="resp.json"):
+              resp = json.load(open(path))
               choice = resp["choices"][0]
-              status += "finish_reason: %s\n" % choice.get("finish_reason")
               content = choice["message"]["content"]
-              start = content.find("{")
-              # the model sometimes repeats the object; take the first complete one
-              obj, _ = json.JSONDecoder().raw_decode(content[start:])
+              obj, _ = json.JSONDecoder().raw_decode(content[content.find("{"):])
+              return obj, choice.get("finish_reason")
+
+          messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+          obj = None
+          try:
+              code, attempts = call(messages)
+              status.append("HTTP status: %s (attempts used: %d)" % (code, attempts))
+              status.append("Source facts provided: %s" % ("yes" if facts else "no"))
+              subprocess.run(["cp", "resp.json", "output/raw-response.json"])
+              obj, finish = parse()
+              status.append("finish_reason: %s" % finish)
+
+              for rewrite in range(1, 3):
+                  words = len(obj["narration"].split())
+                  if 85 <= words <= 125:
+                      break
+                  status.append("Narration had %d words, asked for rewrite %d" % (words, rewrite))
+                  messages += [
+                      {"role": "assistant", "content": json.dumps(obj, ensure_ascii=False)},
+                      {"role": "user", "content": "The narration has %d words. Rewrite the whole JSON so the narration is between 95 and 115 words. Keep every claim supported by the source facts, keep the hook as the first sentence, and output only the JSON." % words},
+                  ]
+                  code, attempts = call(messages)
+                  obj, finish = parse()
+
               needed = ["title", "hook", "narration", "visual_terms", "hashtags", "claims_to_verify"]
               missing = [k for k in needed if k not in obj]
+              words = len(obj["narration"].split())
               if missing:
-                  status += "Parsed JSON but missing keys: %s\n" % missing
+                  status.append("Parsed JSON but missing keys: %s" % missing)
               else:
-                  status += "Parsed OK. Narration words: %d\n" % len(obj["narration"].split())
+                  status.append("Parsed OK. Narration words: %d" % words)
               obj["hashtags"] = [h if h.startswith("#") else "#" + h for h in obj.get("hashtags", [])]
               json.dump(obj, open("output/script.json", "w"), indent=2, ensure_ascii=False)
           except Exception as e:
-              status += "Parse failed: %r\n" % e
-          open("output/script-status.txt", "w").write(status)
+              status.append("Parse failed: %r" % e)
+          open("output/script-status.txt", "w").write("\n".join(status) + "\n")
+          print("\n".join(status))
           PY
 
       - name: Save result to repo
