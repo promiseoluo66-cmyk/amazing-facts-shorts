@@ -1,39 +1,32 @@
 {
-  "title": "Why Honey Never Spoils",
-  "hook": "Three-thousand-year-old honey is still edible.",
-  "narration": "Three-thousand-year-old honey is still edible. Honey has less than 18 percent water. This leaves little moisture for microbes. It is also about 80 percent sugar. The sugar creates osmotic pressure. Water gets pulled out of microbial cells. This dehydrates and kills them. Bees add an enzyme called glucose oxidase. When diluted with moisture, it produces hydrogen peroxide. This is a strong antimicrobial. Honey's acidity adds another barrier. Its pH is between 3 and 4.5. Bacteria cannot survive such an environment. Together, these mechanisms preserve honey. That is why sealed honey can last for thousands of years.",
+  "title": "Why Octopuses Have Three Hearts",
+  "hook": "An octopus has three hearts—and two of them stop when it swims.",
+  "narration": "An octopus has three hearts—and two of them stop when it swims. Weird, right? Here’s why. Two hearts pump blood to the gills, where it picks up oxygen. The third heart pumps that oxygen-rich blood to the rest of the body. Octopus blood uses a copper-based protein called hemocyanin to carry oxygen, which works better in cold, low-oxygen water. But it’s thicker than our hemoglobin-based blood. So it needs extra pressure to move. That’s where the third heart comes in. But here’s the catch: when an octopus swims, the main heart stops beating. That’s why they prefer to crawl. Swimming is exhausting—it triggers the heart to pause, and they rely on stored oxygen. So next time you see an octopus glide through water, know it’s holding its breath, kind of. That’s the cost of being a three-hearted genius.",
   "visual_terms": [
-    "ancient honey jar",
-    "honey texture close-up",
-    "microorganisms under microscope",
-    "bees producing honey",
-    "hydrogen peroxide reaction in honey",
-    "sealed honey jar"
+    "octopus swimming underwater",
+    "octopus gills close up",
+    "octopus blood cells",
+    "octopus crawling on reef",
+    "octopus gliding in water",
+    "octopus close up eye"
   ],
   "hashtags": [
-    "honeyneverspoils",
-    "foodscience",
-    "naturalpreservation",
-    "ancientscience"
+    "#OctopusFacts",
+    "#MarineBiology",
+    "#WeirdNature",
+    "#OceanLife"
   ],
   "claims_to_verify": [
-    "Three-thousand-year-old honey is still edible.",
-    "Honey has less than 18 percent water.",
-    "Honey is about 80 percent sugar.",
-    "Sugar creates osmotic pressure that pulls water from microbial cells.",
-    "This dehydrates and kills microbes.",
-    "Bees add glucose oxidase enzyme.",
-    "When diluted with moisture, honey produces hydrogen peroxide.",
-    "Honey's pH is between 3 and 4.5.",
-    "Sealed honey can last for thousands of years."
+    "Octopuses have three hearts",
+    "Two hearts pump blood to gills",
+    "Third heart pumps blood to body",
+    "Hemocyanin is copper-based and thicker than hemoglobin",
+    "Main heart stops when octopus swims"
   ],
   "used_sources": [
-    "3,000-year-old honey samples were found perfectly preserved and still edible.",
-    "Honey typically contains less than 18% water.",
-    "Honey is composed of approximately 80% natural sugars.",
-    "Lack of free water creates osmotic pressure, dehydrating and killing microbes.",
-    "Bees introduce glucose oxidase, which produces hydrogen peroxide when exposed to small amounts of water; this inhibits bacteria and fungi.",
-    "Honey's acidity (pH 3-4.5) inhibits bacterial growth.",
-    "Properly sealed honey can remain edible indefinitely."
+    "Octopuses have three hearts",
+    "Two hearts pump blood to the gills, one to the rest of the body",
+    "Blood contains hemocyanin, a copper-based protein, which is thicker than hemoglobin",
+    "When swimming, the main heart stops beating"
   ]
 }
