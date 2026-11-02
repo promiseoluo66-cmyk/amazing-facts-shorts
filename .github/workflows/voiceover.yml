@@ -1,0 +1,110 @@
+name: Voiceover
+
+# Step 5: reads output/script.json, writes a deep male voiceover (MP3) plus word timings for captions.
+# Also makes short samples in a few candidate voices so one can be picked by ear.
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: 'edge-tts voice name'
+        required: false
+        default: 'en-US-ChristopherNeural'
+  push:
+    paths:
+      - '.github/workflows/voiceover.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install edge-tts
+        run: pip install edge-tts
+
+      - name: Make voiceover
+        env:
+          VOICE: ${{ github.event.inputs.voice || 'en-US-ChristopherNeural' }}
+        run: |
+          python3 - <<'PY'
+          import asyncio, json, os, subprocess, time
+          import edge_tts
+
+          voice = os.environ.get("VOICE") or "en-US-ChristopherNeural"
+          data = json.load(open("output/script.json"))
+          text = data["narration"]
+          os.makedirs("output/voice", exist_ok=True)
+          log = []
+
+          # deep and steady, but a touch quicker so it feels lively, not like a documentary narrator
+          RATE = "+6%"
+          PITCH = "-6Hz"
+
+          async def make(txt, v, mp3, words_path=None):
+              comm = edge_tts.Communicate(txt, v, rate=RATE, pitch=PITCH, boundary="WordBoundary")
+              words = []
+              with open(mp3, "wb") as f:
+                  async for chunk in comm.stream():
+                      if chunk["type"] == "audio":
+                          f.write(chunk["data"])
+                      elif chunk["type"] == "WordBoundary":
+                          start = chunk["offset"] / 1e7
+                          words.append({"word": chunk["text"], "start": round(start, 3),
+                                        "end": round(start + chunk["duration"] / 1e7, 3)})
+              if words_path:
+                  json.dump(words, open(words_path, "w"), indent=1)
+              return words
+
+          def duration(path):
+              out = subprocess.run(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                   "-of", "default=nw=1:nk=1", path], capture_output=True, text=True)
+              return float(out.stdout.strip())
+
+          def attempt(txt, v, mp3, words_path=None):
+              last = None
+              for i in range(3):
+                  try:
+                      w = asyncio.run(make(txt, v, mp3, words_path))
+                      return w, None
+                  except Exception as e:
+                      last = repr(e)
+                      time.sleep(5)
+              return None, last
+
+          # main voiceover
+          words, err = attempt(text, voice, "output/voice/narration.mp3", "output/voice/words.json")
+          if err:
+              log.append("MAIN FAILED (%s): %s" % (voice, err))
+          else:
+              d = duration("output/voice/narration.mp3")
+              log.append("Main voice: %s, %.1f seconds, %d timed words" % (voice, d, len(words)))
+              if d > 59:
+                  log.append("WARNING: longer than 59 seconds, too long for a Short")
+
+          # short samples (hook plus first sentences) in candidate voices
+          sample_text = " ".join(text.split()[:30])
+          for v in ["en-US-ChristopherNeural", "en-GB-RyanNeural", "en-US-GuyNeural", "en-US-DavisNeural"]:
+              name = "output/voice/sample-%s.mp3" % v
+              w, e = attempt(sample_text, v, name)
+              log.append("Sample %s: %s" % (v, "ok" if not e else "FAILED " + e))
+
+          open("output/voice/voice-status.txt", "w").write("\n".join(log) + "\n")
+          print("\n".join(log))
+          PY
+
+      - name: Save result to repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add output/voice
+          git commit -m "Voiceover result" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push
