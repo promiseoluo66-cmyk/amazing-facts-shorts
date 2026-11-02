@@ -1,0 +1,8 @@
+Clips found: 6 of 6
+octopus swimming underwater -> clip 264272 (large, 1080x1920, 30s) via 'octopus swimming underwater'
+octopus gills detail -> clip 20072 (large, 3840x2160, 28s) via 'octopus gills detail'
+octopus crawling on seabed -> clip 283431 (large, 2160x3840, 8s) via 'octopus crawling on seabed'
+octopus resting between rocks -> clip 233390 (large, 2160x3840, 13s) via 'octopus resting between rocks'
+blue blood sample tube -> clip 9005 (large, 1920x1080, 17s) via 'blue blood sample tube'
+copper ore mineral -> clip 1366 (large, 1920x1080, 15s) via 'copper ore mineral'
+Test download of clip 264272: HTTP 200, 30008468 bytes
