@@ -1,32 +1,34 @@
 {
-  "title": "Why Octopuses Have Three Hearts",
-  "hook": "An octopus has three hearts—and two of them stop when it swims.",
-  "narration": "An octopus has three hearts—and two of them stop when it swims. Weird, right? Here’s why. Two hearts pump blood to the gills, where it picks up oxygen. The third heart pumps that oxygen-rich blood to the rest of the body. Octopus blood uses a copper-based protein called hemocyanin to carry oxygen, which works better in cold, low-oxygen water. But it’s thicker than our hemoglobin-based blood. So it needs extra pressure to move. That’s where the third heart comes in. But here’s the catch: when an octopus swims, the main heart stops beating. That’s why they prefer to crawl. Swimming is exhausting—it triggers the heart to pause, and they rely on stored oxygen. So next time you see an octopus glide through water, know it’s holding its breath, kind of. That’s the cost of being a three-hearted genius.",
+  "title": "One of Its 3 Hearts Stops When It Swims",
+  "hook": "When an octopus swims, one of its three hearts stops.",
+  "narration": "When an octopus swims, one of its three hearts stops. Octopuses have two branchial hearts that push blood through the gills, and a systemic heart that sends oxygen to the rest of the body. That systemic heart actually stops beating while the octopus swims. So they crawl, and they tire quickly. Their blood is blue too. Instead of hemoglobin, it uses hemocyanin, a copper-based protein. Hemocyanin works better in cold, low-oxygen water, but it carries oxygen less efficiently. That is why the extra hearts matter. The branchial hearts keep working, pushing blood through the gills, even when the systemic heart takes a break.",
   "visual_terms": [
     "octopus swimming underwater",
-    "octopus gills close up",
-    "octopus blood cells",
-    "octopus crawling on reef",
-    "octopus gliding in water",
-    "octopus close up eye"
+    "octopus gills detail",
+    "octopus crawling on seabed",
+    "octopus resting between rocks",
+    "blue blood sample tube",
+    "copper ore mineral"
   ],
   "hashtags": [
     "#OctopusFacts",
     "#MarineBiology",
-    "#WeirdNature",
-    "#OceanLife"
+    "#OceanCreatures",
+    "#ThreeHearts"
   ],
   "claims_to_verify": [
-    "Octopuses have three hearts",
-    "Two hearts pump blood to gills",
-    "Third heart pumps blood to body",
-    "Hemocyanin is copper-based and thicker than hemoglobin",
-    "Main heart stops when octopus swims"
+    "Octopuses have three hearts: two branchial hearts and one systemic heart.",
+    "The branchial hearts pump blood through the gills.",
+    "The systemic heart stops beating while the octopus swims.",
+    "Octopus blood is blue.",
+    "Octopus blood uses hemocyanin, a copper-based protein, instead of hemoglobin.",
+    "Hemocyanin works better in cold, low-oxygen water but carries oxygen less efficiently than hemoglobin."
   ],
   "used_sources": [
-    "Octopuses have three hearts",
-    "Two hearts pump blood to the gills, one to the rest of the body",
-    "Blood contains hemocyanin, a copper-based protein, which is thicker than hemoglobin",
-    "When swimming, the main heart stops beating"
+    "Octopuses have three hearts: two branchial hearts and one systemic heart.",
+    "The branchial hearts pump blood through the gills.",
+    "The systemic heart stops beating when the octopus swims.",
+    "Octopus blood is blue because it uses hemocyanin, a copper-based protein.",
+    "Hemocyanin works better in cold, low-oxygen water but is less efficient at carrying oxygen."
   ]
 }

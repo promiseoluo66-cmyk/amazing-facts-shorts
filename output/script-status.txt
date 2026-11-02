@@ -1,4 +1,4 @@
-HTTP status: 200 (attempts used: 2)
+HTTP status: 200 (attempts used: 1)
 Source facts provided: no
 finish_reason: stop
-Parsed OK. Narration words: 138
+Parsed OK. Narration words: 103
