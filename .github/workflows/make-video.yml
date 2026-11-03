@@ -1,0 +1,58 @@
+name: Make video
+
+# Steps 5 to 7 in one run, so voice, footage and captions always match the same script:
+# output/script.json -> voiceover (Piper) -> footage (Pixabay) -> render (FFmpeg) -> output/video/final.mp4
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: 'Piper voice name'
+        required: false
+        default: 'en_US-joe-medium'
+  push:
+    paths:
+      - '.github/workflows/make-video.yml'
+      - 'scripts/**'
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      VOICE: ${{ github.event.inputs.voice || 'en_US-joe-medium' }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Piper
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet piper-tts
+
+      - name: Voiceover
+        run: python3 scripts/voice.py
+
+      - name: Footage
+        run: python3 scripts/footage.py
+
+      - name: Render
+        run: python3 scripts/render.py
+
+      - name: Save result to repo
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add output/voice output/footage output/video
+          git commit -m "Video result" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push
