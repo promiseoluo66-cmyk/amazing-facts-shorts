@@ -1,5 +1,1 @@
-Main voice: en_US-joe-medium, 14 sentences, 138 words, 47.0 seconds
-Sample en_US-joe-medium: ok
-Sample en_US-john-medium: ok
-Sample en_US-norman-medium: ok
-Sample en_US-ryan-medium: ok
+Voice: en_US-joe-medium, 9 sentences, 103 words, 36.9 seconds
