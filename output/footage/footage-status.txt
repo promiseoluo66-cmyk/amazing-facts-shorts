@@ -1,7 +1,10 @@
-Clips found: 6 of 6
-octopus swimming underwater -> clip 264272 (large, 1080x1920, 30s) via 'octopus swimming underwater'
-octopus gills detail -> clip 20072 (small, 1920x1080, 28s) via 'octopus gills detail'
-octopus crawling on seabed -> clip 283431 (small, 1080x1920, 8s) via 'octopus crawling on seabed'
-octopus resting between rocks -> clip 233390 (small, 1080x1920, 13s) via 'octopus resting between rocks'
-blue blood sample tube -> clip 9005 (large, 1920x1080, 17s) via 'blue blood sample tube'
-copper ore mineral -> clip 1366 (large, 1920x1080, 15s) via 'copper ore mineral'
+Clips found: 9 of 9 scenes (9 passed the tag check)
+scene 0 'octopus' -> clip 329847 (1080x1920, 12s) via phrase+tag 'octopus' | tags: octopus, sea, tentacles, ocean, kraken, nature, underwater, water, fish, dive, coral, wildlife, reef, aquatic, creature, maritime, ai generated
+scene 1 'heart' -> clip 173531 (1080x1920, 7s) via phrase+tag 'heart' | tags: sunset, heart, stones, crystals, water, bird, 4k
+scene 2 'octopus swimming' -> clip 31722 (1920x1080, 24s) via phrase+tag 'octopus swimming' | tags: ocean, aquarium, sharks, fish, monaco, museum, jellyfish, underwater, sea, marine, water, animal, octopus, aquatic, nature, shark, blue, swimming, scuba, deep, creature, wildlife, coral
+scene 3 'water jet' -> clip 342502 (1080x1920, 9s) via phrase+tag 'water jet' | tags: aerobatics, airshow, jet, fighter, aircraft, aviation, plane, engine, afterburner, speed, fast, acrobatic, maneuver, vapor, trail, aerodynamics, military, technology, water, motion, loop, seamless, animated wallpaper, ai generated
+scene 4 'octopus crawling' -> clip 332342 (1080x1920, 12s) via phrase+tag 'octopus crawling' | tags: blue ringed octopus, octopus, nature, tentacles, ocean, kraken, sea, water, underwater, creature, marine, fish, coral, ai generated
+scene 5 'blood' -> clip 212433 (1080x2048, 11s) via phrase+tag 'blood' | tags: snake, reptile, scales, animal, python, viper, anaconda, poisonous, head, venomous, scale, poison, cold-blooded, wild, australia, jungle, dangerous, wildlife, nature
+scene 6 'copper' -> clip 163588 (1080x1920, 10s) via phrase+tag 'copper' | tags: statue, bodhisattva, buddhism, quan yin, quan yin nam hai, edensee, da lat, dalat edensee, bronze statue, bodhisattva statue, copper statue
+scene 7 'heart' -> clip 206008 (1080x1920, 7s) via phrase+tag 'heart' | tags: ai generated, heart, trees, forest, sunset, mountains, travel, autumn, sky, love, nature, landscape
+scene 8 'octopus walking' -> clip 119818 (1920x1080, 33s) via phrase+tag 'octopus walking' | tags: fair, folk festival, octopus, carousel, ride, fairground

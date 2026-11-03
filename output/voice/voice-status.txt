@@ -1,1 +1,1 @@
-Voice: en_US-joe-medium, 9 sentences, 103 words, 36.9 seconds
+Voice: en_US-joe-medium, 12 sentences, 115 words, 39.8 seconds
