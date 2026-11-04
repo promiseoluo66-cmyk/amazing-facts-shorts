@@ -1,4 +1,5 @@
-"""Step 6: output/script.json -> output/footage/footage.json (one Pixabay clip per scene, checked against clip tags)."""
+"""Step 6: output/script.json -> output/footage/footage.json (one Pixabay clip per scene, checked against clip tags).
+A clip only counts if the subject word is among its first 6 tags (uploaders stuff long tag lists with unrelated words)."""
 import json
 import os
 import re
@@ -6,6 +7,7 @@ import subprocess
 import sys
 import urllib.parse
 
+TOP_TAGS = 6
 key = os.environ.get("PIXABAY_API_KEY", "")
 log = []
 os.makedirs("output/footage", exist_ok=True)
@@ -56,9 +58,14 @@ def best_file(hit):
     return fallback
 
 
-def tag_words(hit):
-    """Whole words from the clip's tags, e.g. 'cold-blooded, snake' -> {'cold', 'blooded', 'snake'}."""
-    return set(re.findall(r"[a-z]+", (hit.get("tags") or "").lower()))
+def words_of(tag_text):
+    return set(re.findall(r"[a-z]+", tag_text.lower()))
+
+
+def top_words(hit):
+    """Whole words from the clip's first tags only."""
+    tags = [t for t in (hit.get("tags") or "").split(",")][:TOP_TAGS]
+    return words_of(" ".join(tags))
 
 
 def has_word(words, w):
@@ -71,10 +78,10 @@ def has_word(words, w):
     return bool(forms & words)
 
 
-def is_ai(hit):
-    t = (hit.get("tags") or "").lower()
-    return bool(re.search(r"\bai\b|generated|midjourney|artificial intelligence", t))
-
+# tags that mean the clip is not real footage of the subject (or is food, toys, logos)
+BAD = {"ai", "generated", "midjourney", "cartoon", "3d", "animation", "animated", "christmas", "santa",
+       "bbq", "grill", "grilled", "barbecue", "restaurant", "cooking", "cooked", "recipe", "cuisine",
+       "gourmet", "toy", "illustration", "logo", "intro", "render"}
 
 SKIP_WORDS = {"a", "an", "the", "of", "in", "on", "up", "with", "and"}
 used = set()
@@ -83,9 +90,11 @@ used = set()
 def pick(query, must_words):
     best, best_score = None, -1
     for hit in search(query):
-        if hit["id"] in used or is_ai(hit):
+        if hit["id"] in used:
             continue
-        tw = tag_words(hit)
+        if BAD & words_of(hit.get("tags") or ""):
+            continue
+        tw = top_words(hit)
         if must_words and not all(has_word(tw, w) for w in must_words):
             continue
         size, f = best_file(hit)
@@ -109,10 +118,12 @@ for i, sc in enumerate(scenes):
     fb = (sc.get("fallback") or "").strip()
     vwords = [w for w in re.findall(r"[a-z]+", visual.lower()) if w not in SKIP_WORDS]
     main = vwords[0] if vwords else ""
-    # each attempt: (search query, words that must ALL appear as whole words in the clip's tags, label)
-    attempts = [(visual, vwords, "all words")]
-    if len(vwords) > 1 and main not in ADJ_FIRST:
-        attempts.append((main, [main], "main word"))
+    # each attempt: (search query, words that must ALL be whole words among the clip's first tags, label)
+    attempts = [(visual, [main], "subject")] if vwords else []
+    if len(vwords) > 1 and main in ADJ_FIRST:
+        attempts = [(visual, vwords, "all words")]
+    elif len(vwords) > 1:
+        attempts.insert(0, (visual, vwords, "all words"))
     if fb:
         attempts.append((fb, [fb.lower()], "fallback"))
     got, how = None, None
@@ -133,10 +144,12 @@ for i, sc in enumerate(scenes):
         "duration": hit["duration"], "size_label": size,
         "width": f["width"], "height": f["height"], "bytes": f.get("size"), "url": f["url"],
     })
-    log.append("scene %d '%s' -> clip %s (%dx%d, %ss) via %s | tags: %s" % (
-        i, visual, hit["id"], f["width"], f["height"], hit["duration"], how, hit.get("tags")))
+    log.append("scene %d '%s' -> clip %s (%dx%d, %ss) via %s | first tags: %s" % (
+        i, visual, hit["id"], f["width"], f["height"], hit["duration"], how,
+        ", ".join((hit.get("tags") or "").split(",")[:TOP_TAGS])))
 
 json.dump(chosen, open("output/footage/footage.json", "w"), indent=2)
 found = sum(1 for c in chosen if c["found"])
-log.insert(0, "Clips found: %d of %d scenes (every clip passed the whole-word tag check)" % (found, len(scenes)))
+log.insert(0, "Clips found: %d of %d scenes (subject word within the first %d tags, no cartoon/food/AI tags)" % (
+    found, len(scenes), TOP_TAGS))
 finish(0 if found >= 3 else 1)
