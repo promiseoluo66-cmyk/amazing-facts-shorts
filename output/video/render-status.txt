@@ -1,12 +1,12 @@
 Downloaded 8 clips
-scene 0: 0.0s-2.3s  clip 31722  octopus swimming
-scene 1: 2.3s-4.2s  clip 42882  octopus underwater
-scene 2: 4.2s-7.8s  clip 190183  gills fish
-scene 3: 7.8s-10.9s  clip 130588  octopus swimming
-scene 4: 10.9s-14.5s  clip 11702  octopus crawling
-scene 5: 14.5s-17.1s  clip 310715  octopus resting
-scene 6: 17.1s-24.2s  clip 259972  blue liquid
-scene 7: 24.2s-30.6s  clip 345470  octopus close-up
-Cut 8 scenes (total 30.6s)
+scene 0: 0.0s-2.2s  clip 119818  octopus swimming
+scene 1: 2.2s-4.1s  clip 311062  octopus underwater
+scene 2: 4.1s-7.6s  clip 190183  gills fish
+scene 3: 7.6s-10.7s  clip 345470  octopus swimming
+scene 4: 10.7s-14.2s  clip 264272  octopus crawling
+scene 5: 14.2s-16.8s  clip 159703  octopus resting
+scene 6: 16.8s-23.9s  clip 15788  blue liquid
+scene 7: 23.9s-30.4s  clip 310715  octopus close-up
+Cut 8 scenes (total 30.4s)
 Captions: 36 groups
-Final video: 30.3s, 20.2 MB
+Final video: 30.1s, 23.6 MB
