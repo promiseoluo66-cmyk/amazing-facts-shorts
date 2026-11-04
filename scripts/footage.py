@@ -1,6 +1,7 @@
 """Step 6: output/script.json -> output/footage/footage.json (one Pixabay clip per scene, checked against clip tags)."""
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.parse
@@ -30,7 +31,7 @@ def search(q):
     if q in cache:
         return cache[q]
     url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
-        {"key": key, "q": q, "per_page": 30, "safesearch": "true"})
+        {"key": key, "q": q, "per_page": 50, "safesearch": "true"})
     r = subprocess.run(["curl", "-sS", "-m", "60", "-w", "\n%{http_code}", url], capture_output=True, text=True)
     body, _, code = r.stdout.rpartition("\n")
     if code != "200":
@@ -55,24 +56,37 @@ def best_file(hit):
     return fallback
 
 
-def tag_match(hit, word):
-    if not word:
-        return True
-    w = word.lower().strip()
-    if w.endswith("s") and len(w) > 3:
-        w = w[:-1]
-    return w in (hit.get("tags") or "").lower()
+def tag_words(hit):
+    """Whole words from the clip's tags, e.g. 'cold-blooded, snake' -> {'cold', 'blooded', 'snake'}."""
+    return set(re.findall(r"[a-z]+", (hit.get("tags") or "").lower()))
 
 
+def has_word(words, w):
+    w = w.lower()
+    forms = {w, w + "s", w + "es"}
+    if w.endswith("s"):
+        forms.add(w[:-1])
+    if w.endswith("es"):
+        forms.add(w[:-2])
+    return bool(forms & words)
+
+
+def is_ai(hit):
+    t = (hit.get("tags") or "").lower()
+    return bool(re.search(r"\bai\b|generated|midjourney|artificial intelligence", t))
+
+
+SKIP_WORDS = {"a", "an", "the", "of", "in", "on", "up", "with", "and"}
 used = set()
 
 
-def pick(query, must):
+def pick(query, must_words):
     best, best_score = None, -1
     for hit in search(query):
-        if hit["id"] in used:
+        if hit["id"] in used or is_ai(hit):
             continue
-        if must and not tag_match(hit, must):
+        tw = tag_words(hit)
+        if must_words and not all(has_word(tw, w) for w in must_words):
             continue
         size, f = best_file(hit)
         if not f or not (4 <= hit.get("duration", 0) <= 40):
@@ -85,18 +99,22 @@ def pick(query, must):
     return best
 
 
+# first words that describe the subject rather than name it, so they can't be searched alone
+ADJ_FIRST = {"blue", "red", "green", "yellow", "dark", "white", "black", "night", "close", "big", "small",
+             "old", "hot", "cold", "slow", "fast", "golden", "bright"}
+
 chosen = []
 for i, sc in enumerate(scenes):
     visual = (sc.get("visual") or "").strip()
     fb = (sc.get("fallback") or "").strip()
-    main = visual.split()[0] if visual else ""
-    # each attempt: (search query, word that must appear in the clip's tags, label)
-    attempts = [(visual, main, "phrase+tag")]
-    if len(visual.split()) > 1:
-        attempts.append((main, main, "main word+tag"))
+    vwords = [w for w in re.findall(r"[a-z]+", visual.lower()) if w not in SKIP_WORDS]
+    main = vwords[0] if vwords else ""
+    # each attempt: (search query, words that must ALL appear as whole words in the clip's tags, label)
+    attempts = [(visual, vwords, "all words")]
+    if len(vwords) > 1 and main not in ADJ_FIRST:
+        attempts.append((main, [main], "main word"))
     if fb:
-        attempts.append((fb, fb, "fallback+tag"))
-    attempts.append((visual, "", "phrase, no tag check"))
+        attempts.append((fb, [fb.lower()], "fallback"))
     got, how = None, None
     for q, must, label in attempts:
         got = pick(q, must)
@@ -104,14 +122,13 @@ for i, sc in enumerate(scenes):
             how = "%s '%s'" % (label, q)
             break
     if not got:
-        log.append("scene %d: NO CLIP for '%s'" % (i, visual))
+        log.append("scene %d: NO CLIP for '%s' (nothing passed the tag check)" % (i, visual))
         chosen.append({"scene": i, "term": visual, "found": False})
         continue
     hit, size, f = got
     used.add(hit["id"])
     chosen.append({
-        "scene": i, "term": visual, "found": True, "matched_by": how,
-        "tag_checked": not how.startswith("phrase, no tag"),
+        "scene": i, "term": visual, "found": True, "matched_by": how, "tag_checked": True,
         "id": hit["id"], "tags": hit.get("tags"), "page_url": hit["pageURL"], "creator": hit.get("user"),
         "duration": hit["duration"], "size_label": size,
         "width": f["width"], "height": f["height"], "bytes": f.get("size"), "url": f["url"],
@@ -121,6 +138,5 @@ for i, sc in enumerate(scenes):
 
 json.dump(chosen, open("output/footage/footage.json", "w"), indent=2)
 found = sum(1 for c in chosen if c["found"])
-checked = sum(1 for c in chosen if c.get("tag_checked"))
-log.insert(0, "Clips found: %d of %d scenes (%d passed the tag check)" % (found, len(scenes), checked))
+log.insert(0, "Clips found: %d of %d scenes (every clip passed the whole-word tag check)" % (found, len(scenes)))
 finish(0 if found >= 3 else 1)
