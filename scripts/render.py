@@ -1,6 +1,7 @@
 """Step 7: voice + footage + captions + music -> output/video/final.mp4 (1080x1920, H.264).
 Each scene is cut to the time its sentence is spoken, so the footage matches the narration.
-The music is generated here with ffmpeg (original sound, no licence needed) and dips under the voice."""
+Music is a dark ambient track from Kevin MacLeod (Creative Commons Attribution); if it cannot be downloaded,
+music is generated here with ffmpeg instead. The music dips under the voice."""
 import json
 import os
 import subprocess
@@ -8,7 +9,7 @@ import sys
 
 W, H, FPS = 1080, 1920, 30
 LEAD = 0.08          # a scene's picture starts slightly before its first spoken word
-MUSIC_VOLUME = 0.8   # raise for louder music, lower for quieter
+MUSIC_VOLUME = 1.0   # raise for louder music, lower for quieter
 log = []
 
 for d in ("work/clips", "work/scenes", "output/video"):
@@ -33,6 +34,12 @@ def save_log():
 
 def probe(path):
     r = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path])
+    return float(r.stdout.strip())
+
+
+def probe_soft(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                       capture_output=True, text=True)
     return float(r.stdout.strip())
 
 
@@ -156,22 +163,53 @@ for gi, g in enumerate(groups):
 open("work/captions.ass", "w").write("\n".join(ass) + "\n")
 log.append("Captions: %d groups" % len(groups))
 
-# 4. music: deep drone plus a slow low pulse, made from scratch with ffmpeg (no licence, no download)
-music_ok = False
-if run(["ffmpeg", "-y",
-        "-f", "lavfi", "-i", "sine=f=55:d=%.2f:sample_rate=44100" % AUD,
-        "-f", "lavfi", "-i", "sine=f=82.41:d=%.2f:sample_rate=44100" % AUD,
-        "-f", "lavfi", "-i", "sine=f=110:d=%.2f:sample_rate=44100" % AUD,
-        "-f", "lavfi", "-i", "sine=f=164.81:d=%.2f:sample_rate=44100" % AUD,
-        "-f", "lavfi", "-i", "aevalsrc='0.9*sin(2*PI*48*t)*exp(-5*mod(t,1.3))':d=%.2f:s=44100" % AUD,
-        "-filter_complex",
-        "[0]volume=0.5[a];[1]volume=0.35,tremolo=f=0.15:d=0.5[b];[2]volume=0.22,tremolo=f=0.11:d=0.6[c];"
-        "[3]volume=0.08,tremolo=f=0.2:d=0.7[d];[4]volume=0.6[p];"
-        "[a][b][c][d][p]amix=inputs=5:normalize=0,lowpass=f=450,aecho=0.8:0.6:600|1100:0.3|0.2,"
-        "afade=t=in:d=2,afade=t=out:st=%.2f:d=2.5[m]" % max(AUD - 2.5, 0),
-        "-map", "[m]", "-ac", "2", "work/music.wav"], soft=True):
-    music_ok = True
-log.append("Music: %s" % ("generated" if music_ok else "FAILED, voice only"))
+# 4. music: a dark ambient track from Kevin MacLeod (incompetech.com, Creative Commons Attribution, credit is written
+# to credits.txt). The first track that downloads is used. If none do, music is generated from scratch instead.
+MUSIC_TRACKS = ["Unlight", "Long Note Two", "Nerves", "Spider Eyes"]
+MUSIC_HOSTS = ["https://incompetech.com/music/royalty-free/mp3-royaltyfree/",
+               "http://aux.incompetech.com/music/royalty-free/mp3-royaltyfree/"]
+music_ok, music_credit = False, ""
+override = os.environ.get("MUSIC_URL_OVERRIDE")     # only used for testing
+candidates = [(override, "Test track")] if override else [
+    (host + t.replace(" ", "%20") + ".mp3", t) for t in MUSIC_TRACKS for host in MUSIC_HOSTS]
+for url, title in candidates:
+    r = subprocess.run(["curl", "-sS", "-L", "-m", "120", "-A", "Mozilla/5.0", "-o", "work/track.mp3",
+                        "-w", "%{http_code}", url], capture_output=True, text=True)
+    code = r.stdout.strip()
+    try:
+        ok = (code == "200" or (url.startswith("file://") and r.returncode == 0)) and probe_soft("work/track.mp3") > 20
+    except Exception:
+        ok = False
+    log.append("Music download %s -> %s%s" % (title, code, "" if ok else " (not usable)"))
+    if not ok:
+        continue
+    # loop if shorter than the voice, trim, fade in and out, even out the loudness
+    if run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", "work/track.mp3", "-t", "%.2f" % AUD,
+            "-af", "loudnorm=I=-24:TP=-3:LRA=7,afade=t=in:d=2,afade=t=out:st=%.2f:d=2.5" % max(AUD - 2.5, 0),
+            "-ar", "44100", "-ac", "2", "work/music.wav"], soft=True):
+        music_ok = True
+        music_credit = ('Music: "%s" by Kevin MacLeod (incompetech.com)\n'
+                        'Licensed under Creative Commons: By Attribution (https://creativecommons.org/licenses/by/4.0/)\n' % title)
+        break
+
+if not music_ok:
+    # fallback: dark drone with mid-range tones so phone speakers can play it, plus a slow low pulse
+    if run(["ffmpeg", "-y",
+            "-f", "lavfi", "-i", "sine=f=110:d=%.2f:sample_rate=44100" % AUD,
+            "-f", "lavfi", "-i", "sine=f=164.81:d=%.2f:sample_rate=44100" % AUD,
+            "-f", "lavfi", "-i", "sine=f=220:d=%.2f:sample_rate=44100" % AUD,
+            "-f", "lavfi", "-i", "sine=f=233.08:d=%.2f:sample_rate=44100" % AUD,
+            "-f", "lavfi", "-i", "sine=f=329.63:d=%.2f:sample_rate=44100" % AUD,
+            "-f", "lavfi", "-i", "aevalsrc='0.9*sin(2*PI*90*t)*exp(-5*mod(t,1.3))':d=%.2f:s=44100" % AUD,
+            "-filter_complex",
+            "[0]volume=0.5[a];[1]volume=0.4,tremolo=f=0.15:d=0.5[b];[2]volume=0.5,tremolo=f=0.12:d=0.7[c];"
+            "[3]volume=0.35,tremolo=f=0.17:d=0.8[d];[4]volume=0.2,tremolo=f=0.2:d=0.6[e];[5]volume=0.7[p];"
+            "[a][b][c][d][e][p]amix=inputs=6:normalize=0,lowpass=f=1500,aecho=0.8:0.6:600|1100:0.3|0.2,"
+            "loudnorm=I=-24:TP=-3:LRA=7,afade=t=in:d=2,afade=t=out:st=%.2f:d=2.5[m]" % max(AUD - 2.5, 0),
+            "-map", "[m]", "-ar", "44100", "-ac", "2", "work/music.wav"], soft=True):
+        music_ok = True
+        music_credit = "Music: generated for this channel (original, no licence needed).\n"
+log.append(music_credit.splitlines()[0] if music_ok else "Music: FAILED, voice only")
 
 
 # 5. final encode: video + captions + voice (+ music that dips under the voice)
@@ -180,7 +218,7 @@ def encode(crf):
         fc = ("[0:v]subtitles=work/captions.ass[v];"
               "[1:a]asplit=2[v1][v2];"
               "[2:a]volume=%.2f[mq];"
-              "[mq][v1]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=600[md];"
+              "[mq][v1]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=600[md];"
               "[v2][md]amix=inputs=2:duration=first:normalize=0[a]" % MUSIC_VOLUME)
         cmd = ["ffmpeg", "-y", "-i", "work/video.mp4", "-i", audio, "-i", "work/music.wav",
                "-filter_complex", fc, "-map", "[v]", "-map", "[a]"]
@@ -206,5 +244,5 @@ with open("output/video/credits.txt", "w") as f:
         if c.get("found") and c["id"] not in seen:
             seen.add(c["id"])
             f.write("- %s by %s\n" % (c["page_url"], c.get("creator")))
-    f.write("\nMusic: generated for this channel (original, no licence needed).\n")
+    f.write("\n" + (music_credit or "No music.\n"))
 save_log()
