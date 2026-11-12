@@ -1,0 +1,14 @@
+Downloaded 8 clips
+scene 0: 0.0s-2.4s  clip 345470  octopus swimming
+scene 1: 2.4s-4.8s  clip 311062  octopus underwater
+scene 2: 4.8s-8.6s  clip 190183  gills fish
+scene 3: 8.6s-12.3s  clip 345469  octopus swimming
+scene 4: 12.3s-16.2s  clip 37712  octopus crawling
+scene 5: 16.2s-19.4s  clip 110879  octopus resting
+scene 6: 19.4s-26.4s  clip 24457  blue liquid
+scene 7: 26.4s-33.1s  clip 310715  octopus close-up
+Cut 8 scenes (total 33.1s)
+Captions: 45 groups
+Music download Unlight -> 200
+Music: "Unlight" by Kevin MacLeod (incompetech.com)
+Final video: 32.7s, 28.3 MB
