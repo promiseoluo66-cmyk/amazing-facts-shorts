@@ -3,6 +3,7 @@ name: Script generator
 # Step 3: topic (and optional source facts from Tavily) in, Short script JSON out (output/script.json)
 # Retries on 503 from GonkaRouter, and asks for a rewrite if the narration is outside 85-125 words.
 # The script has "scenes": each scene is a piece of the narration plus the footage to show while it is spoken.
+# The source facts are saved to output/facts.txt so the video workflow can fact-check the script against them.
 on:
   workflow_dispatch:
     inputs:
@@ -34,6 +35,7 @@ jobs:
           FACTS: ${{ github.event.inputs.facts || '' }}
         run: |
           mkdir -p output
+          printf '%s' "$FACTS" > output/facts.txt
           python3 - <<'PY'
           import json, os, subprocess, time
 
