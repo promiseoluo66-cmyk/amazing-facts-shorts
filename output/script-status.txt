@@ -1,5 +1,4 @@
-HTTP status: 200 (attempts used: 1)
-Source facts provided: yes
-finish_reason: stop
-Scenes: 7
-Parsed OK. Narration words: 113
+HTTP status: 429 (attempts used: 5)
+Error body: {"error":{"message":"The upstream model provider is rate-limiting requests right now. Please retry in a few seconds.","type":"rate_limit_exceeded","code":"rate_limit_exceeded","request_id":"8045698e-ab4b-459d-a280-bd18774dfe28"}}
+Source facts provided: no
+Parse failed: KeyError('choices')
