@@ -49,6 +49,26 @@ def read(path, default=""):
         return default
 
 
+def factcheck_text():
+    try:
+        fc = json.load(open("output/factcheck.json"))
+    except Exception:
+        return "Auto fact-check: no result file."
+    if not fc.get("ran"):
+        return "Auto fact-check did not run: %s" % fc.get("reason", "unknown reason")
+    lines = ["%d of %d sentences are supported by the sources." % (fc["supported"], fc["total"])]
+    flagged = [i for i in fc["items"] if i["verdict"] in ("partly", "unsupported", "unchecked")]
+    if flagged:
+        lines.append("Look closely at these:")
+        for i in flagged:
+            lines.append("- Sentence %d (%s): %s" % (i["n"], i["verdict"], i["sentence"]))
+            if i.get("note"):
+                lines.append("  Why: %s" % i["note"])
+    else:
+        lines.append("Nothing was flagged. Still skim the claims below before you post.")
+    return "\n".join(lines)
+
+
 if event == "push":
     log.append("Skipped: this was a test run started by a code edit, nothing is sent")
     done()
@@ -95,13 +115,15 @@ if not res.get("ok"):
     done()
 log.append("Video sent")
 
-lines = ["Job " + job, "", "SCRIPT", script.get("narration", ""), "", "CHECK THESE BEFORE POSTING"]
+msg1 = "\n".join(["Job " + job, "", "AUTO FACT-CHECK", factcheck_text(), "", "SCRIPT", script.get("narration", "")])
+lines = ["CHECK THESE CLAIMS BEFORE POSTING"]
 lines += ["- " + str(c) for c in script.get("claims_to_verify", [])]
 lines += ["", "SOURCES THE SCRIPT USED"] + ["- " + str(s) for s in script.get("used_sources", [])]
 lines += ["", "DESCRIPTION CREDITS", read("output/video/credits.txt")]
-text = "\n".join(lines)
-if len(text) > 3900:
-    text = text[:3900] + "\n..."
-res = api("sendMessage", {"chat_id": chat, "text": text, "disable_web_page_preview": True})
-log.append("Check-list sent" if res.get("ok") else "Check-list not sent: %s" % res.get("description"))
+msg2 = "\n".join(lines)
+for name, text in (("Fact-check and script", msg1), ("Check-list", msg2)):
+    if len(text) > 3900:
+        text = text[:3900] + "\n..."
+    res = api("sendMessage", {"chat_id": chat, "text": text, "disable_web_page_preview": True})
+    log.append("%s %s" % (name, "sent" if res.get("ok") else "not sent: %s" % res.get("description")))
 done(True)
