@@ -1,7 +1,7 @@
 name: Make video
 
-# Steps 5 to 7 in one run, so voice, footage and captions always match the same script:
-# output/script.json -> voiceover (Piper) -> footage (Pixabay) -> render (FFmpeg) -> output/video/final.mp4
+# Voice, footage, render and Telegram delivery in one run, so everything matches the same script.
+# Starts when the Script generator finishes a run that was started from Make (or by hand), or by hand here.
 on:
   workflow_dispatch:
     inputs:
@@ -9,6 +9,13 @@ on:
         description: 'Piper voice name'
         required: false
         default: 'en_US-joe-medium'
+      job_id:
+        description: 'Job ID (folder name under output/jobs)'
+        required: false
+        default: ''
+  workflow_run:
+    workflows: ["Script generator"]
+    types: [completed]
   push:
     paths:
       - '.github/workflows/make-video.yml'
@@ -17,13 +24,23 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: make-video
+  cancel-in-progress: false
+
 jobs:
   video:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       VOICE: ${{ github.event.inputs.voice || 'en_US-joe-medium' }}
+      JOB_ID: ${{ github.event.inputs.job_id || (github.event_name == 'workflow_run' && format('S{0}', github.event.workflow_run.run_number)) || format('run-{0}', github.run_number) }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      EVENT_NAME: ${{ github.event_name }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
@@ -47,12 +64,33 @@ jobs:
       - name: Render
         run: python3 scripts/render.py
 
+      - name: Save this job's files
+        if: always()
+        run: |
+          mkdir -p "output/jobs/$JOB_ID"
+          cp output/script.json output/script-status.txt output/footage/footage.json output/footage/footage-status.txt \
+             output/video/credits.txt output/video/render-status.txt output/voice/words.json "output/jobs/$JOB_ID/" 2>/dev/null || true
+
+      - name: Send to Telegram
+        if: success()
+        run: python3 scripts/telegram_send.py send
+
+      - name: Tell Telegram if the job failed
+        if: failure()
+        run: python3 scripts/telegram_send.py fail
+
       - name: Save result to repo
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add output/voice output/footage output/video
-          git commit -m "Video result" || echo "nothing to commit"
+          git add output/jobs output/footage output/video/*.txt output/voice/words.json
+          # keep the MP4 in the repo only when it could not be delivered to Telegram
+          if [ ! -f "output/jobs/$JOB_ID/delivered" ] && [ -f output/video/final.mp4 ]; then
+            cp output/video/final.mp4 "output/jobs/$JOB_ID/final.mp4"
+            git add "output/jobs/$JOB_ID/final.mp4" output/video/final.mp4
+          fi
+          git commit -m "Job $JOB_ID result" || echo "nothing to commit"
+          git checkout -- . || true
           git pull --rebase origin main || true
           git push
