@@ -1,4 +1,4 @@
-HTTP status: 200 (attempts used: 5)
+HTTP status: 200 (attempts used: 1)
 Source facts provided: no
 finish_reason: stop
 Scenes: 9
