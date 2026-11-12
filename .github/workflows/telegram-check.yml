@@ -1,0 +1,88 @@
+name: Telegram check
+
+# Quick check of the Telegram setup (about 15 seconds). Writes output/telegram-check.txt.
+# Shows which bot the token belongs to, whether it has any messages, and sends a hello if it can.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Telegram
+        run: |
+          mkdir -p output
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          log = []
+
+          def api(method, payload=None):
+              data = json.dumps(payload or {}).encode()
+              req = urllib.request.Request("https://api.telegram.org/bot%s/%s" % (token, method), data=data,
+                                           headers={"Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  try:
+                      return json.load(e)
+                  except Exception:
+                      return {"ok": False, "description": "HTTP %s" % e.code}
+              except Exception as e:
+                  return {"ok": False, "description": type(e).__name__}
+
+          if not token:
+              log.append("TELEGRAM_BOT_TOKEN secret is empty or missing")
+          else:
+              log.append("Token length: %d characters (a normal token is about 46)" % len(token))
+              me = api("getMe")
+              if me.get("ok"):
+                  b = me["result"]
+                  log.append("This token belongs to the bot: @%s (name: %s)" % (b.get("username"), b.get("first_name")))
+              else:
+                  log.append("getMe failed: %s" % me.get("description"))
+              wh = api("getWebhookInfo")
+              if wh.get("ok"):
+                  log.append("Webhook set: %s" % ("yes: " + wh["result"].get("url", "") if wh["result"].get("url") else "no"))
+              up = api("getUpdates", {"limit": 50})
+              if up.get("ok"):
+                  items = up.get("result", [])
+                  log.append("Messages waiting for this bot: %d" % len(items))
+                  seen = []
+                  for u in items:
+                      m = u.get("message") or u.get("channel_post") or {}
+                      c = m.get("chat", {})
+                      if c.get("id") and c["id"] not in seen:
+                          seen.append(c["id"])
+                          log.append("Chat found: id %s, type %s, name %s" % (c["id"], c.get("type"), c.get("first_name") or c.get("title")))
+                  if not chat and seen:
+                      chat = str(seen[-1])
+              else:
+                  log.append("getUpdates failed: %s" % up.get("description"))
+              log.append("TELEGRAM_CHAT_ID secret: %s" % ("set" if os.environ.get("TELEGRAM_CHAT_ID", "").strip() else "not set"))
+              if chat:
+                  s = api("sendMessage", {"chat_id": chat, "text": "Hello from Amazing Facts Explained. Telegram is connected."})
+                  log.append("Hello message: %s" % ("sent" if s.get("ok") else "not sent: %s" % s.get("description")))
+          open("output/telegram-check.txt", "w").write("\n".join(log) + "\n")
+          print("\n".join(log))
+          PY
+
+      - name: Save result
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add output/telegram-check.txt
+          git commit -m "Telegram check result" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push
