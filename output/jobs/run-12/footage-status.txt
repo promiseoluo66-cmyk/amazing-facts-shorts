@@ -1,0 +1,9 @@
+Clips found: 8 of 8 scenes (subject in first 6 tags, fallback in first 2, no cartoon/food/ride/AI tags)
+scene 0 'octopus swimming' -> clip 345470 (1936x1079, 5s) via subject 'octopus swimming' | first tags: octopus,  underwater,  tentacles,  ocean,  sea life,  marine
+scene 1 'octopus underwater' -> clip 311062 (1934x1080, 20s) via all words 'octopus underwater' | first tags: octopus,  funny octopus,  marine life,  underwater animals,  coral reef,  sea creatures
+scene 2 'gills fish' -> clip 190183 (1920x1080, 22s) via all words 'gills fish' | first tags: fish,  gills,  rivers,  water,  lakeside,  vertebrate
+scene 3 'octopus swimming' -> clip 345469 (1936x1079, 5s) via subject 'octopus swimming' | first tags: octopus,  underwater,  tentacles,  ocean,  sea life,  marine
+scene 4 'octopus crawling' -> clip 37712 (1920x1080, 27s) via fallback 'underwater' | first tags: underwater,  sea,  ocean,  water,  air bubbles,  blue
+scene 5 'octopus resting' -> clip 110879 (1920x1080, 20s) via fallback 'underwater' | first tags: fish,  underwater,  aquarium,  swim,  school,  circle
+scene 6 'blue liquid' -> clip 24457 (1920x1080, 36s) via all words 'blue liquid' | first tags: pool,  water,  blue,  liquid,  holiday,  turquoise
+scene 7 'octopus close-up' -> clip 310715 (1920x1080, 20s) via subject 'octopus close-up' | first tags: octopus,  camouflage,  color change,  texture shift,  mimicry,  cephalopod
