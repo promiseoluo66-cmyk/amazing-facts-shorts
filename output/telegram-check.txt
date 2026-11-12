@@ -1,5 +1,5 @@
 Token length: 46 characters (a normal token is about 46)
-This token belongs to the bot: @Hegsysbsisisdhbot (name: P - hacker)
+This token belongs to the bot: @AmazingFactsDeliveryBot (name: Amazing Facts Automation)
 Webhook set: no
 Messages waiting for this bot: 0
 TELEGRAM_CHAT_ID secret: not set
