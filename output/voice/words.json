@@ -1,437 +1,567 @@
 [
  {
-  "word": "Two",
+  "word": "You",
   "start": 0.0,
-  "end": 0.222
- },
- {
-  "word": "of",
-  "start": 0.222,
-  "end": 0.389
- },
- {
-  "word": "them",
-  "start": 0.389,
-  "end": 0.667
- },
- {
-  "word": "stop",
-  "start": 0.667,
-  "end": 0.945
- },
- {
-  "word": "beating",
-  "start": 0.945,
-  "end": 1.389
- },
- {
-  "word": "when",
-  "start": 1.389,
-  "end": 1.667
- },
- {
-  "word": "they",
-  "start": 1.667,
-  "end": 1.945
- },
- {
-  "word": "swim.",
-  "start": 1.945,
-  "end": 2.279
- },
- {
-  "word": "Octopuses",
-  "start": 2.459,
-  "end": 3.229
- },
- {
-  "word": "have",
-  "start": 3.229,
-  "end": 3.614
- },
- {
-  "word": "three",
-  "start": 3.614,
-  "end": 4.075
- },
- {
-  "word": "hearts.",
-  "start": 4.075,
-  "end": 4.691
- },
- {
-  "word": "Two",
-  "start": 4.871,
-  "end": 5.098
- },
- {
-  "word": "pump",
-  "start": 5.098,
-  "end": 5.382
- },
- {
-  "word": "blood",
-  "start": 5.382,
-  "end": 5.722
- },
- {
-  "word": "to",
-  "start": 5.722,
-  "end": 5.892
- },
- {
-  "word": "the",
-  "start": 5.892,
-  "end": 6.119
- },
- {
-  "word": "gills,",
-  "start": 6.119,
-  "end": 6.516
- },
- {
-  "word": "and",
-  "start": 6.516,
-  "end": 6.743
- },
- {
-  "word": "the",
-  "start": 6.743,
-  "end": 6.969
- },
- {
-  "word": "third",
-  "start": 6.969,
-  "end": 7.31
- },
- {
-  "word": "sends",
-  "start": 7.31,
-  "end": 7.65
- },
- {
-  "word": "it",
-  "start": 7.65,
-  "end": 7.82
- },
- {
-  "word": "to",
-  "start": 7.82,
-  "end": 7.99
- },
- {
-  "word": "the",
-  "start": 7.99,
-  "end": 8.217
- },
- {
-  "word": "body.",
-  "start": 8.217,
-  "end": 8.557
- },
- {
-  "word": "But",
-  "start": 8.737,
-  "end": 9.017
- },
- {
-  "word": "when",
-  "start": 9.017,
-  "end": 9.367
- },
- {
-  "word": "an",
-  "start": 9.367,
-  "end": 9.577
- },
- {
-  "word": "octopus",
-  "start": 9.577,
-  "end": 10.137
- },
- {
-  "word": "swims,",
-  "start": 10.137,
-  "end": 10.627
- },
- {
-  "word": "that",
-  "start": 10.627,
-  "end": 10.977
- },
- {
-  "word": "main",
-  "start": 10.977,
-  "end": 11.327
- },
- {
-  "word": "heart",
-  "start": 11.327,
-  "end": 11.747
- },
- {
-  "word": "stops.",
-  "start": 11.747,
-  "end": 12.237
- },
- {
-  "word": "So",
-  "start": 12.417,
-  "end": 12.611
- },
- {
-  "word": "swimming",
-  "start": 12.611,
-  "end": 13.192
- },
- {
-  "word": "exhausts",
-  "start": 13.192,
-  "end": 13.772
- },
- {
-  "word": "them,",
-  "start": 13.772,
-  "end": 14.16
- },
- {
-  "word": "and",
-  "start": 14.16,
-  "end": 14.418
- },
- {
-  "word": "they",
-  "start": 14.418,
-  "end": 14.741
- },
- {
-  "word": "mostly",
-  "start": 14.741,
-  "end": 15.192
- },
- {
-  "word": "crawl",
-  "start": 15.192,
-  "end": 15.58
- },
- {
-  "word": "instead.",
-  "start": 15.58,
-  "end": 16.161
- },
- {
-  "word": "Why?",
-  "start": 16.341,
-  "end": 17.201
- },
- {
-  "word": "Because",
-  "start": 17.381,
-  "end": 17.844
- },
- {
-  "word": "they",
-  "start": 17.844,
-  "end": 18.133
- },
- {
-  "word": "get",
-  "start": 18.133,
-  "end": 18.364
- },
- {
-  "word": "short",
-  "start": 18.364,
-  "end": 18.711
- },
- {
-  "word": "of",
-  "start": 18.711,
-  "end": 18.884
- },
- {
-  "word": "breath.",
-  "start": 18.884,
-  "end": 19.346
- },
- {
-  "word": "Their",
-  "start": 19.527,
-  "end": 19.899
- },
- {
-  "word": "blood",
-  "start": 19.899,
-  "end": 20.272
- },
- {
-  "word": "is",
-  "start": 20.272,
-  "end": 20.458
- },
- {
-  "word": "blue,",
-  "start": 20.458,
-  "end": 20.831
- },
- {
-  "word": "thanks",
-  "start": 20.831,
-  "end": 21.266
- },
- {
-  "word": "to",
-  "start": 21.266,
-  "end": 21.452
- },
- {
-  "word": "copper-based",
-  "start": 21.452,
-  "end": 22.259
- },
- {
-  "word": "hemocyanin,",
-  "start": 22.259,
-  "end": 23.005
- },
- {
-  "word": "which",
-  "start": 23.005,
-  "end": 23.377
- },
- {
-  "word": "carries",
-  "start": 23.377,
-  "end": 23.874
- },
- {
-  "word": "oxygen",
-  "start": 23.874,
-  "end": 24.309
- },
- {
-  "word": "better",
-  "start": 24.309,
-  "end": 24.744
- },
- {
-  "word": "in",
-  "start": 24.744,
-  "end": 24.93
- },
- {
-  "word": "cold,",
-  "start": 24.93,
-  "end": 25.303
- },
- {
-  "word": "low-oxygen",
-  "start": 25.303,
-  "end": 25.986
- },
- {
-  "word": "water.",
-  "start": 25.986,
-  "end": 26.421
- },
- {
-  "word": "So",
-  "start": 26.601,
-  "end": 26.781
- },
- {
-  "word": "next",
-  "start": 26.781,
-  "end": 27.081
- },
- {
-  "word": "time",
-  "start": 27.081,
-  "end": 27.381
- },
- {
-  "word": "you",
-  "start": 27.381,
-  "end": 27.621
+  "end": 0.245
  },
  {
   "word": "see",
-  "start": 27.621,
-  "end": 27.861
- },
- {
-  "word": "one,",
-  "start": 27.861,
-  "end": 28.161
- },
- {
-  "word": "remember:",
-  "start": 28.161,
-  "end": 28.76
- },
- {
-  "word": "those",
-  "start": 28.76,
-  "end": 29.12
- },
- {
-  "word": "three",
-  "start": 29.12,
-  "end": 29.48
- },
- {
-  "word": "hearts",
-  "start": 29.48,
-  "end": 29.9
- },
- {
-  "word": "are",
-  "start": 29.9,
-  "end": 30.14
- },
- {
-  "word": "working",
-  "start": 30.14,
-  "end": 30.62
- },
- {
-  "word": "hard\u2014but",
-  "start": 30.62,
-  "end": 31.159
- },
- {
-  "word": "only",
-  "start": 31.159,
-  "end": 31.459
- },
- {
-  "word": "on",
-  "start": 31.459,
-  "end": 31.639
- },
- {
-  "word": "land,",
-  "start": 31.639,
-  "end": 31.999
- },
- {
-  "word": "not",
-  "start": 31.999,
-  "end": 32.239
- },
- {
-  "word": "in",
-  "start": 32.239,
-  "end": 32.419
+  "start": 0.245,
+  "end": 0.49
  },
  {
   "word": "the",
-  "start": 32.419,
-  "end": 32.659
+  "start": 0.49,
+  "end": 0.736
  },
  {
-  "word": "swim.",
-  "start": 32.659,
-  "end": 33.019
+  "word": "flash,",
+  "start": 0.736,
+  "end": 1.165
+ },
+ {
+  "word": "but",
+  "start": 1.165,
+  "end": 1.41
+ },
+ {
+  "word": "the",
+  "start": 1.41,
+  "end": 1.655
+ },
+ {
+  "word": "real",
+  "start": 1.655,
+  "end": 1.962
+ },
+ {
+  "word": "lightning",
+  "start": 1.962,
+  "end": 2.575
+ },
+ {
+  "word": "goes",
+  "start": 2.575,
+  "end": 2.881
+ },
+ {
+  "word": "up.",
+  "start": 2.881,
+  "end": 3.126
+ },
+ {
+  "word": "It",
+  "start": 3.306,
+  "end": 3.475
+ },
+ {
+  "word": "starts",
+  "start": 3.475,
+  "end": 3.867
+ },
+ {
+  "word": "with",
+  "start": 3.867,
+  "end": 4.148
+ },
+ {
+  "word": "an",
+  "start": 4.148,
+  "end": 4.316
+ },
+ {
+  "word": "invisible",
+  "start": 4.316,
+  "end": 4.877
+ },
+ {
+  "word": "channel",
+  "start": 4.877,
+  "end": 5.325
+ },
+ {
+  "word": "of",
+  "start": 5.325,
+  "end": 5.493
+ },
+ {
+  "word": "negative",
+  "start": 5.493,
+  "end": 5.998
+ },
+ {
+  "word": "charge",
+  "start": 5.998,
+  "end": 6.391
+ },
+ {
+  "word": "called",
+  "start": 6.391,
+  "end": 6.783
+ },
+ {
+  "word": "a",
+  "start": 6.783,
+  "end": 6.895
+ },
+ {
+  "word": "stepped",
+  "start": 6.895,
+  "end": 7.344
+ },
+ {
+  "word": "leader.",
+  "start": 7.344,
+  "end": 7.793
+ },
+ {
+  "word": "It",
+  "start": 7.973,
+  "end": 8.168
+ },
+ {
+  "word": "zigzags",
+  "start": 8.168,
+  "end": 8.688
+ },
+ {
+  "word": "downward",
+  "start": 8.688,
+  "end": 9.274
+ },
+ {
+  "word": "in",
+  "start": 9.274,
+  "end": 9.469
+ },
+ {
+  "word": "roughly",
+  "start": 9.469,
+  "end": 9.989
+ },
+ {
+  "word": "fifty-yard",
+  "start": 9.989,
+  "end": 10.705
+ },
+ {
+  "word": "segments,",
+  "start": 10.705,
+  "end": 11.355
+ },
+ {
+  "word": "forking",
+  "start": 11.355,
+  "end": 11.876
+ },
+ {
+  "word": "as",
+  "start": 11.876,
+  "end": 12.071
+ },
+ {
+  "word": "it",
+  "start": 12.071,
+  "end": 12.266
+ },
+ {
+  "word": "goes.",
+  "start": 12.266,
+  "end": 12.656
+ },
+ {
+  "word": "The",
+  "start": 12.836,
+  "end": 13.045
+ },
+ {
+  "word": "whole",
+  "start": 13.045,
+  "end": 13.357
+ },
+ {
+  "word": "trip",
+  "start": 13.357,
+  "end": 13.617
+ },
+ {
+  "word": "reaches",
+  "start": 13.617,
+  "end": 14.033
+ },
+ {
+  "word": "the",
+  "start": 14.033,
+  "end": 14.241
+ },
+ {
+  "word": "ground",
+  "start": 14.241,
+  "end": 14.605
+ },
+ {
+  "word": "faster",
+  "start": 14.605,
+  "end": 14.969
+ },
+ {
+  "word": "than",
+  "start": 14.969,
+  "end": 15.229
+ },
+ {
+  "word": "you",
+  "start": 15.229,
+  "end": 15.437
+ },
+ {
+  "word": "can",
+  "start": 15.437,
+  "end": 15.645
+ },
+ {
+  "word": "blink.",
+  "start": 15.645,
+  "end": 16.009
+ },
+ {
+  "word": "As",
+  "start": 16.189,
+  "end": 16.385
+ },
+ {
+  "word": "it",
+  "start": 16.385,
+  "end": 16.581
+ },
+ {
+  "word": "gets",
+  "start": 16.581,
+  "end": 16.908
+ },
+ {
+  "word": "close,",
+  "start": 16.908,
+  "end": 17.364
+ },
+ {
+  "word": "positive",
+  "start": 17.364,
+  "end": 17.952
+ },
+ {
+  "word": "streamers",
+  "start": 17.952,
+  "end": 18.605
+ },
+ {
+  "word": "shoot",
+  "start": 18.605,
+  "end": 18.997
+ },
+ {
+  "word": "up",
+  "start": 18.997,
+  "end": 19.192
+ },
+ {
+  "word": "from",
+  "start": 19.192,
+  "end": 19.519
+ },
+ {
+  "word": "tall",
+  "start": 19.519,
+  "end": 19.845
+ },
+ {
+  "word": "objects",
+  "start": 19.845,
+  "end": 20.367
+ },
+ {
+  "word": "like",
+  "start": 20.367,
+  "end": 20.694
+ },
+ {
+  "word": "trees,",
+  "start": 20.694,
+  "end": 21.151
+ },
+ {
+  "word": "houses,",
+  "start": 21.151,
+  "end": 21.673
+ },
+ {
+  "word": "or",
+  "start": 21.673,
+  "end": 21.869
+ },
+ {
+  "word": "poles.",
+  "start": 21.869,
+  "end": 22.326
+ },
+ {
+  "word": "When",
+  "start": 22.506,
+  "end": 22.801
+ },
+ {
+  "word": "one",
+  "start": 22.801,
+  "end": 23.038
+ },
+ {
+  "word": "connects,",
+  "start": 23.038,
+  "end": 23.628
+ },
+ {
+  "word": "a",
+  "start": 23.628,
+  "end": 23.746
+ },
+ {
+  "word": "return",
+  "start": 23.746,
+  "end": 24.16
+ },
+ {
+  "word": "stroke",
+  "start": 24.16,
+  "end": 24.573
+ },
+ {
+  "word": "blasts",
+  "start": 24.573,
+  "end": 24.987
+ },
+ {
+  "word": "upward",
+  "start": 24.987,
+  "end": 25.4
+ },
+ {
+  "word": "at",
+  "start": 25.4,
+  "end": 25.577
+ },
+ {
+  "word": "sixty",
+  "start": 25.577,
+  "end": 25.932
+ },
+ {
+  "word": "thousand",
+  "start": 25.932,
+  "end": 26.463
+ },
+ {
+  "word": "miles",
+  "start": 26.463,
+  "end": 26.818
+ },
+ {
+  "word": "per",
+  "start": 26.818,
+  "end": 27.054
+ },
+ {
+  "word": "second.",
+  "start": 27.054,
+  "end": 27.527
+ },
+ {
+  "word": "That",
+  "start": 27.707,
+  "end": 28.002
+ },
+ {
+  "word": "bright",
+  "start": 28.002,
+  "end": 28.416
+ },
+ {
+  "word": "flash",
+  "start": 28.416,
+  "end": 28.771
+ },
+ {
+  "word": "you",
+  "start": 28.771,
+  "end": 29.007
+ },
+ {
+  "word": "see",
+  "start": 29.007,
+  "end": 29.243
+ },
+ {
+  "word": "is",
+  "start": 29.243,
+  "end": 29.421
+ },
+ {
+  "word": "traveling",
+  "start": 29.421,
+  "end": 30.012
+ },
+ {
+  "word": "upward.",
+  "start": 30.012,
+  "end": 30.484
+ },
+ {
+  "word": "The",
+  "start": 30.665,
+  "end": 30.92
+ },
+ {
+  "word": "flicker",
+  "start": 30.92,
+  "end": 31.432
+ },
+ {
+  "word": "is",
+  "start": 31.432,
+  "end": 31.623
+ },
+ {
+  "word": "the",
+  "start": 31.623,
+  "end": 31.879
+ },
+ {
+  "word": "same",
+  "start": 31.879,
+  "end": 32.199
+ },
+ {
+  "word": "path",
+  "start": 32.199,
+  "end": 32.518
+ },
+ {
+  "word": "repeating,",
+  "start": 32.518,
+  "end": 33.221
+ },
+ {
+  "word": "sometimes",
+  "start": 33.221,
+  "end": 33.861
+ },
+ {
+  "word": "up",
+  "start": 33.861,
+  "end": 34.052
+ },
+ {
+  "word": "to",
+  "start": 34.052,
+  "end": 34.244
+ },
+ {
+  "word": "twenty",
+  "start": 34.244,
+  "end": 34.692
+ },
+ {
+  "word": "times.",
+  "start": 34.692,
+  "end": 35.139
+ },
+ {
+  "word": "One",
+  "start": 35.319,
+  "end": 35.573
+ },
+ {
+  "word": "leader",
+  "start": 35.573,
+  "end": 36.017
+ },
+ {
+  "word": "can",
+  "start": 36.017,
+  "end": 36.271
+ },
+ {
+  "word": "take",
+  "start": 36.271,
+  "end": 36.588
+ },
+ {
+  "word": "more",
+  "start": 36.588,
+  "end": 36.906
+ },
+ {
+  "word": "than",
+  "start": 36.906,
+  "end": 37.223
+ },
+ {
+  "word": "ten",
+  "start": 37.223,
+  "end": 37.477
+ },
+ {
+  "word": "thousand",
+  "start": 37.477,
+  "end": 38.048
+ },
+ {
+  "word": "steps.",
+  "start": 38.048,
+  "end": 38.492
+ },
+ {
+  "word": "And",
+  "start": 38.672,
+  "end": 38.939
+ },
+ {
+  "word": "lightning",
+  "start": 38.939,
+  "end": 39.605
+ },
+ {
+  "word": "can",
+  "start": 39.605,
+  "end": 39.871
+ },
+ {
+  "word": "strike",
+  "start": 39.871,
+  "end": 40.337
+ },
+ {
+  "word": "the",
+  "start": 40.337,
+  "end": 40.604
+ },
+ {
+  "word": "exact",
+  "start": 40.604,
+  "end": 41.003
+ },
+ {
+  "word": "same",
+  "start": 41.003,
+  "end": 41.336
+ },
+ {
+  "word": "spot",
+  "start": 41.336,
+  "end": 41.669
+ },
+ {
+  "word": "twice.",
+  "start": 41.669,
+  "end": 42.136
  }
 ]

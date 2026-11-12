@@ -1,9 +1,8 @@
-Clips found: 8 of 8 scenes (subject in first 6 tags, fallback in first 2, no cartoon/food/ride/AI tags)
-scene 0 'octopus swimming' -> clip 345470 (1936x1079, 5s) via subject 'octopus swimming' | first tags: octopus,  underwater,  tentacles,  ocean,  sea life,  marine
-scene 1 'octopus underwater' -> clip 311062 (1934x1080, 20s) via all words 'octopus underwater' | first tags: octopus,  funny octopus,  marine life,  underwater animals,  coral reef,  sea creatures
-scene 2 'gills fish' -> clip 190183 (1920x1080, 22s) via all words 'gills fish' | first tags: fish,  gills,  rivers,  water,  lakeside,  vertebrate
-scene 3 'octopus swimming' -> clip 345469 (1936x1079, 5s) via subject 'octopus swimming' | first tags: octopus,  underwater,  tentacles,  ocean,  sea life,  marine
-scene 4 'octopus crawling' -> clip 37712 (1920x1080, 27s) via fallback 'underwater' | first tags: underwater,  sea,  ocean,  water,  air bubbles,  blue
-scene 5 'octopus resting' -> clip 110879 (1920x1080, 20s) via fallback 'underwater' | first tags: fish,  underwater,  aquarium,  swim,  school,  circle
-scene 6 'blue liquid' -> clip 24457 (1920x1080, 36s) via all words 'blue liquid' | first tags: pool,  water,  blue,  liquid,  holiday,  turquoise
-scene 7 'octopus close-up' -> clip 310715 (1920x1080, 20s) via subject 'octopus close-up' | first tags: octopus,  camouflage,  color change,  texture shift,  mimicry,  cephalopod
+Clips found: 7 of 7 scenes (subject in first 6 tags, fallback in first 2, no cartoon/food/ride/AI tags)
+scene 0 'lightning storm' -> clip 305 (1920x1080, 15s) via all words 'lightning storm' | first tags: rain,  thunderstorm,  lightning,  clouds,  storm,  beautiful wallpaper
+scene 1 'storm clouds' -> clip 112957 (1920x1080, 10s) via all words 'storm clouds' | first tags: windmill,  turbine,  energy,  storm clouds
+scene 2 'lightning storm' -> clip 3127 (1920x1080, 7s) via all words 'lightning storm' | first tags: thunderstorm,  lightning,  clouds,  thunder,  storm,  lightning storm
+scene 3 'tall tree' -> clip 214805 (1080x1920, 13s) via all words 'tall tree' | first tags: forest trail,  woodland,  nature walk,  tall trees,  greenery,  peaceful
+scene 4 'night sky' -> clip 283431 (1080x1920, 8s) via all words 'night sky' | first tags: night view,  yamada's rice fields,  rice farming,  rice terraces,  starry sky,  milky way
+scene 5 'lightning storm' -> clip 28067 (1920x1080, 9s) via all words 'lightning storm' | first tags: lightning,  storm,  thunderstorm,  weather,  thunder,  nature
+scene 6 'tall tree' -> clip 163804 (1920x1080, 14s) via all words 'tall tree' | first tags: mountains,  tall trees,  rolling hills,  tuscan landscape,  clouded sky,  italian countryside

@@ -1,0 +1,68 @@
+{
+  "ran": true,
+  "supported": 10,
+  "total": 10,
+  "flagged": 0,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "You see the flash, but the real lightning goes up.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "sentence": "It starts with an invisible channel of negative charge called a stepped leader.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "It zigzags downward in roughly fifty-yard segments, forking as it goes.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "The whole trip reaches the ground faster than you can blink.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "As it gets close, positive streamers shoot up from tall objects like trees, houses, or poles.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "When one connects, a return stroke blasts upward at sixty thousand miles per second.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "That bright flash you see is traveling upward.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "sentence": "The flicker is the same path repeating, sometimes up to twenty times.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "One leader can take more than ten thousand steps.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "sentence": "And lightning can strike the exact same spot twice.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}
