@@ -2,436 +2,436 @@
  {
   "word": "Two",
   "start": 0.0,
-  "end": 0.223
+  "end": 0.229
  },
  {
   "word": "of",
-  "start": 0.223,
-  "end": 0.391
+  "start": 0.229,
+  "end": 0.401
  },
  {
   "word": "them",
-  "start": 0.391,
-  "end": 0.67
+  "start": 0.401,
+  "end": 0.687
  },
  {
   "word": "stop",
-  "start": 0.67,
-  "end": 0.949
+  "start": 0.687,
+  "end": 0.974
  },
  {
   "word": "beating",
-  "start": 0.949,
-  "end": 1.396
+  "start": 0.974,
+  "end": 1.432
  },
  {
   "word": "when",
-  "start": 1.396,
-  "end": 1.676
+  "start": 1.432,
+  "end": 1.719
  },
  {
   "word": "they",
-  "start": 1.676,
-  "end": 1.955
+  "start": 1.719,
+  "end": 2.005
  },
  {
   "word": "swim.",
-  "start": 1.955,
-  "end": 2.29
+  "start": 2.005,
+  "end": 2.349
  },
  {
   "word": "Octopuses",
-  "start": 2.47,
-  "end": 3.264
+  "start": 2.529,
+  "end": 3.303
  },
  {
   "word": "have",
-  "start": 3.264,
-  "end": 3.661
+  "start": 3.303,
+  "end": 3.69
  },
  {
   "word": "three",
-  "start": 3.661,
-  "end": 4.137
+  "start": 3.69,
+  "end": 4.154
  },
  {
   "word": "hearts.",
-  "start": 4.137,
-  "end": 4.772
+  "start": 4.154,
+  "end": 4.773
  },
  {
   "word": "Two",
-  "start": 4.952,
-  "end": 5.176
+  "start": 4.954,
+  "end": 5.177
  },
  {
   "word": "pump",
-  "start": 5.176,
+  "start": 5.177,
   "end": 5.456
  },
  {
   "word": "blood",
   "start": 5.456,
-  "end": 5.792
+  "end": 5.791
  },
  {
   "word": "to",
-  "start": 5.792,
-  "end": 5.96
+  "start": 5.791,
+  "end": 5.958
  },
  {
   "word": "the",
-  "start": 5.96,
-  "end": 6.183
+  "start": 5.958,
+  "end": 6.182
  },
  {
   "word": "gills,",
-  "start": 6.183,
-  "end": 6.575
+  "start": 6.182,
+  "end": 6.572
  },
  {
   "word": "and",
-  "start": 6.575,
-  "end": 6.799
+  "start": 6.572,
+  "end": 6.796
  },
  {
   "word": "the",
-  "start": 6.799,
-  "end": 7.023
+  "start": 6.796,
+  "end": 7.019
  },
  {
   "word": "third",
-  "start": 7.023,
-  "end": 7.359
+  "start": 7.019,
+  "end": 7.354
  },
  {
   "word": "sends",
-  "start": 7.359,
-  "end": 7.695
+  "start": 7.354,
+  "end": 7.689
  },
  {
   "word": "it",
-  "start": 7.695,
-  "end": 7.863
+  "start": 7.689,
+  "end": 7.856
  },
  {
   "word": "to",
-  "start": 7.863,
-  "end": 8.031
+  "start": 7.856,
+  "end": 8.024
  },
  {
   "word": "the",
-  "start": 8.031,
-  "end": 8.255
+  "start": 8.024,
+  "end": 8.247
  },
  {
   "word": "body.",
-  "start": 8.255,
-  "end": 8.59
+  "start": 8.247,
+  "end": 8.582
  },
  {
   "word": "But",
-  "start": 8.771,
-  "end": 9.045
+  "start": 8.762,
+  "end": 9.041
  },
  {
   "word": "when",
-  "start": 9.045,
-  "end": 9.388
+  "start": 9.041,
+  "end": 9.39
  },
  {
   "word": "an",
-  "start": 9.388,
-  "end": 9.594
+  "start": 9.39,
+  "end": 9.599
  },
  {
   "word": "octopus",
-  "start": 9.594,
-  "end": 10.142
+  "start": 9.599,
+  "end": 10.157
  },
  {
   "word": "swims,",
-  "start": 10.142,
-  "end": 10.622
+  "start": 10.157,
+  "end": 10.646
  },
  {
   "word": "that",
-  "start": 10.622,
-  "end": 10.965
+  "start": 10.646,
+  "end": 10.995
  },
  {
   "word": "main",
-  "start": 10.965,
-  "end": 11.308
+  "start": 10.995,
+  "end": 11.343
  },
  {
   "word": "heart",
-  "start": 11.308,
-  "end": 11.72
+  "start": 11.343,
+  "end": 11.762
  },
  {
   "word": "stops.",
-  "start": 11.72,
-  "end": 12.2
+  "start": 11.762,
+  "end": 12.25
  },
  {
   "word": "So",
-  "start": 12.38,
-  "end": 12.577
+  "start": 12.431,
+  "end": 12.626
  },
  {
   "word": "swimming",
-  "start": 12.577,
-  "end": 13.166
+  "start": 12.626,
+  "end": 13.21
  },
  {
   "word": "exhausts",
-  "start": 13.166,
-  "end": 13.756
+  "start": 13.21,
+  "end": 13.795
  },
  {
   "word": "them,",
-  "start": 13.756,
-  "end": 14.149
+  "start": 13.795,
+  "end": 14.185
  },
  {
   "word": "and",
-  "start": 14.149,
-  "end": 14.412
+  "start": 14.185,
+  "end": 14.444
  },
  {
   "word": "they",
-  "start": 14.412,
-  "end": 14.739
+  "start": 14.444,
+  "end": 14.769
  },
  {
   "word": "mostly",
-  "start": 14.739,
-  "end": 15.198
+  "start": 14.769,
+  "end": 15.224
  },
  {
   "word": "crawl",
-  "start": 15.198,
-  "end": 15.591
+  "start": 15.224,
+  "end": 15.614
  },
  {
   "word": "instead.",
-  "start": 15.591,
-  "end": 16.181
+  "start": 15.614,
+  "end": 16.198
  },
  {
   "word": "Why?",
-  "start": 16.361,
-  "end": 17.245
+  "start": 16.379,
+  "end": 17.227
  },
  {
   "word": "Because",
-  "start": 17.425,
-  "end": 17.887
+  "start": 17.408,
+  "end": 17.867
  },
  {
   "word": "they",
-  "start": 17.887,
-  "end": 18.176
+  "start": 17.867,
+  "end": 18.155
  },
  {
   "word": "get",
-  "start": 18.176,
-  "end": 18.407
+  "start": 18.155,
+  "end": 18.384
  },
  {
   "word": "short",
-  "start": 18.407,
-  "end": 18.754
+  "start": 18.384,
+  "end": 18.729
  },
  {
   "word": "of",
-  "start": 18.754,
-  "end": 18.927
+  "start": 18.729,
+  "end": 18.902
  },
  {
   "word": "breath.",
-  "start": 18.927,
-  "end": 19.389
+  "start": 18.902,
+  "end": 19.361
  },
  {
   "word": "Their",
-  "start": 19.57,
-  "end": 19.942
+  "start": 19.542,
+  "end": 19.918
  },
  {
   "word": "blood",
-  "start": 19.942,
-  "end": 20.315
+  "start": 19.918,
+  "end": 20.295
  },
  {
   "word": "is",
-  "start": 20.315,
-  "end": 20.501
+  "start": 20.295,
+  "end": 20.483
  },
  {
   "word": "blue,",
-  "start": 20.501,
-  "end": 20.874
+  "start": 20.483,
+  "end": 20.859
  },
  {
   "word": "thanks",
-  "start": 20.874,
-  "end": 21.308
+  "start": 20.859,
+  "end": 21.299
  },
  {
   "word": "to",
-  "start": 21.308,
-  "end": 21.495
+  "start": 21.299,
+  "end": 21.487
  },
  {
   "word": "copper-based",
-  "start": 21.495,
-  "end": 22.302
+  "start": 21.487,
+  "end": 22.303
  },
  {
   "word": "hemocyanin,",
-  "start": 22.302,
-  "end": 23.047
+  "start": 22.303,
+  "end": 23.056
  },
  {
   "word": "which",
-  "start": 23.047,
-  "end": 23.42
+  "start": 23.056,
+  "end": 23.432
  },
  {
   "word": "carries",
-  "start": 23.42,
-  "end": 23.917
+  "start": 23.432,
+  "end": 23.934
  },
  {
   "word": "oxygen",
-  "start": 23.917,
-  "end": 24.351
+  "start": 23.934,
+  "end": 24.373
  },
  {
   "word": "better",
-  "start": 24.351,
-  "end": 24.786
+  "start": 24.373,
+  "end": 24.813
  },
  {
   "word": "in",
-  "start": 24.786,
-  "end": 24.972
+  "start": 24.813,
+  "end": 25.001
  },
  {
   "word": "cold,",
-  "start": 24.972,
-  "end": 25.345
+  "start": 25.001,
+  "end": 25.377
  },
  {
   "word": "low-oxygen",
-  "start": 25.345,
-  "end": 26.028
+  "start": 25.377,
+  "end": 26.068
  },
  {
   "word": "water.",
-  "start": 26.028,
-  "end": 26.463
+  "start": 26.068,
+  "end": 26.507
  },
  {
   "word": "So",
-  "start": 26.643,
-  "end": 26.82
+  "start": 26.687,
+  "end": 26.866
  },
  {
   "word": "next",
-  "start": 26.82,
-  "end": 27.116
+  "start": 26.866,
+  "end": 27.164
  },
  {
   "word": "time",
-  "start": 27.116,
-  "end": 27.411
+  "start": 27.164,
+  "end": 27.463
  },
  {
   "word": "you",
-  "start": 27.411,
-  "end": 27.648
+  "start": 27.463,
+  "end": 27.701
  },
  {
   "word": "see",
-  "start": 27.648,
-  "end": 27.884
+  "start": 27.701,
+  "end": 27.94
  },
  {
   "word": "one,",
-  "start": 27.884,
-  "end": 28.18
+  "start": 27.94,
+  "end": 28.238
  },
  {
   "word": "remember:",
-  "start": 28.18,
-  "end": 28.771
+  "start": 28.238,
+  "end": 28.835
  },
  {
   "word": "those",
-  "start": 28.771,
-  "end": 29.125
+  "start": 28.835,
+  "end": 29.193
  },
  {
   "word": "three",
-  "start": 29.125,
-  "end": 29.48
+  "start": 29.193,
+  "end": 29.551
  },
  {
   "word": "hearts",
-  "start": 29.48,
-  "end": 29.893
+  "start": 29.551,
+  "end": 29.969
  },
  {
   "word": "are",
-  "start": 29.893,
-  "end": 30.13
+  "start": 29.969,
+  "end": 30.207
  },
  {
   "word": "working",
-  "start": 30.13,
-  "end": 30.603
+  "start": 30.207,
+  "end": 30.685
  },
  {
   "word": "hard\u2014but",
-  "start": 30.603,
-  "end": 31.134
+  "start": 30.685,
+  "end": 31.221
  },
  {
   "word": "only",
-  "start": 31.134,
-  "end": 31.43
+  "start": 31.221,
+  "end": 31.52
  },
  {
   "word": "on",
-  "start": 31.43,
-  "end": 31.607
+  "start": 31.52,
+  "end": 31.699
  },
  {
   "word": "land,",
-  "start": 31.607,
-  "end": 31.962
+  "start": 31.699,
+  "end": 32.057
  },
  {
   "word": "not",
-  "start": 31.962,
-  "end": 32.198
+  "start": 32.057,
+  "end": 32.295
  },
  {
   "word": "in",
-  "start": 32.198,
-  "end": 32.376
+  "start": 32.295,
+  "end": 32.474
  },
  {
   "word": "the",
-  "start": 32.376,
-  "end": 32.612
+  "start": 32.474,
+  "end": 32.713
  },
  {
   "word": "swim.",
-  "start": 32.612,
-  "end": 32.967
+  "start": 32.713,
+  "end": 33.071
  }
 ]
