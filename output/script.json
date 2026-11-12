@@ -1,81 +1,87 @@
 {
   "title": "Why Octopuses Have Three Hearts",
-  "hook": "Two of them stop beating when they swim.",
-  "narration": "Two of them stop beating when they swim. Octopuses have three hearts. Two pump blood to the gills, and the third sends it to the body. But when an octopus swims, that main heart stops. So swimming exhausts them, and they mostly crawl instead. Why? Because they get short of breath. Their blood is blue, thanks to copper-based hemocyanin, which carries oxygen better in cold, low-oxygen water. So next time you see one, remember: those three hearts are working hard—but only on land, not in the swim.",
+  "hook": "Octopuses have three hearts—and two stop beating when they swim.",
+  "narration": "Octopuses have three hearts—and two stop beating when they swim. That's right, when an octopus swims, two of its hearts actually pause. The third keeps pumping blood to the brain and arms. But why three hearts at all? Octopus blood uses a copper-based molecule called hemocyanin to carry oxygen. It works better in cold, low-oxygen seawater. But it's also thicker, so it needs extra pumping power. The two gill hearts push blood through the gills to get oxygen. The system works well, until the octopus swims. Swimming overworks the gill hearts, so they stop. That's why octopuses prefer to crawl—and why those three hearts are a clever underwater workaround.",
   "scenes": [
     {
-      "text": "Two of them stop beating when they swim.",
+      "text": "Octopuses have three hearts—and two stop beating when they swim.",
       "visual": "octopus swimming",
       "fallback": "ocean"
     },
     {
-      "text": "Octopuses have three hearts.",
+      "text": "That's right, when an octopus swims, two of its hearts actually pause.",
       "visual": "octopus underwater",
-      "fallback": "underwater"
+      "fallback": "ocean"
     },
     {
-      "text": "Two pump blood to the gills, and the third sends it to the body.",
-      "visual": "gills fish",
-      "fallback": "fish"
+      "text": "The third keeps pumping blood to the brain and arms.",
+      "visual": "octopus close up",
+      "fallback": "ocean"
     },
     {
-      "text": "But when an octopus swims, that main heart stops.",
+      "text": "But why three hearts at all? Octopus blood uses a copper-based molecule called hemocyanin to carry oxygen.",
+      "visual": "octopus tentacles",
+      "fallback": "ocean"
+    },
+    {
+      "text": "It works better in cold, low-oxygen seawater.",
+      "visual": "ocean water",
+      "fallback": "ocean"
+    },
+    {
+      "text": "But it's also thicker, so it needs extra pumping power.",
+      "visual": "octopus moving rocks",
+      "fallback": "ocean"
+    },
+    {
+      "text": "The two gill hearts push blood through the gills to get oxygen.",
+      "visual": "octopus near gills",
+      "fallback": "ocean"
+    },
+    {
+      "text": "The system works well, until the octopus swims. Swimming overworks the gill hearts, so they stop.",
       "visual": "octopus swimming",
       "fallback": "ocean"
     },
     {
-      "text": "So swimming exhausts them, and they mostly crawl instead.",
+      "text": "That's why octopuses prefer to crawl—and why those three hearts are a clever underwater workaround.",
       "visual": "octopus crawling",
-      "fallback": "underwater"
-    },
-    {
-      "text": "Why? Because they get short of breath.",
-      "visual": "octopus resting",
-      "fallback": "underwater"
-    },
-    {
-      "text": "Their blood is blue, thanks to copper-based hemocyanin, which carries oxygen better in cold, low-oxygen water.",
-      "visual": "blue liquid",
-      "fallback": "water"
-    },
-    {
-      "text": "So next time you see one, remember: those three hearts are working hard—but only on land, not in the swim.",
-      "visual": "octopus close-up",
       "fallback": "ocean"
     }
   ],
   "hashtags": [
-    "#OctopusFacts",
+    "#Octopus",
+    "#OceanAnimals",
     "#MarineBiology",
-    "#SeaCreatures",
-    "#WildlifeScience"
+    "#AnimalFacts"
   ],
   "claims_to_verify": [
     "Octopuses have three hearts.",
-    "Two hearts pump blood to the gills.",
-    "The third heart pumps blood to the body.",
-    "The main heart stops when an octopus swims.",
-    "Swimming exhausts octopuses and they prefer to crawl.",
-    "Octopus blood is blue due to copper-based hemocyanin.",
-    "Hemocyanin works better in cold, low-oxygen water."
+    "Two of the hearts stop beating when the octopus swims.",
+    "The third heart keeps pumping blood to the brain and arms.",
+    "Octopus blood uses hemocyanin, a copper-based molecule.",
+    "Hemocyanin works better in cold, low-oxygen seawater.",
+    "Hemocyanin is thicker than hemoglobin, so it needs extra pumping power.",
+    "Two hearts pump blood through the gills to get oxygen.",
+    "Swimming overworks the gill hearts, causing them to stop."
   ],
   "used_sources": [
-    "Octopuses have three hearts.",
-    "Two hearts pump blood to the gills.",
-    "The third heart pumps blood to the body.",
-    "The main heart stops when swimming.",
-    "They prefer crawling because swimming is exhausting.",
-    "Blood is blue due to copper-based hemocyanin.",
-    "Hemocyanin is efficient in cold, low-oxygen water."
+    "Octopuses have three hearts: two that pump blood through the gills and one that circulates it to the body.",
+    "The two gill hearts stop beating when the octopus swims, due to the exertion.",
+    "The systemic heart continues to beat and delivers blood to the brain and arms.",
+    "Octopus blood relies on hemocyanin, a copper-containing protein, for oxygen transport.",
+    "Hemocyanin is more efficient in cold, low-oxygen environments.",
+    "Hemocyanin makes the blood thicker and more viscous, increasing the need for extra pumping power."
   ],
   "visual_terms": [
     "octopus swimming",
     "octopus underwater",
-    "gills fish",
+    "octopus close up",
+    "octopus tentacles",
+    "ocean water",
+    "octopus moving rocks",
+    "octopus near gills",
     "octopus swimming",
-    "octopus crawling",
-    "octopus resting",
-    "blue liquid",
-    "octopus close-up"
+    "octopus crawling"
   ]
 }

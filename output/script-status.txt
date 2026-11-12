@@ -1,6 +1,5 @@
-HTTP status: 200 (attempts used: 3)
+HTTP status: 200 (attempts used: 5)
 Source facts provided: no
 finish_reason: stop
-Narration had 135 words, asked for rewrite 1
-Scenes: 8
-Parsed OK. Narration words: 87
+Scenes: 9
+Parsed OK. Narration words: 109
