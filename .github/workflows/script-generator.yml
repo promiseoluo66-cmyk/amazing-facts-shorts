@@ -22,6 +22,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: script-generator
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -67,6 +71,8 @@ jobs:
                   code = r.stdout.strip() or "curl failed"
                   if code == "200":
                       break
+                  if code.startswith("4") and code != "429":
+                      break   # a client error will not fix itself, do not keep retrying
                   time.sleep(20)
               return code, attempt
 
@@ -82,6 +88,11 @@ jobs:
           try:
               code, attempts = call(messages)
               status.append("HTTP status: %s (attempts used: %d)" % (code, attempts))
+              if code != "200":
+                  try:
+                      status.append("Error body: %s" % open("resp.json").read()[:400])
+                  except Exception:
+                      pass
               status.append("Source facts provided: %s" % ("yes" if facts else "no"))
               subprocess.run(["cp", "resp.json", "output/raw-response.json"])
               obj, finish = parse()
@@ -134,5 +145,5 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add output
           git commit -m "Script generator result" || echo "nothing to commit"
-          git pull --rebase origin main || true
+          git pull --rebase --autostash -X theirs origin main || true
           git push
