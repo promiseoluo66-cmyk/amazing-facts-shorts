@@ -1,87 +1,76 @@
 {
-  "title": "Why Octopuses Have Three Hearts",
-  "hook": "Octopuses have three hearts—and two stop beating when they swim.",
-  "narration": "Octopuses have three hearts—and two stop beating when they swim. That's right, when an octopus swims, two of its hearts actually pause. The third keeps pumping blood to the brain and arms. But why three hearts at all? Octopus blood uses a copper-based molecule called hemocyanin to carry oxygen. It works better in cold, low-oxygen seawater. But it's also thicker, so it needs extra pumping power. The two gill hearts push blood through the gills to get oxygen. The system works well, until the octopus swims. Swimming overworks the gill hearts, so they stop. That's why octopuses prefer to crawl—and why those three hearts are a clever underwater workaround.",
+  "title": "Lightning Goes Up, Not Down",
+  "hook": "You see the flash, but the real lightning goes up.",
+  "narration": "You see the flash, but the real lightning goes up. It starts with an invisible channel of negative charge called a stepped leader. It zigzags downward in roughly fifty-yard segments, forking as it goes. The whole trip reaches the ground faster than you can blink. As it gets close, positive streamers shoot up from tall objects like trees, houses, or poles. When one connects, a return stroke blasts upward at sixty thousand miles per second. That bright flash you see is traveling upward. The flicker is the same path repeating, sometimes up to twenty times. One leader can take more than ten thousand steps. And lightning can strike the exact same spot twice.",
   "scenes": [
     {
-      "text": "Octopuses have three hearts—and two stop beating when they swim.",
-      "visual": "octopus swimming",
-      "fallback": "ocean"
+      "text": "You see the flash, but the real lightning goes up.",
+      "visual": "lightning storm",
+      "fallback": "storm"
     },
     {
-      "text": "That's right, when an octopus swims, two of its hearts actually pause.",
-      "visual": "octopus underwater",
-      "fallback": "ocean"
+      "text": "It starts with an invisible channel of negative charge called a stepped leader. It zigzags downward in roughly fifty-yard segments, forking as it goes.",
+      "visual": "storm clouds",
+      "fallback": "clouds"
     },
     {
-      "text": "The third keeps pumping blood to the brain and arms.",
-      "visual": "octopus close up",
-      "fallback": "ocean"
+      "text": "The whole trip reaches the ground faster than you can blink.",
+      "visual": "lightning storm",
+      "fallback": "storm"
     },
     {
-      "text": "But why three hearts at all? Octopus blood uses a copper-based molecule called hemocyanin to carry oxygen.",
-      "visual": "octopus tentacles",
-      "fallback": "ocean"
+      "text": "As it gets close, positive streamers shoot up from tall objects like trees, houses, or poles.",
+      "visual": "tall tree",
+      "fallback": "tree"
     },
     {
-      "text": "It works better in cold, low-oxygen seawater.",
-      "visual": "ocean water",
-      "fallback": "ocean"
+      "text": "When one connects, a return stroke blasts upward at sixty thousand miles per second. That bright flash you see is traveling upward.",
+      "visual": "night sky",
+      "fallback": "sky"
     },
     {
-      "text": "But it's also thicker, so it needs extra pumping power.",
-      "visual": "octopus moving rocks",
-      "fallback": "ocean"
+      "text": "The flicker is the same path repeating, sometimes up to twenty times.",
+      "visual": "lightning storm",
+      "fallback": "storm"
     },
     {
-      "text": "The two gill hearts push blood through the gills to get oxygen.",
-      "visual": "octopus near gills",
-      "fallback": "ocean"
-    },
-    {
-      "text": "The system works well, until the octopus swims. Swimming overworks the gill hearts, so they stop.",
-      "visual": "octopus swimming",
-      "fallback": "ocean"
-    },
-    {
-      "text": "That's why octopuses prefer to crawl—and why those three hearts are a clever underwater workaround.",
-      "visual": "octopus crawling",
-      "fallback": "ocean"
+      "text": "One leader can take more than ten thousand steps. And lightning can strike the exact same spot twice.",
+      "visual": "tall tree",
+      "fallback": "tree"
     }
   ],
   "hashtags": [
-    "#Octopus",
-    "#OceanAnimals",
-    "#MarineBiology",
-    "#AnimalFacts"
+    "#Lightning",
+    "#Weather",
+    "#Storm",
+    "#Science"
   ],
   "claims_to_verify": [
-    "Octopuses have three hearts.",
-    "Two of the hearts stop beating when the octopus swims.",
-    "The third heart keeps pumping blood to the brain and arms.",
-    "Octopus blood uses hemocyanin, a copper-based molecule.",
-    "Hemocyanin works better in cold, low-oxygen seawater.",
-    "Hemocyanin is thicker than hemoglobin, so it needs extra pumping power.",
-    "Two hearts pump blood through the gills to get oxygen.",
-    "Swimming overworks the gill hearts, causing them to stop."
+    "The visible flash of a lightning strike is the return stroke traveling upward from the ground to the cloud.",
+    "A stepped leader is an invisible channel of negative charge that zigzags downward in segments of roughly 50 yards.",
+    "The stepped leader reaches the ground in less time than a blink.",
+    "Positive streamers reach upward from tall objects like trees, houses, or poles.",
+    "The return stroke travels upward at about 60,000 miles per second.",
+    "The flicker of lightning is caused by repeated return strokes along the same path, up to 20 times.",
+    "A single stepped leader can have more than 10,000 steps.",
+    "Lightning can strike the exact same spot more than once."
   ],
   "used_sources": [
-    "Octopuses have three hearts: two that pump blood through the gills and one that circulates it to the body.",
-    "The two gill hearts stop beating when the octopus swims, due to the exertion.",
-    "The systemic heart continues to beat and delivers blood to the brain and arms.",
-    "Octopus blood relies on hemocyanin, a copper-containing protein, for oxygen transport.",
-    "Hemocyanin is more efficient in cold, low-oxygen environments.",
-    "Hemocyanin makes the blood thicker and more viscous, increasing the need for extra pumping power."
+    "Stepped leader is invisible, negative, and zigzags downward in roughly 50-yard segments.",
+    "Leader reaches the ground in less than a blink.",
+    "Positive streamers rise from tall objects to meet the leader.",
+    "Return stroke moves upward at about 60,000 miles per second.",
+    "Flicker is repeated return strokes along the same path, up to 20.",
+    "One leader can have more than 10,000 steps.",
+    "Lightning can strike the same spot more than once."
   ],
   "visual_terms": [
-    "octopus swimming",
-    "octopus underwater",
-    "octopus close up",
-    "octopus tentacles",
-    "ocean water",
-    "octopus moving rocks",
-    "octopus near gills",
-    "octopus swimming",
-    "octopus crawling"
+    "lightning storm",
+    "storm clouds",
+    "lightning storm",
+    "tall tree",
+    "night sky",
+    "lightning storm",
+    "tall tree"
   ]
 }
