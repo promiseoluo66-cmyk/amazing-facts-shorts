@@ -1,0 +1,76 @@
+{
+  "title": "Lightning Goes Up, Not Down",
+  "hook": "You see the flash, but the real lightning goes up.",
+  "narration": "You see the flash, but the real lightning goes up. It starts with an invisible channel of negative charge called a stepped leader. It zigzags downward in roughly fifty-yard segments, forking as it goes. The whole trip reaches the ground faster than you can blink. As it gets close, positive streamers shoot up from tall objects like trees, houses, or poles. When one connects, a return stroke blasts upward at sixty thousand miles per second. That bright flash you see is traveling upward. The flicker is the same path repeating, sometimes up to twenty times. One leader can take more than ten thousand steps. And lightning can strike the exact same spot twice.",
+  "scenes": [
+    {
+      "text": "You see the flash, but the real lightning goes up.",
+      "visual": "lightning storm",
+      "fallback": "storm"
+    },
+    {
+      "text": "It starts with an invisible channel of negative charge called a stepped leader. It zigzags downward in roughly fifty-yard segments, forking as it goes.",
+      "visual": "storm clouds",
+      "fallback": "clouds"
+    },
+    {
+      "text": "The whole trip reaches the ground faster than you can blink.",
+      "visual": "lightning storm",
+      "fallback": "storm"
+    },
+    {
+      "text": "As it gets close, positive streamers shoot up from tall objects like trees, houses, or poles.",
+      "visual": "tall tree",
+      "fallback": "tree"
+    },
+    {
+      "text": "When one connects, a return stroke blasts upward at sixty thousand miles per second. That bright flash you see is traveling upward.",
+      "visual": "night sky",
+      "fallback": "sky"
+    },
+    {
+      "text": "The flicker is the same path repeating, sometimes up to twenty times.",
+      "visual": "lightning storm",
+      "fallback": "storm"
+    },
+    {
+      "text": "One leader can take more than ten thousand steps. And lightning can strike the exact same spot twice.",
+      "visual": "tall tree",
+      "fallback": "tree"
+    }
+  ],
+  "hashtags": [
+    "#Lightning",
+    "#Weather",
+    "#Storm",
+    "#Science"
+  ],
+  "claims_to_verify": [
+    "The visible flash of a lightning strike is the return stroke traveling upward from the ground to the cloud.",
+    "A stepped leader is an invisible channel of negative charge that zigzags downward in segments of roughly 50 yards.",
+    "The stepped leader reaches the ground in less time than a blink.",
+    "Positive streamers reach upward from tall objects like trees, houses, or poles.",
+    "The return stroke travels upward at about 60,000 miles per second.",
+    "The flicker of lightning is caused by repeated return strokes along the same path, up to 20 times.",
+    "A single stepped leader can have more than 10,000 steps.",
+    "Lightning can strike the exact same spot more than once."
+  ],
+  "used_sources": [
+    "Stepped leader is invisible, negative, and zigzags downward in roughly 50-yard segments.",
+    "Leader reaches the ground in less than a blink.",
+    "Positive streamers rise from tall objects to meet the leader.",
+    "Return stroke moves upward at about 60,000 miles per second.",
+    "Flicker is repeated return strokes along the same path, up to 20.",
+    "One leader can have more than 10,000 steps.",
+    "Lightning can strike the same spot more than once."
+  ],
+  "visual_terms": [
+    "lightning storm",
+    "storm clouds",
+    "lightning storm",
+    "tall tree",
+    "night sky",
+    "lightning storm",
+    "tall tree"
+  ]
+}
