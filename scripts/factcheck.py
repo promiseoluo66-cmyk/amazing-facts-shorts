@@ -46,7 +46,10 @@ def main():
               "not your own knowledge. Verdicts: \"supported\" (the sources clearly say it, with the same strength), "
               "\"partly\" (the sources say something weaker, narrower or different, for example 'reduces' vs 'prevents', "
               "or a number or date that differs), \"unsupported\" (the sources do not say it), \"no_claim\" (a sentence with "
-              "no factual claim, such as a transition or a joke). Output only a JSON array, one object per sentence, in "
+              "no factual claim, such as a transition or a joke). Be strict about wording: if a sentence says more, or says "
+              "it in a looser or more dramatic way, than the sources do (for example calling something 'the real' thing, or "
+              "using 'always', 'never', 'only' or 'proves'), mark it \"partly\" even when the related facts are true, and say "
+              "in the note what the sources actually say. Output only a JSON array, one object per sentence, in "
               "order: {\"n\": number, \"verdict\": one of the four, \"note\": under 15 words saying what is off, or empty "
               "when supported}. Keep your private reasoning short.")
     user = "SOURCE TEXT:\n%s\n\nSENTENCES:\n%s" % (facts[:12000], numbered)
