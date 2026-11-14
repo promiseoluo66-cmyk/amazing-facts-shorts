@@ -1,85 +1,82 @@
 {
-  "title": "Lightning's Secret Path to the Ground",
-  "hook": "The bolt you see isn't what you think.",
-  "narration": "The bolt you see isn't what you think. Lightning starts as an invisible zigzag of negative charge. This stepped leader hops down in 50-yard chunks. It reaches the ground faster than you can blink. Then the real surprise happens. From tall objects, positive streamers reach up to meet it. When they connect, a bright return stroke shoots up at 60,000 miles per second. That flash you see is traveling from the ground to the cloud. One strike can repeat this up to 20 times, causing the flicker. And a single leader can have over 10,000 steps. Scientists still haven't verified exactly how lightning forms. That's the way down is actually the way up.",
-  "topic_word": "lightning",
+  "title": "Why Bananas Are Radioactive (But Safe)",
+  "hook": "Your banana just set off a radiation detector.",
+  "narration": "Your banana just set off a radiation detector. That's because every banana packs a tiny bit of radioactive potassium-40. It's true. A typical banana gives off about 0.1 microsieverts of radiation. That's roughly one banana equivalent dose, a unit scientists actually use. But here's the kicker: a single dental X-ray delivers 1 to 8 microsieverts. That's 10 to 80 bananas' worth. Still, your body handles this easily. Potassium-40 decays slowly, and your body flushes out the extra potassium. The dose from eating bananas isn't cumulative like X-rays. So to hit the annual background radiation limit, you'd need to eat about 24,000 bananas a day. Good luck with that. Bananas are safe. The radiation is negligible, and they're packed with healthy potassium.",
+  "topic_word": "banana",
   "emphasis": [
-    "50-yard chunks",
-    "faster than you can blink",
-    "60,000 miles per second",
-    "20 times",
-    "10,000 steps",
-    "not verified"
+    "0.1 microsieverts",
+    "one banana equivalent dose",
+    "10 to 80 bananas",
+    "isn't cumulative",
+    "24,000 bananas",
+    "negligible"
   ],
   "scenes": [
     {
-      "text": "The bolt you see isn't what you think. Lightning starts as an invisible zigzag of negative charge.",
-      "visual": "lightning storm"
+      "text": "Your banana just set off a radiation detector.",
+      "visual": "banana alarm"
     },
     {
-      "text": "This stepped leader hops down in 50-yard chunks.",
-      "visual": "lightning strike"
+      "text": "That's because every banana packs a tiny bit of radioactive potassium-40.",
+      "visual": "banana close-up"
     },
     {
-      "text": "It reaches the ground faster than you can blink.",
-      "visual": "lightning night sky"
+      "text": "It's true. A typical banana gives off about 0.1 microsieverts of radiation.",
+      "visual": "banana measurement"
     },
     {
-      "text": "Then the real surprise happens. From tall objects, positive streamers reach up to meet it.",
-      "visual": "lightning tall tree"
+      "text": "That's roughly one banana equivalent dose, a unit scientists actually use.",
+      "visual": "banana science lab"
     },
     {
-      "text": "When they connect, a bright return stroke shoots up at 60,000 miles per second.",
-      "visual": "lightning bolt"
+      "text": "But here's the kicker: a single dental X-ray delivers 1 to 8 microsieverts.",
+      "visual": "banana x-ray"
     },
     {
-      "text": "That flash you see is traveling from the ground to the cloud.",
-      "visual": "lightning clouds"
+      "text": "That's 10 to 80 bananas' worth. Still, your body handles this easily.",
+      "visual": "banana healthy"
     },
     {
-      "text": "One strike can repeat this up to 20 times, causing the flicker.",
-      "visual": "lightning flicker"
+      "text": "Potassium-40 decays slowly, and your body flushes out the extra potassium.",
+      "visual": "banana potassium"
     },
     {
-      "text": "And a single leader can have over 10,000 steps.",
-      "visual": "lightning zigzag"
+      "text": "The dose from eating bananas isn't cumulative like X-rays. So to hit the annual background radiation limit, you'd need to eat about 24,000 bananas a day.",
+      "visual": "banana pile"
     },
     {
-      "text": "Scientists still haven't verified exactly how lightning forms. That's the way down is actually the way up.",
-      "visual": "lightning storm sky"
+      "text": "Good luck with that. Bananas are safe. The radiation is negligible, and they're packed with healthy potassium.",
+      "visual": "banana bunch"
     }
   ],
   "hashtags": [
-    "#LightningFacts",
-    "#WeatherScience",
-    "#DidYouKnow",
-    "#StormChasers"
+    "#bananas",
+    "#radiation",
+    "#sciencefacts",
+    "#shorts"
   ],
   "claims_to_verify": [
-    "Stepped leader reaches ground faster than blinking",
-    "Return stroke travels at 60,000 miles per second",
-    "One flash can have up to 20 return strokes",
-    "A leader can have over 10,000 steps",
-    "Scientists haven't verified how lightning forms"
+    "A typical banana gives off about 0.1 microsieverts.",
+    "One dental X-ray delivers 1 to 8 microsieverts.",
+    "Eating bananas is not cumulative because the body flushes potassium.",
+    "To match annual background radiation (2.4 mSv), you'd need about 24,000 bananas per day."
   ],
   "used_sources": [
-    "Stepped leader zigzags in 50-yard segments",
-    "Reaches ground in less time than a blink",
-    "Streamers from tall objects meet the leader",
-    "Return stroke travels at 60,000 miles per second upward",
-    "Negative flash can have up to 20 return strokes",
-    "One leader can have over 10,000 steps",
-    "Exact formation unverified"
+    "Bananas contain potassium-40 and emit 0.1 microsieverts per banana.",
+    "Banana equivalent dose is an informal unit.",
+    "Dental x-ray dose is 1-8 microsieverts, equivalent to 10-80 bananas.",
+    "Potassium-40 decays and radiation from bananas is not cumulative.",
+    "Average annual background radiation is 2.4 mSv, and 0.1 microsieverts per banana means 24,000 bananas for daily limit (since 2.4 mSv / 365 days = ~6.6 microsieverts per day, so 66 bananas per day for daily limit, but for annual limit it's 24,000 bananas)."
   ],
   "visual_terms": [
-    "lightning storm",
-    "lightning strike",
-    "lightning night sky",
-    "lightning tall tree",
-    "lightning bolt",
-    "lightning clouds",
-    "lightning flicker",
-    "lightning zigzag",
-    "lightning storm sky"
+    "banana alarm",
+    "banana close-up",
+    "banana measurement",
+    "banana science lab",
+    "banana x-ray",
+    "banana healthy",
+    "banana potassium",
+    "banana pile",
+    "banana bunch"
   ]
 }

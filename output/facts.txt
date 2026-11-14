@@ -1,11 +1,34 @@
-Source: NOAA National Severe Storms Laboratory, nssl.noaa.gov/education/svrwx101/lightning/types/ and /faq
-- The most common kind of cloud-to-ground lightning starts with an invisible channel of negative charge called a stepped leader. It zigzags downward in segments of roughly 50 yards, in a forked pattern.
-- The stepped leader reaches the ground in less time than it takes to blink.
-- As the leader gets close to the ground, channels of positive charge called streamers reach upward to meet it, normally from taller objects such as a tree, a house or a telephone pole.
-- When the leader and a streamer connect, a bright return stroke travels back up toward the cloud at about 60,000 miles per second. So the flash people actually see travels upward, from the ground to the cloud.
-- Taller objects are more likely than shorter ones to send up the upward channel. Lightning usually strikes the tallest object, but not always.
-- A negative cloud-to-ground flash has one return stroke or as many as 20. The flicker people see is the process repeating along the same path.
-Source: NOAA, noaa.gov/node/10764 and noaa.gov/node/10763
-- A single stepped leader takes about 50 milliseconds to reach its full length, and studies of individual strikes show one leader can have more than 10,000 steps.
-- Exactly how lightning forms has never been verified, so there is still room for debate among scientists.
-- Lightning can strike the same spot, or almost the same spot, more than once.
+Source: https://www.britannica.com/science/Are-Bananas-Radioactive
+Because bananas are a good source of potassium, every banana also contains a tiny amount of radioactive potassium-40. That might sound alarming, but the dose of radiation is extremely small—roughly 0.1 microsieverts of ionizing radiation. Scientists sometimes informally use the “banana equivalent dose” to help illustrate other radiation exposures. Furthermore, unlike X-rays or other exposures to radiation, the radiation dose from consuming a banana is not considered cumulative, because your [...] corresponds to 20 mSv dose equivalent. Worldwide, the average annual human exposure to natural background radiation is 2.4 mSv per year. [...] Potassium is an essential nutrient that helps nerves, muscles, and the heart function properly. Most potassium atoms are a stable form known as potassium-39, containing 19 protons and 20 neutrons. A tiny fraction—about 0.01 percent—is made up of atoms of a radioactive isotope known as potassium-40 (⁴⁰K), which has one extra neutron. That additional neutron makes the nucleus unstable, so it occasionally decays into another element, usually calcium-40 or argon-40, emitting radiation in the
+
+Source: https://pubmed.ncbi.nlm.nih.gov/37639026
+with patients: effective dose and exposure based on radioactive potassium-40 intake from the ingestion of bananas, the banana equivalent dose (BED). [...] ## Materials And Methods
+
+The effective doses of the diagnostic reference levels (DRL) for computed tomography (CT) and X-ray examinations in adults were calculated using mean conversion factors for specific anatomic body regions. For the BED calculation of the diagnostic reference levels, the radiation dose from a conventional banana ingested over 50 years per becquerel was calculated. The outcomes were juxtaposed against an equivalent number of bananas and its respective radiation doses. [...] ## Conclusion
+
+This is the first study to calculate the effective doses of the current DRL and to compare these with the pseudoscientific unit BED. While the BED serves as an interesting illustration to metaphorize radiation exposure, it is recommended to use the calculated effective dose of the DRL as the basis for educational consultations with patients.
+
+## Keywords
+
+Diagnostic X‑ray radiology, Diagnostic reference values, Effective dose, Equivalent dose, Radiation dose
+
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC8995549
+While focus group discussions confirmed confusion surrounding specifics of what low doses are and their precise definition, many focus group participants recognized that public perception of risk is complex, in alignment with the literature. Focus group participants described public perceptions of the risk of radiation as a “funny” area. Analogies were drawn to bananas since bananas contain naturally occurring radioactive isotopes (potassium-40), and eating 1 banana is approximately 1% of the [...] 1% of the average daily exposure to radiation of 100 banana equivalent doses (BED). One participant stated that the best way to educate about LDR is to discuss bananas because discussing units of measurements and X-rays is far too technical and issue laden. That person stated, “It’s inconsistent to tell people that X-rays are harmless but advise them they have to wear a large heavy lead blanket for protection.” [...] Although the literature rejects the deficit model (or the idea that people merely need to hear and internalize more scientific information), participants firmly believed that basic and ongoing education, especially starting with young people, was a necessity. Outlining societal benefits in respect of LDR and all its applications and manifestations (including in bananas) was considered essential. People make decisions every day to engage with, accept risks, and live in proximity of LDR.
+
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC10259113
+One common issue of these videos was the lack of references to the information sources. Some of the contents might be inaccurate or misleading. For instance, three videos compared taking one dental x-ray to eating two bananas (Videos #E1, E5, E6) and one video claimed that it was equivalent to eating 30 bananas (Video #E31). The audience might be explained the fact that a banana contains a small amount of radioactive isotope potassium-40 and hence is radioactive. However, the comparisons were [...] comparisons were very different. The audience may be able to imagine eating two bananas on a regular daily basis, but it would be virtually impossible to imagine a scenario of eating 30 bananas. Hence, the former might sound very casual and trivial, whereas the latter might relatively make a patient feel worried. In fact, one banana should carry approximately 0.1 μSv of radiation (also commonly known as one banana equivalent dose), whereas one dental x-ray should involve 1–8 μSv of radiation [...] μSv of radiation according to IAEA, 19 equivalent to 10–80 bananas. Interestingly, none of the Chinese videos made an analogy between taking dental x-rays and eating foods.
+
+Source: https://www.bbc.com/news/magazine-34225517
+Like many foods, bananas naturally contain some radioactive isotopes - enough for the US-based think tank, Nuclear Threat Initiative, to warn that they can trigger sensors used at US ports to detect smuggled nuclear material.
+
+A typical banana contains 0.1 microsieverts of radiation. To put that in context, a typical CT scan in a hospital exposes humans to between 10 and 15 millisieverts - about 100,000 times more. [...] "The levels of radioactivity are negligible," says Collins. "Bananas are not as radioactive as Brazil nuts and they are safe to eat in moderation."
+
+More or Less is broadcast on BBC Radio 4 and the World Service
+
+Subscribe to the BBC News Magazine's email newsletter, external to get articles sent to your inbox.
+
+## The video playlist
+
+Watch our pick of standout clips from across the BBC [...] Adults should consume about 3,500mg of potassium per day, according to the UK's National Health Service. The average banana, weighing 125g, contains 450mg of potassium, meaning a healthy person can consume at least seven-and-half bananas before reaching the recommended level.
+
+There are some people who should steer clear of foods that are high in potassium though, warns Collins - those with kidney disease.
