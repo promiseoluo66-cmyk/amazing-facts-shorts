@@ -21,19 +21,19 @@
     "id": "T004",
     "topic": "Why bananas are slightly radioactive",
     "query": "bananas radioactive potassium-40 banana equivalent dose",
-    "status": "No good sources"
+    "status": "Ready"
   },
   {
     "id": "T005",
     "topic": "How tardigrades survived the vacuum of space",
     "query": "tardigrades survived space exposure experiment",
-    "status": "No good sources"
+    "status": "Ready"
   },
   {
     "id": "T006",
     "topic": "Why the sky is blue but sunsets turn red",
     "query": "why sunsets red Rayleigh scattering physics",
-    "status": "No good sources"
+    "status": "Ready"
   },
   {
     "id": "T007",
