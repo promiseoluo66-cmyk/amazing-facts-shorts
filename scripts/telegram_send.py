@@ -69,6 +69,25 @@ def factcheck_text():
     return "\n".join(lines)
 
 
+def quality():
+    """Returns (needs_review, text) from the video quality gate."""
+    try:
+        q = json.load(open("output/quality.json"))
+    except Exception:
+        return False, "Video quality check: no result."
+    review = q.get("verdict") == "review"
+    lines = ["NEEDS REVIEW. Problems found:" if review else "Passed."]
+    lines += ["- " + r for r in q.get("reasons", [])]
+    v = q.get("vision") or {}
+    if v.get("overall"):
+        lines.append("Frame check (%s): %s" % (v.get("_model", "Gemini"), v["overall"]))
+    lines += ["(" + n + ")" for n in q.get("notes", [])]
+    retried = read("output/quality-retried.txt")
+    if retried:
+        lines.append(retried)
+    return review, "\n".join(lines)
+
+
 if event == "push":
     log.append("Skipped: this was a test run started by a code edit, nothing is sent")
     done()
@@ -97,8 +116,10 @@ try:
     script = json.load(open("output/script.json"))
 except Exception:
     script = {}
+needs_review, quality_msg = quality()
 title = script.get("title", "New video")
-caption = ("%s\n\n%s\n\n%s" % (title, script.get("hook", ""), " ".join(script.get("hashtags", []))))[:1000]
+caption = ("%s%s\n\n%s\n\n%s" % ("NEEDS REVIEW (see next message)\n" if needs_review else "", title, script.get("hook", ""),
+                                " ".join(script.get("hashtags", []))))[:1000]
 if not os.path.exists("output/video/final.mp4"):
     log.append("No video file found, nothing sent")
     done()
@@ -115,13 +136,13 @@ if not res.get("ok"):
     done()
 log.append("Video sent")
 
-msg1 = "\n".join(["Job " + job, "", "AUTO FACT-CHECK", factcheck_text(), "", "SCRIPT", script.get("narration", "")])
+msg1 = "\n".join(["Job " + job, "", "VIDEO QUALITY CHECK", quality_msg, "", "AUTO FACT-CHECK", factcheck_text(), "", "SCRIPT", script.get("narration", "")])
 lines = ["CHECK THESE CLAIMS BEFORE POSTING"]
 lines += ["- " + str(c) for c in script.get("claims_to_verify", [])]
 lines += ["", "SOURCES THE SCRIPT USED"] + ["- " + str(s) for s in script.get("used_sources", [])]
 lines += ["", "DESCRIPTION CREDITS", read("output/video/credits.txt")]
 msg2 = "\n".join(lines)
-for name, text in (("Fact-check and script", msg1), ("Check-list", msg2)):
+for name, text in (("Quality, fact-check and script", msg1), ("Check-list", msg2)):
     if len(text) > 3900:
         text = text[:3900] + "\n..."
     res = api("sendMessage", {"chat_id": chat, "text": text, "disable_web_page_preview": True})

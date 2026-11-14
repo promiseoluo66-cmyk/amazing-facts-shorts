@@ -1,6 +1,6 @@
 name: Make video
 
-# Fact-check, voice, footage, render and Telegram delivery in one run, so everything matches the same script.
+# Fact-check, voice, footage, render, quality check and Telegram delivery in one run, so everything matches the same script.
 # Starts when the Script generator finishes a run that was started from Make, the daily picker or by hand,
 # or by hand here. If that script run failed, a failure notice goes to Telegram instead.
 on:
@@ -33,12 +33,13 @@ jobs:
   video:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 45
     env:
       VOICE: ${{ github.event.inputs.voice || 'en_US-joe-medium' }}
       JOB_ID: ${{ github.event.inputs.job_id || (github.event_name == 'workflow_run' && format('S{0}', github.event.workflow_run.run_number)) || format('run-{0}', github.run_number) }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
       EVENT_NAME: ${{ github.event_name }}
@@ -63,17 +64,14 @@ jobs:
       - name: Voiceover
         run: python3 scripts/voice.py
 
-      - name: Footage
-        run: python3 scripts/footage.py
-
-      - name: Render
-        run: python3 scripts/render.py
+      - name: Footage, render and quality check (one retry if needed)
+        run: bash scripts/make_gate.sh
 
       - name: Save this job's files
         if: always()
         run: |
           mkdir -p "output/jobs/$JOB_ID"
-          cp output/script.json output/script-status.txt output/facts.txt output/factcheck.json output/footage/footage.json output/footage/footage-status.txt \
+          cp output/script.json output/script-status.txt output/facts.txt output/factcheck.json output/quality.json output/quality-retried.txt output/footage/footage.json output/footage/footage-status.txt \
              output/video/credits.txt output/video/render-status.txt output/voice/words.json "output/jobs/$JOB_ID/" 2>/dev/null || true
 
       - name: Send to Telegram
