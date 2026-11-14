@@ -1,0 +1,80 @@
+{
+  "ran": true,
+  "supported": 10,
+  "total": 12,
+  "flagged": 0,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "The bolt you see isn't what you think.",
+      "verdict": "no_claim",
+      "note": "Rhetorical opener, no specific factual claim."
+    },
+    {
+      "n": 2,
+      "sentence": "Lightning starts as an invisible zigzag of negative charge.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "This stepped leader hops down in 50-yard chunks.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "It reaches the ground faster than you can blink.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "Then the real surprise happens.",
+      "verdict": "no_claim",
+      "note": "Transition phrase, no factual claim."
+    },
+    {
+      "n": 6,
+      "sentence": "From tall objects, positive streamers reach up to meet it.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "When they connect, a bright return stroke shoots up at 60,000 miles per second.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "sentence": "That flash you see is traveling from the ground to the cloud.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "One strike can repeat this up to 20 times, causing the flicker.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "sentence": "And a single leader can have over 10,000 steps.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 11,
+      "sentence": "Scientists still haven't verified exactly how lightning forms.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 12,
+      "sentence": "That's the way down is actually the way up.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}
