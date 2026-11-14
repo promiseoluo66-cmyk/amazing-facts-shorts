@@ -1,6 +1,7 @@
 """Step 6: output/script.json -> output/footage/footage.json (one Pixabay clip per scene, checked against clip tags).
-The subject word must be among a clip's first 6 tags; a fallback word must be among the first 2.
-Uploaders stuff long tag lists with unrelated words, so later tags mean nothing."""
+If the script names a topic_word (for example lightning), a clip is only accepted when that word is among its first
+6 tags, so the footage always stays on the subject. Scenes with no match reuse a neighbouring clip in the render.
+Without a topic_word (older scripts) the old rules apply: subject word in the first 6 tags, fallback in the first 2."""
 import json
 import os
 import re
@@ -27,6 +28,7 @@ if not key:
 
 script = json.load(open("output/script.json"))
 scenes = script.get("scenes") or [{"visual": t, "fallback": "", "text": ""} for t in script["visual_terms"]]
+topic = re.sub(r"[^a-z]", "", str(script.get("topic_word") or "").lower())
 
 cache = {}
 
@@ -122,16 +124,21 @@ for i, sc in enumerate(scenes):
     vwords = [w for w in re.findall(r"[a-z]+", visual.lower()) if w not in SKIP_WORDS]
     main = vwords[0] if vwords else ""
     # each attempt: (search query, words that must ALL be whole words among the clip's first tags, tags to look at, label)
-    attempts = [(visual, [main], TOP_TAGS, "subject")] if vwords else []
-    if len(vwords) > 1 and main in ADJ_FIRST:
-        attempts = [(visual, vwords, TOP_TAGS, "all words")]
-    elif len(vwords) > 1:
-        attempts.insert(0, (visual, vwords, TOP_TAGS, "all words"))
-    if fb:
-        attempts.append((fb, [fb.lower()], FALLBACK_TOP_TAGS, "fallback"))
+    if topic:
+        must = list(dict.fromkeys(vwords + [topic]))
+        attempts = [(visual if topic in vwords else topic + " " + visual, must, TOP_TAGS, "visual + topic"),
+                    (topic, [topic], TOP_TAGS, "topic only")]
+    else:
+        attempts = [(visual, [main], TOP_TAGS, "subject")] if vwords else []
+        if len(vwords) > 1 and main in ADJ_FIRST:
+            attempts = [(visual, vwords, TOP_TAGS, "all words")]
+        elif len(vwords) > 1:
+            attempts.insert(0, (visual, vwords, TOP_TAGS, "all words"))
+        if fb:
+            attempts.append((fb, [fb.lower()], FALLBACK_TOP_TAGS, "fallback"))
     got, how = None, None
-    for q, must, top, label in attempts:
-        got = pick(q, must, top)
+    for q, must_words, top, label in attempts:
+        got = pick(q, must_words, top)
         if got:
             how = "%s '%s'" % (label, q)
             break
@@ -153,6 +160,6 @@ for i, sc in enumerate(scenes):
 
 json.dump(chosen, open("output/footage/footage.json", "w"), indent=2)
 found = sum(1 for c in chosen if c["found"])
-log.insert(0, "Clips found: %d of %d scenes (subject in first %d tags, fallback in first %d, no cartoon/food/ride/AI tags)" % (
-    found, len(scenes), TOP_TAGS, FALLBACK_TOP_TAGS))
+log.insert(0, "Clips found: %d of %d scenes (topic word: %s; subject in first %d tags, no cartoon/food/ride/AI tags)" % (
+    found, len(scenes), topic or "none", TOP_TAGS))
 finish(0 if found >= 3 else 1)
