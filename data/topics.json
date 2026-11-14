@@ -1,7 +1,104 @@
 [
-  {"id": "T001", "topic": "Why octopuses have three hearts", "query": "octopus three hearts blue blood hemocyanin", "status": "Used"},
-  {"id": "T002", "topic": "Why honey never spoils", "query": "why honey never spoils water activity hydrogen peroxide", "status": "Used"},
-  {"id": "T003", "topic": "How lightning chooses its path to the ground", "query": "how lightning chooses its path stepped leader streamer", "status": "Used"},
-  {"id": "T004", "topic": "Why bananas are slightly radioactive", "query": "bananas radioactive potassium-40 banana equivalent dose", "status": "Ready"},
-  {"id": "T005", "topic": "How tardigrades survived the vacuum of space", "query": "tardigrades survived space exposure experiment", "status": "Ready"}
+  {
+    "id": "T001",
+    "topic": "Why octopuses have three hearts",
+    "query": "octopus three hearts blue blood hemocyanin",
+    "status": "Used"
+  },
+  {
+    "id": "T002",
+    "topic": "Why honey never spoils",
+    "query": "why honey never spoils water activity hydrogen peroxide",
+    "status": "Used"
+  },
+  {
+    "id": "T003",
+    "topic": "How lightning chooses its path to the ground",
+    "query": "how lightning chooses its path stepped leader streamer",
+    "status": "Used"
+  },
+  {
+    "id": "T004",
+    "topic": "Why bananas are slightly radioactive",
+    "query": "bananas radioactive potassium-40 banana equivalent dose",
+    "status": "No good sources"
+  },
+  {
+    "id": "T005",
+    "topic": "How tardigrades survived the vacuum of space",
+    "query": "tardigrades survived space exposure experiment",
+    "status": "No good sources"
+  },
+  {
+    "id": "T006",
+    "topic": "Why the sky is blue but sunsets turn red",
+    "query": "why sunsets red Rayleigh scattering physics",
+    "status": "No good sources"
+  },
+  {
+    "id": "T007",
+    "topic": "Why Saturn's moon Titan has rivers of methane",
+    "query": "Titan methane lakes rivers NASA",
+    "status": "Ready"
+  },
+  {
+    "id": "T008",
+    "topic": "Why veins look blue even though blood is red",
+    "query": "why veins look blue blood red physics",
+    "status": "Ready"
+  },
+  {
+    "id": "T009",
+    "topic": "Why some mushrooms glow in the dark",
+    "query": "why mushrooms glow dark bioluminescence",
+    "status": "Ready"
+  },
+  {
+    "id": "T010",
+    "topic": "Why the Great Wall is not visible from space",
+    "query": "Great Wall not visible from space",
+    "status": "Ready"
+  },
+  {
+    "id": "T011",
+    "topic": "Why the Dead Sea lets you float without swimming",
+    "query": "Dead Sea salt concentration float why",
+    "status": "Ready"
+  },
+  {
+    "id": "T012",
+    "topic": "How some fish live in both fresh and salt water",
+    "query": "fish survive saltwater freshwater osmoregulation",
+    "status": "Ready"
+  },
+  {
+    "id": "T013",
+    "topic": "Why the sky on Mars looks blue at sunset",
+    "query": "Mars sunset blue sky dust NASA",
+    "status": "Ready"
+  },
+  {
+    "id": "T014",
+    "topic": "Why your bones are stronger than steel by weight",
+    "query": "bone strength compared steel material science",
+    "status": "Ready"
+  },
+  {
+    "id": "T015",
+    "topic": "How a volcanic eruption can cool the planet",
+    "query": "volcanic eruptions global cooling sulfur dioxide",
+    "status": "Ready"
+  },
+  {
+    "id": "T016",
+    "topic": "Why artificial sweeteners can make you hungrier",
+    "query": "artificial sweeteners brain calories appetite research",
+    "status": "Ready"
+  },
+  {
+    "id": "T017",
+    "topic": "How spiders can fly using electric fields",
+    "query": "spiders fly electric fields ballooning study",
+    "status": "Ready"
+  }
 ]
