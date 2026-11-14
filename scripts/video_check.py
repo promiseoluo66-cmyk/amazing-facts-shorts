@@ -17,7 +17,6 @@ VIDEO = "output/video/final.mp4"
 GONKA_URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
 GONKA_MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
-PREFERRED = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash-lite"]
 reasons, notes = [], []
 
 
@@ -141,15 +140,26 @@ def extract_frames(times, dur):
 
 
 def pick_model(key):
+    """Ask Google which models this key can use and return the newest stable Flash models first."""
     code, resp = http_json(GEMINI + "/models?pageSize=200", headers={"x-goog-api-key": key}, timeout=60)
     if code != 200:
         return [], "model list answered HTTP %s" % code
     names = [m["name"].split("/")[-1] for m in resp.get("models", [])
              if "generateContent" in m.get("supportedGenerationMethods", [])]
-    chosen = [p for p in PREFERRED if p in names]
-    extra = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "audio", "embedding", "preview", "exp"))
-             and n not in chosen]
-    return chosen + extra[:2], ""
+    return rank_models(names), ""
+
+
+def rank_models(names):
+    def ver(n, tail):
+        m = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-" + tail, n)
+        return float(m.group(1)) if m else None
+    stable = sorted([n for n in names if ver(n, "flash") is not None], key=lambda n: ver(n, "flash"), reverse=True)
+    lite = sorted([n for n in names if ver(n, "flash-lite") is not None], key=lambda n: ver(n, "flash-lite"), reverse=True)
+    latest = [n for n in names if n == "gemini-flash-latest"]
+    chosen = stable[:3] + latest + lite[:2]
+    if not chosen:   # last resort: any Flash model that is not an image, audio or experimental one
+        chosen = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "audio", "embedding", "exp"))][:3]
+    return chosen
 
 
 def vision_check(script, frames):
@@ -193,7 +203,7 @@ def vision_check(script, frames):
                 time.sleep(20)
                 continue
             break
-    notes.append("Frame check could not run")
+    notes.append("Frame check could not run (models tried: %s)" % ", ".join(models))
     return None
 
 
