@@ -1,5 +1,5 @@
 Clips found: 9 of 9 scenes (topic word: lightning; subject in first 6 tags, no cartoon/food/ride/AI tags)
-scene 0 'lightning storm' -> clip 305 (1920x1080, 15s) via visual + topic 'lightning storm' | first tags: rain,  thunderstorm,  beautiful wallpaper,  lightning,  clouds,  storm
+scene 0 'lightning storm' -> clip 305 (1920x1080, 15s) via visual + topic 'lightning storm' | first tags: rain,  thunderstorm,  lightning,  clouds,  storm,  electricity
 scene 1 'lightning strike' -> clip 129905 (1920x1080, 5s) via visual + topic 'lightning strike' | first tags: lightning,  storm,  nature,  thunder,  light,  strike
 scene 2 'lightning night sky' -> clip 84804 (1920x1080, 16s) via visual + topic 'lightning night sky' | first tags: lightning,  storm,  clouds,  thunderstorm,  sky,  night
 scene 3 'lightning tall tree' -> clip 28067 (1920x1080, 9s) via topic only 'lightning' | first tags: lightning,  storm,  thunderstorm,  weather,  thunder,  nature
