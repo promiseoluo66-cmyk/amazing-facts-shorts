@@ -3,12 +3,16 @@ name: Daily video
 # Three videos a day. Times are UTC and start 30 minutes early so each video arrives on Telegram near
 # 10:00, 16:00 and 21:00 in GMT+1:  08:30, 14:30 and 19:30 UTC.
 # Each run picks the next topic, researches it, starts the script generator, and the rest chains on by itself.
+# A run can also be started by changing the file data/run-now.txt (lets Claude start one without the Actions page).
 on:
   schedule:
     - cron: '30 8 * * *'
     - cron: '30 14 * * *'
     - cron: '30 19 * * *'
   workflow_dispatch:
+  push:
+    paths:
+      - 'data/run-now.txt'
 
 permissions:
   contents: write
