@@ -1,76 +1,83 @@
 {
-  "title": "Lightning Goes Up, Not Down",
-  "hook": "You see the flash, but the real lightning goes up.",
-  "narration": "You see the flash, but the real lightning goes up. It starts with an invisible channel of negative charge called a stepped leader. It zigzags downward in roughly fifty-yard segments, forking as it goes. The whole trip reaches the ground faster than you can blink. As it gets close, positive streamers shoot up from tall objects like trees, houses, or poles. When one connects, a return stroke blasts upward at sixty thousand miles per second. That bright flash you see is traveling upward. The flicker is the same path repeating, sometimes up to twenty times. One leader can take more than ten thousand steps. And lightning can strike the exact same spot twice.",
+  "title": "Why Octopuses Have Three Hearts",
+  "hook": "An octopus has three hearts. Here's the catch.",
+  "narration": "An octopus has three hearts. Here's the catch. Two of them pump blood to the gills, while the third pumps it to the rest of the body. That third heart actually stops beating when the octopus swims. Which is why they prefer to crawl. Their blood is blue, because it uses copper to carry oxygen. And that copper-based blood works better in cold, low-oxygen water. But it makes the octopus sluggish, so the extra hearts help push that thick blood around. When they swim, the main heart stops, and they get tired fast. So even with three hearts, an octopus would rather just walk.",
+  "topic_word": "octopus",
+  "emphasis": [
+    "three hearts",
+    "stops beating",
+    "prefer to crawl",
+    "blue",
+    "copper",
+    "sluggish",
+    "tired fast"
+  ],
   "scenes": [
     {
-      "text": "You see the flash, but the real lightning goes up.",
-      "visual": "lightning storm",
-      "fallback": "storm"
+      "text": "An octopus has three hearts. Here's the catch.",
+      "visual": "octopus close-up"
     },
     {
-      "text": "It starts with an invisible channel of negative charge called a stepped leader. It zigzags downward in roughly fifty-yard segments, forking as it goes.",
-      "visual": "storm clouds",
-      "fallback": "clouds"
+      "text": "Two of them pump blood to the gills, while the third pumps it to the rest of the body.",
+      "visual": "octopus underwater"
     },
     {
-      "text": "The whole trip reaches the ground faster than you can blink.",
-      "visual": "lightning storm",
-      "fallback": "storm"
+      "text": "That third heart actually stops beating when the octopus swims.",
+      "visual": "octopus swimming"
     },
     {
-      "text": "As it gets close, positive streamers shoot up from tall objects like trees, houses, or poles.",
-      "visual": "tall tree",
-      "fallback": "tree"
+      "text": "Which is why they prefer to crawl.",
+      "visual": "octopus crawling"
     },
     {
-      "text": "When one connects, a return stroke blasts upward at sixty thousand miles per second. That bright flash you see is traveling upward.",
-      "visual": "night sky",
-      "fallback": "sky"
+      "text": "Their blood is blue, because it uses copper to carry oxygen.",
+      "visual": "octopus close-up"
     },
     {
-      "text": "The flicker is the same path repeating, sometimes up to twenty times.",
-      "visual": "lightning storm",
-      "fallback": "storm"
+      "text": "And that copper-based blood works better in cold, low-oxygen water.",
+      "visual": "octopus cold water"
     },
     {
-      "text": "One leader can take more than ten thousand steps. And lightning can strike the exact same spot twice.",
-      "visual": "tall tree",
-      "fallback": "tree"
+      "text": "But it makes the octopus sluggish, so the extra hearts help push that thick blood around.",
+      "visual": "octopus slow movement"
+    },
+    {
+      "text": "When they swim, the main heart stops, and they get tired fast.",
+      "visual": "octopus swimming"
+    },
+    {
+      "text": "So even with three hearts, an octopus would rather just walk.",
+      "visual": "octopus crawling"
     }
   ],
   "hashtags": [
-    "#Lightning",
-    "#Weather",
-    "#Storm",
-    "#Science"
+    "#octopus",
+    "#marinebiology",
+    "#animalfacts",
+    "#oceanlife"
   ],
   "claims_to_verify": [
-    "The visible flash of a lightning strike is the return stroke traveling upward from the ground to the cloud.",
-    "A stepped leader is an invisible channel of negative charge that zigzags downward in segments of roughly 50 yards.",
-    "The stepped leader reaches the ground in less time than a blink.",
-    "Positive streamers reach upward from tall objects like trees, houses, or poles.",
-    "The return stroke travels upward at about 60,000 miles per second.",
-    "The flicker of lightning is caused by repeated return strokes along the same path, up to 20 times.",
-    "A single stepped leader can have more than 10,000 steps.",
-    "Lightning can strike the exact same spot more than once."
+    "Octopuses have three hearts.",
+    "Two hearts pump blood to the gills, one to the body.",
+    "The systemic heart stops when octopus swims.",
+    "Octopus blood is blue due to copper.",
+    "Copper-based blood is efficient in cold, low-oxygen water."
   ],
   "used_sources": [
-    "Stepped leader is invisible, negative, and zigzags downward in roughly 50-yard segments.",
-    "Leader reaches the ground in less than a blink.",
-    "Positive streamers rise from tall objects to meet the leader.",
-    "Return stroke moves upward at about 60,000 miles per second.",
-    "Flicker is repeated return strokes along the same path, up to 20.",
-    "One leader can have more than 10,000 steps.",
-    "Lightning can strike the same spot more than once."
+    "Octopus has three hearts, two branchial and one systemic.",
+    "Systemic heart stops beating when octopus swims.",
+    "Octopus blood is blue because it uses hemocyanin (copper).",
+    "Hemocyanin is more efficient in cold, low-oxygen environments."
   ],
   "visual_terms": [
-    "lightning storm",
-    "storm clouds",
-    "lightning storm",
-    "tall tree",
-    "night sky",
-    "lightning storm",
-    "tall tree"
+    "octopus close-up",
+    "octopus underwater",
+    "octopus swimming",
+    "octopus crawling",
+    "octopus close-up",
+    "octopus cold water",
+    "octopus slow movement",
+    "octopus swimming",
+    "octopus crawling"
   ]
 }

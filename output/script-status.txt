@@ -1,4 +1,5 @@
-HTTP status: 429 (attempts used: 5)
-Error body: {"error":{"message":"The upstream model provider is rate-limiting requests right now. Please retry in a few seconds.","type":"rate_limit_exceeded","code":"rate_limit_exceeded","request_id":"8045698e-ab4b-459d-a280-bd18774dfe28"}}
+HTTP status: 200 (attempts used: 3)
 Source facts provided: no
-Parse failed: KeyError('choices')
+finish_reason: stop
+Scenes: 9
+Parsed OK. Narration words: 104, topic word: octopus
