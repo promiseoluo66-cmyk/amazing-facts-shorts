@@ -2,606 +2,606 @@
  {
   "word": "The",
   "start": 0.0,
-  "end": 0.226
+  "end": 0.223
  },
  {
   "word": "bolt",
-  "start": 0.226,
-  "end": 0.51
+  "start": 0.223,
+  "end": 0.502
  },
  {
   "word": "you",
-  "start": 0.51,
-  "end": 0.736
+  "start": 0.502,
+  "end": 0.725
  },
  {
   "word": "see",
-  "start": 0.736,
-  "end": 0.962
+  "start": 0.725,
+  "end": 0.947
  },
  {
   "word": "isn't",
-  "start": 0.962,
-  "end": 1.302
+  "start": 0.947,
+  "end": 1.282
  },
  {
   "word": "what",
-  "start": 1.302,
-  "end": 1.585
+  "start": 1.282,
+  "end": 1.561
  },
  {
   "word": "you",
-  "start": 1.585,
-  "end": 1.812
+  "start": 1.561,
+  "end": 1.783
  },
  {
   "word": "think.",
-  "start": 1.812,
-  "end": 2.208
+  "start": 1.783,
+  "end": 2.174
  },
  {
   "word": "Lightning",
-  "start": 2.388,
-  "end": 3.016
+  "start": 2.354,
+  "end": 2.991
  },
  {
   "word": "starts",
-  "start": 3.016,
-  "end": 3.455
+  "start": 2.991,
+  "end": 3.437
  },
  {
   "word": "as",
-  "start": 3.455,
-  "end": 3.643
+  "start": 3.437,
+  "end": 3.629
  },
  {
   "word": "an",
-  "start": 3.643,
-  "end": 3.831
+  "start": 3.629,
+  "end": 3.82
  },
  {
   "word": "invisible",
-  "start": 3.831,
-  "end": 4.459
+  "start": 3.82,
+  "end": 4.457
  },
  {
   "word": "zigzag",
-  "start": 4.459,
-  "end": 4.898
+  "start": 4.457,
+  "end": 4.903
  },
  {
   "word": "of",
-  "start": 4.898,
-  "end": 5.086
+  "start": 4.903,
+  "end": 5.094
  },
  {
   "word": "negative",
-  "start": 5.086,
-  "end": 5.651
+  "start": 5.094,
+  "end": 5.668
  },
  {
   "word": "charge.",
-  "start": 5.651,
-  "end": 6.153
+  "start": 5.668,
+  "end": 6.178
  },
  {
   "word": "This",
-  "start": 6.704,
-  "end": 7.019,
+  "start": 6.729,
+  "end": 7.045,
   "reveal": true
  },
  {
   "word": "stepped",
-  "start": 7.019,
-  "end": 7.524
+  "start": 7.045,
+  "end": 7.552
  },
  {
   "word": "leader",
-  "start": 7.524,
-  "end": 7.965
+  "start": 7.552,
+  "end": 7.995
  },
  {
   "word": "hops",
-  "start": 7.965,
-  "end": 8.281
+  "start": 7.995,
+  "end": 8.312
  },
  {
   "word": "down",
-  "start": 8.281,
-  "end": 8.596
+  "start": 8.312,
+  "end": 8.629
  },
  {
   "word": "in",
-  "start": 8.596,
-  "end": 8.785
+  "start": 8.629,
+  "end": 8.819
  },
  {
   "word": "50-yard",
-  "start": 8.785,
-  "end": 9.29
+  "start": 8.819,
+  "end": 9.325
  },
  {
   "word": "chunks.",
-  "start": 9.29,
-  "end": 9.795
+  "start": 9.325,
+  "end": 9.832
  },
  {
   "word": "It",
-  "start": 9.975,
-  "end": 10.147
+  "start": 10.012,
+  "end": 10.187
  },
  {
   "word": "reaches",
-  "start": 10.147,
-  "end": 10.606
+  "start": 10.187,
+  "end": 10.654
  },
  {
   "word": "the",
-  "start": 10.606,
-  "end": 10.836
+  "start": 10.654,
+  "end": 10.888
  },
  {
   "word": "ground",
-  "start": 10.836,
-  "end": 11.237
+  "start": 10.888,
+  "end": 11.296
  },
  {
   "word": "faster",
-  "start": 11.237,
-  "end": 11.639
+  "start": 11.296,
+  "end": 11.705
  },
  {
   "word": "than",
-  "start": 11.639,
-  "end": 11.926
+  "start": 11.705,
+  "end": 11.996
  },
  {
   "word": "you",
-  "start": 11.926,
-  "end": 12.156
+  "start": 11.996,
+  "end": 12.23
  },
  {
   "word": "can",
-  "start": 12.156,
-  "end": 12.385
+  "start": 12.23,
+  "end": 12.463
  },
  {
   "word": "blink.",
-  "start": 12.385,
-  "end": 12.787
+  "start": 12.463,
+  "end": 12.872
  },
  {
   "word": "Then",
-  "start": 12.967,
-  "end": 13.301
+  "start": 13.052,
+  "end": 13.386
  },
  {
   "word": "the",
-  "start": 13.301,
-  "end": 13.569
+  "start": 13.386,
+  "end": 13.653
  },
  {
   "word": "real",
-  "start": 13.569,
-  "end": 13.903
+  "start": 13.653,
+  "end": 13.988
  },
  {
   "word": "surprise",
-  "start": 13.903,
-  "end": 14.504
+  "start": 13.988,
+  "end": 14.589
  },
  {
   "word": "happens.",
-  "start": 14.504,
-  "end": 15.105
+  "start": 14.589,
+  "end": 15.191
  },
  {
   "word": "From",
-  "start": 15.286,
-  "end": 15.586
+  "start": 15.371,
+  "end": 15.673
  },
  {
   "word": "tall",
-  "start": 15.586,
-  "end": 15.886
+  "start": 15.673,
+  "end": 15.976
  },
  {
   "word": "objects,",
-  "start": 15.886,
-  "end": 16.427
+  "start": 15.976,
+  "end": 16.52
  },
  {
   "word": "positive",
-  "start": 16.427,
-  "end": 16.968
+  "start": 16.52,
+  "end": 17.064
  },
  {
   "word": "streamers",
-  "start": 16.968,
-  "end": 17.568
+  "start": 17.064,
+  "end": 17.669
  },
  {
   "word": "reach",
-  "start": 17.568,
-  "end": 17.929
+  "start": 17.669,
+  "end": 18.032
  },
  {
   "word": "up",
-  "start": 17.929,
-  "end": 18.109
+  "start": 18.032,
+  "end": 18.213
  },
  {
   "word": "to",
-  "start": 18.109,
-  "end": 18.289
+  "start": 18.213,
+  "end": 18.395
  },
  {
   "word": "meet",
-  "start": 18.289,
-  "end": 18.59
+  "start": 18.395,
+  "end": 18.697
  },
  {
   "word": "it.",
-  "start": 18.59,
-  "end": 18.83
+  "start": 18.697,
+  "end": 18.939
  },
  {
   "word": "When",
-  "start": 19.38,
-  "end": 19.686,
+  "start": 19.49,
+  "end": 19.799,
   "reveal": true
  },
  {
   "word": "they",
-  "start": 19.686,
-  "end": 19.992
+  "start": 19.799,
+  "end": 20.107
  },
  {
   "word": "connect,",
-  "start": 19.992,
-  "end": 20.542
+  "start": 20.107,
+  "end": 20.663
  },
  {
   "word": "a",
-  "start": 20.542,
-  "end": 20.665
+  "start": 20.663,
+  "end": 20.787
  },
  {
   "word": "bright",
-  "start": 20.665,
-  "end": 21.093
+  "start": 20.787,
+  "end": 21.219
  },
  {
   "word": "return",
-  "start": 21.093,
-  "end": 21.521
+  "start": 21.219,
+  "end": 21.651
  },
  {
   "word": "stroke",
-  "start": 21.521,
-  "end": 21.949
+  "start": 21.651,
+  "end": 22.083
  },
  {
   "word": "shoots",
-  "start": 21.949,
-  "end": 22.377
+  "start": 22.083,
+  "end": 22.516
  },
  {
   "word": "up",
-  "start": 22.377,
-  "end": 22.56
+  "start": 22.516,
+  "end": 22.701
  },
  {
   "word": "at",
-  "start": 22.56,
-  "end": 22.744
+  "start": 22.701,
+  "end": 22.886
  },
  {
   "word": "60,000",
-  "start": 22.744,
-  "end": 23.172
+  "start": 22.886,
+  "end": 23.318
  },
  {
   "word": "miles",
-  "start": 23.172,
-  "end": 23.539
+  "start": 23.318,
+  "end": 23.689
  },
  {
   "word": "per",
-  "start": 23.539,
-  "end": 23.783
+  "start": 23.689,
+  "end": 23.936
  },
  {
   "word": "second.",
-  "start": 23.783,
-  "end": 24.273
+  "start": 23.936,
+  "end": 24.43
  },
  {
   "word": "That",
-  "start": 24.453,
-  "end": 24.714
+  "start": 24.61,
+  "end": 24.872
  },
  {
   "word": "flash",
-  "start": 24.714,
-  "end": 25.028
+  "start": 24.872,
+  "end": 25.185
  },
  {
   "word": "you",
-  "start": 25.028,
-  "end": 25.237
+  "start": 25.185,
+  "end": 25.395
  },
  {
   "word": "see",
-  "start": 25.237,
-  "end": 25.446
+  "start": 25.395,
+  "end": 25.604
  },
  {
   "word": "is",
-  "start": 25.446,
-  "end": 25.603
+  "start": 25.604,
+  "end": 25.761
  },
  {
   "word": "traveling",
-  "start": 25.603,
-  "end": 26.126
+  "start": 25.761,
+  "end": 26.284
  },
  {
   "word": "from",
-  "start": 26.126,
-  "end": 26.388
+  "start": 26.284,
+  "end": 26.545
  },
  {
   "word": "the",
-  "start": 26.388,
-  "end": 26.597
+  "start": 26.545,
+  "end": 26.755
  },
  {
   "word": "ground",
-  "start": 26.597,
-  "end": 26.963
+  "start": 26.755,
+  "end": 27.121
  },
  {
   "word": "to",
-  "start": 26.963,
-  "end": 27.12
+  "start": 27.121,
+  "end": 27.278
  },
  {
   "word": "the",
-  "start": 27.12,
-  "end": 27.329
+  "start": 27.278,
+  "end": 27.487
  },
  {
   "word": "cloud.",
-  "start": 27.329,
-  "end": 27.695
+  "start": 27.487,
+  "end": 27.853
  },
  {
   "word": "One",
-  "start": 28.245,
-  "end": 28.495,
+  "start": 28.404,
+  "end": 28.653,
   "reveal": true
  },
  {
   "word": "strike",
-  "start": 28.495,
-  "end": 28.932
+  "start": 28.653,
+  "end": 29.091
  },
  {
   "word": "can",
-  "start": 28.932,
-  "end": 29.182
+  "start": 29.091,
+  "end": 29.341
  },
  {
   "word": "repeat",
-  "start": 29.182,
-  "end": 29.62
+  "start": 29.341,
+  "end": 29.778
  },
  {
   "word": "this",
-  "start": 29.62,
-  "end": 29.932
+  "start": 29.778,
+  "end": 30.09
  },
  {
   "word": "up",
-  "start": 29.932,
-  "end": 30.119
+  "start": 30.09,
+  "end": 30.278
  },
  {
   "word": "to",
-  "start": 30.119,
-  "end": 30.307
+  "start": 30.278,
+  "end": 30.465
  },
  {
   "word": "20",
-  "start": 30.307,
-  "end": 30.494
+  "start": 30.465,
+  "end": 30.653
  },
  {
   "word": "times,",
-  "start": 30.494,
-  "end": 30.931
+  "start": 30.653,
+  "end": 31.09
  },
  {
   "word": "causing",
-  "start": 30.931,
-  "end": 31.431
+  "start": 31.09,
+  "end": 31.59
  },
  {
   "word": "the",
-  "start": 31.431,
-  "end": 31.681
+  "start": 31.59,
+  "end": 31.84
  },
  {
   "word": "flicker.",
-  "start": 31.681,
-  "end": 32.243
+  "start": 31.84,
+  "end": 32.402
  },
  {
   "word": "And",
-  "start": 32.793,
-  "end": 33.068,
+  "start": 32.953,
+  "end": 33.228,
   "reveal": true
  },
  {
   "word": "a",
-  "start": 33.068,
-  "end": 33.206
+  "start": 33.228,
+  "end": 33.365
  },
  {
   "word": "single",
-  "start": 33.206,
-  "end": 33.687
+  "start": 33.365,
+  "end": 33.847
  },
  {
   "word": "leader",
-  "start": 33.687,
-  "end": 34.168
+  "start": 33.847,
+  "end": 34.328
  },
  {
   "word": "can",
-  "start": 34.168,
-  "end": 34.443
+  "start": 34.328,
+  "end": 34.603
  },
  {
   "word": "have",
-  "start": 34.443,
-  "end": 34.787
+  "start": 34.603,
+  "end": 34.947
  },
  {
   "word": "over",
-  "start": 34.787,
-  "end": 35.131
+  "start": 34.947,
+  "end": 35.291
  },
  {
   "word": "10,000",
-  "start": 35.131,
-  "end": 35.612
+  "start": 35.291,
+  "end": 35.772
  },
  {
   "word": "steps.",
-  "start": 35.612,
-  "end": 36.094
+  "start": 35.772,
+  "end": 36.254
  },
  {
   "word": "Scientists",
-  "start": 36.274,
-  "end": 36.947
+  "start": 36.434,
+  "end": 37.098
  },
  {
   "word": "still",
-  "start": 36.947,
-  "end": 37.315
+  "start": 37.098,
+  "end": 37.46
  },
  {
   "word": "haven't",
-  "start": 37.315,
-  "end": 37.805
+  "start": 37.46,
+  "end": 37.942
  },
  {
   "word": "verified",
-  "start": 37.805,
-  "end": 38.356
+  "start": 37.942,
+  "end": 38.485
  },
  {
   "word": "exactly",
-  "start": 38.356,
-  "end": 38.846
+  "start": 38.485,
+  "end": 38.968
  },
  {
   "word": "how",
-  "start": 38.846,
-  "end": 39.091
+  "start": 38.968,
+  "end": 39.209
  },
  {
   "word": "lightning",
-  "start": 39.091,
-  "end": 39.703
+  "start": 39.209,
+  "end": 39.813
  },
  {
   "word": "forms.",
-  "start": 39.703,
-  "end": 40.132
+  "start": 39.813,
+  "end": 40.235
  },
  {
   "word": "That's",
-  "start": 40.312,
-  "end": 40.728
+  "start": 40.415,
+  "end": 40.826
  },
  {
   "word": "the",
-  "start": 40.728,
-  "end": 40.966
+  "start": 40.826,
+  "end": 41.06
  },
  {
   "word": "way",
-  "start": 40.966,
-  "end": 41.203
+  "start": 41.06,
+  "end": 41.295
  },
  {
   "word": "down",
-  "start": 41.203,
-  "end": 41.5
+  "start": 41.295,
+  "end": 41.588
  },
  {
   "word": "is",
-  "start": 41.5,
-  "end": 41.679
+  "start": 41.588,
+  "end": 41.764
  },
  {
   "word": "actually",
-  "start": 41.679,
-  "end": 42.213
+  "start": 41.764,
+  "end": 42.292
  },
  {
   "word": "the",
-  "start": 42.213,
-  "end": 42.451
+  "start": 42.292,
+  "end": 42.526
  },
  {
   "word": "way",
-  "start": 42.451,
-  "end": 42.689
+  "start": 42.526,
+  "end": 42.761
  },
  {
   "word": "up.",
-  "start": 42.689,
-  "end": 42.927
+  "start": 42.761,
+  "end": 42.995
  },
  {
   "word": "Follow",
-  "start": 43.477,
-  "end": 43.93,
+  "start": 43.546,
+  "end": 44.006,
   "cta": true
  },
  {
   "word": "for",
-  "start": 43.93,
-  "end": 44.189,
+  "start": 44.006,
+  "end": 44.268,
   "cta": true
  },
  {
   "word": "more",
-  "start": 44.189,
-  "end": 44.512,
+  "start": 44.268,
+  "end": 44.597,
   "cta": true
  },
  {
   "word": "weird",
-  "start": 44.512,
-  "end": 44.9,
+  "start": 44.597,
+  "end": 44.991,
   "cta": true
  },
  {
   "word": "science",
-  "start": 44.9,
-  "end": 45.418,
+  "start": 44.991,
+  "end": 45.516,
   "cta": true
  },
  {
   "word": "facts.",
-  "start": 45.418,
-  "end": 45.871,
+  "start": 45.516,
+  "end": 45.975,
   "cta": true
  }
 ]

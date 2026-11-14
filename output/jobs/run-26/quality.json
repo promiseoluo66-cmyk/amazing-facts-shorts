@@ -1,0 +1,142 @@
+{
+  "verdict": "review",
+  "reasons": [
+    "Audio peaks at -0.2 dB, it may be distorted",
+    "Scene 4 clip looks wrong for the sentence: Abstract purple wallpaper, not real streamers.",
+    "Scene 7 clip looks wrong for the sentence: Laser art, not actual lightning flicker.",
+    "Frame 7 does not match the story: Blank black screen with centered text.",
+    "Frame 9 does not match the story: Irrelevant texture of wet asphalt or dark water.",
+    "6 frames only loosely match the story",
+    "The footage looks calm or generic (average 1.6 of 5)",
+    "The opening frame is weak"
+  ],
+  "notes": [
+    "Gemini gemini-3.8-flash answered HTTP 503",
+    "Gemini gemini-3.8-flash answered HTTP 503",
+    "Gemini gemini-3.7-flash answered HTTP 503",
+    "Gemini gemini-3.7-flash answered HTTP 503"
+  ],
+  "technical": {
+    "duration": 45.9,
+    "width": 1080,
+    "height": 1920,
+    "has_audio": true,
+    "mean_volume_db": -16.7,
+    "max_volume_db": -0.2
+  },
+  "tag_check": {
+    "1": {
+      "n": 1,
+      "verdict": "fits",
+      "note": "Lightning storm time lapse matches bolt description."
+    },
+    "2": {
+      "n": 2,
+      "verdict": "fits",
+      "note": "Lightning strike with storm tags fits stepped leader."
+    },
+    "3": {
+      "n": 3,
+      "verdict": "weak",
+      "note": "Sheet lightning and night sky; not ground strike."
+    },
+    "4": {
+      "n": 4,
+      "verdict": "wrong",
+      "note": "Abstract purple wallpaper, not real streamers."
+    },
+    "5": {
+      "n": 5,
+      "verdict": "fits",
+      "note": "Lightning bolt flash matches return stroke."
+    },
+    "6": {
+      "n": 6,
+      "verdict": "fits",
+      "note": "Night thunderstorm lightning fits ground-to-cloud."
+    },
+    "7": {
+      "n": 7,
+      "verdict": "wrong",
+      "note": "Laser art, not actual lightning flicker."
+    },
+    "8": {
+      "n": 8,
+      "verdict": "fits",
+      "note": "Storm lightning with rain fits leader steps."
+    },
+    "9": {
+      "n": 9,
+      "verdict": "fits",
+      "note": "Thunderstorm clouds and lightning fit final line."
+    }
+  },
+  "vision": {
+    "frames": [
+      {
+        "n": 1,
+        "matches": "partly",
+        "striking": 1,
+        "note": "Plain dark blue sky with no visible subject matter."
+      },
+      {
+        "n": 2,
+        "matches": "partly",
+        "striking": 1,
+        "note": "Dark featureless sky without visual action."
+      },
+      {
+        "n": 3,
+        "matches": "yes",
+        "striking": 2,
+        "note": "Faint lightning branch visible near bottom right corner."
+      },
+      {
+        "n": 4,
+        "matches": "partly",
+        "striking": 2,
+        "note": "Calm night landscape under starry skies."
+      },
+      {
+        "n": 5,
+        "matches": "partly",
+        "striking": 2,
+        "note": "Abstract purple light tendrils illustration."
+      },
+      {
+        "n": 6,
+        "matches": "partly",
+        "striking": 2,
+        "note": "Glowing electric stylized graphic effect."
+      },
+      {
+        "n": 7,
+        "matches": "no",
+        "striking": 1,
+        "note": "Blank black screen with centered text."
+      },
+      {
+        "n": 8,
+        "matches": "partly",
+        "striking": 2,
+        "note": "Abstract purple and blue neon light glow."
+      },
+      {
+        "n": 9,
+        "matches": "no",
+        "striking": 1,
+        "note": "Irrelevant texture of wet asphalt or dark water."
+      },
+      {
+        "n": 10,
+        "matches": "yes",
+        "striking": 2,
+        "note": "Aerial shot of dramatic storm clouds over land."
+      }
+    ],
+    "opening_strong": false,
+    "captions_readable": true,
+    "overall": "The visuals fail to capture dramatic lightning action, relying heavily on plain or abstract stock media.",
+    "_model": "gemini-3.6-flash"
+  }
+}

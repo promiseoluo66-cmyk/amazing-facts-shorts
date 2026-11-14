@@ -1,0 +1,16 @@
+Downloaded 9 clips
+scene 0: 0.0s-6.6s  clip 9451  2 shot(s)  lightning storm
+scene 1: 6.6s-9.9s  clip 129904  1 shot(s)  lightning strike
+scene 2: 9.9s-13.0s  clip 134252  1 shot(s)  lightning night sky
+scene 3: 13.0s-19.4s  clip 4421  2 shot(s)  lightning tall tree
+scene 4: 19.4s-24.5s  clip 4634  2 shot(s)  lightning bolt
+scene 5: 24.5s-28.3s  clip 88492  2 shot(s)  lightning clouds
+scene 6: 28.3s-32.9s  clip 121651  2 shot(s)  lightning flicker
+scene 7: 32.9s-36.4s  clip 10747  2 shot(s)  lightning zigzag
+scene 8: 36.4s-46.3s  clip 90048  3 shot(s)  lightning storm sky
+Cut 17 shots (total 46.3s)
+Captions: 42 groups, 15 key words
+Sound effects: made (4 booms, 5 whooshes)
+Music download Unlight -> 200
+Music: "Unlight" by Kevin MacLeod (incompetech.com)
+Final video: 45.9s, 11.7 MB

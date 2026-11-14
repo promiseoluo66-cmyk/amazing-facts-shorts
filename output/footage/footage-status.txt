@@ -1,10 +1,11 @@
 Clips found: 9 of 9 scenes (topic word: lightning; subject in first 6 tags, no cartoon/food/ride/AI tags)
-scene 0 'lightning storm' -> clip 305 (1920x1080, 15s) via visual + topic 'lightning storm' | first tags: rain,  thunderstorm,  lightning,  clouds,  storm,  electricity
-scene 1 'lightning strike' -> clip 129905 (1920x1080, 5s) via visual + topic 'lightning strike' | first tags: lightning,  storm,  nature,  thunder,  light,  strike
-scene 2 'lightning night sky' -> clip 84804 (1920x1080, 16s) via visual + topic 'lightning night sky' | first tags: lightning,  storm,  clouds,  thunderstorm,  sky,  night
-scene 3 'lightning tall tree' -> clip 28067 (1920x1080, 9s) via topic only 'lightning' | first tags: lightning,  storm,  thunderstorm,  weather,  thunder,  nature
-scene 4 'lightning bolt' -> clip 41713 (1920x1080, 11s) via visual + topic 'lightning bolt' | first tags: storm,  lightning bolt,  lightning,  thunder,  thunderstorm,  weather
-scene 5 'lightning clouds' -> clip 304 (1920x1080, 15s) via visual + topic 'lightning clouds' | first tags: thunderstorm,  lightning,  clouds,  storm,  bad weather,  rain
-scene 6 'lightning flicker' -> clip 3127 (1920x1080, 7s) via topic only 'lightning' | first tags: thunderstorm,  lightning,  clouds,  thunder,  storm,  lightning storm
-scene 7 'lightning zigzag' -> clip 7246 (1920x1080, 10s) via topic only 'lightning' | first tags: hurricane,  storm,  tornado,  lightning,  cyclone,  thunderstorm
-scene 8 'lightning storm sky' -> clip 94419 (1920x1080, 30s) via visual + topic 'lightning storm sky' | first tags: lightning,  pier,  thunder,  storm,  ocean,  sky
+Retry: avoiding 9 clips from the first attempt
+scene 0 'lightning storm' -> clip 9451 (1920x1080, 9s) via visual + topic 'lightning storm' | first tags: thunderstorm,  storm,  time lapse,  clouds,  lightning,  weather
+scene 1 'lightning strike' -> clip 129904 (1920x1080, 5s) via visual + topic 'lightning strike' | first tags: lightning,  storm,  nature,  thunder,  light,  strike
+scene 2 'lightning night sky' -> clip 134252 (1920x1080, 36s) via visual + topic 'lightning night sky' | first tags: stars,  starry sky,  polar star,  night sky,  sheet lightning,  flashes
+scene 3 'lightning tall tree' -> clip 4421 (1920x1080, 35s) via topic only 'lightning' | first tags: background,  lightning,  lilac,  purple,  violet,  beautiful wallpaper
+scene 4 'lightning bolt' -> clip 4634 (1920x1080, 10s) via visual + topic 'lightning bolt' | first tags: shocking outline,  shock,  lightning bolt,  electricity,  lightning,  flash
+scene 5 'lightning clouds' -> clip 88492 (1920x1080, 9s) via visual + topic 'lightning clouds' | first tags: lightning,  light,  thunder,  thunderstorm,  weather,  clouds
+scene 6 'lightning flicker' -> clip 121651 (1920x1080, 29s) via topic only 'lightning' | first tags: laser,  light,  fantasy,  optical device,  lightning,  design
+scene 7 'lightning zigzag' -> clip 10747 (1920x1080, 10s) via topic only 'lightning' | first tags: rain,  road,  waterdrop,  thunderstorm,  lightning,  donnner
+scene 8 'lightning storm sky' -> clip 90048 (1920x1080, 24s) via visual + topic 'lightning storm sky' | first tags: clouds,  lightning,  storm,  sky,  thunderstorm,  evening
