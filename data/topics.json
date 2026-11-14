@@ -1,0 +1,7 @@
+[
+  {"id": "T001", "topic": "Why octopuses have three hearts", "query": "octopus three hearts blue blood hemocyanin", "status": "Used"},
+  {"id": "T002", "topic": "Why honey never spoils", "query": "why honey never spoils water activity hydrogen peroxide", "status": "Used"},
+  {"id": "T003", "topic": "How lightning chooses its path to the ground", "query": "how lightning chooses its path stepped leader streamer", "status": "Used"},
+  {"id": "T004", "topic": "Why bananas are slightly radioactive", "query": "bananas radioactive potassium-40 banana equivalent dose", "status": "Ready"},
+  {"id": "T005", "topic": "How tardigrades survived the vacuum of space", "query": "tardigrades survived space exposure experiment", "status": "Ready"}
+]

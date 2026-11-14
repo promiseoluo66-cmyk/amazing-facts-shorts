@@ -1,7 +1,8 @@
 name: Make video
 
 # Fact-check, voice, footage, render and Telegram delivery in one run, so everything matches the same script.
-# Starts when the Script generator finishes a run that was started from Make (or by hand), or by hand here.
+# Starts when the Script generator finishes a run that was started from Make, the daily picker or by hand,
+# or by hand here. If that script run failed, a failure notice goes to Telegram instead.
 on:
   workflow_dispatch:
     inputs:
@@ -98,3 +99,17 @@ jobs:
           git checkout -- . || true
           git pull --rebase origin main || true
           git push
+
+  script-failed:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
+      JOB_ID: ${{ format('S{0}-script-failed', github.event.workflow_run.run_number) }}
+      EVENT_NAME: ${{ github.event_name }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tell Telegram the script step failed
+        run: python3 scripts/telegram_send.py fail

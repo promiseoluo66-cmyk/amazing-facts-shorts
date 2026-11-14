@@ -1,0 +1,52 @@
+name: Daily video
+
+# Three videos a day. Times are UTC and start 30 minutes early so each video arrives on Telegram near
+# 10:00, 16:00 and 21:00 in GMT+1:  08:30, 14:30 and 19:30 UTC.
+# Each run picks the next topic, researches it, starts the script generator, and the rest chains on by itself.
+on:
+  schedule:
+    - cron: '30 8 * * *'
+    - cron: '30 14 * * *'
+    - cron: '30 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: daily-pick
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
+      JOB_ID: ${{ format('daily-{0}', github.run_number) }}
+      EVENT_NAME: ${{ github.event_name }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick a topic, research it and start the script generator
+        run: python3 scripts/pick_topic.py
+
+      - name: Save the topic list
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/topics.json output/pick-status.txt
+          git commit -m "Topic list update" || echo "nothing to commit"
+          git pull --rebase --autostash -X theirs origin main || true
+          git push
+
+      - name: Tell Telegram if picking failed
+        if: failure()
+        run: python3 scripts/telegram_send.py fail
