@@ -1,7 +1,8 @@
 """Step 6: output/script.json -> output/footage/footage.json (one Pixabay clip per scene, checked against clip tags).
 If the script names a topic_word (for example lightning), a clip is only accepted when that word is among its first
 6 tags, so the footage always stays on the subject. Scenes with no match reuse a neighbouring clip in the render.
-Without a topic_word (older scripts) the old rules apply: subject word in the first 6 tags, fallback in the first 2."""
+Without a topic_word (older scripts) the old rules apply: subject word in the first 6 tags, fallback in the first 2.
+FOOTAGE_AVOID=<path to an earlier footage.json> makes it pick different clips (used for the quality-gate retry)."""
 import json
 import os
 import re
@@ -90,6 +91,15 @@ BAD = {"ai", "generated", "midjourney", "cartoon", "3d", "animation", "animated"
 
 SKIP_WORDS = {"a", "an", "the", "of", "in", "on", "up", "with", "and"}
 used = set()
+avoid = os.environ.get("FOOTAGE_AVOID", "")
+if avoid and os.path.exists(avoid):
+    try:
+        for c in json.load(open(avoid)):
+            if c.get("id"):
+                used.add(c["id"])
+        log.append("Retry: avoiding %d clips from the first attempt" % len(used))
+    except Exception:
+        pass
 
 
 def pick(query, must_words, top):
