@@ -1,5 +1,5 @@
-Clips found: 7 of 7 scenes (subject in first 6 tags, fallback in first 2, no cartoon/food/ride/AI tags)
-scene 0 'lightning storm' -> clip 305 (1920x1080, 15s) via all words 'lightning storm' | first tags: rain,  thunderstorm,  lightning,  clouds,  storm,  electricity
+Clips found: 7 of 7 scenes (topic word: none; subject in first 6 tags, no cartoon/food/ride/AI tags)
+scene 0 'lightning storm' -> clip 305 (1920x1080, 15s) via all words 'lightning storm' | first tags: rain,  thunderstorm,  beautiful wallpaper,  lightning,  clouds,  storm
 scene 1 'storm clouds' -> clip 112957 (1920x1080, 10s) via all words 'storm clouds' | first tags: windmill,  turbine,  energy,  storm clouds
 scene 2 'lightning storm' -> clip 3127 (1920x1080, 7s) via all words 'lightning storm' | first tags: thunderstorm,  lightning,  clouds,  thunder,  storm,  lightning storm
 scene 3 'tall tree' -> clip 214805 (1080x1920, 13s) via all words 'tall tree' | first tags: forest trail,  woodland,  nature walk,  tall trees,  greenery,  peaceful
