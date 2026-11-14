@@ -21,7 +21,15 @@
     "id": "T004",
     "topic": "Why bananas are slightly radioactive",
     "query": "bananas radioactive potassium-40 banana equivalent dose",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-14 21:35 UTC",
+    "sources": [
+      "https://www.britannica.com/science/Are-Bananas-Radioactive",
+      "https://pubmed.ncbi.nlm.nih.gov/37639026",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8995549",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259113",
+      "https://www.bbc.com/news/magazine-34225517"
+    ]
   },
   {
     "id": "T005",

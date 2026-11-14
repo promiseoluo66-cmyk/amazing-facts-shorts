@@ -1,20 +1,2 @@
-Only 2 topics Ready, asking for more
-DeepSeek answered 429, retrying
-DeepSeek answered 429, retrying
-Added 12 new topics
-Tavily answered 401 for the reputable sites search
-Only 0 results from reputable sites
-Tavily answered 401 for the any site search
-Only 0 results from any site
-T004 skipped: no usable sources
-Tavily answered 401 for the reputable sites search
-Only 0 results from reputable sites
-Tavily answered 401 for the any site search
-Only 0 results from any site
-T005 skipped: no usable sources
-Tavily answered 401 for the reputable sites search
-Only 0 results from reputable sites
-Tavily answered 401 for the any site search
-Only 0 results from any site
-T006 skipped: no usable sources
-No topic had usable sources
+Picked T004: Why bananas are slightly radioactive (5 sources from reputable sites)
+Script generator started
