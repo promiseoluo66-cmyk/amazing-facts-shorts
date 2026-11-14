@@ -1,13 +1,13 @@
 Downloaded 7 clips
-scene 0: 0.0s-3.2s  clip 305  lightning storm
-scene 1: 3.2s-12.7s  clip 112957  storm clouds
-scene 2: 12.7s-16.0s  clip 3127  lightning storm
-scene 3: 16.0s-22.4s  clip 214805  tall tree
-scene 4: 22.4s-30.5s  clip 283431  night sky
-scene 5: 30.5s-35.1s  clip 28067  lightning storm
-scene 6: 35.1s-42.3s  clip 163804  tall tree
-Cut 7 scenes (total 42.3s)
+scene 0: 0.0s-3.3s  clip 305  lightning storm
+scene 1: 3.3s-12.8s  clip 112957  storm clouds
+scene 2: 12.8s-16.1s  clip 3127  lightning storm
+scene 3: 16.1s-22.5s  clip 214805  tall tree
+scene 4: 22.5s-30.6s  clip 283431  night sky
+scene 5: 30.6s-35.3s  clip 304  lightning storm
+scene 6: 35.3s-42.5s  clip 163804  tall tree
+Cut 7 scenes (total 42.5s)
 Captions: 62 groups
 Music download Unlight -> 200
 Music: "Unlight" by Kevin MacLeod (incompetech.com)
-Final video: 42.0s, 18.5 MB
+Final video: 42.2s, 19.2 MB
