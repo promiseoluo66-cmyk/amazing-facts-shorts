@@ -1,38 +1,44 @@
-Source: https://www.space.com/why-is-the-sky-blue
-The sky isn't always blue. When the sun is low in the sky, at sunrise or sunset, it can take on a red hue. This is explained by the same physics — Rayleigh scattering — as the blueness of the sky at other times.
+Source: https://www.jpl.nasa.gov/news/the-mysterious-lakes-on-saturns-moon-titan
+Cassini has identified two forms of methane- and ethane-filled depressions that create distinctive features near Titan's poles. There are vast seas several hundred miles (or kilometers) across and up to several hundred feet (or meters) deep, fed by branching, river-like channels. There also are numerous smaller, shallower lakes, with rounded edges and steep walls that are generally found in flat areas. Cassini also has observed many empty depressions. [...] Apart from Earth, Titan is the only body in the solar system known to possess surface lakes and seas, which have been observed by the Cassini spacecraft. But at Titan's frigid surface temperatures -- roughly minus 292 degrees Fahrenheit (minus 180 degrees Celsius) -- liquid methane and ethane, rather than water, dominate Titan's hydrocarbon equivalent of Earth's water. [...] The lakes are generally not associated with rivers, and are thought to fill up by rainfall and liquids feeding them from underground. Some of the lakes fill and dry out again during the 30-year seasonal cycle on Saturn and Titan. But exactly how the depressions hosting the lakes came about in the first place is poorly understood.
 
-When we look towards the sun at sunset, we're seeing light that has traveled further through the atmosphere than when the sun is high in the sky. So most of the shorter wavelengths have been scattered away, and we just see what's left. [...] Vivid red sky as the sun sets below cloud low in the sky.
+Source: https://science.nasa.gov/science-research/planetary-science/astrobiology/path-toward-protocells-on-titan
+Thanks to Cassini, we now know Titan has a complex meteorological cycle that actively influences the surface today. Most of Titan’s atmosphere is nitrogen, but there is also a significant amount of methane (CH4). This methane forms clouds and rain, which falls to the surface to cause erosion and river channels, filling up the lakes and seas. This liquid then evaporates in sunlight to form clouds once again. [...] An artist’s concept of the proposed mechanism for vesicle formation on Titan. (1) Methane lakes and seas on Titan’s surface become coated with a film of amphiphiles. (2) Methane raindrops splash the lake surface. (3) Splashes create a mist of droplets coated in the same film. (4) Droplets settle back onto the lake and sink, becoming coated in a bilayer which becomes a vesicle.
 
-Sunsets like this one appear red because the light from the sun has traveled further through the atmosphere and most of the shorter wavelengths (blues and violets) have been scattered away. (Image credit: Martin Harvey via Getty Images)
+Christian Mayer (Universität Duisburg-Essen) and Conor Nixon (NASA Goddard) [...] NASA research has shown that cell-like compartments called vesicles could form naturally in the lakes of Saturn’s moon Titan.
 
-### Additional resources [...] Rayleigh showed that longer wavelengths, corresponding to the red end of the spectrum, aren't scattered as strongly as short wavelengths like blue and violet. Of those two colors, it's the blue that dominates, partly because our eyes are more sensitive to it, and also because the sun emits less violet light to start with.
+Titan is the only world apart from Earth that is known to have liquid on its surface. However, Titan’s lakes and seas are not filled with water. Instead, they contain liquid hydrocarbons like ethane and methane.
 
-Related stories:
+Source: https://science.nasa.gov/mission/cassini/science/titan
+The variety of features on Titan’s surface surprised and delighted scientists and the public alike. “I am intrigued by how many features on Titan’s surface are remarkably Earth-like,” Spilker said, “including hydrocarbon rivers, lakes and seas, and equatorial dunes, with liquid methane playing the role on Titan that water plays on Earth.”
 
-— The sun's atmosphere: Photosphere, chromosphere and corona
+## An Unusual Atmosphere
 
-— What is the speed of light?
+An illustration of the Huygens probe descending through Titan's atmosphere. [...] ## Key Points
 
-— How did Earth form?
+◆ Before 2004, we knew very little about Titan other than its size and that it had a dense, nitrogen-rich atmosphere.
 
-Source: https://science.nasa.gov/earth/earth-observatory/crepuscular-rays-and-light-scattering-150090
-As light passes through the atmosphere, it collides with particles and gases causing changes in its direction, a phenomenon called Rayleigh scattering. This effect is especially noticeable during low Sun angle conditions at sunrise or sunset because the incoming light must pass through much more of the atmosphere than at high noon. As a result of this longer path, the atmosphere scatters more of the shorter blue wavelengths of sunlight compared to longer orange and red wavelengths. In the scene
+◆ Data from Cassini-Huygens revealed Titan has lakes and seas of liquid methane and ethane, replenished by rain from hydrocarbon clouds.
 
-Source: https://sciencedemonstrations.fas.harvard.edu/presentations/polarization-scattering
-### What it shows:
+The mission also provided evidence that Titan is hiding an internal, liquid ocean beneath its surface, likely composed of water and ammonia. [...] We now know that Titan is a world with lakes and seas composed of liquid methane and ethane near its poles, with vast, arid regions of hydrocarbon-rich dunes girdling its equator. And deep below the surface, Titan harbors a large internal ocean.
 
-Unpolarized light passing through a fluid is scattered; the scattered light being partially or completely plane polarized. For scattering by particles of comparable size to the wavelength of the light, this process is called Rayleigh scattering. The wavelength dependence of this type of scattering is responsible for blue skies and red sunsets.
+## Seasons on Titan
 
-### How it works: [...] ### What it shows:
+Source: https://en.wikipedia.org/wiki/Lakes_and_rivers_of_Titan
+revealed numerous large, smooth regions that appeared dark to radar. Based on these observations, scientists announced in January 2007 that they had definitive evidence of methane-filled lakes on Titan. The Cassini–Huygens team concluded that these features were almost certainly the long-sought hydrocarbon lakes, the first stable bodies of surface liquid known outside Earth. Some lakes have associated channels and occupy topographic depressions. The limited erosion observed along some channels [...] Lakes of liquid ethane and methane exist on the surface of Titan "Titan (moon)"), Saturn's largest moon. This was confirmed by the Cassini–Huygens space probe, and had been suspected long before. The large bodies of liquid are known as maria (seas) and the small ones as lacūs (lakes).
 
-Unpolarized light passing through a fluid is scattered; the scattered light being partially or completely plane polarized. For scattering by particles of comparable size to the wavelength of the light, this process is called Rayleigh scattering. The wavelength dependence of this type of scattering is responsible for blue skies and red sunsets.
+## History and discovery
 
-### How it works: [...] Rayleigh scattering has a wavelength dependence of 1/(λ4), so it affects blue light much more strongly than red. By adding milk to the tank, you increase the scattering; the milky water begins to develop a bluish tint and the unscattered beam reddish.  
-  
-figure 2. Fish tank and mirror arrangement, looking into the beam.
+[edit]
 
-Source: https://www.britannica.com/science/Rayleigh-scattering
-The angle through which sunlight in the atmosphere is scattered by molecules of the constituent gases varies inversely as the fourth power of the wavelength; hence, blue light, which is at the short wavelength end of the visible spectrum, will be scattered much more strongly than will the long wavelength red light. This results in the blue colour of the sunlit sky, since, in directions other than toward the Sun, the observer sees only scattered light. The Rayleigh laws also predict the
+ river emptying into Ligeia Mare (in lower right corner of top image). [...] During a Cassini flyby in late February 2007, radar and camera observations revealed several large features in the north polar region interpreted as expanses of liquid methane and ethane. One of these, Ligeia Mare, covers about 126,000 km2 (49,000 sq mi), making it slightly larger than Lake Michigan–Huron, the largest freshwater lake on Earth. Another, Kraken Mare, was later found to be about three times larger. A flyby of Titan's southern polar region in October 2007 revealed similar but much
 
-Source: https://www.noaa.gov/jetstream/clouds/color-of-clouds
-Most of the shorter blue wavelengths are scattered on this longer path, leaving the majority of longer waves to continue. As light continues to move through the atmosphere, yellow wavelengths are scattered leaving orange wavelengths. Further scattering of orange wavelengths leaves red as the predominant color of sunlight. [...] At sunrise and sunset, the Sun is low in the sky, and its light passes close to the Earth’s surface where the atmosphere is most dense. As light enters the atmosphere at this angle, it refracts with the greatest bend due to this higher density, causing the light's path to lengthen, further allowing for more Rayleigh scattering. [...] Some of the most picturesque clouds occur close to sunrise and sunset, when they appear in brilliant yellows, oranges, and reds. The colors result from a combination of Rayleigh and Mie scattering.
+Source: https://science.nasa.gov/saturn/moons/titan
+Titan is Saturn's largest moon, and the only moon in our solar system known to have a substantial atmosphere. Titan is the only place besides Earth known to have liquids on its surface. It has clouds, rain, rivers, lakes and seas of liquid hydrocarbons like methane and ethane.
+
+Get the Facts
+
+NASA's Cassini spacecraft took this image looking down on the north pole of Titan.
+
+NASA/JPL/Space Science Institute
+
+## Exploring Titan

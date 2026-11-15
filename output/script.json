@@ -1,81 +1,83 @@
 {
-  "title": "Why the Sky Is Blue but Sunsets Turn Red",
-  "hook": "The blue sky is sunlight scattered by air.",
-  "narration": "The blue sky is sunlight scattered by air. And the red sunset? Same physics, just a longer trip. When the sun sits low, its light passes through much more atmosphere. Blue and violet wavelengths get knocked sideways the most. They scatter so strongly that by the time the beam reaches you, most are gone. Red light gets scattered far less than blue. That is why you see it. NOAA says the longest path strips away blue, then yellow, then orange, leaving red as the dominant color. Next time you watch a sunset, you are seeing the leftovers of sunlight after the air has picked it apart.",
-  "topic_word": "sky",
+  "title": "Titan's Methane Rivers: Another Earth?",
+  "hook": "Saturn's moon Titan has rivers—but they're not water.",
+  "narration": "Saturn's moon Titan has rivers—but they're not water. They're flowing methane, a liquid hydrocarbon that acts like water on Earth. At minus 292 degrees Fahrenheit, methane and ethane stay liquid on Titan's surface. Cassini spotted vast seas, some hundreds of miles across, fed by branching river channels. These rivers erode the icy landscape, carving valleys just like water does here. There are even lakes that fill and dry out over Titan's 30-year season. It's the only other world with stable surface liquid. And that liquid might spawn cell-like vesicles. The lakes could stir droplets coated in organic films, forming compartments that mimic life. Titan's rivers aren't just alien—they're a hint at chemistry's next step.",
+  "topic_word": "titan",
   "emphasis": [
-    "longer trip",
-    "knocked sideways",
-    "far less",
-    "longest path",
-    "dominant color",
-    "leftovers"
+    "rivers",
+    "methane",
+    "minus 292 degrees Fahrenheit",
+    "liquid hydrocarbon",
+    "30-year season",
+    "cell-like vesicles"
   ],
   "scenes": [
     {
-      "text": "The blue sky is sunlight scattered by air.",
-      "visual": "sky sun rays"
+      "text": "Saturn's moon Titan has rivers—but they're not water.",
+      "visual": "titan rivers landscape"
     },
     {
-      "text": "And the red sunset? Same physics, just a longer trip.",
-      "visual": "sky red sunset"
+      "text": "They're flowing methane, a liquid hydrocarbon that acts like water on Earth.",
+      "visual": "titan methane liquid"
     },
     {
-      "text": "When the sun sits low, its light passes through much more atmosphere.",
-      "visual": "sky sunset horizon"
+      "text": "At minus 292 degrees Fahrenheit, methane and ethane stay liquid on Titan's surface.",
+      "visual": "titan surface cold"
     },
     {
-      "text": "Blue and violet wavelengths get knocked sideways the most.",
-      "visual": "sky blue clouds"
+      "text": "Cassini spotted vast seas, some hundreds of miles across, fed by branching river channels.",
+      "visual": "titan seas channels"
     },
     {
-      "text": "They scatter so strongly that by the time the beam reaches you, most are gone.",
-      "visual": "sky sun beam"
+      "text": "These rivers erode the icy landscape, carving valleys just like water does here.",
+      "visual": "titan erosion valleys"
     },
     {
-      "text": "Red light gets scattered far less than blue.",
-      "visual": "sky red glow"
+      "text": "There are even lakes that fill and dry out over Titan's 30-year season.",
+      "visual": "titan lakes seasonal"
     },
     {
-      "text": "That is why you see it.",
-      "visual": "sky sunset red"
+      "text": "It's the only other world with stable surface liquid.",
+      "visual": "titan surface liquid"
     },
     {
-      "text": "NOAA says the longest path strips away blue, then yellow, then orange, leaving red as the dominant color.",
-      "visual": "sky sunset orange"
+      "text": "And that liquid might spawn cell-like vesicles.",
+      "visual": "titan vesicles close-up"
     },
     {
-      "text": "Next time you watch a sunset, you are seeing the leftovers of sunlight after the air has picked it apart.",
-      "visual": "sky sunset clouds"
+      "text": "The lakes could stir droplets coated in organic films, forming compartments that mimic life. Titan's rivers aren't just alien—they're a hint at chemistry's next step.",
+      "visual": "titan organic lakes"
     }
   ],
   "hashtags": [
-    "#Sky",
-    "#Sunset",
-    "#RayleighScattering",
-    "#LightScience"
+    "#Titan",
+    "#MethaneRivers",
+    "#SaturnMoon",
+    "#SpaceScience"
   ],
   "claims_to_verify": [
-    "The blue color of the daytime sky is caused by Rayleigh scattering, which scatters shorter blue and violet wavelengths much more strongly than longer red wavelengths.",
-    "At sunrise and sunset, sunlight passes through much more of Earth's atmosphere because the Sun is low in the sky.",
-    "On that longer path, most of the shorter blue and violet wavelengths are scattered out of the direct sunlight, leaving longer red wavelengths dominant.",
-    "NOAA describes the progressive scattering along the longest path as removing blue, then yellow, then orange, leaving red as the predominant color."
+    "Titan is the only other world besides Earth with stable surface liquid (confirmed by NASA).",
+    "Methane and ethane are liquid at Titan's surface temperature of -292°F.",
+    "Cassini observed seas hundreds of miles across and river channels.",
+    "Titan has a 30-year seasonal cycle.",
+    "Methane lakes could form cell-like vesicles (NASA research)."
   ],
   "used_sources": [
-    "Rayleigh scattering explains both blue skies and red sunsets (Space.com, NASA, Harvard).",
-    "When the Sun is low, its light travels through much more atmosphere, scattering more short blue wavelengths (NASA).",
-    "Red wavelengths are not scattered as strongly as blue wavelengths, so what remains at sunset shifts toward red (Space.com, Britannica).",
-    "NOAA describes the longest path scattering blue, then yellow, then orange, leaving red as the predominant color."
+    "Titan is the only place besides Earth known to have liquids on its surface.",
+    "Liquid methane and ethane dominate at -292°F.",
+    "Cassini identified seas and river channels.",
+    "Lakes fill and dry out over a 30-year cycle.",
+    "Vesicles could form in Titan's lakes."
   ],
   "visual_terms": [
-    "sky sun rays",
-    "sky red sunset",
-    "sky sunset horizon",
-    "sky blue clouds",
-    "sky sun beam",
-    "sky red glow",
-    "sky sunset red",
-    "sky sunset orange",
-    "sky sunset clouds"
+    "titan rivers landscape",
+    "titan methane liquid",
+    "titan surface cold",
+    "titan seas channels",
+    "titan erosion valleys",
+    "titan lakes seasonal",
+    "titan surface liquid",
+    "titan vesicles close-up",
+    "titan organic lakes"
   ]
 }
