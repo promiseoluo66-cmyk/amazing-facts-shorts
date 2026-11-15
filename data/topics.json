@@ -35,7 +35,15 @@
     "id": "T005",
     "topic": "How tardigrades survived the vacuum of space",
     "query": "tardigrades survived space exposure experiment",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-15 09:12 UTC",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tardigrades_in_space",
+      "https://www.space.com/tardigrades-on-space-station-extreme-survival",
+      "https://en.wikipedia.org/wiki/Tardigrade",
+      "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space",
+      "https://www.science.org/content/article/water-bears-survive-earth-orbit"
+    ]
   },
   {
     "id": "T006",
