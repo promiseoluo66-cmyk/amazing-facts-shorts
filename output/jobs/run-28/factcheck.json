@@ -1,0 +1,68 @@
+{
+  "ran": true,
+  "supported": 8,
+  "total": 10,
+  "flagged": 1,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "The blue sky is sunlight scattered by air.",
+      "verdict": "partly",
+      "note": "Sources say sky is blue because of scattered light, but not exactly 'sunlight scattered by air' as a direct statement."
+    },
+    {
+      "n": 2,
+      "sentence": "And the red sunset?",
+      "verdict": "no_claim",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "Same physics, just a longer trip.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "When the sun sits low, its light passes through much more atmosphere.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "Blue and violet wavelengths get knocked sideways the most.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "They scatter so strongly that by the time the beam reaches you, most are gone.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "Red light gets scattered far less than blue.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "sentence": "That is why you see it.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "NOAA says the longest path strips away blue, then yellow, then orange, leaving red as the dominant color.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "sentence": "Next time you watch a sunset, you are seeing the leftovers of sunlight after the air has picked it apart.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}

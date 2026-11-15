@@ -1,0 +1,81 @@
+{
+  "title": "Why the Sky Is Blue but Sunsets Turn Red",
+  "hook": "The blue sky is sunlight scattered by air.",
+  "narration": "The blue sky is sunlight scattered by air. And the red sunset? Same physics, just a longer trip. When the sun sits low, its light passes through much more atmosphere. Blue and violet wavelengths get knocked sideways the most. They scatter so strongly that by the time the beam reaches you, most are gone. Red light gets scattered far less than blue. That is why you see it. NOAA says the longest path strips away blue, then yellow, then orange, leaving red as the dominant color. Next time you watch a sunset, you are seeing the leftovers of sunlight after the air has picked it apart.",
+  "topic_word": "sky",
+  "emphasis": [
+    "longer trip",
+    "knocked sideways",
+    "far less",
+    "longest path",
+    "dominant color",
+    "leftovers"
+  ],
+  "scenes": [
+    {
+      "text": "The blue sky is sunlight scattered by air.",
+      "visual": "sky sun rays"
+    },
+    {
+      "text": "And the red sunset? Same physics, just a longer trip.",
+      "visual": "sky red sunset"
+    },
+    {
+      "text": "When the sun sits low, its light passes through much more atmosphere.",
+      "visual": "sky sunset horizon"
+    },
+    {
+      "text": "Blue and violet wavelengths get knocked sideways the most.",
+      "visual": "sky blue clouds"
+    },
+    {
+      "text": "They scatter so strongly that by the time the beam reaches you, most are gone.",
+      "visual": "sky sun beam"
+    },
+    {
+      "text": "Red light gets scattered far less than blue.",
+      "visual": "sky red glow"
+    },
+    {
+      "text": "That is why you see it.",
+      "visual": "sky sunset red"
+    },
+    {
+      "text": "NOAA says the longest path strips away blue, then yellow, then orange, leaving red as the dominant color.",
+      "visual": "sky sunset orange"
+    },
+    {
+      "text": "Next time you watch a sunset, you are seeing the leftovers of sunlight after the air has picked it apart.",
+      "visual": "sky sunset clouds"
+    }
+  ],
+  "hashtags": [
+    "#Sky",
+    "#Sunset",
+    "#RayleighScattering",
+    "#LightScience"
+  ],
+  "claims_to_verify": [
+    "The blue color of the daytime sky is caused by Rayleigh scattering, which scatters shorter blue and violet wavelengths much more strongly than longer red wavelengths.",
+    "At sunrise and sunset, sunlight passes through much more of Earth's atmosphere because the Sun is low in the sky.",
+    "On that longer path, most of the shorter blue and violet wavelengths are scattered out of the direct sunlight, leaving longer red wavelengths dominant.",
+    "NOAA describes the progressive scattering along the longest path as removing blue, then yellow, then orange, leaving red as the predominant color."
+  ],
+  "used_sources": [
+    "Rayleigh scattering explains both blue skies and red sunsets (Space.com, NASA, Harvard).",
+    "When the Sun is low, its light travels through much more atmosphere, scattering more short blue wavelengths (NASA).",
+    "Red wavelengths are not scattered as strongly as blue wavelengths, so what remains at sunset shifts toward red (Space.com, Britannica).",
+    "NOAA describes the longest path scattering blue, then yellow, then orange, leaving red as the predominant color."
+  ],
+  "visual_terms": [
+    "sky sun rays",
+    "sky red sunset",
+    "sky sunset horizon",
+    "sky blue clouds",
+    "sky sun beam",
+    "sky red glow",
+    "sky sunset red",
+    "sky sunset orange",
+    "sky sunset clouds"
+  ]
+}

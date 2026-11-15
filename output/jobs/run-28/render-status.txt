@@ -1,0 +1,16 @@
+Downloaded 9 clips
+scene 0: 0.0s-2.9s  clip 5151  1 shot(s)  sky sun rays
+scene 1: 2.9s-7.4s  clip 7066  2 shot(s)  sky red sunset
+scene 2: 7.4s-11.8s  clip 204172  2 shot(s)  sky sunset horizon
+scene 3: 11.8s-15.4s  clip 2142  2 shot(s)  sky blue clouds
+scene 4: 15.4s-19.9s  clip 285663  2 shot(s)  sky sun beam
+scene 5: 19.9s-22.8s  clip 254787  1 shot(s)  sky red glow
+scene 6: 22.8s-24.4s  clip 2892  1 shot(s)  sky sunset red
+scene 7: 24.4s-31.1s  clip 2148  2 shot(s)  sky sunset orange
+scene 8: 31.1s-40.1s  clip 180057  3 shot(s)  sky sunset clouds
+Cut 16 shots (total 40.1s)
+Captions: 42 groups, 11 key words
+Sound effects: made (1 booms, 8 whooshes)
+Music download Unlight -> 200
+Music: "Unlight" by Kevin MacLeod (incompetech.com)
+Final video: 39.8s, 18.9 MB

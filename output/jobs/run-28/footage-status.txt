@@ -1,0 +1,10 @@
+Clips found: 9 of 9 scenes (topic word: sky; subject in first 6 tags, no cartoon/food/ride/AI tags)
+scene 0 'sky sun rays' -> clip 5151 (1920x1080, 10s) via visual + topic 'sky sun rays' | first tags: sky,  rays,  time lapse,  clouds,  sun,  light
+scene 1 'sky red sunset' -> clip 7066 (1920x1080, 7s) via visual + topic 'sky red sunset' | first tags: clouds,  mood,  evening sky,  heaven,  sunset,  red
+scene 2 'sky sunset horizon' -> clip 204172 (1920x1080, 32s) via visual + topic 'sky sunset horizon' | first tags: sunset,  sky,  sea,  ocean,  light,  horizon
+scene 3 'sky blue clouds' -> clip 2142 (1920x1080, 36s) via visual + topic 'sky blue clouds' | first tags: cloud,  time lapse,  sky clouds,  blue,  landscape,  bright
+scene 4 'sky sun beam' -> clip 285663 (1080x1920, 27s) via topic only 'sky' | first tags: starry sky,  milky way,  cloud,  mountain hut
+scene 5 'sky red glow' -> clip 254787 (1080x1920, 12s) via topic only 'sky' | first tags: mountain,  evening adventure,  clouds,  sky,  enjoying nature,  amazing nature
+scene 6 'sky sunset red' -> clip 2892 (1920x1080, 26s) via visual + topic 'sky sunset red' | first tags: sunset,  sun,  sky,  red,  landscape,  uk
+scene 7 'sky sunset orange' -> clip 2148 (1920x1080, 9s) via visual + topic 'sky sunset orange' | first tags: orange,  clouds,  sunset,  clouds sky,  natural,  fluffy
+scene 8 'sky sunset clouds' -> clip 180057 (1080x1920, 7s) via visual + topic 'sky sunset clouds' | first tags: flowers,  butterflies,  sunset,  sky,  clouds,  nature

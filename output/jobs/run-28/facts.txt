@@ -1,0 +1,38 @@
+Source: https://www.space.com/why-is-the-sky-blue
+The sky isn't always blue. When the sun is low in the sky, at sunrise or sunset, it can take on a red hue. This is explained by the same physics — Rayleigh scattering — as the blueness of the sky at other times.
+
+When we look towards the sun at sunset, we're seeing light that has traveled further through the atmosphere than when the sun is high in the sky. So most of the shorter wavelengths have been scattered away, and we just see what's left. [...] Vivid red sky as the sun sets below cloud low in the sky.
+
+Sunsets like this one appear red because the light from the sun has traveled further through the atmosphere and most of the shorter wavelengths (blues and violets) have been scattered away. (Image credit: Martin Harvey via Getty Images)
+
+### Additional resources [...] Rayleigh showed that longer wavelengths, corresponding to the red end of the spectrum, aren't scattered as strongly as short wavelengths like blue and violet. Of those two colors, it's the blue that dominates, partly because our eyes are more sensitive to it, and also because the sun emits less violet light to start with.
+
+Related stories:
+
+— The sun's atmosphere: Photosphere, chromosphere and corona
+
+— What is the speed of light?
+
+— How did Earth form?
+
+Source: https://science.nasa.gov/earth/earth-observatory/crepuscular-rays-and-light-scattering-150090
+As light passes through the atmosphere, it collides with particles and gases causing changes in its direction, a phenomenon called Rayleigh scattering. This effect is especially noticeable during low Sun angle conditions at sunrise or sunset because the incoming light must pass through much more of the atmosphere than at high noon. As a result of this longer path, the atmosphere scatters more of the shorter blue wavelengths of sunlight compared to longer orange and red wavelengths. In the scene
+
+Source: https://sciencedemonstrations.fas.harvard.edu/presentations/polarization-scattering
+### What it shows:
+
+Unpolarized light passing through a fluid is scattered; the scattered light being partially or completely plane polarized. For scattering by particles of comparable size to the wavelength of the light, this process is called Rayleigh scattering. The wavelength dependence of this type of scattering is responsible for blue skies and red sunsets.
+
+### How it works: [...] ### What it shows:
+
+Unpolarized light passing through a fluid is scattered; the scattered light being partially or completely plane polarized. For scattering by particles of comparable size to the wavelength of the light, this process is called Rayleigh scattering. The wavelength dependence of this type of scattering is responsible for blue skies and red sunsets.
+
+### How it works: [...] Rayleigh scattering has a wavelength dependence of 1/(λ4), so it affects blue light much more strongly than red. By adding milk to the tank, you increase the scattering; the milky water begins to develop a bluish tint and the unscattered beam reddish.  
+  
+figure 2. Fish tank and mirror arrangement, looking into the beam.
+
+Source: https://www.britannica.com/science/Rayleigh-scattering
+The angle through which sunlight in the atmosphere is scattered by molecules of the constituent gases varies inversely as the fourth power of the wavelength; hence, blue light, which is at the short wavelength end of the visible spectrum, will be scattered much more strongly than will the long wavelength red light. This results in the blue colour of the sunlit sky, since, in directions other than toward the Sun, the observer sees only scattered light. The Rayleigh laws also predict the
+
+Source: https://www.noaa.gov/jetstream/clouds/color-of-clouds
+Most of the shorter blue wavelengths are scattered on this longer path, leaving the majority of longer waves to continue. As light continues to move through the atmosphere, yellow wavelengths are scattered leaving orange wavelengths. Further scattering of orange wavelengths leaves red as the predominant color of sunlight. [...] At sunrise and sunset, the Sun is low in the sky, and its light passes close to the Earth’s surface where the atmosphere is most dense. As light enters the atmosphere at this angle, it refracts with the greatest bend due to this higher density, causing the light's path to lengthen, further allowing for more Rayleigh scattering. [...] Some of the most picturesque clouds occur close to sunrise and sunset, when they appear in brilliant yellows, oranges, and reds. The colors result from a combination of Rayleigh and Mie scattering.
