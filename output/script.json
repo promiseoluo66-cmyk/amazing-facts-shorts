@@ -1,82 +1,88 @@
 {
-  "title": "Why Bananas Are Radioactive (But Safe)",
-  "hook": "Your banana just set off a radiation detector.",
-  "narration": "Your banana just set off a radiation detector. That's because every banana packs a tiny bit of radioactive potassium-40. It's true. A typical banana gives off about 0.1 microsieverts of radiation. That's roughly one banana equivalent dose, a unit scientists actually use. But here's the kicker: a single dental X-ray delivers 1 to 8 microsieverts. That's 10 to 80 bananas' worth. Still, your body handles this easily. Potassium-40 decays slowly, and your body flushes out the extra potassium. The dose from eating bananas isn't cumulative like X-rays. So to hit the annual background radiation limit, you'd need to eat about 24,000 bananas a day. Good luck with that. Bananas are safe. The radiation is negligible, and they're packed with healthy potassium.",
-  "topic_word": "banana",
+  "title": "Space Survivors: Tardigrades' Impossible Trip",
+  "hook": "Three hundred tardigrades just survived open space.",
+  "narration": "Three hundred tardigrades just survived open space. In 2007, the European Space Agency sent dehydrated water bears into low Earth orbit. For 10 days, they faced the hard vacuum and cosmic rays. Most of the colony came back alive. Some even shrugged off solar UV radiation 1,000 times stronger than on Earth's surface. Hydrated tardigrades exposed to full ultraviolet barely survived, with only three making it. The vacuum alone did not hurt them. The real killer was sunlight. This means these microscopic animals can endure conditions that would kill almost anything else. Remember that next time you see a water bear under a microscope.",
+  "topic_word": "tardigrade",
   "emphasis": [
-    "0.1 microsieverts",
-    "one banana equivalent dose",
-    "10 to 80 bananas",
-    "isn't cumulative",
-    "24,000 bananas",
-    "negligible"
+    "2007",
+    "10 days",
+    "hard vacuum",
+    "1,000 times stronger",
+    "three",
+    "sunlight"
   ],
   "scenes": [
     {
-      "text": "Your banana just set off a radiation detector.",
-      "visual": "banana alarm"
+      "text": "Three hundred tardigrades just survived open space.",
+      "visual": "tardigrade close-up"
     },
     {
-      "text": "That's because every banana packs a tiny bit of radioactive potassium-40.",
-      "visual": "banana close-up"
+      "text": "In 2007, the European Space Agency sent dehydrated water bears into low Earth orbit.",
+      "visual": "tardigrade spacecraft"
     },
     {
-      "text": "It's true. A typical banana gives off about 0.1 microsieverts of radiation.",
-      "visual": "banana measurement"
+      "text": "For 10 days, they faced the hard vacuum and cosmic rays.",
+      "visual": "tardigrade space vacuum"
     },
     {
-      "text": "That's roughly one banana equivalent dose, a unit scientists actually use.",
-      "visual": "banana science lab"
+      "text": "Most of the colony came back alive.",
+      "visual": "tardigrade alive"
     },
     {
-      "text": "But here's the kicker: a single dental X-ray delivers 1 to 8 microsieverts.",
-      "visual": "banana x-ray"
+      "text": "Some even shrugged off solar UV radiation 1,000 times stronger than on Earth's surface.",
+      "visual": "tardigrade radiation"
     },
     {
-      "text": "That's 10 to 80 bananas' worth. Still, your body handles this easily.",
-      "visual": "banana healthy"
+      "text": "Hydrated tardigrades exposed to full ultraviolet barely survived, with only three making it.",
+      "visual": "tardigrade ultraviolet"
     },
     {
-      "text": "Potassium-40 decays slowly, and your body flushes out the extra potassium.",
-      "visual": "banana potassium"
+      "text": "The vacuum alone did not hurt them.",
+      "visual": "tardigrade vacuum"
     },
     {
-      "text": "The dose from eating bananas isn't cumulative like X-rays. So to hit the annual background radiation limit, you'd need to eat about 24,000 bananas a day.",
-      "visual": "banana pile"
+      "text": "The real killer was sunlight.",
+      "visual": "tardigrade sunlight"
     },
     {
-      "text": "Good luck with that. Bananas are safe. The radiation is negligible, and they're packed with healthy potassium.",
-      "visual": "banana bunch"
+      "text": "This means these microscopic animals can endure conditions that would kill almost anything else.",
+      "visual": "tardigrade microscope"
+    },
+    {
+      "text": "Remember that next time you see a water bear under a microscope.",
+      "visual": "tardigrade water bear"
     }
   ],
   "hashtags": [
-    "#bananas",
-    "#radiation",
-    "#sciencefacts",
-    "#shorts"
+    "#tardigrade",
+    "#space",
+    "#extremophile",
+    "#science"
   ],
   "claims_to_verify": [
-    "A typical banana gives off about 0.1 microsieverts.",
-    "One dental X-ray delivers 1 to 8 microsieverts.",
-    "Eating bananas is not cumulative because the body flushes potassium.",
-    "To match annual background radiation (2.4 mSv), you'd need about 24,000 bananas per day."
+    "In 2007, tardigrades were sent into low Earth orbit on Foton-M3.",
+    "Most of the dehydrated tardigrades survived exposure to vacuum and cosmic rays.",
+    "Some survived solar UV radiation up to 1,000 times stronger than on Earth's surface.",
+    "Hydrated tardigrades exposed to full UV had only three survivors out of the group.",
+    "Vacuum exposure alone did not significantly affect survival."
   ],
   "used_sources": [
-    "Bananas contain potassium-40 and emit 0.1 microsieverts per banana.",
-    "Banana equivalent dose is an informal unit.",
-    "Dental x-ray dose is 1-8 microsieverts, equivalent to 10-80 bananas.",
-    "Potassium-40 decays and radiation from bananas is not cumulative.",
-    "Average annual background radiation is 2.4 mSv, and 0.1 microsieverts per banana means 24,000 bananas for daily limit (since 2.4 mSv / 365 days = ~6.6 microsieverts per day, so 66 bananas per day for daily limit, but for annual limit it's 24,000 bananas)."
+    "2007 FOTON-M3 mission sent tardigrades into low Earth orbit for 12 days.",
+    "Dehydrated tardigrades survived vacuum exposure with no significant effect.",
+    "UV radiation combined with vacuum killed many, with only three M. tardigradum surviving full solar UV.",
+    "Solar UV in orbit can be up to 1,000 times higher than on Earth's surface.",
+    "The TARDIS experiment showed that hydrated samples exposed to vacuum and full UV had significantly reduced survival."
   ],
   "visual_terms": [
-    "banana alarm",
-    "banana close-up",
-    "banana measurement",
-    "banana science lab",
-    "banana x-ray",
-    "banana healthy",
-    "banana potassium",
-    "banana pile",
-    "banana bunch"
+    "tardigrade close-up",
+    "tardigrade spacecraft",
+    "tardigrade space vacuum",
+    "tardigrade alive",
+    "tardigrade radiation",
+    "tardigrade ultraviolet",
+    "tardigrade vacuum",
+    "tardigrade sunlight",
+    "tardigrade microscope",
+    "tardigrade water bear"
   ]
 }

@@ -1,5 +1,6 @@
-HTTP status: 200 (attempts used: 2)
+HTTP status: 200 (attempts used: 4)
 Source facts provided: yes
 finish_reason: stop
-Scenes: 9
-Parsed OK. Narration words: 121, topic word: banana
+Narration had 128 words, asked for rewrite 1
+Scenes: 10
+Parsed OK. Narration words: 104, topic word: tardigrade
