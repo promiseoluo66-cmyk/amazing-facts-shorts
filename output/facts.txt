@@ -1,44 +1,38 @@
-Source: https://en.wikipedia.org/wiki/Tardigrades_in_space
-Tardigrades have survived exposure to space. In 2007, dehydrated tardigrades were taken into low Earth orbit on the FOTON-M3 mission carrying the BIOPAN astrobiology payload. For 10 days, in the "Tardigrade Resistance to Space Effects" (TARSE) experiment, groups of Paramacrobiotus richtersi tardigrades, some of them previously dehydrated, some of them not, were exposed to the hard vacuum of space, or vacuum and solar ultraviolet radiation. Back on Earth, more than 68% of the subjects protected [...] In contrast, in the "Tardigrades in Space" (TARDIS) experiment, hydrated samples exposed to the combined effect of vacuum and full solar ultraviolet radiation had significantly reduced survival, with only three subjects of Milnesium tardigradum surviving. The space vacuum did not much affect egg-laying in either Richtersius coronifer or M. tardigradum, whereas UV radiation did reduce egg-laying in M. tardigradum. [...] [edit]
+Source: https://www.space.com/why-is-the-sky-blue
+The sky isn't always blue. When the sun is low in the sky, at sunrise or sunset, it can take on a red hue. This is explained by the same physics — Rayleigh scattering — as the blueness of the sky at other times.
 
-In 2011, Angela Maria Rizzo and colleagues sent tardigrades and extremophiles on board the STS-134 Space Shuttle Endeavour mission to the International Space Station for the "Tardigrades in Space" (TARDIKISS) experiment. They concluded that microgravity and cosmic radiation "did not significantly affect survival of tardigrades in flight" and that tardigrades were useful in space research, with implications for astrobiology, where they should be suitable model organisms.
+When we look towards the sun at sunset, we're seeing light that has traveled further through the atmosphere than when the sun is high in the sky. So most of the shorter wavelengths have been scattered away, and we just see what's left. [...] Vivid red sky as the sun sets below cloud low in the sky.
 
-Source: https://www.space.com/tardigrades-on-space-station-extreme-survival
-Tardigrades are already experienced space travelers. In September 2007, the European Space Agency (ESA) sent a batch of tardigrades for a 12-day space trip aboard the uncrewed FOTON-M3 spacecraft. Most of the colony survived the exposure to vacuum and cosmic rays. Some even managed to overcome solar UV radiation that can be up to 1,000 times higher in orbit than on the surface of Earth. Past experiments on Earth showed that tardigrades may produce more antioxidants — substances that slow cell [...] Tardigrades inhabit almost every ecosystem on Earth, including the most extreme habitats such as the deep sea, volcanoes and the Arctic. The new experiment will put their adaptation abilities to test in space under microgravity conditions and high radiation, according to NASA.  Scientists will keep the tardigrades on the space station for four generations to see what changes take place in their DNA over time.
+Sunsets like this one appear red because the light from the sun has traveled further through the atmosphere and most of the shorter wavelengths (blues and violets) have been scattered away. (Image credit: Martin Harvey via Getty Images)
 
-Related: There Are Thousands of Tardigrades on the Moon. Now What? [...] "We want to see what 'tricks' they [tardigrades] use to survive when they arrive in space, and, over time, what tricks their offspring are using," Thomas Boothby, assistant professor at the University of Wyoming in Laramie and principal investigator of the experiment, said in a NASA statement. "Are they the same or do they change across generations? We just don't know what to expect."
+### Additional resources [...] Rayleigh showed that longer wavelengths, corresponding to the red end of the spectrum, aren't scattered as strongly as short wavelengths like blue and violet. Of those two colors, it's the blue that dominates, partly because our eyes are more sensitive to it, and also because the sun emits less violet light to start with.
 
-Source: https://en.wikipedia.org/wiki/Tardigrade
-Tardigrades have survived exposure to space. In 2007, samples of 30 tardigrades and 30 eggs, all dehydrated, were taken on the FOTON-M3 mission and exposed to vacuum, to both vacuum and UVA & B light, or to both vacuum and the full range of solar ultraviolet, for 10 days. Back on Earth, the samples were rehydrated to assess their activity, egg laying, and egg quality (viability). Vacuum exposure alone had no significant effect on any metric, but, when combined with UV exposure, killed many of [...] killed many of the tuns. Only 1 R. coronifer specimen and 68% of the M. tardigradum specimens exposed to the limited UV range were reanimated by rehydration; mortality was high in the following days, and survivors' egg-laying was reduced. Exposure to full solar ultraviolet was much more lethal, with only three subjects of M. tardigradum surviving. In 2011, tardigrades went on the International Space Station STS-134, showing that they could survive microgravity and cosmic radiation, and should [...] Tardigrades can survive impacts "Impact (mechanics)") up to about 900 metres per second (3,000 ft/s), and momentary shock pressures up to about 1.14 gigapascals (165,000 psi).
+Related stories:
 
-### Exposure to space
+— The sun's atmosphere: Photosphere, chromosphere and corona
 
-[edit]
+— What is the speed of light?
 
-Main article: Tardigrades in space
+— How did Earth form?
 
- exposed tardigrades to vacuum, solar ultraviolet, or both, showing their ability to survive in the space environment.
+Source: https://science.nasa.gov/earth/earth-observatory/crepuscular-rays-and-light-scattering-150090
+As light passes through the atmosphere, it collides with particles and gases causing changes in its direction, a phenomenon called Rayleigh scattering. This effect is especially noticeable during low Sun angle conditions at sunrise or sunset because the incoming light must pass through much more of the atmosphere than at high noon. As a result of this longer path, the atmosphere scatters more of the shorter blue wavelengths of sunlight compared to longer orange and red wavelengths. In the scene
 
-Source: https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space
-Knowing them to be so hardy, the Swedish and German scientists behind the ‘Tardigrades in space’ (TARDIS) experiment wanted to find out how the water bears would fare in the harsh space environment. For 12 days in September 2007, some 3000 water bears hitched a ride into space on ESA’s orbital Foton-M3 mission.
+Source: https://sciencedemonstrations.fas.harvard.edu/presentations/polarization-scattering
+### What it shows:
 
-The Foton-M3 capsule spent 12 days orbiting the Earth in September 2007  
+Unpolarized light passing through a fluid is scattered; the scattered light being partially or completely plane polarized. For scattering by particles of comparable size to the wavelength of the light, this process is called Rayleigh scattering. The wavelength dependence of this type of scattering is responsible for blue skies and red sunsets.
 
-The Foton-M3 capsule spent 12 days orbiting the Earth in September 2007 [...] ESA title
+### How it works: [...] ### What it shows:
 
-ESA logo
+Unpolarized light passing through a fluid is scattered; the scattered light being partially or completely plane polarized. For scattering by particles of comparable size to the wavelength of the light, this process is called Rayleigh scattering. The wavelength dependence of this type of scattering is responsible for blue skies and red sunsets.
 
-Microscopic water bears, also known as tardigrades
+### How it works: [...] Rayleigh scattering has a wavelength dependence of 1/(λ4), so it affects blue light much more strongly than red. By adding milk to the tank, you increase the scattering; the milky water begins to develop a bluish tint and the unscattered beam reddish.  
+  
+figure 2. Fish tank and mirror arrangement, looking into the beam.
 
-Science & Exploration
+Source: https://www.britannica.com/science/Rayleigh-scattering
+The angle through which sunlight in the atmosphere is scattered by molecules of the constituent gases varies inversely as the fourth power of the wavelength; hence, blue light, which is at the short wavelength end of the visible spectrum, will be scattered much more strongly than will the long wavelength red light. This results in the blue colour of the sunlit sky, since, in directions other than toward the Sun, the observer sees only scattered light. The Rayleigh laws also predict the
 
-# Tiny animals survive exposure to space
-
-10/11/2008 64325 views 94 likes
-
-ESA / Science & Exploration / Human and Robotic Exploration / Research
-
-Scientists recently revealed that tiny creatures called water bears are the first animals to survive exposure to space. Sending water bears into space is one of several ESA experiments looking at organisms which can survive longer periods in open space.
-
-Source: https://www.science.org/content/article/water-bears-survive-earth-orbit
-After 10 days of space exposure, almost all of the tardigrades had dried out. But a quick dip back inside the craft returned them to their former vigor. The UV damage was not quite as reversible. Although most of the tardigrades exposed to UV-A radiation survived and went on to reproduce as well as tardigrades not exposed to radiation, UV-B and combined radiation took a toll. Survival rates beyond a few days plummeted to 10% to 15% among the UV-B group and dropped to zero in the [...] No air. No water. And lethal doses of radiation. Tardigrades seem to be able to survive these conditions without much trouble, researchers have discovered. The pinhead-sized animals known as water bears shrugged off 10 days of exposed low-Earth orbit as though it were just an uncomfortable weekend in a seedy hotel. Exactly how the creatures can survive remains a mystery, but scientists say uncovering that mechanism could help them devise better protection for human astronauts on long missions. [...] But can they reside so easily in space? A team led by ecologist K. Ingemar Jönsson of Kristianstad University in Sweden decided to find out. In September 2007, the researchers sent two species, Richtersius coronifer and Milnesium tardigradum, on a European Space Agency science mission aboard a crewless Russian spacecraft. They divided 120 tardigrades from each species into four groups. When the spacecraft reached orbit, it opened the experiment's door and exposed one group of water bears to the
+Source: https://www.noaa.gov/jetstream/clouds/color-of-clouds
+Most of the shorter blue wavelengths are scattered on this longer path, leaving the majority of longer waves to continue. As light continues to move through the atmosphere, yellow wavelengths are scattered leaving orange wavelengths. Further scattering of orange wavelengths leaves red as the predominant color of sunlight. [...] At sunrise and sunset, the Sun is low in the sky, and its light passes close to the Earth’s surface where the atmosphere is most dense. As light enters the atmosphere at this angle, it refracts with the greatest bend due to this higher density, causing the light's path to lengthen, further allowing for more Rayleigh scattering. [...] Some of the most picturesque clouds occur close to sunrise and sunset, when they appear in brilliant yellows, oranges, and reds. The colors result from a combination of Rayleigh and Mie scattering.

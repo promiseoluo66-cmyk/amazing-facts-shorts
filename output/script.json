@@ -1,88 +1,81 @@
 {
-  "title": "Space Survivors: Tardigrades' Impossible Trip",
-  "hook": "Three hundred tardigrades just survived open space.",
-  "narration": "Three hundred tardigrades just survived open space. In 2007, the European Space Agency sent dehydrated water bears into low Earth orbit. For 10 days, they faced the hard vacuum and cosmic rays. Most of the colony came back alive. Some even shrugged off solar UV radiation 1,000 times stronger than on Earth's surface. Hydrated tardigrades exposed to full ultraviolet barely survived, with only three making it. The vacuum alone did not hurt them. The real killer was sunlight. This means these microscopic animals can endure conditions that would kill almost anything else. Remember that next time you see a water bear under a microscope.",
-  "topic_word": "tardigrade",
+  "title": "Why the Sky Is Blue but Sunsets Turn Red",
+  "hook": "The blue sky is sunlight scattered by air.",
+  "narration": "The blue sky is sunlight scattered by air. And the red sunset? Same physics, just a longer trip. When the sun sits low, its light passes through much more atmosphere. Blue and violet wavelengths get knocked sideways the most. They scatter so strongly that by the time the beam reaches you, most are gone. Red light gets scattered far less than blue. That is why you see it. NOAA says the longest path strips away blue, then yellow, then orange, leaving red as the dominant color. Next time you watch a sunset, you are seeing the leftovers of sunlight after the air has picked it apart.",
+  "topic_word": "sky",
   "emphasis": [
-    "2007",
-    "10 days",
-    "hard vacuum",
-    "1,000 times stronger",
-    "three",
-    "sunlight"
+    "longer trip",
+    "knocked sideways",
+    "far less",
+    "longest path",
+    "dominant color",
+    "leftovers"
   ],
   "scenes": [
     {
-      "text": "Three hundred tardigrades just survived open space.",
-      "visual": "tardigrade close-up"
+      "text": "The blue sky is sunlight scattered by air.",
+      "visual": "sky sun rays"
     },
     {
-      "text": "In 2007, the European Space Agency sent dehydrated water bears into low Earth orbit.",
-      "visual": "tardigrade spacecraft"
+      "text": "And the red sunset? Same physics, just a longer trip.",
+      "visual": "sky red sunset"
     },
     {
-      "text": "For 10 days, they faced the hard vacuum and cosmic rays.",
-      "visual": "tardigrade space vacuum"
+      "text": "When the sun sits low, its light passes through much more atmosphere.",
+      "visual": "sky sunset horizon"
     },
     {
-      "text": "Most of the colony came back alive.",
-      "visual": "tardigrade alive"
+      "text": "Blue and violet wavelengths get knocked sideways the most.",
+      "visual": "sky blue clouds"
     },
     {
-      "text": "Some even shrugged off solar UV radiation 1,000 times stronger than on Earth's surface.",
-      "visual": "tardigrade radiation"
+      "text": "They scatter so strongly that by the time the beam reaches you, most are gone.",
+      "visual": "sky sun beam"
     },
     {
-      "text": "Hydrated tardigrades exposed to full ultraviolet barely survived, with only three making it.",
-      "visual": "tardigrade ultraviolet"
+      "text": "Red light gets scattered far less than blue.",
+      "visual": "sky red glow"
     },
     {
-      "text": "The vacuum alone did not hurt them.",
-      "visual": "tardigrade vacuum"
+      "text": "That is why you see it.",
+      "visual": "sky sunset red"
     },
     {
-      "text": "The real killer was sunlight.",
-      "visual": "tardigrade sunlight"
+      "text": "NOAA says the longest path strips away blue, then yellow, then orange, leaving red as the dominant color.",
+      "visual": "sky sunset orange"
     },
     {
-      "text": "This means these microscopic animals can endure conditions that would kill almost anything else.",
-      "visual": "tardigrade microscope"
-    },
-    {
-      "text": "Remember that next time you see a water bear under a microscope.",
-      "visual": "tardigrade water bear"
+      "text": "Next time you watch a sunset, you are seeing the leftovers of sunlight after the air has picked it apart.",
+      "visual": "sky sunset clouds"
     }
   ],
   "hashtags": [
-    "#tardigrade",
-    "#space",
-    "#extremophile",
-    "#science"
+    "#Sky",
+    "#Sunset",
+    "#RayleighScattering",
+    "#LightScience"
   ],
   "claims_to_verify": [
-    "In 2007, tardigrades were sent into low Earth orbit on Foton-M3.",
-    "Most of the dehydrated tardigrades survived exposure to vacuum and cosmic rays.",
-    "Some survived solar UV radiation up to 1,000 times stronger than on Earth's surface.",
-    "Hydrated tardigrades exposed to full UV had only three survivors out of the group.",
-    "Vacuum exposure alone did not significantly affect survival."
+    "The blue color of the daytime sky is caused by Rayleigh scattering, which scatters shorter blue and violet wavelengths much more strongly than longer red wavelengths.",
+    "At sunrise and sunset, sunlight passes through much more of Earth's atmosphere because the Sun is low in the sky.",
+    "On that longer path, most of the shorter blue and violet wavelengths are scattered out of the direct sunlight, leaving longer red wavelengths dominant.",
+    "NOAA describes the progressive scattering along the longest path as removing blue, then yellow, then orange, leaving red as the predominant color."
   ],
   "used_sources": [
-    "2007 FOTON-M3 mission sent tardigrades into low Earth orbit for 12 days.",
-    "Dehydrated tardigrades survived vacuum exposure with no significant effect.",
-    "UV radiation combined with vacuum killed many, with only three M. tardigradum surviving full solar UV.",
-    "Solar UV in orbit can be up to 1,000 times higher than on Earth's surface.",
-    "The TARDIS experiment showed that hydrated samples exposed to vacuum and full UV had significantly reduced survival."
+    "Rayleigh scattering explains both blue skies and red sunsets (Space.com, NASA, Harvard).",
+    "When the Sun is low, its light travels through much more atmosphere, scattering more short blue wavelengths (NASA).",
+    "Red wavelengths are not scattered as strongly as blue wavelengths, so what remains at sunset shifts toward red (Space.com, Britannica).",
+    "NOAA describes the longest path scattering blue, then yellow, then orange, leaving red as the predominant color."
   ],
   "visual_terms": [
-    "tardigrade close-up",
-    "tardigrade spacecraft",
-    "tardigrade space vacuum",
-    "tardigrade alive",
-    "tardigrade radiation",
-    "tardigrade ultraviolet",
-    "tardigrade vacuum",
-    "tardigrade sunlight",
-    "tardigrade microscope",
-    "tardigrade water bear"
+    "sky sun rays",
+    "sky red sunset",
+    "sky sunset horizon",
+    "sky blue clouds",
+    "sky sun beam",
+    "sky red glow",
+    "sky sunset red",
+    "sky sunset orange",
+    "sky sunset clouds"
   ]
 }

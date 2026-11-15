@@ -1,6 +1,5 @@
-HTTP status: 200 (attempts used: 4)
+HTTP status: 200 (attempts used: 3)
 Source facts provided: yes
 finish_reason: stop
-Narration had 128 words, asked for rewrite 1
-Scenes: 10
-Parsed OK. Narration words: 104, topic word: tardigrade
+Scenes: 9
+Parsed OK. Narration words: 106, topic word: sky
