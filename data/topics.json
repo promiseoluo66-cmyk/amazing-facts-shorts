@@ -105,7 +105,15 @@
     "id": "T010",
     "topic": "Why the Great Wall is not visible from space",
     "query": "Great Wall not visible from space",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-16 20:18 UTC",
+    "sources": [
+      "https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space",
+      "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space",
+      "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "https://www.nasa.gov/image-article/great-wall",
+      "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf"
+    ]
   },
   {
     "id": "T011",
