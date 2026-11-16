@@ -77,7 +77,15 @@
     "id": "T008",
     "topic": "Why veins look blue even though blood is red",
     "query": "why veins look blue blood red physics",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-16 10:21 UTC",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6985685",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12904536",
+      "https://www.livescience.com/why-veins-blue-arteries-red",
+      "https://pubmed.ncbi.nlm.nih.gov/21085227",
+      "https://en.wikipedia.org/wiki/Blood"
+    ]
   },
   {
     "id": "T009",
