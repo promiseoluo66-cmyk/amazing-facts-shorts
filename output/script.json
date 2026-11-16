@@ -1,98 +1,101 @@
 {
-  "title": "Why Some Mushrooms Glow in the Dark",
-  "hook": "Some mushrooms glow to attract bugs that spread their spores.",
-  "narration": "Some mushrooms glow to attract bugs that spread their spores. In 1981, scientists put glowing mushrooms in tubes and found more insects inside them than in dark ones. But that wasn't enough proof. So researchers tried a fake mushroom with LED lights in the forest. And guess what? The glowing fake still pulled in flies and beetles. That's because the light acts like a dinner bell. Insects land, snack on spores, and fly off to new spots. The mushroom makes billions of spores, so it can afford to sacrifice a few. That's why the glow is so useful. Today, we know about 100 species of glowing mushrooms. Most live in places like Brazil's Atlantic Forest. And their green light comes from a chemical called oxyluciferin.",
-  "topic_word": "mushroom",
+  "title": "Why the Great Wall Isn't Visible from Space",
+  "hook": "Astronauts can't see it, even with perfect eyes.",
+  "narration": "Astronauts can't see it, even with perfect eyes. The Great Wall of China is the most famous myth in space. People say it's the only human-made thing visible from orbit. But that's not really true. Yang Liwei, China's first astronaut, said he couldn't see it. And he really tried. The wall's stone doesn't contrast with the surrounding mountains. It curves and blends in too well. Even from low orbit, it's nearly invisible. Sometimes, under perfect lighting, a tiny section might show. But a desert road appears more prominent. So next time someone tells you it's visible, you know the truth. It's just a myth.",
+  "topic_word": "wall",
   "emphasis": [
-    "1981",
-    "billions",
-    "100 species",
-    "oxyluciferin",
-    "glowing mushrooms",
-    "fake mushroom"
+    "can't see it",
+    "first astronaut",
+    "doesn't contrast",
+    "curves",
+    "nearly invisible",
+    "desert road"
   ],
   "scenes": [
     {
-      "text": "Some mushrooms glow to attract bugs that spread their spores.",
-      "visual": "mushroom glowing dark forest"
+      "text": "Astronauts can't see it, even with perfect eyes.",
+      "visual": "wall astronaut space"
     },
     {
-      "text": "In 1981, scientists put glowing mushrooms in tubes and found more insects inside them than in dark ones.",
-      "visual": "mushroom laboratory close-up"
+      "text": "The Great Wall of China is the most famous myth in space.",
+      "visual": "wall china landscape"
     },
     {
-      "text": "But that wasn't enough proof.",
-      "visual": "mushroom dark close-up"
+      "text": "People say it's the only human-made thing visible from orbit.",
+      "visual": "wall orbit earth"
     },
     {
-      "text": "So researchers tried a fake mushroom with LED lights in the forest.",
-      "visual": "mushroom LED night"
+      "text": "But that's not really true.",
+      "visual": "wall distant view"
     },
     {
-      "text": "And guess what? The glowing fake still pulled in flies and beetles.",
-      "visual": "mushroom insects night"
+      "text": "Yang Liwei, China's first astronaut, said he couldn't see it.",
+      "visual": "wall astronaut portrait"
     },
     {
-      "text": "That's because the light acts like a dinner bell.",
-      "visual": "mushroom glowing macro"
+      "text": "And he really tried.",
+      "visual": "wall astronaut looking"
     },
     {
-      "text": "Insects land, snack on spores, and fly off to new spots.",
-      "visual": "mushroom spores close-up"
+      "text": "The wall's stone doesn't contrast with the surrounding mountains.",
+      "visual": "wall mountains close-up"
     },
     {
-      "text": "The mushroom makes billions of spores, so it can afford to sacrifice a few.",
-      "visual": "mushroom spores under microscope"
+      "text": "It curves and blends in too well.",
+      "visual": "wall curve hills"
     },
     {
-      "text": "That's why the glow is so useful.",
-      "visual": "mushroom glowing night"
+      "text": "Even from low orbit, it's nearly invisible.",
+      "visual": "wall low orbit"
     },
     {
-      "text": "Today, we know about 100 species of glowing mushrooms.",
-      "visual": "mushroom species variety"
+      "text": "Sometimes, under perfect lighting, a tiny section might show.",
+      "visual": "wall perfect lighting"
     },
     {
-      "text": "Most live in places like Brazil's Atlantic Forest.",
-      "visual": "mushroom tropical forest"
+      "text": "But a desert road appears more prominent.",
+      "visual": "wall desert road"
     },
     {
-      "text": "And their green light comes from a chemical called oxyluciferin.",
-      "visual": "mushroom green glow"
+      "text": "So next time someone tells you it's visible, you know the truth.",
+      "visual": "wall truth"
+    },
+    {
+      "text": "It's just a myth.",
+      "visual": "wall myth"
     }
   ],
   "hashtags": [
-    "#bioluminescence",
-    "#glowingmushrooms",
-    "#naturemystery",
-    "#sciencefacts"
+    "#GreatWall",
+    "#SpaceMyth",
+    "#Astronaut",
+    "#ScienceFacts"
   ],
   "claims_to_verify": [
-    "In 1981, scientists trapped more insects in tubes with glowing mushrooms than dark ones.",
-    "Researchers used a fake mushroom with LED lights to attract insects.",
-    "Mushrooms produce billions of spores.",
-    "There are about 100 known species of bioluminescent mushrooms.",
-    "The green light comes from oxyluciferin."
+    "Yang Liwei, China's first astronaut, said he couldn't see the Great Wall from orbit.",
+    "The wall's stone doesn't contrast well with the surrounding terrain.",
+    "A desert road appears more prominent from orbit than the Great Wall.",
+    "The Great Wall is nearly invisible from low Earth orbit."
   ],
   "used_sources": [
-    "1981 study found more arthropods trapped in tubes with glowing mushrooms than controls.",
-    "Researchers used fake mushrooms with LED lights in forest and attracted insects.",
-    "Mushrooms produce billions of spores and can sacrifice some.",
-    "There are 27 known bioluminescent species in the Atlantic Forest out of 100 worldwide.",
-    "The chemical responsible for the glow is oxyluciferin."
+    "Yang Liwei, China's first astronaut, said he couldn't see the wall from orbit.",
+    "The wall is made of stone that doesn't contrast well against the terrain.",
+    "Desert roads appear more prominent from orbit.",
+    "The wall is barely visible from low orbit only under perfect conditions."
   ],
   "visual_terms": [
-    "mushroom glowing dark forest",
-    "mushroom laboratory close-up",
-    "mushroom dark close-up",
-    "mushroom LED night",
-    "mushroom insects night",
-    "mushroom glowing macro",
-    "mushroom spores close-up",
-    "mushroom spores under microscope",
-    "mushroom glowing night",
-    "mushroom species variety",
-    "mushroom tropical forest",
-    "mushroom green glow"
+    "wall astronaut space",
+    "wall china landscape",
+    "wall orbit earth",
+    "wall distant view",
+    "wall astronaut portrait",
+    "wall astronaut looking",
+    "wall mountains close-up",
+    "wall curve hills",
+    "wall low orbit",
+    "wall perfect lighting",
+    "wall desert road",
+    "wall truth",
+    "wall myth"
   ]
 }

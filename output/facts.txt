@@ -1,42 +1,35 @@
-Source: https://www.newscientist.com/article/2356091-fake-mushroom-experiment-reveals-why-some-fungi-glow-in-the-dark
-Why do some mushrooms glow in the dark? A study involving real bioluminescent mushrooms and fake ones with LED lights has added to the evidence that the glow attracts insects such as flies.
+Source: https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space
+You typically can’t see the Great Wall of China from space. A popular myth, the claim was disproved when astronauts stated that the Great Wall of China was not visible with the naked eye from the Moon. Due to its coloration and pollution, the structure is only sometimes visible from low orbit and the International Space Station.
 
-“The light serves to attract potential spore dispersers,” says Catherine Adams at the University of California, Berkeley. These animals probably eat some of the spores, she says, but as mushrooms produce billions of spores, they can sacrifice some to help spread others more widely. [...] Very few studies have tried to test why some fungi glow. In 1981, John Sivinski at the University of Florida found that more arthropods – including springtails and woodlice – were trapped in tubes containing glowing mushrooms than in controls that produced no light, when the tubes were put on forest floors in Florida.
+_verified_ Cite
 
-Advertisement [...] But with so few studies to date, more evidence is needed, says Adams. “This is not really enough to draw any firm conclusions.”
+Source: https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space
+And we know this empirically, too: astronauts have tried to see it but have never reliably done so. (Orbital snapshots that show any details are captured using a telephoto lens, which has a much higher resolution than the human eye.) Even China’s first taikonaut, Yang Liwei, said he couldn’t see it from orbit, and certainly national pride would have motivated him to try. [...] It turns out that the answer is yes (kind of). The ISS is about 100 meters across, which means that it can be slightly less than one arcminute in size when it passes directly overhead and is therefore closest to an observer. So someone with keen vision could see it as just barely more than a dot. I’ll note that with even modest binoculars, you can easily see it as a stubby line; I’ve done so myself. [...] There’s still a chance, however. Our eyes can be a little better at seeing objects that are very narrow if they’re very long and have high contrast with the surrounding environment. Orbiting astronauts can see roads across deserts, for example, and the wakes of seafaring ships. Does that help here?
 
-For instance, it is possible that the role of bioluminescence varies in different species or in different places. A 2016 study in Australia didn’t find that the glow of the ghost fungus Omphalotus nidiformis attracted more insects, for instance.
+Sadly, no. The Great Wall is made of stone that generally doesn’t contrast well against the terrain, and it tends to curve as it follows the landscape, especially near steep cliffs and hills.
 
-Reference: bioRxiv, DOI: 10.1101/2023.01.10.523474
+Source: https://en.wikipedia.org/wiki/Great_Wall_of_China
+### From low Earth orbit
 
-Source: https://www.nationalgeographic.com/travel/article/brazil-rain-forest-most-glowing-mushrooms
-The least studied organisms that emit cold visible light, bioluminescent mushrooms had long been a mystery. That changed in 2015 when Stevani and a team of researchers at IPBio discovered why they glow: to attract insects and spiders that help spread their spores throughout the forest.
+.
 
-(Visit these eight glow-in-the-dark spectacles around the world.) [...] During the day, mycena lucentipes appear ordinary. But at night, they emit a luminous neon-green glow and flourish in the humidity on tree trunks and fallen branches that line the forest floor.
+The Great Wall has also been claimed to be visible from low Earth orbit (an altitude extending from 160 km (100 mi)). NASA states that it is barely visible, and only under nearly perfect conditions; it is no more conspicuous than many other human-made objects. [...] "Is China's Great Wall Visible from Space? Archived December 17, 2013, at the Wayback Machine", Scientific American, February 21, 2008. "... the wall is only visible from low orbit under a specific set of weather and lighting conditions. And many other structures that are less spectacular from an earthly vantage point—desert roads, for example—appear more prominent from an orbital perspective." [...] Astronauts testifying to its visibility from space include Gene Cernan and Ed Lu; Yang Liwei, China's first astronaut, meanwhile stated that he had not been able to see it. In response, the European Space Agency (ESA) issued a press release reporting of its visibility from an altitude of 160 and 320 km (100 and 200 mi); the image was actually of a river in Beijing.
 
-Photograph by DAVID LIITTSCHWAGER, Nat Geo Image Collection
+Source: https://www.nasa.gov/image-article/great-wall
+### La NASA refuerza Artemis: añade una misión y perfecciona su arquitectura general
 
-These tiny fungi are among the 27 of a hundred known species of bioluminescent mushrooms worldwide that have been found in the Atlantic Forest.
+1 min read
 
-Photograph by DAVID LIITTSCHWAGER, Nat Geo Image Collection
+# Great Wall
 
-Source: https://www.smithsonianmag.com/smart-news/heres-secret-behind-bioluminescent-mushrooms-magic-glow-180963065
-Scientists went foraging for the glow-in-the-dark mushrooms in Brazil and Vietnam. Back in the lab, reports Becker, they crushed the mushrooms to make a slurry filled with luciferins. Then they isolated the luciferin and studied it, capturing its chemical structure and experimenting with its ability to fuel those flourescent colors. [...] It’s called oxyluciferin, and it was a mystery until quite recently. Though bioluminescent mushrooms have long been studied by scientists, they weren’t sure why the fungi glowed until 2015, when a team of researchers figured out that the mushrooms use luciferins—light-emitting compounds found in other glowing animals and plants—to attract insects. The bugs then help spread their spores to sheltered places in the forest, which helps the mushroom species survive. [...] Not only does the team now know that the mushrooms are fueled by their own kind of luciferin, but they also figured out that the enzyme that combines with the chemical to trigger light could be what they call “promiscuous.”
+Profile image for NASA
 
-That means that the enzyme might be able to interact with different luciferins—and produce even more shades of that pretty glow. And that suggests that when it comes to these magical mushrooms, there’s even more to discover.
+NASA
 
-### You Might Also Like
+Great Wall
 
-Source: https://en.wikipedia.org/wiki/Omphalotus_nidiformis
-Light off
+The Great Wall of China and Inner Mongolia are featured in this image photographed by Expedition 10 Commander Leroy Chiao on the International Space Station.  
+Despite myths to the contrary, the wall isn’t visible from the moon, and is difficult or impossible to see from Earth orbit without the high-powered lenses used for this photo.
 
-The bioluminescence of O. nidiformis fruit bodies is best seen in low-light conditions when the viewer's eyes have become dark-adapted "Adaptation (eye)"). The gills are the most luminescent part of the fungus, emitting a greenish light that fades with age. Although the intensity of the luminescence is variable, William Henry Harvey once reported that it was bright enough to read a watch face by. It is not known if the mycelium is also luminescent.
-
-Source: https://en.wikipedia.org/wiki/Panellus_stipticus
-were incubated in continuous light, continuous darkness, or a normal day-night cycle. The mycelia of P. stipticus grown submerged in liquid were non-luminescent, but became luminescent while growing on solid substrata. Dark-grown colonies were luminescent in the center, and light-grown colonies were brightest at the periphery. Other experiments have shown that growth temperature and pH have a significant effect on the level of bioluminescence, optimized at 22 °C (72 °F) and pH 3–3.5. However, [...] wood, leading to the popular name of "foxfire" or "glow wood" when their glow is visible at night. The responsible oxidative enzymes—known generically as luciferases—produce light by oxidizing a pigment called a luciferin. In some areas, P. stypticus is bioluminescent, and the fruit bodies of these strains will glow in the dark when fresh or sometimes when revived in water after drying. [...] ### Genetics
-
-[edit]
-
-A sequence of three pictures showing the effect of shining a light on a cluster of fan-shaped mushrooms growing on a log. When the lights hits the mushroom cluster, it glows green; when the light is moved away, the glow disappears.
-
-In Mount Vernon, Wisconsin
+Source: https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf
+Feb. 20 with a 400mm lens, may also show the wall. The photos by Chiao, commander and NASA ISS science officer of the 10th Station crew, were greeted with relief and rejoicing by the Chinese. One was displayed prominently in the nation's newspapers. Chiao himself said he didn't see the wall, and wasn't sure if the picture showed it. Image above: While the Great Wall of China is very difficult to see or photograph from low Earth orbit, sections of the wall can be seen readily in radar imagery. [...] Solar System Universe Aeronautics Earth Technology NASA in Your Life NASA History & People News Releases Media Resources Speeches Budgets & Plans Reports Text Size China's Wall Less Great in View from Space 05.09.05 Feature It has become a space-based myth. The Great Wall of China, frequently billed as the only man-made object visible from space, generally isn't, at least to the unaided eye in low Earth orbit. It certainly isn't visible from the Moon. You can, though, see a lot of other results [...] of other results of human activity. The visible wall theory was shaken after China's own astronaut, Yang Liwei, said he couldn’t see the historic structure. There was even talk about rewriting textbooks that espouse the theory, a formidable task in the Earth’s most populous nation. Image to right: This photo of central Inner Mongolia, about 200 miles north of Beijing, was taken on Nov. 24, 2004, from the International Space Station. The yellow arrow points to an estimated location of 42.5N

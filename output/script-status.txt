@@ -1,5 +1,5 @@
-HTTP status: 200 (attempts used: 2)
+HTTP status: 200 (attempts used: 4)
 Source facts provided: yes
 finish_reason: stop
-Scenes: 12
-Parsed OK. Narration words: 125, topic word: mushroom
+Scenes: 13
+Parsed OK. Narration words: 104, topic word: wall
