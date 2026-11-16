@@ -91,7 +91,15 @@
     "id": "T009",
     "topic": "Why some mushrooms glow in the dark",
     "query": "why mushrooms glow dark bioluminescence",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-16 16:20 UTC",
+    "sources": [
+      "https://www.newscientist.com/article/2356091-fake-mushroom-experiment-reveals-why-some-fungi-glow-in-the-dark",
+      "https://www.nationalgeographic.com/travel/article/brazil-rain-forest-most-glowing-mushrooms",
+      "https://www.smithsonianmag.com/smart-news/heres-secret-behind-bioluminescent-mushrooms-magic-glow-180963065",
+      "https://en.wikipedia.org/wiki/Omphalotus_nidiformis",
+      "https://en.wikipedia.org/wiki/Panellus_stipticus"
+    ]
   },
   {
     "id": "T010",
