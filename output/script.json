@@ -1,84 +1,98 @@
 {
-  "title": "Why Your Veins Look Blue (Blood Isn't Blue)",
-  "hook": "Your veins aren't actually blue. Here's the trick.",
-  "narration": "Your veins aren't actually blue. Here's the trick. Blood is always red, whether it's carrying oxygen or not. So why do veins look blue through your skin? Red light penetrates deeper into tissue. It gets absorbed by blood in the vein, so less red light bounces back. Blue light mostly scatters in the superficial skin layers. It hardly touches the vein at all. That means above the vein, red reflection drops more than blue reflection. Your brain compares that to surrounding skin, where more red light returns. The relative dip makes veins appear bluish. It's a perception illusion, not the blood's color. Under darker skin, veins can even look green, because shorter wavelengths scatter differently.",
-  "topic_word": "vein",
+  "title": "Why Some Mushrooms Glow in the Dark",
+  "hook": "Some mushrooms glow to attract bugs that spread their spores.",
+  "narration": "Some mushrooms glow to attract bugs that spread their spores. In 1981, scientists put glowing mushrooms in tubes and found more insects inside them than in dark ones. But that wasn't enough proof. So researchers tried a fake mushroom with LED lights in the forest. And guess what? The glowing fake still pulled in flies and beetles. That's because the light acts like a dinner bell. Insects land, snack on spores, and fly off to new spots. The mushroom makes billions of spores, so it can afford to sacrifice a few. That's why the glow is so useful. Today, we know about 100 species of glowing mushrooms. Most live in places like Brazil's Atlantic Forest. And their green light comes from a chemical called oxyluciferin.",
+  "topic_word": "mushroom",
   "emphasis": [
-    "always red",
-    "red light penetrates deeper",
-    "absorbed by blood",
-    "blue light mostly scatters",
-    "relative dip",
-    "perception illusion",
-    "look green"
+    "1981",
+    "billions",
+    "100 species",
+    "oxyluciferin",
+    "glowing mushrooms",
+    "fake mushroom"
   ],
   "scenes": [
     {
-      "text": "Your veins aren't actually blue. Here's the trick.",
-      "visual": "vein close-up skin"
+      "text": "Some mushrooms glow to attract bugs that spread their spores.",
+      "visual": "mushroom glowing dark forest"
     },
     {
-      "text": "Blood is always red, whether it's carrying oxygen or not.",
-      "visual": "vein red blood"
+      "text": "In 1981, scientists put glowing mushrooms in tubes and found more insects inside them than in dark ones.",
+      "visual": "mushroom laboratory close-up"
     },
     {
-      "text": "So why do veins look blue through your skin?",
-      "visual": "vein blue skin"
+      "text": "But that wasn't enough proof.",
+      "visual": "mushroom dark close-up"
     },
     {
-      "text": "Red light penetrates deeper into tissue.",
-      "visual": "vein tissue depth"
+      "text": "So researchers tried a fake mushroom with LED lights in the forest.",
+      "visual": "mushroom LED night"
     },
     {
-      "text": "It gets absorbed by blood in the vein, so less red light bounces back.",
-      "visual": "vein blood absorption"
+      "text": "And guess what? The glowing fake still pulled in flies and beetles.",
+      "visual": "mushroom insects night"
     },
     {
-      "text": "Blue light mostly scatters in the superficial skin layers.",
-      "visual": "vein skin layers"
+      "text": "That's because the light acts like a dinner bell.",
+      "visual": "mushroom glowing macro"
     },
     {
-      "text": "It hardly touches the vein at all.",
-      "visual": "vein blue scatter"
+      "text": "Insects land, snack on spores, and fly off to new spots.",
+      "visual": "mushroom spores close-up"
     },
     {
-      "text": "That means above the vein, red reflection drops more than blue reflection.",
-      "visual": "vein reflection comparison"
+      "text": "The mushroom makes billions of spores, so it can afford to sacrifice a few.",
+      "visual": "mushroom spores under microscope"
     },
     {
-      "text": "Your brain compares that to surrounding skin, where more red light returns. The relative dip makes veins appear bluish. It's a perception illusion, not the blood's color. Under darker skin, veins can even look green, because shorter wavelengths scatter differently.",
-      "visual": "vein dark skin green"
+      "text": "That's why the glow is so useful.",
+      "visual": "mushroom glowing night"
+    },
+    {
+      "text": "Today, we know about 100 species of glowing mushrooms.",
+      "visual": "mushroom species variety"
+    },
+    {
+      "text": "Most live in places like Brazil's Atlantic Forest.",
+      "visual": "mushroom tropical forest"
+    },
+    {
+      "text": "And their green light comes from a chemical called oxyluciferin.",
+      "visual": "mushroom green glow"
     }
   ],
   "hashtags": [
-    "#veins",
-    "#blood",
-    "#science",
-    "#optics"
+    "#bioluminescence",
+    "#glowingmushrooms",
+    "#naturemystery",
+    "#sciencefacts"
   ],
   "claims_to_verify": [
-    "Blood is always red regardless of oxygenation state.",
-    "Red light penetrates deeper into tissue than blue light.",
-    "Blue light is mostly scattered or absorbed in superficial skin layers.",
-    "The bluish appearance is due to a relative reduction in red reflectance compared to surrounding skin.",
-    "Under darker skin, veins can appear green due to scattering of shorter wavelengths."
+    "In 1981, scientists trapped more insects in tubes with glowing mushrooms than dark ones.",
+    "Researchers used a fake mushroom with LED lights to attract insects.",
+    "Mushrooms produce billions of spores.",
+    "There are about 100 known species of bioluminescent mushrooms.",
+    "The green light comes from oxyluciferin."
   ],
   "used_sources": [
-    "Human blood is always red regardless of oxygenation state.",
-    "Red light penetrates deeper into tissue and is strongly absorbed by blood in veins, reducing red reflectance above the vein.",
-    "Blue light is mostly scattered or absorbed in superficial skin layers and interacts less with the vein.",
-    "The vein appears bluish due to a relative reduction in red reflectance compared to surrounding tissue, not because blue reflection is larger.",
-    "Under darker skin, veins often appear green because shorter wavelengths scatter differently."
+    "1981 study found more arthropods trapped in tubes with glowing mushrooms than controls.",
+    "Researchers used fake mushrooms with LED lights in forest and attracted insects.",
+    "Mushrooms produce billions of spores and can sacrifice some.",
+    "There are 27 known bioluminescent species in the Atlantic Forest out of 100 worldwide.",
+    "The chemical responsible for the glow is oxyluciferin."
   ],
   "visual_terms": [
-    "vein close-up skin",
-    "vein red blood",
-    "vein blue skin",
-    "vein tissue depth",
-    "vein blood absorption",
-    "vein skin layers",
-    "vein blue scatter",
-    "vein reflection comparison",
-    "vein dark skin green"
+    "mushroom glowing dark forest",
+    "mushroom laboratory close-up",
+    "mushroom dark close-up",
+    "mushroom LED night",
+    "mushroom insects night",
+    "mushroom glowing macro",
+    "mushroom spores close-up",
+    "mushroom spores under microscope",
+    "mushroom glowing night",
+    "mushroom species variety",
+    "mushroom tropical forest",
+    "mushroom green glow"
   ]
 }
