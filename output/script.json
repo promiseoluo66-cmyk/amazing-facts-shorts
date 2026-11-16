@@ -1,83 +1,84 @@
 {
-  "title": "Titan's Methane Rivers: Another Earth?",
-  "hook": "Saturn's moon Titan has rivers—but they're not water.",
-  "narration": "Saturn's moon Titan has rivers—but they're not water. They're flowing methane, a liquid hydrocarbon that acts like water on Earth. At minus 292 degrees Fahrenheit, methane and ethane stay liquid on Titan's surface. Cassini spotted vast seas, some hundreds of miles across, fed by branching river channels. These rivers erode the icy landscape, carving valleys just like water does here. There are even lakes that fill and dry out over Titan's 30-year season. It's the only other world with stable surface liquid. And that liquid might spawn cell-like vesicles. The lakes could stir droplets coated in organic films, forming compartments that mimic life. Titan's rivers aren't just alien—they're a hint at chemistry's next step.",
-  "topic_word": "titan",
+  "title": "Why Your Veins Look Blue (Blood Isn't Blue)",
+  "hook": "Your veins aren't actually blue. Here's the trick.",
+  "narration": "Your veins aren't actually blue. Here's the trick. Blood is always red, whether it's carrying oxygen or not. So why do veins look blue through your skin? Red light penetrates deeper into tissue. It gets absorbed by blood in the vein, so less red light bounces back. Blue light mostly scatters in the superficial skin layers. It hardly touches the vein at all. That means above the vein, red reflection drops more than blue reflection. Your brain compares that to surrounding skin, where more red light returns. The relative dip makes veins appear bluish. It's a perception illusion, not the blood's color. Under darker skin, veins can even look green, because shorter wavelengths scatter differently.",
+  "topic_word": "vein",
   "emphasis": [
-    "rivers",
-    "methane",
-    "minus 292 degrees Fahrenheit",
-    "liquid hydrocarbon",
-    "30-year season",
-    "cell-like vesicles"
+    "always red",
+    "red light penetrates deeper",
+    "absorbed by blood",
+    "blue light mostly scatters",
+    "relative dip",
+    "perception illusion",
+    "look green"
   ],
   "scenes": [
     {
-      "text": "Saturn's moon Titan has rivers—but they're not water.",
-      "visual": "titan rivers landscape"
+      "text": "Your veins aren't actually blue. Here's the trick.",
+      "visual": "vein close-up skin"
     },
     {
-      "text": "They're flowing methane, a liquid hydrocarbon that acts like water on Earth.",
-      "visual": "titan methane liquid"
+      "text": "Blood is always red, whether it's carrying oxygen or not.",
+      "visual": "vein red blood"
     },
     {
-      "text": "At minus 292 degrees Fahrenheit, methane and ethane stay liquid on Titan's surface.",
-      "visual": "titan surface cold"
+      "text": "So why do veins look blue through your skin?",
+      "visual": "vein blue skin"
     },
     {
-      "text": "Cassini spotted vast seas, some hundreds of miles across, fed by branching river channels.",
-      "visual": "titan seas channels"
+      "text": "Red light penetrates deeper into tissue.",
+      "visual": "vein tissue depth"
     },
     {
-      "text": "These rivers erode the icy landscape, carving valleys just like water does here.",
-      "visual": "titan erosion valleys"
+      "text": "It gets absorbed by blood in the vein, so less red light bounces back.",
+      "visual": "vein blood absorption"
     },
     {
-      "text": "There are even lakes that fill and dry out over Titan's 30-year season.",
-      "visual": "titan lakes seasonal"
+      "text": "Blue light mostly scatters in the superficial skin layers.",
+      "visual": "vein skin layers"
     },
     {
-      "text": "It's the only other world with stable surface liquid.",
-      "visual": "titan surface liquid"
+      "text": "It hardly touches the vein at all.",
+      "visual": "vein blue scatter"
     },
     {
-      "text": "And that liquid might spawn cell-like vesicles.",
-      "visual": "titan vesicles close-up"
+      "text": "That means above the vein, red reflection drops more than blue reflection.",
+      "visual": "vein reflection comparison"
     },
     {
-      "text": "The lakes could stir droplets coated in organic films, forming compartments that mimic life. Titan's rivers aren't just alien—they're a hint at chemistry's next step.",
-      "visual": "titan organic lakes"
+      "text": "Your brain compares that to surrounding skin, where more red light returns. The relative dip makes veins appear bluish. It's a perception illusion, not the blood's color. Under darker skin, veins can even look green, because shorter wavelengths scatter differently.",
+      "visual": "vein dark skin green"
     }
   ],
   "hashtags": [
-    "#Titan",
-    "#MethaneRivers",
-    "#SaturnMoon",
-    "#SpaceScience"
+    "#veins",
+    "#blood",
+    "#science",
+    "#optics"
   ],
   "claims_to_verify": [
-    "Titan is the only other world besides Earth with stable surface liquid (confirmed by NASA).",
-    "Methane and ethane are liquid at Titan's surface temperature of -292°F.",
-    "Cassini observed seas hundreds of miles across and river channels.",
-    "Titan has a 30-year seasonal cycle.",
-    "Methane lakes could form cell-like vesicles (NASA research)."
+    "Blood is always red regardless of oxygenation state.",
+    "Red light penetrates deeper into tissue than blue light.",
+    "Blue light is mostly scattered or absorbed in superficial skin layers.",
+    "The bluish appearance is due to a relative reduction in red reflectance compared to surrounding skin.",
+    "Under darker skin, veins can appear green due to scattering of shorter wavelengths."
   ],
   "used_sources": [
-    "Titan is the only place besides Earth known to have liquids on its surface.",
-    "Liquid methane and ethane dominate at -292°F.",
-    "Cassini identified seas and river channels.",
-    "Lakes fill and dry out over a 30-year cycle.",
-    "Vesicles could form in Titan's lakes."
+    "Human blood is always red regardless of oxygenation state.",
+    "Red light penetrates deeper into tissue and is strongly absorbed by blood in veins, reducing red reflectance above the vein.",
+    "Blue light is mostly scattered or absorbed in superficial skin layers and interacts less with the vein.",
+    "The vein appears bluish due to a relative reduction in red reflectance compared to surrounding tissue, not because blue reflection is larger.",
+    "Under darker skin, veins often appear green because shorter wavelengths scatter differently."
   ],
   "visual_terms": [
-    "titan rivers landscape",
-    "titan methane liquid",
-    "titan surface cold",
-    "titan seas channels",
-    "titan erosion valleys",
-    "titan lakes seasonal",
-    "titan surface liquid",
-    "titan vesicles close-up",
-    "titan organic lakes"
+    "vein close-up skin",
+    "vein red blood",
+    "vein blue skin",
+    "vein tissue depth",
+    "vein blood absorption",
+    "vein skin layers",
+    "vein blue scatter",
+    "vein reflection comparison",
+    "vein dark skin green"
   ]
 }

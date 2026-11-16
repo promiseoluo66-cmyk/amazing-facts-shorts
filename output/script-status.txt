@@ -1,5 +1,5 @@
-HTTP status: 200 (attempts used: 2)
+HTTP status: 200 (attempts used: 4)
 Source facts provided: yes
 finish_reason: stop
 Scenes: 9
-Parsed OK. Narration words: 114, topic word: titan
+Parsed OK. Narration words: 115, topic word: vein
