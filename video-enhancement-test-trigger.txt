@@ -1,0 +1,2 @@
+Trigger the non-production CPU-only A/B benchmark for archived job S18 on the video-enhancement-preview branch.
+Rerun A/B benchmark and extract both comparison stills at 8 seconds.

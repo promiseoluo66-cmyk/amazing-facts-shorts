@@ -60,18 +60,38 @@ def search(q):
     return cache[q]
 
 
+def is_1080p_or_better(file_info):
+    """True for 1920x1080 landscape, 1080x1920 portrait, and higher-resolution sources."""
+    width, height = int(file_info["width"]), int(file_info["height"])
+    return min(width, height) >= 1080 and max(width, height) >= 1920
+
+
 def best_file(hit):
-    """Prefer a file no larger than about 2200 px on its long side (keeps downloads and renders fast)."""
-    fallback = (None, None)
+    """Prefer 1080p+ variants while keeping source downloads manageable."""
+    variants = []
     for size in ("large", "medium", "small"):
-        f = hit["videos"].get(size) or {}
-        if not f.get("url"):
-            continue
-        if max(f["width"], f["height"]) <= 2200:
-            return size, f
-        if fallback[0] is None:
-            fallback = (size, f)
-    return fallback
+        file_info = hit["videos"].get(size) or {}
+        if file_info.get("url"):
+            variants.append((size, file_info))
+
+    if not variants:
+        return None, None
+
+    preferred = [(size, file_info) for size, file_info in variants
+                 if is_1080p_or_better(file_info)]
+    manageable = [(size, file_info) for size, file_info in preferred
+                  if max(file_info["width"], file_info["height"]) <= 2200]
+    if manageable:
+        return manageable[0]
+
+    if preferred:
+        return min(preferred, key=lambda item: item[1]["width"] * item[1]["height"])
+
+    # No 1080p+ version exists: retain the previous best-available fallback.
+    for size, file_info in variants:
+        if max(file_info["width"], file_info["height"]) <= 2200:
+            return size, file_info
+    return variants[0]
 
 
 def words_of(tag_text):
@@ -128,8 +148,10 @@ def rank(query, must_words, top, seen):
         if not f or not (4 <= hit.get("duration", 0) <= 40):
             continue
         portrait = f["height"] > f["width"]
-        score = (3 if portrait else 0) + (2 if max(f["width"], f["height"]) >= 1280 else 0) \
-            + min(hit.get("views", 0) / 100000.0, 1)
+        source_1080p = is_1080p_or_better(f)
+        # Strongly prefer 1080p+ sources; Gemini can still choose a more relevant clip.
+        resolution_bonus = 20 if source_1080p else 0
+        score = resolution_bonus + (3 if portrait else 0) + (2 if max(f["width"], f["height"]) >= 1280 else 0) + min(hit.get("views", 0) / 100000.0, 1)
         out.append((score, hit, size, f))
     out.sort(key=lambda x: -x[0])
     return out
@@ -240,10 +262,13 @@ for i, sc in enumerate(scenes):
         "judge_status": status, "judge_reason": reason, "rounds": rnd,
         "id": hit["id"], "tags": hit.get("tags"), "page_url": hit["pageURL"], "creator": hit.get("user"),
         "duration": hit["duration"], "size_label": size,
-        "width": f["width"], "height": f["height"], "bytes": f.get("size"), "url": f["url"],
+        "width": f["width"], "height": f["height"],
+        "source_1080p_or_better": is_1080p_or_better(f),
+        "bytes": f.get("size"), "url": f["url"],
     })
-    log.append("scene %d '%s' -> clip %s (%dx%d, %ss) via %s | %s%s | first tags: %s" % (
-        i, visual, hit["id"], f["width"], f["height"], hit["duration"], how, status,
+    resolution_note = "1080p+" if is_1080p_or_better(f) else "below-1080p fallback"
+    log.append("scene %d '%s' -> clip %s (%dx%d, %ss, %s) via %s | %s%s | first tags: %s" % (
+        i, visual, hit["id"], f["width"], f["height"], hit["duration"], resolution_note, how, status,
         (" (" + reason + ")") if reason else "", ", ".join((hit.get("tags") or "").split(",")[:TOP_TAGS])))
 
 json.dump(chosen, open("output/footage/footage.json", "w"), indent=2)

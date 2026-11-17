@@ -11,6 +11,11 @@ import subprocess
 import sys
 
 W, H, FPS = 1080, 1920, 30
+VIDEO_ENHANCEMENT = os.environ.get("VIDEO_ENHANCEMENT", "1").strip().lower() not in ("0", "false", "no", "off")
+SOURCE_DENOISE_FILTER = "hqdn3d=1.0:1.0:2.0:2.0"
+POST_SCALE_COLOUR_FILTER = "eq=contrast=1.03:saturation=1.05"
+FINAL_SHARPEN_FILTER = "unsharp=5:5:0.35:3:3:0.15"
+MAX_OUTPUT_BYTES = 48_000_000 - 1
 LEAD = 0.08          # a scene's picture starts slightly before its first spoken word
 MAX_SHOT = 3.4       # seconds; longer scenes are split into several shots
 ZOOM = 0.10          # slow zoom, 10 percent over a shot
@@ -68,10 +73,18 @@ for i, c in enumerate(entries):
     if not c.get("found"):
         continue
     path = "work/clips/c%d.mp4" % i
-    run(["curl", "-sS", "-L", "-m", "300", "-o", path, c["url"]])
+    if not os.path.isfile(path) or os.path.getsize(path) == 0:
+        run(["curl", "-sS", "-L", "-m", "300", "-o", path, c["url"]])
+    else:
+        log.append("Using cached source clip %s" % os.path.basename(path))
     c["path"] = path
     c["real_dur"] = probe(path)
-log.append("Downloaded %d clips" % sum(1 for c in entries if c.get("found")))
+log.append("Downloaded or reused %d clips" % sum(1 for c in entries if c.get("found")))
+if VIDEO_ENHANCEMENT:
+    log.append("Enhancement ON: denoise at source resolution, colour adjustment after final crop, sharpening after final scale")
+else:
+    log.append("Enhancement OFF: baseline render without denoise, colour adjustment or sharpening")
+log.append("Output target: 1080x1920, 30 fps, strictly under 48 MB")
 
 # 2. scene windows from the narration timing
 n = len(entries)
@@ -125,8 +138,19 @@ for s in range(n):
             wexpr = "trunc(%d*(1+%.3f*t/%.3f)/2)*2" % (W, ZOOM, sub)
         else:
             wexpr = "trunc(%d*(1+%.3f-%.3f*t/%.3f)/2)*2" % (W, ZOOM, ZOOM, sub)
-        vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,"
-              "scale=w='%s':h=-2:eval=frame,crop=%d:%d,fps=%d,setsar=1" % (W, H, W, H, wexpr, W, H, FPS))
+        vf_parts = []
+        if VIDEO_ENHANCEMENT:
+            # Denoise the untouched source frame before any resize or zoom operation.
+            vf_parts.append(SOURCE_DENOISE_FILTER)
+        vf_parts.extend([
+            "scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d" % (W, H, W, H),
+            "scale=w='%s':h=-2:eval=frame,crop=%d:%d" % (wexpr, W, H),
+        ])
+        if VIDEO_ENHANCEMENT:
+            # Colour correction and sharpening happen only after the final 1080x1920 scale/crop.
+            vf_parts.extend([POST_SCALE_COLOUR_FILTER, FINAL_SHARPEN_FILTER])
+        vf_parts.extend(["fps=%d" % FPS, "setsar=1"])
+        vf = ",".join(vf_parts)
         if shot_no == 0:
             vf += ",fade=t=in:st=0:d=0.35:color=white"       # opening flash
         out = "work/scenes/s%03d.mp4" % shot_no
@@ -290,16 +314,43 @@ def encode(crf):
     else:
         fc.append("[1:a]alimiter=limit=0.9[a]")
     run(cmd + ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
-               "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
-               "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", "output/video/final.mp4"])
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-r", str(FPS),
+               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest",
+               "-movflags", "+faststart", "output/video/final.mp4"])
     return os.path.getsize("output/video/final.mp4")
 
 
-size = encode(23)
-if size > 48 * 1024 * 1024:   # Telegram bots can send files up to 50 MB
-    size = encode(28)
+size = None
+for crf in (23, 26, 29, 32, 35):
+    size = encode(crf)
+    log.append("Final encode CRF %d: %.2f MB" % (crf, size / 1000000.0))
+    if size < MAX_OUTPUT_BYTES:
+        break
+if size is None or size >= MAX_OUTPUT_BYTES:
+    log.append("ERROR: could not produce a file strictly below 48 MB")
+    save_log()
+    sys.exit(1)
+
 final_dur = probe("output/video/final.mp4")
-log.append("Final video: %.1fs, %.1f MB" % (final_dur, size / 1048576.0))
+spec = run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+            "-show_entries", "stream=width,height,avg_frame_rate", "-of", "json",
+            "output/video/final.mp4"])
+video_streams = json.loads(spec.stdout).get("streams", [])
+if not video_streams:
+    log.append("ERROR: ffprobe could not find a video stream")
+    save_log()
+    sys.exit(1)
+video_info = video_streams[0]
+rate_parts = video_info.get("avg_frame_rate", "0/1").split("/")
+fps_value = float(rate_parts[0]) / max(float(rate_parts[1]), 1.0)
+if (video_info.get("width"), video_info.get("height")) != (W, H) or abs(fps_value - FPS) > 0.01:
+    log.append("ERROR: output spec is %sx%s at %.3f fps; required %sx%s at %s fps" %
+               (video_info.get("width"), video_info.get("height"), fps_value, W, H, FPS))
+    save_log()
+    sys.exit(1)
+log.append("Verified output: %dx%d, %.3f fps, %.2f MB (<48 MB)" %
+           (W, H, fps_value, size / 1000000.0))
+log.append("Final video duration: %.1f seconds" % final_dur)
 
 # 8. credits for the description
 with open("output/video/credits.txt", "w") as f:
