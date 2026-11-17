@@ -133,7 +133,15 @@
     "id": "T012",
     "topic": "How some fish live in both fresh and salt water",
     "query": "fish survive saltwater freshwater osmoregulation",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-17 22:31 UTC",
+    "sources": [
+      "https://www.scientificamerican.com/article/why-do-some-fish-normally",
+      "https://en.wikipedia.org/wiki/Osmoregulation",
+      "https://www.britannica.com/topic/Do-Fish-Drink-Water",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12189284",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6114146"
+    ]
   },
   {
     "id": "T013",
