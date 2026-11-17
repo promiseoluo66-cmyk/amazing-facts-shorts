@@ -119,7 +119,15 @@
     "id": "T011",
     "topic": "Why the Dead Sea lets you float without swimming",
     "query": "Dead Sea salt concentration float why",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-17 17:44 UTC",
+    "sources": [
+      "https://kids.britannica.com/students/article/Dead-Sea/273934",
+      "https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373",
+      "https://www.britannica.com/place/Dead-Sea/Climate-and-hydrology",
+      "https://www.britannica.com/place/Dead-Sea",
+      "https://en.wikipedia.org/wiki/Dead_Sea"
+    ]
   },
   {
     "id": "T012",
