@@ -1,0 +1,101 @@
+{
+  "title": "Why the Great Wall Isn't Visible from Space",
+  "hook": "Astronauts can't see it, even with perfect eyes.",
+  "narration": "Astronauts can't see it, even with perfect eyes. The Great Wall of China is the most famous myth in space. People say it's the only human-made thing visible from orbit. But that's not really true. Yang Liwei, China's first astronaut, said he couldn't see it. And he really tried. The wall's stone doesn't contrast with the surrounding mountains. It curves and blends in too well. Even from low orbit, it's nearly invisible. Sometimes, under perfect lighting, a tiny section might show. But a desert road appears more prominent. So next time someone tells you it's visible, you know the truth. It's just a myth.",
+  "topic_word": "wall",
+  "emphasis": [
+    "can't see it",
+    "first astronaut",
+    "doesn't contrast",
+    "curves",
+    "nearly invisible",
+    "desert road"
+  ],
+  "scenes": [
+    {
+      "text": "Astronauts can't see it, even with perfect eyes.",
+      "visual": "wall astronaut space"
+    },
+    {
+      "text": "The Great Wall of China is the most famous myth in space.",
+      "visual": "wall china landscape"
+    },
+    {
+      "text": "People say it's the only human-made thing visible from orbit.",
+      "visual": "wall orbit earth"
+    },
+    {
+      "text": "But that's not really true.",
+      "visual": "wall distant view"
+    },
+    {
+      "text": "Yang Liwei, China's first astronaut, said he couldn't see it.",
+      "visual": "wall astronaut portrait"
+    },
+    {
+      "text": "And he really tried.",
+      "visual": "wall astronaut looking"
+    },
+    {
+      "text": "The wall's stone doesn't contrast with the surrounding mountains.",
+      "visual": "wall mountains close-up"
+    },
+    {
+      "text": "It curves and blends in too well.",
+      "visual": "wall curve hills"
+    },
+    {
+      "text": "Even from low orbit, it's nearly invisible.",
+      "visual": "wall low orbit"
+    },
+    {
+      "text": "Sometimes, under perfect lighting, a tiny section might show.",
+      "visual": "wall perfect lighting"
+    },
+    {
+      "text": "But a desert road appears more prominent.",
+      "visual": "wall desert road"
+    },
+    {
+      "text": "So next time someone tells you it's visible, you know the truth.",
+      "visual": "wall truth"
+    },
+    {
+      "text": "It's just a myth.",
+      "visual": "wall myth"
+    }
+  ],
+  "hashtags": [
+    "#GreatWall",
+    "#SpaceMyth",
+    "#Astronaut",
+    "#ScienceFacts"
+  ],
+  "claims_to_verify": [
+    "Yang Liwei, China's first astronaut, said he couldn't see the Great Wall from orbit.",
+    "The wall's stone doesn't contrast well with the surrounding terrain.",
+    "A desert road appears more prominent from orbit than the Great Wall.",
+    "The Great Wall is nearly invisible from low Earth orbit."
+  ],
+  "used_sources": [
+    "Yang Liwei, China's first astronaut, said he couldn't see the wall from orbit.",
+    "The wall is made of stone that doesn't contrast well against the terrain.",
+    "Desert roads appear more prominent from orbit.",
+    "The wall is barely visible from low orbit only under perfect conditions."
+  ],
+  "visual_terms": [
+    "wall astronaut space",
+    "wall china landscape",
+    "wall orbit earth",
+    "wall distant view",
+    "wall astronaut portrait",
+    "wall astronaut looking",
+    "wall mountains close-up",
+    "wall curve hills",
+    "wall low orbit",
+    "wall perfect lighting",
+    "wall desert road",
+    "wall truth",
+    "wall myth"
+  ]
+}

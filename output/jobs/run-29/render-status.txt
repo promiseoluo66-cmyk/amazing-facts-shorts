@@ -1,0 +1,20 @@
+Downloaded 13 clips
+scene 0: 0.0s-3.8s  clip 165071  2 shot(s)  wall astronaut space
+scene 1: 3.8s-7.6s  clip 366057  2 shot(s)  wall china landscape
+scene 2: 7.6s-11.1s  clip 37131  2 shot(s)  wall orbit earth
+scene 3: 11.1s-13.0s  clip 42126  1 shot(s)  wall distant view
+scene 4: 13.0s-17.0s  clip 20272  2 shot(s)  wall astronaut portrait
+scene 5: 17.0s-18.9s  clip 85347  1 shot(s)  wall astronaut looking
+scene 6: 18.9s-22.7s  clip 20466  2 shot(s)  wall mountains close-up
+scene 7: 22.7s-25.3s  clip 85340  1 shot(s)  wall curve hills
+scene 8: 25.3s-28.5s  clip 2907  1 shot(s)  wall low orbit
+scene 9: 28.5s-32.8s  clip 20274  2 shot(s)  wall perfect lighting
+scene 10: 32.8s-35.3s  clip 13252  1 shot(s)  wall desert road
+scene 11: 35.3s-39.3s  clip 70251  2 shot(s)  wall truth
+scene 12: 39.3s-44.0s  clip 44374  2 shot(s)  wall myth
+Cut 21 shots (total 44.0s)
+Captions: 45 groups, 11 key words
+Sound effects: made (1 booms, 12 whooshes)
+Music download Unlight -> 200
+Music: "Unlight" by Kevin MacLeod (incompetech.com)
+Final video: 43.7s, 18.4 MB

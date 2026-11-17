@@ -1,0 +1,86 @@
+{
+  "ran": true,
+  "supported": 7,
+  "total": 13,
+  "flagged": 5,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "Astronauts can't see it, even with perfect eyes.",
+      "verdict": "partly",
+      "note": "Sources say only sometimes visible from low orbit, not never."
+    },
+    {
+      "n": 2,
+      "sentence": "The Great Wall of China is the most famous myth in space.",
+      "verdict": "partly",
+      "note": "Sources call it a popular/space myth, not the most famous."
+    },
+    {
+      "n": 3,
+      "sentence": "People say it's the only human-made thing visible from orbit.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "But that's not really true.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "Yang Liwei, China's first astronaut, said he couldn't see it.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "And he really tried.",
+      "verdict": "partly",
+      "note": "Source says national pride would motivate him, not that he tried."
+    },
+    {
+      "n": 7,
+      "sentence": "The wall's stone doesn't contrast with the surrounding mountains.",
+      "verdict": "partly",
+      "note": "Source says terrain, not specifically mountains."
+    },
+    {
+      "n": 8,
+      "sentence": "It curves and blends in too well.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "Even from low orbit, it's nearly invisible.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "sentence": "Sometimes, under perfect lighting, a tiny section might show.",
+      "verdict": "partly",
+      "note": "Sources mention barely visible under perfect conditions, not tiny section."
+    },
+    {
+      "n": 11,
+      "sentence": "But a desert road appears more prominent.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 12,
+      "sentence": "So next time someone tells you it's visible, you know the truth.",
+      "verdict": "no_claim",
+      "note": ""
+    },
+    {
+      "n": 13,
+      "sentence": "It's just a myth.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}

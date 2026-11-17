@@ -1,0 +1,203 @@
+{
+  "verdict": "review",
+  "reasons": [
+    "Scene 1 clip looks wrong for the sentence: Natural waterfall and canyon, not the Great Wall.",
+    "Scene 3 clip looks wrong for the sentence: Cat on stone wall, unrelated to orbit claim.",
+    "Scene 5 clip looks wrong for the sentence: Ruined house, no astronaut or Great Wall connection.",
+    "Scene 6 clip looks wrong for the sentence: Painter repairing a wall, not astronaut trying.",
+    "Scene 8 clip looks wrong for the sentence: Wall painting, not Great Wall curving in landscape.",
+    "Scene 9 clip looks wrong for the sentence: Ladybug on brick, not low-orbit view.",
+    "Scene 11 clip looks wrong for the sentence: Water features, not a desert road.",
+    "Scene 12 clip looks wrong for the sentence: Abstract 3D wall texture, irrelevant to truth.",
+    "Scene 13 clip looks wrong for the sentence: House wall and trees, not about myth.",
+    "Frame 4 does not match the story: Shows a cat in bushes, completely unrelated.",
+    "Frame 5 does not match the story: Shows a building facade instead of space or the wall.",
+    "Frame 6 does not match the story: Ruins of a building, unrelated to astronauts.",
+    "Frame 7 does not match the story: Person painting a wall inside, completely irrelevant.",
+    "Frame 8 does not match the story: Close up of a fence, unrelated to the script.",
+    "Frame 9 does not match the story: Same person painting a wall inside.",
+    "Frame 10 does not match the story: Ladybug on a brick surface.",
+    "Frame 11 does not match the story: Derelict doorway and nature.",
+    "Frame 12 does not match the story: Stone wall fountain, not a desert road.",
+    "Frame 13 does not match the story: Abstract geometric background.",
+    "Frame 14 does not match the story: Tree branches and a building wall.",
+    "The footage looks calm or generic (average 1.8 of 5)"
+  ],
+  "notes": [
+    "Gemini gemini-3.8-flash answered HTTP 503",
+    "Gemini gemini-3.8-flash answered HTTP 503",
+    "Gemini gemini-3.7-flash answered HTTP 503",
+    "Gemini gemini-3.7-flash answered HTTP 503",
+    "Gemini gemini-3.6-flash answered HTTP 503",
+    "Gemini gemini-3.6-flash answered HTTP 503",
+    "Gemini gemini-flash-latest answered HTTP 503",
+    "Gemini gemini-flash-latest answered HTTP 503"
+  ],
+  "technical": {
+    "duration": 43.7,
+    "width": 1080,
+    "height": 1920,
+    "has_audio": true,
+    "mean_volume_db": -16.4,
+    "max_volume_db": -0.3
+  },
+  "tag_check": {
+    "1": {
+      "n": 1,
+      "verdict": "wrong",
+      "note": "Natural waterfall and canyon, not the Great Wall."
+    },
+    "2": {
+      "n": 2,
+      "verdict": "fits",
+      "note": "Tags directly show the Great Wall in landscape."
+    },
+    "3": {
+      "n": 3,
+      "verdict": "wrong",
+      "note": "Cat on stone wall, unrelated to orbit claim."
+    },
+    "4": {
+      "n": 4,
+      "verdict": "weak",
+      "note": "Ancient European wall, loosely related as another wall."
+    },
+    "5": {
+      "n": 5,
+      "verdict": "wrong",
+      "note": "Ruined house, no astronaut or Great Wall connection."
+    },
+    "6": {
+      "n": 6,
+      "verdict": "wrong",
+      "note": "Painter repairing a wall, not astronaut trying."
+    },
+    "7": {
+      "n": 7,
+      "verdict": "weak",
+      "note": "Old wall, but lacks mountains and contrast."
+    },
+    "8": {
+      "n": 8,
+      "verdict": "wrong",
+      "note": "Wall painting, not Great Wall curving in landscape."
+    },
+    "9": {
+      "n": 9,
+      "verdict": "wrong",
+      "note": "Ladybug on brick, not low-orbit view."
+    },
+    "10": {
+      "n": 10,
+      "verdict": "weak",
+      "note": "Generic old wall, no lighting or orbit context."
+    },
+    "11": {
+      "n": 11,
+      "verdict": "wrong",
+      "note": "Water features, not a desert road."
+    },
+    "12": {
+      "n": 12,
+      "verdict": "wrong",
+      "note": "Abstract 3D wall texture, irrelevant to truth."
+    },
+    "13": {
+      "n": 13,
+      "verdict": "wrong",
+      "note": "House wall and trees, not about myth."
+    }
+  },
+  "vision": {
+    "frames": [
+      {
+        "n": 1,
+        "matches": "partly",
+        "striking": 3,
+        "note": "Nice nature shot, but not clearly about astronauts or space."
+      },
+      {
+        "n": 2,
+        "matches": "partly",
+        "striking": 3,
+        "note": "Same nature shot as frame 1, low relevance."
+      },
+      {
+        "n": 3,
+        "matches": "yes",
+        "striking": 3,
+        "note": "Shows the Great Wall of China clearly."
+      },
+      {
+        "n": 4,
+        "matches": "no",
+        "striking": 2,
+        "note": "Shows a cat in bushes, completely unrelated."
+      },
+      {
+        "n": 5,
+        "matches": "no",
+        "striking": 2,
+        "note": "Shows a building facade instead of space or the wall."
+      },
+      {
+        "n": 6,
+        "matches": "no",
+        "striking": 2,
+        "note": "Ruins of a building, unrelated to astronauts."
+      },
+      {
+        "n": 7,
+        "matches": "no",
+        "striking": 1,
+        "note": "Person painting a wall inside, completely irrelevant."
+      },
+      {
+        "n": 8,
+        "matches": "no",
+        "striking": 1,
+        "note": "Close up of a fence, unrelated to the script."
+      },
+      {
+        "n": 9,
+        "matches": "no",
+        "striking": 1,
+        "note": "Same person painting a wall inside."
+      },
+      {
+        "n": 10,
+        "matches": "no",
+        "striking": 1,
+        "note": "Ladybug on a brick surface."
+      },
+      {
+        "n": 11,
+        "matches": "no",
+        "striking": 1,
+        "note": "Derelict doorway and nature."
+      },
+      {
+        "n": 12,
+        "matches": "no",
+        "striking": 2,
+        "note": "Stone wall fountain, not a desert road."
+      },
+      {
+        "n": 13,
+        "matches": "no",
+        "striking": 1,
+        "note": "Abstract geometric background."
+      },
+      {
+        "n": 14,
+        "matches": "no",
+        "striking": 2,
+        "note": "Tree branches and a building wall."
+      }
+    ],
+    "opening_strong": true,
+    "captions_readable": true,
+    "overall": "The video features irrelevant stock footage that does not match the narration.",
+    "_model": "gemini-3.5-flash-lite"
+  }
+}

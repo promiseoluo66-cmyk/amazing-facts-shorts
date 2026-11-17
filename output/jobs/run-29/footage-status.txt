@@ -1,0 +1,14 @@
+Clips found: 13 of 13 scenes (topic word: wall; subject in first 6 tags, no cartoon/food/ride/AI tags)
+scene 0 'wall astronaut space' -> clip 165071 (1080x1920, 25s) via topic only 'wall' | first tags: waterfall,  canyon,  rock wall,  evergreen forest,  chihiro falls,  yakushima
+scene 1 'wall china landscape' -> clip 366057 (1920x1080, 7s) via visual + topic 'wall china landscape' | first tags: wall,  great wall of china,  landscape,  mountain,  top,  fort
+scene 2 'wall orbit earth' -> clip 37131 (1920x1080, 25s) via topic only 'wall' | first tags: cat,  calico cat,  cat on stone wall,  calico cat on stone wall,  feline,  pet
+scene 3 'wall distant view' -> clip 42126 (1920x1080, 14s) via topic only 'wall' | first tags: castle,  church,  wall,  stone,  ancient,  europe
+scene 4 'wall astronaut portrait' -> clip 20272 (1920x1080, 9s) via topic only 'wall' | first tags: wall,  roof,  old,  ruins,  house,  burnt
+scene 5 'wall astronaut looking' -> clip 85347 (1920x1080, 9s) via topic only 'wall' | first tags: painter,  paint,  roller,  wall,  repair,  design
+scene 6 'wall mountains close-up' -> clip 20466 (1920x1080, 9s) via topic only 'wall' | first tags: window,  old,  wall
+scene 7 'wall curve hills' -> clip 85340 (1920x1080, 8s) via topic only 'wall' | first tags: painter,  dye,  paint,  repair,  design,  wall
+scene 8 'wall low orbit' -> clip 2907 (1920x1080, 24s) via topic only 'wall' | first tags: ladybird,  ladybug,  bug,  insect,  wall,  brick
+scene 9 'wall perfect lighting' -> clip 20274 (1920x1080, 11s) via topic only 'wall' | first tags: wall,  old,  architecture
+scene 10 'wall desert road' -> clip 13252 (1920x1080, 16s) via topic only 'wall' | first tags: water,  swimming pool,  waterfall,  water wall
+scene 11 'wall truth' -> clip 70251 (1920x1080, 7s) via topic only 'wall' | first tags: wall,  white,  hexagon,  texture,  geometrical,  3d
+scene 12 'wall myth' -> clip 44374 (1920x1080, 33s) via topic only 'wall' | first tags: tree,  house,  wall,  windows,  wind

@@ -1,0 +1,558 @@
+[
+ {
+  "word": "Astronauts",
+  "start": 0.0,
+  "end": 0.825
+ },
+ {
+  "word": "can't",
+  "start": 0.825,
+  "end": 1.275
+ },
+ {
+  "word": "see",
+  "start": 1.275,
+  "end": 1.574
+ },
+ {
+  "word": "it,",
+  "start": 1.574,
+  "end": 1.874
+ },
+ {
+  "word": "even",
+  "start": 1.874,
+  "end": 2.249
+ },
+ {
+  "word": "with",
+  "start": 2.249,
+  "end": 2.624
+ },
+ {
+  "word": "perfect",
+  "start": 2.624,
+  "end": 3.224
+ },
+ {
+  "word": "eyes.",
+  "start": 3.224,
+  "end": 3.674
+ },
+ {
+  "word": "The",
+  "start": 3.854,
+  "end": 4.103
+ },
+ {
+  "word": "Great",
+  "start": 4.103,
+  "end": 4.477
+ },
+ {
+  "word": "Wall",
+  "start": 4.477,
+  "end": 4.789
+ },
+ {
+  "word": "of",
+  "start": 4.789,
+  "end": 4.976
+ },
+ {
+  "word": "China",
+  "start": 4.976,
+  "end": 5.35
+ },
+ {
+  "word": "is",
+  "start": 5.35,
+  "end": 5.537
+ },
+ {
+  "word": "the",
+  "start": 5.537,
+  "end": 5.786
+ },
+ {
+  "word": "most",
+  "start": 5.786,
+  "end": 6.098
+ },
+ {
+  "word": "famous",
+  "start": 6.098,
+  "end": 6.534
+ },
+ {
+  "word": "myth",
+  "start": 6.534,
+  "end": 6.846
+ },
+ {
+  "word": "in",
+  "start": 6.846,
+  "end": 7.033
+ },
+ {
+  "word": "space.",
+  "start": 7.033,
+  "end": 7.47
+ },
+ {
+  "word": "People",
+  "start": 7.65,
+  "end": 8.028
+ },
+ {
+  "word": "say",
+  "start": 8.028,
+  "end": 8.244
+ },
+ {
+  "word": "it's",
+  "start": 8.244,
+  "end": 8.514
+ },
+ {
+  "word": "the",
+  "start": 8.514,
+  "end": 8.73
+ },
+ {
+  "word": "only",
+  "start": 8.73,
+  "end": 9.0
+ },
+ {
+  "word": "human-made",
+  "start": 9.0,
+  "end": 9.594
+ },
+ {
+  "word": "thing",
+  "start": 9.594,
+  "end": 9.918
+ },
+ {
+  "word": "visible",
+  "start": 9.918,
+  "end": 10.35
+ },
+ {
+  "word": "from",
+  "start": 10.35,
+  "end": 10.62
+ },
+ {
+  "word": "orbit.",
+  "start": 10.62,
+  "end": 10.998
+ },
+ {
+  "word": "But",
+  "start": 11.178,
+  "end": 11.426
+ },
+ {
+  "word": "that's",
+  "start": 11.426,
+  "end": 11.859
+ },
+ {
+  "word": "not",
+  "start": 11.859,
+  "end": 12.106
+ },
+ {
+  "word": "really",
+  "start": 12.106,
+  "end": 12.539
+ },
+ {
+  "word": "true.",
+  "start": 12.539,
+  "end": 12.91
+ },
+ {
+  "word": "Yang",
+  "start": 13.091,
+  "end": 13.401
+ },
+ {
+  "word": "Liwei,",
+  "start": 13.401,
+  "end": 13.835
+ },
+ {
+  "word": "China's",
+  "start": 13.835,
+  "end": 14.332
+ },
+ {
+  "word": "first",
+  "start": 14.332,
+  "end": 14.704
+ },
+ {
+  "word": "astronaut,",
+  "start": 14.704,
+  "end": 15.387
+ },
+ {
+  "word": "said",
+  "start": 15.387,
+  "end": 15.697
+ },
+ {
+  "word": "he",
+  "start": 15.697,
+  "end": 15.884
+ },
+ {
+  "word": "couldn't",
+  "start": 15.884,
+  "end": 16.442
+ },
+ {
+  "word": "see",
+  "start": 16.442,
+  "end": 16.69
+ },
+ {
+  "word": "it.",
+  "start": 16.69,
+  "end": 16.939
+ },
+ {
+  "word": "And",
+  "start": 17.119,
+  "end": 17.436
+ },
+ {
+  "word": "he",
+  "start": 17.436,
+  "end": 17.673
+ },
+ {
+  "word": "really",
+  "start": 17.673,
+  "end": 18.227
+ },
+ {
+  "word": "tried.",
+  "start": 18.227,
+  "end": 18.781
+ },
+ {
+  "word": "The",
+  "start": 18.962,
+  "end": 19.183
+ },
+ {
+  "word": "wall's",
+  "start": 19.183,
+  "end": 19.57
+ },
+ {
+  "word": "stone",
+  "start": 19.57,
+  "end": 19.902
+ },
+ {
+  "word": "doesn't",
+  "start": 19.902,
+  "end": 20.344
+ },
+ {
+  "word": "contrast",
+  "start": 20.344,
+  "end": 20.842
+ },
+ {
+  "word": "with",
+  "start": 20.842,
+  "end": 21.119
+ },
+ {
+  "word": "the",
+  "start": 21.119,
+  "end": 21.34
+ },
+ {
+  "word": "surrounding",
+  "start": 21.34,
+  "end": 22.004
+ },
+ {
+  "word": "mountains.",
+  "start": 22.004,
+  "end": 22.612
+ },
+ {
+  "word": "It",
+  "start": 22.792,
+  "end": 23.001
+ },
+ {
+  "word": "curves",
+  "start": 23.001,
+  "end": 23.487
+ },
+ {
+  "word": "and",
+  "start": 23.487,
+  "end": 23.764
+ },
+ {
+  "word": "blends",
+  "start": 23.764,
+  "end": 24.25
+ },
+ {
+  "word": "in",
+  "start": 24.25,
+  "end": 24.458
+ },
+ {
+  "word": "too",
+  "start": 24.458,
+  "end": 24.736
+ },
+ {
+  "word": "well.",
+  "start": 24.736,
+  "end": 25.152
+ },
+ {
+  "word": "Even",
+  "start": 25.333,
+  "end": 25.687
+ },
+ {
+  "word": "from",
+  "start": 25.687,
+  "end": 26.041
+ },
+ {
+  "word": "low",
+  "start": 26.041,
+  "end": 26.324
+ },
+ {
+  "word": "orbit,",
+  "start": 26.324,
+  "end": 26.82
+ },
+ {
+  "word": "it's",
+  "start": 26.82,
+  "end": 27.174
+ },
+ {
+  "word": "nearly",
+  "start": 27.174,
+  "end": 27.669
+ },
+ {
+  "word": "invisible.",
+  "start": 27.669,
+  "end": 28.448
+ },
+ {
+  "word": "Sometimes,",
+  "start": 28.629,
+  "end": 29.342
+ },
+ {
+  "word": "under",
+  "start": 29.342,
+  "end": 29.732
+ },
+ {
+  "word": "perfect",
+  "start": 29.732,
+  "end": 30.251
+ },
+ {
+  "word": "lighting,",
+  "start": 30.251,
+  "end": 30.899
+ },
+ {
+  "word": "a",
+  "start": 30.899,
+  "end": 31.029
+ },
+ {
+  "word": "tiny",
+  "start": 31.029,
+  "end": 31.353
+ },
+ {
+  "word": "section",
+  "start": 31.353,
+  "end": 31.873
+ },
+ {
+  "word": "might",
+  "start": 31.873,
+  "end": 32.262
+ },
+ {
+  "word": "show.",
+  "start": 32.262,
+  "end": 32.651
+ },
+ {
+  "word": "But",
+  "start": 32.831,
+  "end": 33.059
+ },
+ {
+  "word": "a",
+  "start": 33.059,
+  "end": 33.173
+ },
+ {
+  "word": "desert",
+  "start": 33.173,
+  "end": 33.573
+ },
+ {
+  "word": "road",
+  "start": 33.573,
+  "end": 33.858
+ },
+ {
+  "word": "appears",
+  "start": 33.858,
+  "end": 34.314
+ },
+ {
+  "word": "more",
+  "start": 34.314,
+  "end": 34.599
+ },
+ {
+  "word": "prominent.",
+  "start": 34.599,
+  "end": 35.226
+ },
+ {
+  "word": "So",
+  "start": 35.406,
+  "end": 35.582
+ },
+ {
+  "word": "next",
+  "start": 35.582,
+  "end": 35.876
+ },
+ {
+  "word": "time",
+  "start": 35.876,
+  "end": 36.169
+ },
+ {
+  "word": "someone",
+  "start": 36.169,
+  "end": 36.638
+ },
+ {
+  "word": "tells",
+  "start": 36.638,
+  "end": 36.99
+ },
+ {
+  "word": "you",
+  "start": 36.99,
+  "end": 37.225
+ },
+ {
+  "word": "it's",
+  "start": 37.225,
+  "end": 37.518
+ },
+ {
+  "word": "visible,",
+  "start": 37.518,
+  "end": 38.046
+ },
+ {
+  "word": "you",
+  "start": 38.046,
+  "end": 38.281
+ },
+ {
+  "word": "know",
+  "start": 38.281,
+  "end": 38.574
+ },
+ {
+  "word": "the",
+  "start": 38.574,
+  "end": 38.809
+ },
+ {
+  "word": "truth.",
+  "start": 38.809,
+  "end": 39.22
+ },
+ {
+  "word": "It's",
+  "start": 39.4,
+  "end": 39.787
+ },
+ {
+  "word": "just",
+  "start": 39.787,
+  "end": 40.175
+ },
+ {
+  "word": "a",
+  "start": 40.175,
+  "end": 40.33
+ },
+ {
+  "word": "myth.",
+  "start": 40.33,
+  "end": 40.795
+ },
+ {
+  "word": "Follow",
+  "start": 41.346,
+  "end": 41.797,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 41.797,
+  "end": 42.054,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 42.054,
+  "end": 42.376,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 42.376,
+  "end": 42.763,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 42.763,
+  "end": 43.278,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 43.278,
+  "end": 43.729,
+  "cta": true
+ }
+]
