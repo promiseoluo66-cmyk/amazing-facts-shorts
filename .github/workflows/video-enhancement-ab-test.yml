@@ -1,0 +1,83 @@
+name: Video enhancement A-B test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      AB_TEST_JOB_ID: S18
+      VOICE: en_US-joe-medium
+      CTA_TEXT: Follow for more weird science facts.
+
+    steps:
+      - name: Check out the enhancement preview branch
+        uses: actions/checkout@v4
+
+      - name: Check out the archived real job from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: archive
+
+      - name: Install FFmpeg and Piper
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check --quiet piper-tts
+
+      - name: Restore the archived job inputs
+        run: |
+          test -s "archive/output/jobs/$AB_TEST_JOB_ID/script.json"
+          test -s "archive/output/jobs/$AB_TEST_JOB_ID/footage.json"
+          mkdir -p output/footage output/voice
+          cp "archive/output/jobs/$AB_TEST_JOB_ID/script.json" output/script.json
+          cp "archive/output/jobs/$AB_TEST_JOB_ID/footage.json" output/footage/footage.json
+          echo "Restored real archived job: $AB_TEST_JOB_ID"
+          python3 - <<'PY'
+          import json
+          script = json.load(open("output/script.json"))
+          clips = [x for x in json.load(open("output/footage/footage.json")) if x.get("found")]
+          print("Title:", script.get("title"))
+          print("Found footage clips:", len(clips))
+          print("Recorded source dimensions:", ", ".join("%sx%s" % (x.get("width"), x.get("height")) for x in clips))
+          PY
+
+      - name: Generate one narration to share between both renders
+        run: .venv/bin/python3 scripts/voice.py
+
+      - name: Check Python syntax
+        run: python3 -m py_compile scripts/render.py scripts/footage.py scripts/video_ab_test.py
+
+      - name: Render with and without CPU FFmpeg filters
+        run: python3 scripts/video_ab_test.py
+
+      - name: Upload still frames and benchmark report
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-enhancement-ab-test-S18
+          path: ab-test-output/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish benchmark report
+        if: always()
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          if [ -f ab-test-output/report.md ]; then
+            cat ab-test-output/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The A/B benchmark did not produce a report. Check the earlier workflow logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -n "$ARTIFACT_URL" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "[Open the two still frames, render logs and JSON report]($ARTIFACT_URL)" >> "$GITHUB_STEP_SUMMARY"
+          fi

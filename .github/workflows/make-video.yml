@@ -19,6 +19,8 @@ on:
     workflows: ["Script generator"]
     types: [completed]
   push:
+    branches:
+      - main
     paths:
       - '.github/workflows/make-video.yml'
       - 'scripts/**'
