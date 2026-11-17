@@ -1,4 +1,1 @@
-Google sign-in has expired (Testing mode lasts 7 days). Redo the sign-in in the OAuth Playground and save the new token as the secret GOOGLE_REFRESH_TOKEN. Detail: {
-  "error": "invalid_grant",
-  "error_description": "Bad Request"
-}
+OK 2026-11-17T08:40:22.976448Z
