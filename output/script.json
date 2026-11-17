@@ -1,101 +1,87 @@
 {
-  "title": "Why the Great Wall Isn't Visible from Space",
-  "hook": "Astronauts can't see it, even with perfect eyes.",
-  "narration": "Astronauts can't see it, even with perfect eyes. The Great Wall of China is the most famous myth in space. People say it's the only human-made thing visible from orbit. But that's not really true. Yang Liwei, China's first astronaut, said he couldn't see it. And he really tried. The wall's stone doesn't contrast with the surrounding mountains. It curves and blends in too well. Even from low orbit, it's nearly invisible. Sometimes, under perfect lighting, a tiny section might show. But a desert road appears more prominent. So next time someone tells you it's visible, you know the truth. It's just a myth.",
-  "topic_word": "wall",
+  "title": "Why You Float Like a Cork in the Dead Sea",
+  "hook": "You can read a newspaper while floating on the Dead Sea.",
+  "narration": "You can read a newspaper while floating on the Dead Sea. That’s because the water is so dense it holds you up like a pool noodle. It’s nearly ten times saltier than the ocean. That’s the saltiest natural lake on Earth. The salt makes the water heavier than your body, so you bob on the surface without even trying. Swimming there feels weird—you just can’t sink. Recently, scientists found that salt crystals are building up on the lakebed. The layer grows about four inches thicker every year. The Dead Sea is also the lowest place on land, sitting about 1,430 feet below sea level. So next time you’re floating effortlessly, remember: it’s all about the salt.",
+  "topic_word": "dead sea",
   "emphasis": [
-    "can't see it",
-    "first astronaut",
-    "doesn't contrast",
-    "curves",
-    "nearly invisible",
-    "desert road"
+    "ten times saltier",
+    "densest",
+    "pool noodle",
+    "salt crystals",
+    "four inches",
+    "lowest place"
   ],
   "scenes": [
     {
-      "text": "Astronauts can't see it, even with perfect eyes.",
-      "visual": "wall astronaut space"
+      "text": "You can read a newspaper while floating on the Dead Sea.",
+      "visual": "dead sea floating"
     },
     {
-      "text": "The Great Wall of China is the most famous myth in space.",
-      "visual": "wall china landscape"
+      "text": "That’s because the water is so dense it holds you up like a pool noodle.",
+      "visual": "dead sea water"
     },
     {
-      "text": "People say it's the only human-made thing visible from orbit.",
-      "visual": "wall orbit earth"
+      "text": "It’s nearly ten times saltier than the ocean.",
+      "visual": "dead sea salt"
     },
     {
-      "text": "But that's not really true.",
-      "visual": "wall distant view"
+      "text": "That’s the saltiest natural lake on Earth.",
+      "visual": "dead sea aerial"
     },
     {
-      "text": "Yang Liwei, China's first astronaut, said he couldn't see it.",
-      "visual": "wall astronaut portrait"
+      "text": "The salt makes the water heavier than your body, so you bob on the surface without even trying.",
+      "visual": "dead sea person"
     },
     {
-      "text": "And he really tried.",
-      "visual": "wall astronaut looking"
+      "text": "Swimming there feels weird—you just can’t sink.",
+      "visual": "dead sea close-up"
     },
     {
-      "text": "The wall's stone doesn't contrast with the surrounding mountains.",
-      "visual": "wall mountains close-up"
+      "text": "Recently, scientists found that salt crystals are building up on the lakebed.",
+      "visual": "dead sea salt crystals"
     },
     {
-      "text": "It curves and blends in too well.",
-      "visual": "wall curve hills"
+      "text": "The layer grows about four inches thicker every year.",
+      "visual": "dead sea underwater"
     },
     {
-      "text": "Even from low orbit, it's nearly invisible.",
-      "visual": "wall low orbit"
+      "text": "The Dead Sea is also the lowest place on land, sitting about 1,430 feet below sea level.",
+      "visual": "dead sea shore"
     },
     {
-      "text": "Sometimes, under perfect lighting, a tiny section might show.",
-      "visual": "wall perfect lighting"
-    },
-    {
-      "text": "But a desert road appears more prominent.",
-      "visual": "wall desert road"
-    },
-    {
-      "text": "So next time someone tells you it's visible, you know the truth.",
-      "visual": "wall truth"
-    },
-    {
-      "text": "It's just a myth.",
-      "visual": "wall myth"
+      "text": "So next time you’re floating effortlessly, remember: it’s all about the salt.",
+      "visual": "dead sea sunset"
     }
   ],
   "hashtags": [
-    "#GreatWall",
-    "#SpaceMyth",
-    "#Astronaut",
+    "#DeadSea",
+    "#SaltWater",
+    "#Buoyancy",
     "#ScienceFacts"
   ],
   "claims_to_verify": [
-    "Yang Liwei, China's first astronaut, said he couldn't see the Great Wall from orbit.",
-    "The wall's stone doesn't contrast well with the surrounding terrain.",
-    "A desert road appears more prominent from orbit than the Great Wall.",
-    "The Great Wall is nearly invisible from low Earth orbit."
+    "The Dead Sea is nearly ten times saltier than the ocean.",
+    "The Dead Sea is the saltiest natural lake on Earth.",
+    "The salt layer grows about four inches thicker every year.",
+    "The Dead Sea is the lowest place on land at about 1,430 feet below sea level."
   ],
   "used_sources": [
-    "Yang Liwei, China's first astronaut, said he couldn't see the wall from orbit.",
-    "The wall is made of stone that doesn't contrast well against the terrain.",
-    "Desert roads appear more prominent from orbit.",
-    "The wall is barely visible from low orbit only under perfect conditions."
+    "The Dead Sea is the world's saltiest natural lake, with near-surface waters more than eight times as saline as the ocean (Britannica Kids).",
+    "The Dead Sea is nearly ten times saltier than the oceans, with a salt concentration above 30%.",
+    "The salt layer on the lakebed has been growing about 10 centimeters (4 inches) thicker every year for the past four decades.",
+    "The surface and shores of the Dead Sea stand at the lowest elevation of any land mass not under water or ice, around 435 meters (1,430 feet).",
+    "The extreme salinity allows human bathers to float easily (Britannica)."
   ],
   "visual_terms": [
-    "wall astronaut space",
-    "wall china landscape",
-    "wall orbit earth",
-    "wall distant view",
-    "wall astronaut portrait",
-    "wall astronaut looking",
-    "wall mountains close-up",
-    "wall curve hills",
-    "wall low orbit",
-    "wall perfect lighting",
-    "wall desert road",
-    "wall truth",
-    "wall myth"
+    "dead sea floating",
+    "dead sea water",
+    "dead sea salt",
+    "dead sea aerial",
+    "dead sea person",
+    "dead sea close-up",
+    "dead sea salt crystals",
+    "dead sea underwater",
+    "dead sea shore",
+    "dead sea sunset"
   ]
 }
