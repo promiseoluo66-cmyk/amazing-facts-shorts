@@ -1,4 +1,4 @@
-Token exchange failed: HTTP 401 {
-  "error": "invalid_client",
-  "error_description": "The OAuth client was not found."
+Google sign-in has expired (Testing mode lasts 7 days). Redo the sign-in in the OAuth Playground and save the new token as the secret GOOGLE_REFRESH_TOKEN. Detail: {
+  "error": "invalid_grant",
+  "error_description": "Bad Request"
 }
