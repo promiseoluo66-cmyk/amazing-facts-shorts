@@ -1,7 +1,11 @@
-"""Step 6: output/script.json -> output/footage/footage.json (one Pixabay clip per scene, checked against clip tags).
-If the script names a topic_word (for example lightning), a clip is only accepted when that word is among its first
-6 tags, so the footage always stays on the subject. Scenes with no match reuse a neighbouring clip in the render.
-Without a topic_word (older scripts) the old rules apply: subject word in the first 6 tags, fallback in the first 2.
+"""Step 6: output/script.json -> output/footage/footage.json (one Pixabay clip per scene).
+For each scene:
+1. Pixabay candidates are found and filtered by tags (topic word among the first 6 tags, no cartoon/food/ride/AI tags).
+2. Gemini looks at one preview frame of up to 4 candidates and picks the one that fits the sentence, or says none does.
+3. If none fits, Gemini's reason goes to DeepSeek, which writes better search phrases, and the search runs again (2 more rounds).
+4. A scene that still has no fitting clip counts as failed. If more than MAX_FAILED_SCENES scenes fail, the topic is dropped:
+   output/footage/drop.json is written and the script exits with code 3 (make_gate.sh then drops the topic and starts the next one).
+If Gemini is unavailable the old behaviour applies (best tag-checked clip, scenes with no clip reuse a neighbour) and nothing is dropped.
 FOOTAGE_AVOID=<path to an earlier footage.json> makes it pick different clips (used for the quality-gate retry)."""
 import json
 import os
@@ -10,11 +14,17 @@ import subprocess
 import sys
 import urllib.parse
 
+import clip_judge
+
 TOP_TAGS = 6
 FALLBACK_TOP_TAGS = 2
+CANDIDATES = 4          # clips shown to Gemini per round
+EXTRA_ROUNDS = 2        # improved-search rounds after the first
+MAX_FAILED_SCENES = 1   # more failed scenes than this drops the topic
 key = os.environ.get("PIXABAY_API_KEY", "")
 log = []
 os.makedirs("output/footage", exist_ok=True)
+os.makedirs("work/judge", exist_ok=True)
 
 
 def finish(code=0):
@@ -30,6 +40,7 @@ if not key:
 script = json.load(open("output/script.json"))
 scenes = script.get("scenes") or [{"visual": t, "fallback": "", "text": ""} for t in script["visual_terms"]]
 topic = re.sub(r"[^a-z]", "", str(script.get("topic_word") or "").lower())
+topic_label = script.get("title") or topic or "a science fact"
 
 cache = {}
 
@@ -102,10 +113,11 @@ if avoid and os.path.exists(avoid):
         pass
 
 
-def pick(query, must_words, top):
-    best, best_score = None, -1
+def rank(query, must_words, top, seen):
+    """All acceptable clips for a search, best first, as (score, hit, size, file)."""
+    out = []
     for hit in search(query):
-        if hit["id"] in used:
+        if hit["id"] in used or hit["id"] in seen:
             continue
         if BAD & words_of(hit.get("tags") or ""):
             continue
@@ -118,10 +130,48 @@ def pick(query, must_words, top):
         portrait = f["height"] > f["width"]
         score = (3 if portrait else 0) + (2 if max(f["width"], f["height"]) >= 1280 else 0) \
             + min(hit.get("views", 0) / 100000.0, 1)
-        if score > best_score:
-            best_score, best = score, (hit, size, f)
-    return best
+        out.append((score, hit, size, f))
+    out.sort(key=lambda x: -x[0])
+    return out
 
+
+def add_unique(pool, ranked, label, limit):
+    have = {p[1]["id"] for p in pool}
+    for score, hit, size, f in ranked:
+        if len(pool) >= limit:
+            break
+        if hit["id"] not in have:
+            pool.append((score, hit, size, f, label))
+            have.add(hit["id"])
+
+
+def choose(pool, sentence, visual, scene_no, rnd):
+    """Returns (candidate or None, reason, status). Status: picked, none (Gemini rejected all), empty, unchecked."""
+    if not pool:
+        return None, "no candidate clips were found", "empty"
+    if not JUDGE.available:
+        return pool[0], "", "unchecked"
+    cands = []
+    for k, p in enumerate(pool):
+        hit, size, f = p[1], p[2], p[3]
+        thumb = (hit["videos"].get(size) or {}).get("thumbnail") or f.get("thumbnail") \
+            or "https://i.vimeocdn.com/video/%s_640x360.jpg" % hit.get("picture_id", "")
+        path = "work/judge/s%d_r%d_%d.jpg" % (scene_no, rnd, k)
+        if clip_judge.fetch_image(thumb, path):
+            cands.append({"image": path, "tags": ", ".join((hit.get("tags") or "").split(",")[:6]), "pool_index": k})
+    if not cands:
+        return pool[0], "", "unchecked"          # no preview pictures could be fetched
+    res = JUDGE.judge(topic_label, sentence, visual, cands)
+    if res is None:
+        return pool[0], "", "unchecked"
+    if res["best"] == 0:
+        return None, res["reason"], "none"
+    return pool[cands[res["best"] - 1]["pool_index"]], res["reason"], "picked"
+
+
+JUDGE = clip_judge.Gemini()
+log.append("Gemini clip check: %s" % ("on (models: %s)" % ", ".join(JUDGE.models[:3]) if JUDGE.models
+                                      else "off (%s); using tag checks only" % JUDGE.note))
 
 # first words that describe the subject rather than name it, so they can't be searched alone
 ADJ_FIRST = {"blue", "red", "green", "yellow", "dark", "white", "black", "night", "close", "big", "small",
@@ -131,6 +181,7 @@ chosen = []
 for i, sc in enumerate(scenes):
     visual = (sc.get("visual") or "").strip()
     fb = (sc.get("fallback") or "").strip()
+    sentence = (sc.get("text") or "").strip()
     vwords = [w for w in re.findall(r"[a-z]+", visual.lower()) if w not in SKIP_WORDS]
     main = vwords[0] if vwords else ""
     # each attempt: (search query, words that must ALL be whole words among the clip's first tags, tags to look at, label)
@@ -146,30 +197,66 @@ for i, sc in enumerate(scenes):
             attempts.insert(0, (visual, vwords, TOP_TAGS, "all words"))
         if fb:
             attempts.append((fb, [fb.lower()], FALLBACK_TOP_TAGS, "fallback"))
-    got, how = None, None
+
+    seen, tried, pool = set(), [], []
     for q, must_words, top, label in attempts:
-        got = pick(q, must_words, top)
-        if got:
-            how = "%s '%s'" % (label, q)
+        tried.append(q)
+        add_unique(pool, rank(q, must_words, top, seen), "%s '%s'" % (label, q), CANDIDATES)
+        if len(pool) >= CANDIDATES:
             break
-    if not got:
-        log.append("scene %d: NO CLIP for '%s' (nothing passed the tag check; the render reuses a nearby clip)" % (i, visual))
-        chosen.append({"scene": i, "term": visual, "found": False})
+    seen |= {p[1]["id"] for p in pool}
+    cand, reason, status = choose(pool, sentence, visual, i, 0)
+
+    rnd = 0
+    while cand is None and rnd < EXTRA_ROUNDS and JUDGE.available:
+        rnd += 1
+        new_queries = clip_judge.improve_queries(topic_label, sentence, visual, reason, tried)
+        if not new_queries:
+            break
+        pool = []
+        for q in new_queries:
+            tried.append(q)
+            qw = [w for w in re.findall(r"[a-z]+", q.lower()) if w not in SKIP_WORDS]
+            # Gemini judges the picture, so the tag rule is relaxed: the search's first word within the first 10 tags
+            sub = []
+            add_unique(sub, rank(q, qw[:1], 10, seen), "improved search '%s'" % q, 2)
+            for item in sub:
+                if len(pool) < CANDIDATES:
+                    pool.append(item)
+        seen |= {p[1]["id"] for p in pool}
+        log.append("scene %d round %d: Gemini said '%s'; new searches: %s" % (i, rnd + 0, reason, ", ".join(new_queries)))
+        cand, reason, status = choose(pool, sentence, visual, i, rnd)
+
+    if cand is None:
+        why = reason or "no clip passed the tag check"
+        log.append("scene %d: NO FITTING CLIP for '%s' (%s)" % (i, visual, why))
+        chosen.append({"scene": i, "term": visual, "found": False, "sentence": sentence, "judge_reason": why,
+                       "judge_status": status, "searches_tried": tried})
         continue
-    hit, size, f = got
+    score, hit, size, f, how = cand
     used.add(hit["id"])
     chosen.append({
         "scene": i, "term": visual, "found": True, "matched_by": how, "tag_checked": True,
+        "judge_status": status, "judge_reason": reason, "rounds": rnd,
         "id": hit["id"], "tags": hit.get("tags"), "page_url": hit["pageURL"], "creator": hit.get("user"),
         "duration": hit["duration"], "size_label": size,
         "width": f["width"], "height": f["height"], "bytes": f.get("size"), "url": f["url"],
     })
-    log.append("scene %d '%s' -> clip %s (%dx%d, %ss) via %s | first tags: %s" % (
-        i, visual, hit["id"], f["width"], f["height"], hit["duration"], how,
-        ", ".join((hit.get("tags") or "").split(",")[:TOP_TAGS])))
+    log.append("scene %d '%s' -> clip %s (%dx%d, %ss) via %s | %s%s | first tags: %s" % (
+        i, visual, hit["id"], f["width"], f["height"], hit["duration"], how, status,
+        (" (" + reason + ")") if reason else "", ", ".join((hit.get("tags") or "").split(",")[:TOP_TAGS])))
 
 json.dump(chosen, open("output/footage/footage.json", "w"), indent=2)
 found = sum(1 for c in chosen if c["found"])
-log.insert(0, "Clips found: %d of %d scenes (topic word: %s; subject in first %d tags, no cartoon/food/ride/AI tags)" % (
-    found, len(scenes), topic or "none", TOP_TAGS))
+failed = [c for c in chosen if not c["found"]]
+log.insert(1, "Gemini calls: %d (model used: %s)" % (JUDGE.calls, JUDGE.used_model or "none"))
+log.insert(0, "Clips found: %d of %d scenes (topic word: %s)" % (found, len(scenes), topic or "none"))
+
+if JUDGE.models and len(failed) > MAX_FAILED_SCENES:
+    json.dump({"failed_scenes": [{"scene": c["scene"], "sentence": c.get("sentence", ""), "visual": c["term"],
+                                  "reason": c.get("judge_reason", ""), "searches_tried": c.get("searches_tried", [])}
+                                 for c in failed]},
+              open("output/footage/drop.json", "w"), indent=2)
+    log.insert(0, "TOPIC DROPPED: %d scenes had no fitting clip (limit %d)" % (len(failed), MAX_FAILED_SCENES))
+    finish(3)
 finish(0 if found >= 3 else 1)

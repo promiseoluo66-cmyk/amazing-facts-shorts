@@ -1,8 +1,18 @@
 #!/bin/bash
-# Footage, render and quality check. If the first video needs review, one more attempt is made with different clips,
+# Footage, render and quality check. If the footage check drops the topic (exit code 3), the topic is marked and the
+# video is not made. If the first video needs review, one more attempt is made with different clips,
 # and whichever attempt has fewer problems is kept.
 set -u
-python3 scripts/footage.py || exit 1
+python3 scripts/footage.py
+rc=$?
+if [ $rc -eq 3 ]; then
+  echo "Footage check: no fitting clips, dropping this topic"
+  python3 scripts/drop_topic.py mark || true
+  if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "dropped=true" >> "$GITHUB_OUTPUT"; fi
+  exit 0
+elif [ $rc -ne 0 ]; then
+  exit 1
+fi
 python3 scripts/render.py || exit 1
 python3 scripts/video_check.py || true
 
