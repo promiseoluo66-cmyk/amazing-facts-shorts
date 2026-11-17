@@ -1,7 +1,8 @@
 """Used when the footage check cannot find fitting clips for a topic.
   python3 scripts/drop_topic.py mark   marks the topic 'No good footage' and tells Telegram
   python3 scripts/drop_topic.py next   starts the next topic (the daily picker), at most 3 drops in a row
-The topic and the drop count come from output/pick-context.json, which the daily picker writes."""
+The topic and the drop count come from output/pick-context.json, which the daily picker writes.
+Runs started by a push (tests) never mark topics, send messages or start new runs."""
 import json
 import os
 import subprocess
@@ -12,6 +13,10 @@ import urllib.request
 MAX_DROPS = 3
 CHAT = os.environ.get("TELEGRAM_CHAT_ID") or "8056941502"
 BOT = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+
+if os.environ.get("EVENT_NAME") == "push":
+    print("Test run (push): not marking, not messaging, not starting anything")
+    sys.exit(0)
 
 
 def tell(text):

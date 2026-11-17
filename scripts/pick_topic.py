@@ -2,6 +2,7 @@
 Runs on a schedule (see .github/workflows/daily.yml). Keeps data/topics.json up to date:
 - never picks the same topic twice
 - when fewer than MIN_READY topics are Ready, asks DeepSeek for new ones
+Writes output/pick-context.json (topic id, topic, drops in a row) so later steps know which topic a video belongs to.
 Needs GONKA_API_KEY, TAVILY_API_KEY and GH_TOKEN."""
 import json
 import os
@@ -14,6 +15,7 @@ import urllib.request
 TOPICS = "data/topics.json"
 MIN_READY = 4
 NEW_PER_REFILL = 12
+DROPS = int(os.environ.get("DROPS") or 0)
 GONKA_URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
 MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
 GOOD_DOMAINS = [
@@ -95,6 +97,8 @@ def refill(items):
               "from science, nature, space, the human body, animals, weather, food, history and technology. Each topic must be "
               "specific, checkable on reputable sites (NASA, NOAA, NIH, Smithsonian, universities, science magazines), safe for "
               "all ages, and not a myth that needs debunking unless the topic is the debunking. Spread them over different areas. "
+              "Prefer topics about things a camera can film (animals, weather, space, plants, machines, places), because the video "
+              "is built from real stock footage. "
               "Output only a JSON array of %d objects: {\"topic\": a short title phrased as a surprising fact or why/how question, "
               "\"query\": a search query of 4 to 9 words that would find reliable sources about it}. Keep your private "
               "reasoning short." % NEW_PER_REFILL)
@@ -148,6 +152,8 @@ def main():
             continue
         facts = "\n\n".join("Source: %s\n%s" % (r["url"], r["content"].strip()) for r in results)[:9000]
         say("Picked %s: %s (%d sources from %s)" % (t["id"], t["topic"], len(results), label))
+        os.makedirs("output", exist_ok=True)
+        json.dump({"id": t["id"], "topic": t["topic"], "drops": DROPS}, open("output/pick-context.json", "w"))
         r = subprocess.run(["gh", "workflow", "run", "script-generator.yml", "--ref", "main",
                             "-f", "topic=" + t["topic"], "-f", "facts=" + facts], capture_output=True, text=True)
         if r.returncode != 0:

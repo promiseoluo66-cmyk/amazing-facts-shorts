@@ -1,8 +1,9 @@
 name: Make video
 
-# Fact-check, voice, footage, render, quality check and Telegram delivery in one run, so everything matches the same script.
-# Starts when the Script generator finishes a run that was started from Make, the daily picker or by hand,
-# or by hand here. If that script run failed, a failure notice goes to Telegram instead.
+# Fact-check, voice, footage (with the Gemini clip check), render, quality check and Telegram delivery in one run,
+# so everything matches the same script. Starts when the Script generator finishes a run that was started from Make,
+# the daily picker or by hand, or by hand here. If that script run failed, a failure notice goes to Telegram instead.
+# If the footage check finds no fitting clips for a topic, the topic is dropped and the next one is started.
 on:
   workflow_dispatch:
     inputs:
@@ -24,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: make-video
@@ -40,6 +42,7 @@ jobs:
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
       EVENT_NAME: ${{ github.event_name }}
@@ -64,18 +67,19 @@ jobs:
       - name: Voiceover
         run: python3 scripts/voice.py
 
-      - name: Footage, render and quality check (one retry if needed)
+      - name: Footage (Gemini clip check), render and quality check
+        id: gate
         run: bash scripts/make_gate.sh
 
       - name: Save this job's files
         if: always()
         run: |
           mkdir -p "output/jobs/$JOB_ID"
-          cp output/script.json output/script-status.txt output/facts.txt output/factcheck.json output/quality.json output/quality-retried.txt output/footage/footage.json output/footage/footage-status.txt \
+          cp output/script.json output/script-status.txt output/facts.txt output/factcheck.json output/quality.json output/quality-retried.txt output/footage/footage.json output/footage/footage-status.txt output/footage/drop.json output/pick-context.json \
              output/video/credits.txt output/video/render-status.txt output/voice/words.json "output/jobs/$JOB_ID/" 2>/dev/null || true
 
       - name: Send to Telegram
-        if: success()
+        if: success() && steps.gate.outputs.dropped != 'true'
         run: python3 scripts/telegram_send.py send
 
       - name: Tell Telegram if the job failed
@@ -84,12 +88,14 @@ jobs:
 
       - name: Save result to repo
         if: always()
+        env:
+          DROPPED: ${{ steps.gate.outputs.dropped }}
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add output/jobs output/footage output/video/*.txt output/voice/words.json
-          # keep the MP4 in the repo only when it could not be delivered to Telegram
-          if [ ! -f "output/jobs/$JOB_ID/delivered" ] && [ -f output/video/final.mp4 ]; then
+          git add output/jobs output/footage output/video/*.txt output/voice/words.json data/topics.json
+          # keep the MP4 in the repo only when it could not be delivered to Telegram (never for a dropped topic)
+          if [ "${DROPPED:-}" != "true" ] && [ ! -f "output/jobs/$JOB_ID/delivered" ] && [ -f output/video/final.mp4 ]; then
             cp output/video/final.mp4 "output/jobs/$JOB_ID/final.mp4"
             git add "output/jobs/$JOB_ID/final.mp4" output/video/final.mp4
           fi
@@ -97,6 +103,10 @@ jobs:
           git checkout -- . || true
           git pull --rebase origin main || true
           git push
+
+      - name: Start the next topic if this one was dropped
+        if: always() && steps.gate.outputs.dropped == 'true' && github.event_name != 'push'
+        run: python3 scripts/drop_topic.py next
 
   script-failed:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'failure'
