@@ -1,87 +1,76 @@
 {
-  "title": "Why You Float Like a Cork in the Dead Sea",
-  "hook": "You can read a newspaper while floating on the Dead Sea.",
-  "narration": "You can read a newspaper while floating on the Dead Sea. That’s because the water is so dense it holds you up like a pool noodle. It’s nearly ten times saltier than the ocean. That’s the saltiest natural lake on Earth. The salt makes the water heavier than your body, so you bob on the surface without even trying. Swimming there feels weird—you just can’t sink. Recently, scientists found that salt crystals are building up on the lakebed. The layer grows about four inches thicker every year. The Dead Sea is also the lowest place on land, sitting about 1,430 feet below sea level. So next time you’re floating effortlessly, remember: it’s all about the salt.",
-  "topic_word": "dead sea",
+  "title": "Fish That Live in Both Fresh and Salt Water",
+  "hook": "Some fish can live in both fresh and salt water—how?",
+  "narration": "Some fish can live in both fresh and salt water—how? It comes down to a trick called osmoregulation. In fresh water, fish tend to absorb too much water, so their kidneys work overtime to pee it out. In salt water, they lose water and gain salt, so they drink a lot and pump salt out through their gills. Most fish can only handle one or the other—those are stenohaline. But a few, like flounder and salmon, are euryhaline. They actively switch their gills and kidneys to match the water. Sockeye salmon can spend two years in freshwater before swimming to the ocean. Think of it as your body changing its plumbing based on where you are. That's how they pull off living in two worlds.",
+  "topic_word": "fish",
   "emphasis": [
-    "ten times saltier",
-    "densest",
-    "pool noodle",
-    "salt crystals",
-    "four inches",
-    "lowest place"
+    "osmoregulation",
+    "stenohaline",
+    "euryhaline",
+    "two years",
+    "gills",
+    "kidneys"
   ],
   "scenes": [
     {
-      "text": "You can read a newspaper while floating on the Dead Sea.",
-      "visual": "dead sea floating"
+      "text": "Some fish can live in both fresh and salt water—how? It comes down to a trick called osmoregulation.",
+      "visual": "fish swimming"
     },
     {
-      "text": "That’s because the water is so dense it holds you up like a pool noodle.",
-      "visual": "dead sea water"
+      "text": "In fresh water, fish tend to absorb too much water, so their kidneys work overtime to pee it out.",
+      "visual": "fish freshwater"
     },
     {
-      "text": "It’s nearly ten times saltier than the ocean.",
-      "visual": "dead sea salt"
+      "text": "In salt water, they lose water and gain salt, so they drink a lot and pump salt out through their gills.",
+      "visual": "fish saltwater gills"
     },
     {
-      "text": "That’s the saltiest natural lake on Earth.",
-      "visual": "dead sea aerial"
+      "text": "Most fish can only handle one or the other—those are stenohaline.",
+      "visual": "fish tank"
     },
     {
-      "text": "The salt makes the water heavier than your body, so you bob on the surface without even trying.",
-      "visual": "dead sea person"
+      "text": "But a few, like flounder and salmon, are euryhaline.",
+      "visual": "fish flounder"
     },
     {
-      "text": "Swimming there feels weird—you just can’t sink.",
-      "visual": "dead sea close-up"
+      "text": "They actively switch their gills and kidneys to match the water.",
+      "visual": "fish close-up"
     },
     {
-      "text": "Recently, scientists found that salt crystals are building up on the lakebed.",
-      "visual": "dead sea salt crystals"
+      "text": "Sockeye salmon can spend two years in freshwater before swimming to the ocean.",
+      "visual": "fish salmon"
     },
     {
-      "text": "The layer grows about four inches thicker every year.",
-      "visual": "dead sea underwater"
-    },
-    {
-      "text": "The Dead Sea is also the lowest place on land, sitting about 1,430 feet below sea level.",
-      "visual": "dead sea shore"
-    },
-    {
-      "text": "So next time you’re floating effortlessly, remember: it’s all about the salt.",
-      "visual": "dead sea sunset"
+      "text": "Think of it as your body changing its plumbing based on where you are. That's how they pull off living in two worlds.",
+      "visual": "fish ocean"
     }
   ],
   "hashtags": [
-    "#DeadSea",
-    "#SaltWater",
-    "#Buoyancy",
-    "#ScienceFacts"
+    "#fishfacts",
+    "#osmoregulation",
+    "#salmon",
+    "#scienceexplained"
   ],
   "claims_to_verify": [
-    "The Dead Sea is nearly ten times saltier than the ocean.",
-    "The Dead Sea is the saltiest natural lake on Earth.",
-    "The salt layer grows about four inches thicker every year.",
-    "The Dead Sea is the lowest place on land at about 1,430 feet below sea level."
+    "Sockeye salmon can spend two years in freshwater before migrating to sea.",
+    "Fish in fresh water absorb water and excrete dilute urine via kidneys.",
+    "Marine fish lose water and gain salt, and excrete salt via gills.",
+    "Stenohaline fish are restricted to one salinity; euryhaline fish can adapt."
   ],
   "used_sources": [
-    "The Dead Sea is the world's saltiest natural lake, with near-surface waters more than eight times as saline as the ocean (Britannica Kids).",
-    "The Dead Sea is nearly ten times saltier than the oceans, with a salt concentration above 30%.",
-    "The salt layer on the lakebed has been growing about 10 centimeters (4 inches) thicker every year for the past four decades.",
-    "The surface and shores of the Dead Sea stand at the lowest elevation of any land mass not under water or ice, around 435 meters (1,430 feet).",
-    "The extreme salinity allows human bathers to float easily (Britannica)."
+    "Sockeye and coho remain in freshwater for one or two years or more before migrating downstream.",
+    "Freshwater fish absorb excess water and excrete dilute urine to maintain balance.",
+    "Marine fish lose water and gain salt, actively excreting salt from gills.",
+    "Most fish are stenohaline, restricted to one salinity; euryhaline species like flounder can adapt."
   ],
   "visual_terms": [
-    "dead sea floating",
-    "dead sea water",
-    "dead sea salt",
-    "dead sea aerial",
-    "dead sea person",
-    "dead sea close-up",
-    "dead sea salt crystals",
-    "dead sea underwater",
-    "dead sea shore",
-    "dead sea sunset"
+    "fish swimming",
+    "fish freshwater",
+    "fish saltwater gills",
+    "fish tank",
+    "fish flounder",
+    "fish close-up",
+    "fish salmon",
+    "fish ocean"
   ]
 }

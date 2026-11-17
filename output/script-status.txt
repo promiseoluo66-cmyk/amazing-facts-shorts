@@ -1,5 +1,5 @@
 HTTP status: 200 (attempts used: 2)
 Source facts provided: yes
 finish_reason: stop
-Scenes: 10
-Parsed OK. Narration words: 116, topic word: dead sea
+Scenes: 8
+Parsed OK. Narration words: 125, topic word: fish
