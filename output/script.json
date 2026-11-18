@@ -1,81 +1,92 @@
 {
-  "title": "Mars Sunsets Are Blue, and Here's Why",
-  "hook": "Mars sunsets are blue. Here's why.",
-  "narration": "Mars sunsets are blue. Here's why. On Earth, sunsets turn red because air molecules scatter blue light away. But on Mars, it's the opposite. The fine dust in the Martian atmosphere lets blue light pass through more easily than red. So when the Sun dips low, blue light reaches your eyes from near the Sun's area, while the rest of the sky glows yellow to orange. That's why a Martian sunset would look blue to you standing there. And it's not a trick. NASA's Curiosity rover filmed one in 2015. The colors come from dust particles that are just the right size to scatter blue light. So on Mars, the red planet, the sky turns blue at sunset.",
-  "topic_word": "mars",
+  "title": "How a Volcano Can Cool the Planet",
+  "hook": "One volcano can cool the whole Earth by half a degree.",
+  "narration": "One volcano can cool the whole Earth by half a degree. When Mount Pinatubo erupted in 1991, it blasted sulfur dioxide miles into the stratosphere. Within months, that gas mixed with water vapor to form sulfuric acid aerosols. These tiny particles spread across the globe, reflecting sunlight back into space. The result? A global cooling of 0.5 degrees Celsius one year later. That's a bigger climate impact than El Niño or human greenhouse gases from 1991 to 1993. But most volcanoes don't do that. The aerosols usually stay for about two years, then fade. In 1816, after Tambora erupted, snow fell in New England in July. That's why they called it the Year Without a Summer.",
+  "topic_word": "volcano",
   "emphasis": [
-    "Mars sunsets are blue",
-    "fine dust",
-    "blue light",
-    "red",
-    "Curiosity rover",
-    "2015"
+    "0.5 degrees Celsius",
+    "sulfuric acid aerosols",
+    "reflecting sunlight",
+    "two years",
+    "Tambora",
+    "Year Without a Summer"
   ],
   "scenes": [
     {
-      "text": "Mars sunsets are blue. Here's why.",
-      "visual": "mars sunset"
+      "text": "One volcano can cool the whole Earth by half a degree.",
+      "visual": "volcano eruption"
     },
     {
-      "text": "On Earth, sunsets turn red because air molecules scatter blue light away.",
-      "visual": "mars earth comparison"
+      "text": "When Mount Pinatubo erupted in 1991, it blasted sulfur dioxide miles into the stratosphere.",
+      "visual": "volcano eruption ash"
     },
     {
-      "text": "But on Mars, it's the opposite.",
-      "visual": "mars surface"
+      "text": "Within months, that gas mixed with water vapor to form sulfuric acid aerosols.",
+      "visual": "volcano plume"
     },
     {
-      "text": "The fine dust in the Martian atmosphere lets blue light pass through more easily than red.",
-      "visual": "mars dust storm"
+      "text": "These tiny particles spread across the globe, reflecting sunlight back into space.",
+      "visual": "volcano atmosphere"
     },
     {
-      "text": "So when the Sun dips low, blue light reaches your eyes from near the Sun's area, while the rest of the sky glows yellow to orange.",
-      "visual": "mars sunset horizon"
+      "text": "The result? A global cooling of 0.5 degrees Celsius one year later.",
+      "visual": "volcano sunset"
     },
     {
-      "text": "That's why a Martian sunset would look blue to you standing there.",
-      "visual": "mars sunset blue sky"
+      "text": "That's a bigger climate impact than El Niño or human greenhouse gases from 1991 to 1993.",
+      "visual": "volcano clouds"
     },
     {
-      "text": "And it's not a trick. NASA's Curiosity rover filmed one in 2015.",
-      "visual": "mars rover"
+      "text": "But most volcanoes don't do that.",
+      "visual": "volcano dormant"
     },
     {
-      "text": "The colors come from dust particles that are just the right size to scatter blue light.",
-      "visual": "mars dust close up"
+      "text": "The aerosols usually stay for about two years, then fade.",
+      "visual": "volcano stratosphere"
     },
     {
-      "text": "So on Mars, the red planet, the sky turns blue at sunset.",
-      "visual": "mars sunset final"
+      "text": "In 1816, after Tambora erupted, snow fell in New England in July.",
+      "visual": "volcano snow"
+    },
+    {
+      "text": "That's why they called it the Year Without a Summer.",
+      "visual": "volcano winter"
     }
   ],
   "hashtags": [
-    "#Mars",
-    "#Sunset",
-    "#SpaceFacts",
-    "#NASA"
+    "#volcano",
+    "#climatechange",
+    "#sciencefacts",
+    "#coolingearth"
   ],
   "claims_to_verify": [
-    "Mars sunsets are blue.",
-    "On Earth, red sunsets are caused by scattering of blue light.",
-    "On Mars, fine dust lets blue light penetrate more efficiently.",
-    "NASA's Curiosity rover filmed a blue sunset in 2015."
+    "Mount Pinatubo erupted in 1991, blasting sulfur dioxide into the stratosphere.",
+    "Sulfur dioxide mixes with water vapor to form sulfuric acid aerosols within months.",
+    "The aerosols spread globally and reflect sunlight, causing cooling.",
+    "Global cooling was 0.5 degrees Celsius one year after Pinatubo.",
+    "The climate impact of Pinatubo was greater than El Niño or human greenhouse gases from 1991-1993.",
+    "Most volcanoes do not have such extreme cooling effects.",
+    "Aerosols stay in the atmosphere for about two years.",
+    "In 1816, snow fell in New England in July, and the year was called the Year Without a Summer."
   ],
   "used_sources": [
-    "Martian sunsets are blue due to fine dust letting blue light through.",
-    "On Earth, red sunsets are from scattering of blue light.",
-    "Curiosity captured a Mars sunset in 2015.",
-    "Blue color near the Sun comes from dust, not water ice."
+    "Mount Pinatubo eruption in 1991 injected 14-26 million tons of sulfur, causing 0.5°C cooling one year later.",
+    "Sulfur dioxide combines with water molecules to produce sulfuric acid within months of eruption.",
+    "Winds spread aerosols over the globe, staying in the atmosphere for upwards of two years.",
+    "The climatic impact of Pinatubo was greater than El Niño or human-induced GHG changes from 1991-1993.",
+    "In most cases, volcanic eruptions do not have such extreme effects.",
+    "In 1816, snow fell in July in New England, and the year known as 'The Year without a Summer'."
   ],
   "visual_terms": [
-    "mars sunset",
-    "mars earth comparison",
-    "mars surface",
-    "mars dust storm",
-    "mars sunset horizon",
-    "mars sunset blue sky",
-    "mars rover",
-    "mars dust close up",
-    "mars sunset final"
+    "volcano eruption",
+    "volcano eruption ash",
+    "volcano plume",
+    "volcano atmosphere",
+    "volcano sunset",
+    "volcano clouds",
+    "volcano dormant",
+    "volcano stratosphere",
+    "volcano snow",
+    "volcano winter"
   ]
 }

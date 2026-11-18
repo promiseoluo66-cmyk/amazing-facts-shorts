@@ -1,4 +1,5 @@
-HTTP status: 503 (attempts used: 5)
-Error body: {"error":{"message":"The upstream model provider is temporarily unavailable. Please retry in a few seconds.","type":"upstream_unavailable","code":"provider_unavailable","request_id":"03ed0dc2-c479-490e-b867-400fe2f7c75b"}}
+HTTP status: 200 (attempts used: 2)
 Source facts provided: yes
-Parse failed: KeyError('choices')
+finish_reason: stop
+Scenes: 10
+Parsed OK. Narration words: 116, topic word: volcano
