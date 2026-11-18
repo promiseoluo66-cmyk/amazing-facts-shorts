@@ -1,58 +1,14 @@
-Source: https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars
-This sunset on Mars was captured by NASA's Perseverance Mars rover using its Mastcam-Z camera system on Nov. 9, 2021, the 257th Martian day, or sol, of the mission. Martian sunsets typically stand out for their distinctive blue color. Fine dust in the atmosphere permits blue light to penetrate the atmosphere more efficiently than colors with longer wavelengths. But this sunset looks different: less dust in the atmosphere resulted in a more muted color than average. The color has been calibrated [...] Just as colors are made more dramatic in sunsets on Earth, Martian sunsets would appear bluish to human observers watching from the Red Planet. Fine dust makes the blue near the Sun's part of the sky much more prominent, while normal daylight makes the Red Planet's familiar rusty dust color more prominent. [...] "The colors come from the fact that the very fine dust is the right size so that blue light penetrates the atmosphere slightly more efficiently," said Mark Lemmon of Texas A&M University, College Station, a science team member of the Curiosity rover mission. "When the blue light scatters off the dust, it stays closer to the direction of the Sun than light of other colors does. The rest of the sky is yellow to orange, as yellow and red light scatter all over the sky instead of being absorbed or
+Source: https://www.britannica.com/science/bone-anatomy/Chemical-composition-and-physical-properties
+or mild steel, but bone has an advantage over such materials in that it is considerably lighter. The great strength of bone exists principally along its long axis and is roughly parallel both to the collagen fibre axis and to the long axis of the mineral crystals. [...] Although apparently stiff, bones exhibit a considerable degree of elasticity, which is important to the skeleton’s ability to withstand impact. Estimates of modulus of elasticity of bone samples are of the order of 420 to 700 kg per square cm (6,000 to 10,000 pounds per square inch), a value much less than steel, for example, indicating the much greater elasticity of bone. Perfect elasticity exists with loads up to 30 to 40 percent of breaking strength; above this, “creep,” or gradual [...] The fine structure of bone has thus far frustrated attempts to determine the true strength of the mineral-matrix composite at the “unit” structural level. Compact (cortical) bone specimens have been found to have tensile strength in the range of 700–1,400 kg per square cm (10,000–20,000 pounds per square inch) and compressive strengths in the range of 1,400–2,100 kg per square cm (20,000–30,000 pounds per square inch). These values are of the same general order as for aluminum or mild steel,
 
-Source: https://svs.gsfc.nasa.gov/api/detailspage/11859/recommended/display?id=details_page_11859_rec_pages
-LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.2. Why is it blue?3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color.TAG: Dust in the Martian atmosphere is common [...] LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.
-  1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.
-  2. Why is it blue?
-  3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.
-  4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color.
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5872617
+g/cm3) very similar to those of human cortical bone (1.75 g/cm3), unlike titanium alloys (Ti-6Al-4V 4.47 g/cm3) and stainless steel (about 7.8 g/cm3). The elastic modulus of Mg alloys, about 45 GPa, is relatively close to that of natural bone, 3–20 GPa, compared to the elastic moduli of titanium alloys and stainless steel (110 and 200 GPa, resp.). Therefore, the stress shielding from the notable mechanical mismatch between natural bone and metal implants should be mitigated [35–37]. Therefore, [...] With regard to the feasibility of using biodegradable Mg alloys in bone repair surgery, the interlocking of bone implants, such as nails, screws, needles, and plates, into the surrounding bone must be biomechanically tested. It is important to assess the strength of bone-implant fixation in vivo by comparing the implants of interest with commonly used implants. Erdmann et al. compared the biomechanical properties of degradable Mg-0.8Ca alloy and commonly used stainless steel (S316L) screws [...] for use in the repair or replacement of diseased or damaged bone tissue. Metallic materials currently widely used in orthopedics include stainless steel and titanium alloys because they are mechanically strong and resistant to fracture [18–21]. However, there is a potential for the release of metallic ions and/or particles through corrosion and/or wear that trigger inflammatory responses that can reduce biocompatibility and lead to tissue loss. Furthermore, the elastic moduli and tensile
 
-Source: https://svs.gsfc.nasa.gov/api/detailspage/30336/recommended/display?id=details_page_30336_rec_pages
-LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.2. Why is it blue?3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color.TAG: Dust in the Martian atmosphere is common [...] LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.
-  1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.
-  2. Why is it blue?
-  3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.
-  4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color.
+Source: https://web.mit.edu/mbuehler/www/research/PTO000041.pdf
+Bone’s elastic modulus—its stiffness during elastic deforma-tion—spans 15–25 GPa, roughly a third of metallic alu-minum; its strength, the applied stress at the onset of plastic deformation, is a few hundred MPa, comparable with alu-mina ceramics; and its fracture toughness, a measure of the material’s resistance to fracture, is typically 3−10 MPa/m, some 3 to 10 times as high as silicon. Although other materials may be mechanically superior, bone is unique for its capacity for self-repair and [...] without suffering a catastrophic “brittle” failure. The specific structure of intermolecular cross-links thus plays a crucial role in defining just how the material deforms. Aged collagen tends to show a higher cross-link density than young collagen. And the larger the cross-link density, the lower the material’s ability to dissipate energy before breaking.9 The presence of hydroxyapatite in bone is critical to its stiffness. Experiments show a continuous increase in Young’s modulus—up to a [...] modulus—up to a factor of three for high mineral contents— as collagen fibrils mineralize. Molecular modeling and exper-imental x-ray analysis suggest that continuous glide between tropocollagen molecules and between hydroxyapatite miner-als and tropocollagen molecules, initiated by slip at the hy-droxyapatite–tropocollagen interface, dissipates a great deal of energy once the material starts to yield, or deform, under stress.9 Larger stresses in the fibrils, preserved and strength-ened thanks
 
-Source: https://www.jpl.nasa.gov/images/pia00917-color-variations-in-the-sky-at-sunset
-This image of the martian sunset from Sol 24 shows much more color variation than had previously been seen. The blue color near the Sun is not caused by clouds of water ice, but by the martian dust itself. The dust in the atmosphere absorbs blue light, giving the sky its red color, but it also scatters some of the blue light into the area just around the Sun because of its size. The blue color only becomes apparent near sunrise and sunset, when the light has to pass through the largest amount [...] the largest amount of dust. This image was taken by the Imager for Mars Pathfinder.
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7383936
+These disks were modelled as stainless steel with elastic modulus of 210 GPa and Poisson’s ratio of 0.3. The contact conditions were mimicked by emulating horizontal hinge joints around the center of each disk transverse to the bone axis (Figure 2, bottom). This was achieved by controlling the degrees of freedom of two control nodes per disk: the central node and the neighboring node in transverse direction. Horizontal translations perpendicular to the bone axis were blocked for all control [...] shaft diameter, cortical area and thickness), which were incorporated in the microFE models, dominated any potential differences between the groups in the material properties of bone tissue, which were assumed to be the same in the FE models of all groups. This indicates that the microFE models can predict ultimate force for all groups using the same material parameters and there may be no need to tune the setting for OI or treatment. [...] Thus, our FE results indirectly suggest that morphology is a much more dominant determinant of the whole bone strength than any potential differences in the material properties of the bone matrix, including the effect of the collagen pathology in the Brtl/+ mouse, or intracortical porosity. These findings indicate that the same material properties may be applicable in microFE simulations of the Brtl/+ murine model of OI and after short-term treatment with Scl-Ab. Indeed, using this technique,
 
-Source: https://svs.gsfc.nasa.gov/11875
-LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.
-
-1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.
-2. Why is it blue?
-3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.
-4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color. [...] TAG: Dust in the Martian atmosphere is common during its spring season.
-
-## For More Information
-
-See the following sources:
-
- Planets & Moons
-
- Curiosity
- HDTV
- Mars
-
-## Credits
-
-Please give credit for this item to:  
- NASA's Goddard Space Flight Center
-
- ### Producer
-
-  + Howard Joe Witte  (ADNET Systems, Inc.)
- ### Video editor
-
-  + Joy Ng  (USRA)
- ### Scientist
-
-  + Mark Lemmon  (NASA/JPL CalTech)
-
-## Missions
-
-This page is related to the following missions: [...] [WC\_MarsSunset-1920-MASTER\_WEA\_CEN.wmv (1280x720) [5.6 MB]](/vis/a010000/a011800/a011875/WC_MarsSunset-1920-MASTER_WEA_CEN.wmv)
- [WC\_MarSunset\_1920-MASTER.avi (1280x720) [5.0 MB]](/vis/a010000/a011800/a011875/WC_MarSunset_1920-MASTER.avi)
- [WC\_MarsSunset-1920-MASTER\_baron.mp4 (1920x1080) [13.7 MB]](/vis/a010000/a011800/a011875/WC_MarsSunset-1920-MASTER_baron.mp4)
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5601257
+Bones are bi-phasic composite materials, with organic and inorganic components. The interplay between these materials and their relative composition considerably influences mechanical behaviour and bone strength, independent of geometry, when loaded under static, dynamic or fatiguing conditions[36,94,187,189,214-218]. Specifically, the degree of mineralisation and porosity (i.e.: apparent density) ultimately determines the quality of bone material, and therefore how it responds to [...] inertia (CSMI) as mechanisms to improve load tolerability and fatigue resistance[22,97,189,191,211,245,295-300]. In particular, compressive and tensile strength are proportional to CSA, while bending and torsional strength are exponential to CSMI, such that small amounts of material apposition can significantly improve structural strength[23,193,250,259,300,301]. CSMI is additionally important as it has several bone strength derivatives, including polar moment of inertia (J); section modulus [...] increases resistance to stress and strain, distributing mechanical forces over a larger area while promoting lightness for efficient movement; accounting for ~55% of bone strength variation[23,92,94,189,302,308]. In particular, bone strength is proportional to the fourth power of material distance from the neutral axis, such that a doubling in cortex diameter will yield eight-fold increments in mechanical resistance to bending and torsional loads; and modest increments in mechanical resistance
