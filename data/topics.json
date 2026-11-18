@@ -175,7 +175,15 @@
     "id": "T015",
     "topic": "How a volcanic eruption can cool the planet",
     "query": "volcanic eruptions global cooling sulfur dioxide",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-18 22:13 UTC",
+    "sources": [
+      "https://gml.noaa.gov/outreach/info_activities/pdfs/PSA_volcanoes_and_climate_change.pdf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061309",
+      "https://www.usgs.gov/programs/VHP/volcanoes-can-affect-climate",
+      "https://www.nasa.gov/earth/can-volcanic-super-eruptions-lead-to-major-cooling-study-suggests-no",
+      "https://en.wikipedia.org/wiki/Volcanic_winter"
+    ]
   },
   {
     "id": "T016",
@@ -187,6 +195,78 @@
     "id": "T017",
     "topic": "How spiders can fly using electric fields",
     "query": "spiders fly electric fields ballooning study",
+    "status": "Ready"
+  },
+  {
+    "id": "T018",
+    "topic": "How can a gecko walk on a ceiling without falling?",
+    "query": "gecko adhesion van der Waals forces",
+    "status": "Ready"
+  },
+  {
+    "id": "T019",
+    "topic": "Why does an ice skater spin faster when pulling in arms?",
+    "query": "ice skater angular momentum conservation",
+    "status": "Ready"
+  },
+  {
+    "id": "T020",
+    "topic": "How do archerfish shoot down insects with a jet of water?",
+    "query": "archerfish water jet hunting prey",
+    "status": "Ready"
+  },
+  {
+    "id": "T021",
+    "topic": "How do pitcher plants digest insects?",
+    "query": "pitcher plant digestive enzymes trap insects",
+    "status": "Ready"
+  },
+  {
+    "id": "T022",
+    "topic": "Why do birds fly in a V formation?",
+    "query": "birds V formation aerodynamic energy saving",
+    "status": "Ready"
+  },
+  {
+    "id": "T023",
+    "topic": "Why does every snowflake have six sides?",
+    "query": "snowflake six-sided crystal water molecule",
+    "status": "Ready"
+  },
+  {
+    "id": "T024",
+    "topic": "How do deep-sea fish survive crushing pressure?",
+    "query": "deep sea fish pressure adaptation physiology",
+    "status": "Ready"
+  },
+  {
+    "id": "T025",
+    "topic": "Why are flamingos pink?",
+    "query": "flamingos pink color diet carotenoids",
+    "status": "Ready"
+  },
+  {
+    "id": "T026",
+    "topic": "How can hummingbirds hover and even fly backwards?",
+    "query": "hummingbird flight wing rotation hovering",
+    "status": "Ready"
+  },
+  {
+    "id": "T027",
+    "topic": "Why does Saturn have rings?",
+    "query": "Saturn rings origin formation",
+    "status": "Ready"
+  },
+  {
+    "id": "T028",
+    "topic": "Why do sunspots appear dark?",
+    "query": "sunspots dark magnetic fields why",
+    "status": "Ready"
+  },
+  {
+    "id": "T029",
+    "topic": "Why do leaves change color in autumn?",
+    "query": "leaves change color chlorophyll breakdown",
     "status": "Ready"
   }
 ]
