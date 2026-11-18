@@ -161,7 +161,15 @@
     "id": "T014",
     "topic": "Why your bones are stronger than steel by weight",
     "query": "bone strength compared steel material science",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-18 17:25 UTC",
+    "sources": [
+      "https://www.britannica.com/science/bone-anatomy/Chemical-composition-and-physical-properties",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5872617",
+      "https://web.mit.edu/mbuehler/www/research/PTO000041.pdf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7383936",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5601257"
+    ]
   },
   {
     "id": "T015",
