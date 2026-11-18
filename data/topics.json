@@ -147,7 +147,15 @@
     "id": "T013",
     "topic": "Why the sky on Mars looks blue at sunset",
     "query": "Mars sunset blue sky dust NASA",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-18 01:47 UTC",
+    "sources": [
+      "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars",
+      "https://svs.gsfc.nasa.gov/api/detailspage/11859/recommended/display?id=details_page_11859_rec_pages",
+      "https://svs.gsfc.nasa.gov/api/detailspage/30336/recommended/display?id=details_page_30336_rec_pages",
+      "https://www.jpl.nasa.gov/images/pia00917-color-variations-in-the-sky-at-sunset",
+      "https://svs.gsfc.nasa.gov/11875"
+    ]
   },
   {
     "id": "T014",
