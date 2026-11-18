@@ -1,76 +1,81 @@
 {
-  "title": "Fish That Live in Both Fresh and Salt Water",
-  "hook": "Some fish can live in both fresh and salt water—how?",
-  "narration": "Some fish can live in both fresh and salt water—how? It comes down to a trick called osmoregulation. In fresh water, fish tend to absorb too much water, so their kidneys work overtime to pee it out. In salt water, they lose water and gain salt, so they drink a lot and pump salt out through their gills. Most fish can only handle one or the other—those are stenohaline. But a few, like flounder and salmon, are euryhaline. They actively switch their gills and kidneys to match the water. Sockeye salmon can spend two years in freshwater before swimming to the ocean. Think of it as your body changing its plumbing based on where you are. That's how they pull off living in two worlds.",
-  "topic_word": "fish",
+  "title": "Mars Sunsets Are Blue, and Here's Why",
+  "hook": "Mars sunsets are blue. Here's why.",
+  "narration": "Mars sunsets are blue. Here's why. On Earth, sunsets turn red because air molecules scatter blue light away. But on Mars, it's the opposite. The fine dust in the Martian atmosphere lets blue light pass through more easily than red. So when the Sun dips low, blue light reaches your eyes from near the Sun's area, while the rest of the sky glows yellow to orange. That's why a Martian sunset would look blue to you standing there. And it's not a trick. NASA's Curiosity rover filmed one in 2015. The colors come from dust particles that are just the right size to scatter blue light. So on Mars, the red planet, the sky turns blue at sunset.",
+  "topic_word": "mars",
   "emphasis": [
-    "osmoregulation",
-    "stenohaline",
-    "euryhaline",
-    "two years",
-    "gills",
-    "kidneys"
+    "Mars sunsets are blue",
+    "fine dust",
+    "blue light",
+    "red",
+    "Curiosity rover",
+    "2015"
   ],
   "scenes": [
     {
-      "text": "Some fish can live in both fresh and salt water—how? It comes down to a trick called osmoregulation.",
-      "visual": "fish swimming"
+      "text": "Mars sunsets are blue. Here's why.",
+      "visual": "mars sunset"
     },
     {
-      "text": "In fresh water, fish tend to absorb too much water, so their kidneys work overtime to pee it out.",
-      "visual": "fish freshwater"
+      "text": "On Earth, sunsets turn red because air molecules scatter blue light away.",
+      "visual": "mars earth comparison"
     },
     {
-      "text": "In salt water, they lose water and gain salt, so they drink a lot and pump salt out through their gills.",
-      "visual": "fish saltwater gills"
+      "text": "But on Mars, it's the opposite.",
+      "visual": "mars surface"
     },
     {
-      "text": "Most fish can only handle one or the other—those are stenohaline.",
-      "visual": "fish tank"
+      "text": "The fine dust in the Martian atmosphere lets blue light pass through more easily than red.",
+      "visual": "mars dust storm"
     },
     {
-      "text": "But a few, like flounder and salmon, are euryhaline.",
-      "visual": "fish flounder"
+      "text": "So when the Sun dips low, blue light reaches your eyes from near the Sun's area, while the rest of the sky glows yellow to orange.",
+      "visual": "mars sunset horizon"
     },
     {
-      "text": "They actively switch their gills and kidneys to match the water.",
-      "visual": "fish close-up"
+      "text": "That's why a Martian sunset would look blue to you standing there.",
+      "visual": "mars sunset blue sky"
     },
     {
-      "text": "Sockeye salmon can spend two years in freshwater before swimming to the ocean.",
-      "visual": "fish salmon"
+      "text": "And it's not a trick. NASA's Curiosity rover filmed one in 2015.",
+      "visual": "mars rover"
     },
     {
-      "text": "Think of it as your body changing its plumbing based on where you are. That's how they pull off living in two worlds.",
-      "visual": "fish ocean"
+      "text": "The colors come from dust particles that are just the right size to scatter blue light.",
+      "visual": "mars dust close up"
+    },
+    {
+      "text": "So on Mars, the red planet, the sky turns blue at sunset.",
+      "visual": "mars sunset final"
     }
   ],
   "hashtags": [
-    "#fishfacts",
-    "#osmoregulation",
-    "#salmon",
-    "#scienceexplained"
+    "#Mars",
+    "#Sunset",
+    "#SpaceFacts",
+    "#NASA"
   ],
   "claims_to_verify": [
-    "Sockeye salmon can spend two years in freshwater before migrating to sea.",
-    "Fish in fresh water absorb water and excrete dilute urine via kidneys.",
-    "Marine fish lose water and gain salt, and excrete salt via gills.",
-    "Stenohaline fish are restricted to one salinity; euryhaline fish can adapt."
+    "Mars sunsets are blue.",
+    "On Earth, red sunsets are caused by scattering of blue light.",
+    "On Mars, fine dust lets blue light penetrate more efficiently.",
+    "NASA's Curiosity rover filmed a blue sunset in 2015."
   ],
   "used_sources": [
-    "Sockeye and coho remain in freshwater for one or two years or more before migrating downstream.",
-    "Freshwater fish absorb excess water and excrete dilute urine to maintain balance.",
-    "Marine fish lose water and gain salt, actively excreting salt from gills.",
-    "Most fish are stenohaline, restricted to one salinity; euryhaline species like flounder can adapt."
+    "Martian sunsets are blue due to fine dust letting blue light through.",
+    "On Earth, red sunsets are from scattering of blue light.",
+    "Curiosity captured a Mars sunset in 2015.",
+    "Blue color near the Sun comes from dust, not water ice."
   ],
   "visual_terms": [
-    "fish swimming",
-    "fish freshwater",
-    "fish saltwater gills",
-    "fish tank",
-    "fish flounder",
-    "fish close-up",
-    "fish salmon",
-    "fish ocean"
+    "mars sunset",
+    "mars earth comparison",
+    "mars surface",
+    "mars dust storm",
+    "mars sunset horizon",
+    "mars sunset blue sky",
+    "mars rover",
+    "mars dust close up",
+    "mars sunset final"
   ]
 }

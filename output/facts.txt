@@ -1,24 +1,58 @@
-Source: https://www.scientificamerican.com/article/why-do-some-fish-normally
-Salmon spend a relatively short time in freshwater before developing the capacity to osmoregulate in seawater, where they live for the majority of their lives. Some species of salmon, like pink salmon, migrate to sea as soon as they emerge from the gravel as free-swimming juveniles. Others, such as sockeye and coho and some chinook salmon, remain in freshwater for one or two years or more before the urge to migrate downstream overcomes them, in a sequence of physiological and physical events [...] But fish stayed in the aquatic environment. To adapt, they had to either remain in low salinity environments, such as bays and estuaries, or they had to evolve mechanisms to replace water lost through osmosis to the seawater and to remove salts absorbed from the increasingly saline oceans. To inhabit freshwater, fish had to replace salts lost through diffusion to the water and eliminate excess water absorbed from the environment. Kidney function had to be altered accordingly for fish to survive [...] Not unreasonably, there were multiple instances of colonization of the freshwater environment by seawater species of fish; some were more or less complete. The ability to escape an environment may have been seasonal, or periodic in some other way, or intermittent, and the ability to osmoregulate in freshwater need not have excluded the capacity to revert to a seawater mode of osmoregulation, as long as the capacity could be utilized by a substantial portion of the population, and selected for,
+Source: https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars
+This sunset on Mars was captured by NASA's Perseverance Mars rover using its Mastcam-Z camera system on Nov. 9, 2021, the 257th Martian day, or sol, of the mission. Martian sunsets typically stand out for their distinctive blue color. Fine dust in the atmosphere permits blue light to penetrate the atmosphere more efficiently than colors with longer wavelengths. But this sunset looks different: less dust in the atmosphere resulted in a more muted color than average. The color has been calibrated [...] Just as colors are made more dramatic in sunsets on Earth, Martian sunsets would appear bluish to human observers watching from the Red Planet. Fine dust makes the blue near the Sun's part of the sky much more prominent, while normal daylight makes the Red Planet's familiar rusty dust color more prominent. [...] "The colors come from the fact that the very fine dust is the right size so that blue light penetrates the atmosphere slightly more efficiently," said Mark Lemmon of Texas A&M University, College Station, a science team member of the Curiosity rover mission. "When the blue light scatters off the dust, it stays closer to the direction of the Sun than light of other colors does. The rest of the sky is yellow to orange, as yellow and red light scatter all over the sky instead of being absorbed or
 
-Source: https://en.wikipedia.org/wiki/Osmoregulation
-urine to expel all the excess water. A marine fish has an internal osmotic concentration lower than that of the surrounding seawater, so it tends to lose water and gain salt. It actively excretes salt out from the gills. Most fish are stenohaline, which means they are restricted to either salt or fresh water and cannot survive in water with a different salt concentration than they are adapted to. However, some fish show an ability to effectively osmoregulate across a broad range of salinities; [...] of salinities; fish with this ability are known as euryhaline species, e.g., flounder. Flounder have been observed to inhabit two disparate environments—marine and fresh water—and it is inherent to adapt to both by bringing in behavioral and physiological modifications. [...] Some marine fish, like sharks, have adopted a different, efficient mechanism to conserve water. They retain urea in their blood in relatively higher concentration. Urea damages living tissues, so to cope with this problem, some fish retain trimethylamine oxide, which helps to counteract urea's destabilizing effects on cells. Sharks, having slightly higher solute concentration (i.e., above 1000 mOsm which is sea solute concentration), do not drink water like fresh water fish.
+Source: https://svs.gsfc.nasa.gov/api/detailspage/11859/recommended/display?id=details_page_11859_rec_pages
+LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.2. Why is it blue?3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color.TAG: Dust in the Martian atmosphere is common [...] LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.
+  1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.
+  2. Why is it blue?
+  3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.
+  4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color.
 
-## In plants
+Source: https://svs.gsfc.nasa.gov/api/detailspage/30336/recommended/display?id=details_page_30336_rec_pages
+LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.2. Why is it blue?3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color.TAG: Dust in the Martian atmosphere is common [...] LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.
+  1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.
+  2. Why is it blue?
+  3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.
+  4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color.
 
-Source: https://www.britannica.com/topic/Do-Fish-Drink-Water
-Seawater has a higher concentration of salts than what most types of marine fish need in their bodies. This environment causes them to lose water from their bodies through osmosis. To counteract this, many types of marine fish drink large quantities of seawater. Their kidneys excrete the excess salts while retaining as much water as possible. This helps them maintain the osmotic balance in their bodies, which is crucial for their survival. This is not true of all marine fish, however. Some, [...] Image 7: Britannica AI IconBritannica AI
+Source: https://www.jpl.nasa.gov/images/pia00917-color-variations-in-the-sky-at-sunset
+This image of the martian sunset from Sol 24 shows much more color variation than had previously been seen. The blue color near the Sun is not caused by clouds of water ice, but by the martian dust itself. The dust in the atmosphere absorbs blue light, giving the sky its red color, but it also scatters some of the blue light into the area just around the Sun because of its size. The blue color only becomes apparent near sunrise and sunset, when the light has to pass through the largest amount [...] the largest amount of dust. This image was taken by the Imager for Mars Pathfinder.
 
- Ask Anything 
+Source: https://svs.gsfc.nasa.gov/11875
+LEAD: NASA’s Curiosity rover captured its first Mars sunset in color and indicates the sky is blue.
 
- Table of Contents 
+1. This Martian sunset sequence was captured over seven minutes on April 15, 2015.
+2. Why is it blue?
+3. On Earth our sunsets are red because the molecules in the atmosphere scatter or filter out the blue wavelength light.
+4. On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color. [...] TAG: Dust in the Martian atmosphere is common during its spring season.
 
- Table of Contents  Ask Anything 
+## For More Information
 
-Many marine fish, i.e., those that live in seawater, drink large quantities of water, while freshwater fish typically drink very little water. This difference is due to the process of osmoregulation—in this case, how a fish maintains a balance of water and salts in its body. [...] Freshwater fish, on the other hand, live in water with a much lower concentration of salts as compared to what they need in their bodies. This means that water is naturally absorbed into their bodies (through osmosis). Because of this, freshwater fish do not need to drink large amounts of water, though they do drink a little and ingest some with their food. Large amounts of excess water are excreted through their kidneys, which helps maintain the proper balance of water and salts in their
+See the following sources:
 
-Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC12189284
-Maintaining osmotic homeostasis in environments where salinity fluctuates is crucial for survival. Freshwater species, such as teleost fish, maintain osmotic balance by actively absorbing salt from the environment and excreting diluted urine to counteract passive salt loss and excessive water influx. In contrast, marine species face the challenge of preventing dehydration and excessive salt accumulation. These species conserve water and excrete excess salts primarily through specialized cells [...] Functional studies reveal that the gut microbiota play an important role in fish osmoregulation via distinct pathways. In Medaka, microbial ecotone manufacturing in seawater-adapted fish was associated with increased Na+/K+-ATPase and cftr expression in gills following ecotone treatment, establishing a direct relationship between microbiota activity and osmoregulatory gene regulation. Under acute salinity stress, Nile tilapia exhibited microbial enrichment of osmoregulatory genes [...] Chronic salinity stress requires long-term metabolic adjustments to maintain homeostasis. For example, in response to prolonged salinity exposure, Salmo salar undergo metabolic reprogramming that regulates enzymes and pathways for salt metabolism to cope with prolonged salinity exposure . In fish, osmoregulation accounts for 1–50% of total energy expenditure, which increases during extreme salinity stress . Brine shrimp (Artemia) are metabolically stable around 35–150 g/L but consume more
+ Planets & Moons
 
-Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6114146
-freshwater species, unlike saltwater species, drink little water, thereby limiting water absorption through the gastrointestinal system and dilution of the hemolymph or blood . Even so, water turnover is generally greater in freshwater animals . Freshwater animals reabsorb ions from their urine to produce urine that is more isotonic with the freshwater and reduce their energy expenditure for osmoregulation by 80% to 90% . [...] of their extracellular fluids. Diadromous fish, such as salmon or eels, adapt to the increasing salinity by inactivating ionocytes with freshwater transporter arrangements designed for ion uptake and activating ionocytes with saltwater transporter arrangements designed for ion excretion [103,323]. Invertebrates generally iono-conform, and most fish hyporegulate in greater salinity waters. Many freshwater species often hyper-regulate with increasing salinity until the animals are no longer able [...] and 3.7 mM to 170.1 mM for NaCl [134,135]. As the primary osmoregulatory cation in animals, Na+ is regulated by the apical and basolateral membrane transporters and maintained at levels in the extracellular and intracellular fluids that exceed ambient [Na+] of most natural freshwaters. In diadromous species that migrate between freshwater and brackish or saltwater as part of their life cycle, the arrangement and molecular isoforms of these transporters often change, in part to shift from
+ Curiosity
+ HDTV
+ Mars
+
+## Credits
+
+Please give credit for this item to:  
+ NASA's Goddard Space Flight Center
+
+ ### Producer
+
+  + Howard Joe Witte  (ADNET Systems, Inc.)
+ ### Video editor
+
+  + Joy Ng  (USRA)
+ ### Scientist
+
+  + Mark Lemmon  (NASA/JPL CalTech)
+
+## Missions
+
+This page is related to the following missions: [...] [WC\_MarsSunset-1920-MASTER\_WEA\_CEN.wmv (1280x720) [5.6 MB]](/vis/a010000/a011800/a011875/WC_MarsSunset-1920-MASTER_WEA_CEN.wmv)
+ [WC\_MarSunset\_1920-MASTER.avi (1280x720) [5.0 MB]](/vis/a010000/a011800/a011875/WC_MarSunset_1920-MASTER.avi)
+ [WC\_MarsSunset-1920-MASTER\_baron.mp4 (1920x1080) [13.7 MB]](/vis/a010000/a011800/a011875/WC_MarsSunset-1920-MASTER_baron.mp4)
