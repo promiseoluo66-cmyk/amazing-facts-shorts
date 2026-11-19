@@ -243,6 +243,10 @@ for i, sc in enumerate(scenes):
         log.append("scene %d round %d: Gemini said '%s'; new searches: %s" % (i, rnd + 0, reason, ", ".join(new_queries)))
         cand, reason, status = checked_choose(pool, sentence, visual, i, rnd)
 
+    if cand is None and not JUDGE.available:
+        log.append("BLOCKED: Gemini became unavailable before the scene could complete all search rounds")
+        finish(1)
+
     if cand is None:
         why = reason or "no clip passed the tag check"
         log.append("scene %d: NO FITTING CLIP for '%s' (%s)" % (i, visual, why))
