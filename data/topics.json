@@ -189,7 +189,15 @@
     "id": "T016",
     "topic": "Why artificial sweeteners can make you hungrier",
     "query": "artificial sweeteners brain calories appetite research",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-19 17:31 UTC",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5896338",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12564633",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5003688",
+      "https://www.niddk.nih.gov/health-information/professionals/diabetes-discoveries-practice/putting-puzzle-pieces-together-exploring-mechanisms-understand-effects-artificial-sweeteners",
+      "https://www.nature.com/articles/s42255-025-01227-8"
+    ]
   },
   {
     "id": "T017",

@@ -1,2 +1,2 @@
 Picked T016: Why artificial sweeteners can make you hungrier (5 sources from reputable sites)
-Could not start the script generator: could not create workflow dispatch event: HTTP 500 (https://api.github.com/repos/promiseoluo66-cmyk/amazing-facts-shorts/actions/workflows/402294908/dispatches)
+Script generator started
