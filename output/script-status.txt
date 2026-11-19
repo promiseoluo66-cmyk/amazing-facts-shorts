@@ -1,4 +1,6 @@
-HTTP status: 503 (attempts used: 5)
-Error body: {"error":{"message":"The upstream model provider is temporarily unavailable. Please retry in a few seconds.","type":"upstream_unavailable","code":"provider_unavailable","request_id":"9bbf9da7-46f8-4943-81dc-a04a9789378c"}}
+HTTP status: 200 (attempts used: 2)
 Source facts provided: yes
-Parse failed: KeyError('choices')
+finish_reason: stop
+Narration had 137 words, asked for rewrite 1
+Scenes: 9
+Parsed OK. Narration words: 107, topic word: spider

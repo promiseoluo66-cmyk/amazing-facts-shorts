@@ -1,92 +1,86 @@
 {
-  "title": "How a Volcano Can Cool the Planet",
-  "hook": "One volcano can cool the whole Earth by half a degree.",
-  "narration": "One volcano can cool the whole Earth by half a degree. When Mount Pinatubo erupted in 1991, it blasted sulfur dioxide miles into the stratosphere. Within months, that gas mixed with water vapor to form sulfuric acid aerosols. These tiny particles spread across the globe, reflecting sunlight back into space. The result? A global cooling of 0.5 degrees Celsius one year later. That's a bigger climate impact than El Niño or human greenhouse gases from 1991 to 1993. But most volcanoes don't do that. The aerosols usually stay for about two years, then fade. In 1816, after Tambora erupted, snow fell in New England in July. That's why they called it the Year Without a Summer.",
-  "topic_word": "volcano",
+  "title": "Spiders Fly with Electricity, Not Magic",
+  "hook": "Spiders can fly for hundreds of miles without wings.",
+  "narration": "Spiders can fly for hundreds of miles without wings. They don't flap or glide. They use electricity. A spider climbs high, points its abdomen to the sky, and releases silk threads. Those threads catch the Earth's electric field, and the spider lifts off. A 2018 study showed electric fields alone can lift spiders. They've been found over two miles high and thousands of miles out at sea. Even adults balloon, not just babies. Spiders sense the field with tiny hairs. When the field rises, they tiptoe and take off. So next time you see a spider on a thread, it might be riding electricity, not the wind.",
+  "topic_word": "spider",
   "emphasis": [
-    "0.5 degrees Celsius",
-    "sulfuric acid aerosols",
-    "reflecting sunlight",
-    "two years",
-    "Tambora",
-    "Year Without a Summer"
+    "hundreds of miles",
+    "electricity",
+    "two miles high",
+    "thousands of miles",
+    "sense the field",
+    "riding electricity"
   ],
   "scenes": [
     {
-      "text": "One volcano can cool the whole Earth by half a degree.",
-      "visual": "volcano eruption"
+      "text": "Spiders can fly for hundreds of miles without wings.",
+      "visual": "spider close-up"
     },
     {
-      "text": "When Mount Pinatubo erupted in 1991, it blasted sulfur dioxide miles into the stratosphere.",
-      "visual": "volcano eruption ash"
+      "text": "They don't flap or glide. They use electricity.",
+      "visual": "spider electric field"
     },
     {
-      "text": "Within months, that gas mixed with water vapor to form sulfuric acid aerosols.",
-      "visual": "volcano plume"
+      "text": "A spider climbs high, points its abdomen to the sky, and releases silk threads.",
+      "visual": "spider silk thread"
     },
     {
-      "text": "These tiny particles spread across the globe, reflecting sunlight back into space.",
-      "visual": "volcano atmosphere"
+      "text": "Those threads catch the Earth's electric field, and the spider lifts off.",
+      "visual": "spider flying"
     },
     {
-      "text": "The result? A global cooling of 0.5 degrees Celsius one year later.",
-      "visual": "volcano sunset"
+      "text": "A 2018 study showed electric fields alone can lift spiders.",
+      "visual": "spider macro"
     },
     {
-      "text": "That's a bigger climate impact than El Niño or human greenhouse gases from 1991 to 1993.",
-      "visual": "volcano clouds"
+      "text": "They've been found over two miles high and thousands of miles out at sea.",
+      "visual": "spider sky"
     },
     {
-      "text": "But most volcanoes don't do that.",
-      "visual": "volcano dormant"
+      "text": "Even adults balloon, not just babies.",
+      "visual": "spider adult"
     },
     {
-      "text": "The aerosols usually stay for about two years, then fade.",
-      "visual": "volcano stratosphere"
+      "text": "Spiders sense the field with tiny hairs. When the field rises, they tiptoe and take off.",
+      "visual": "spider hairs"
     },
     {
-      "text": "In 1816, after Tambora erupted, snow fell in New England in July.",
-      "visual": "volcano snow"
-    },
-    {
-      "text": "That's why they called it the Year Without a Summer.",
-      "visual": "volcano winter"
+      "text": "So next time you see a spider on a thread, it might be riding electricity, not the wind.",
+      "visual": "spider thread"
     }
   ],
   "hashtags": [
-    "#volcano",
-    "#climatechange",
-    "#sciencefacts",
-    "#coolingearth"
+    "#spiderfacts",
+    "#electricspiders",
+    "#natureiswild",
+    "#amazinganimals"
   ],
   "claims_to_verify": [
-    "Mount Pinatubo erupted in 1991, blasting sulfur dioxide into the stratosphere.",
-    "Sulfur dioxide mixes with water vapor to form sulfuric acid aerosols within months.",
-    "The aerosols spread globally and reflect sunlight, causing cooling.",
-    "Global cooling was 0.5 degrees Celsius one year after Pinatubo.",
-    "The climate impact of Pinatubo was greater than El Niño or human greenhouse gases from 1991-1993.",
-    "Most volcanoes do not have such extreme cooling effects.",
-    "Aerosols stay in the atmosphere for about two years.",
-    "In 1816, snow fell in New England in July, and the year was called the Year Without a Summer."
+    "Spiders can fly hundreds of miles using electric fields.",
+    "Spiders have been found over two miles high.",
+    "Spiders have been found thousands of miles out at sea.",
+    "Adult spiders can balloon, not just spiderlings.",
+    "Electric fields alone can lift spiders into the air.",
+    "Spiders sense electric fields with tiny hairs."
   ],
   "used_sources": [
-    "Mount Pinatubo eruption in 1991 injected 14-26 million tons of sulfur, causing 0.5°C cooling one year later.",
-    "Sulfur dioxide combines with water molecules to produce sulfuric acid within months of eruption.",
-    "Winds spread aerosols over the globe, staying in the atmosphere for upwards of two years.",
-    "The climatic impact of Pinatubo was greater than El Niño or human-induced GHG changes from 1991-1993.",
-    "In most cases, volcanic eruptions do not have such extreme effects.",
-    "In 1816, snow fell in July in New England, and the year known as 'The Year without a Summer'."
+    "Spiders can fly hundreds of miles using electricity (The Atlantic).",
+    "Spiders have been found over two miles high and thousands of miles out at sea (National Geographic).",
+    "Adult spiders as well as spiderlings can balloon (Wikipedia).",
+    "2018 study found electric fields provide enough force to lift spiders (Morley & Robert).",
+    "Spiders climb to a high point, abdomen to the sky, and release silk (Wikipedia).",
+    "Mechanosensory hairs are mechanically activated by weak electric fields (Morley & Robert).",
+    "Electric fields elicit ballooning behavior and takeoff, and switching the field on/off moves spiders up/down (Morley & Robert)."
   ],
   "visual_terms": [
-    "volcano eruption",
-    "volcano eruption ash",
-    "volcano plume",
-    "volcano atmosphere",
-    "volcano sunset",
-    "volcano clouds",
-    "volcano dormant",
-    "volcano stratosphere",
-    "volcano snow",
-    "volcano winter"
+    "spider close-up",
+    "spider electric field",
+    "spider silk thread",
+    "spider flying",
+    "spider macro",
+    "spider sky",
+    "spider adult",
+    "spider hairs",
+    "spider thread"
   ]
 }
