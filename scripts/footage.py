@@ -1,12 +1,10 @@
-"""Step 6: output/script.json -> output/footage/footage.json (one Pixabay clip per scene).
-For each scene:
-1. Pixabay candidates are found and filtered by tags (topic word among the first 6 tags, no cartoon/food/ride/AI tags).
-2. Gemini looks at one preview frame of up to 4 candidates and picks the one that fits the sentence, or says none does.
-3. If none fits, Gemini's reason goes to DeepSeek, which writes better search phrases, and the search runs again (2 more rounds).
-4. A scene that still has no fitting clip counts as failed. If more than MAX_FAILED_SCENES scenes fail, the topic is dropped:
-   output/footage/drop.json is written and the script exits with code 3 (make_gate.sh then drops the topic and starts the next one).
-If Gemini is unavailable the old behaviour applies (best tag-checked clip, scenes with no clip reuse a neighbour) and nothing is dropped.
-FOOTAGE_AVOID=<path to an earlier footage.json> makes it pick different clips (used for the quality-gate retry)."""
+"""Step 6: find and approve real stock footage before rendering.
+For each scene, Pixabay is searched and Gemini must inspect preview frames and approve a matching clip.
+If Gemini rejects all candidates, DeepSeek suggests better search phrases for up to two additional search rounds.
+If a scene still has no fitting clip after the three search rounds, the whole topic is dropped.
+No unchecked clip or neighbouring-scene substitute is ever accepted.
+Missing/unavailable Gemini, DeepSeek, or Pixabay services stop the job as an error; they do not falsely mark a topic as having no footage.
+FOOTAGE_AVOID=<path to an earlier footage.json> makes the quality-gate retry choose different clips."""
 import json
 import os
 import re
@@ -20,7 +18,6 @@ TOP_TAGS = 6
 FALLBACK_TOP_TAGS = 2
 CANDIDATES = 4          # clips shown to Gemini per round
 EXTRA_ROUNDS = 2        # improved-search rounds after the first
-MAX_FAILED_SCENES = 1   # more failed scenes than this drops the topic
 key = os.environ.get("PIXABAY_API_KEY", "")
 log = []
 os.makedirs("output/footage", exist_ok=True)
@@ -52,11 +49,14 @@ def search(q):
         {"key": key, "q": q, "per_page": 50, "safesearch": "true"})
     r = subprocess.run(["curl", "-sS", "-m", "60", "-w", "\n%{http_code}", url], capture_output=True, text=True)
     body, _, code = r.stdout.rpartition("\n")
-    if code != "200":
-        log.append("search '%s' -> HTTP %s %s" % (q, code, body[:150]))
-        cache[q] = []
-        return []
-    cache[q] = json.loads(body).get("hits", [])
+    if r.returncode != 0 or code != "200":
+        log.append("BLOCKED: Pixabay search '%s' -> HTTP %s %s" % (q, code, body[:150]))
+        finish(1)
+    try:
+        cache[q] = json.loads(body).get("hits", [])
+    except Exception:
+        log.append("BLOCKED: Pixabay returned invalid JSON for search '%s'" % q)
+        finish(1)
     return cache[q]
 
 
@@ -146,11 +146,11 @@ def add_unique(pool, ranked, label, limit):
 
 
 def choose(pool, sentence, visual, scene_no, rnd):
-    """Returns (candidate or None, reason, status). Status: picked, none (Gemini rejected all), empty, unchecked."""
+    """Return an approved clip, or None only when Gemini explicitly rejects all candidates."""
     if not pool:
         return None, "no candidate clips were found", "empty"
     if not JUDGE.available:
-        return pool[0], "", "unchecked"
+        raise RuntimeError("Gemini clip judging is unavailable: %s" % (JUDGE.note or "limit reached"))
     cands = []
     for k, p in enumerate(pool):
         hit, size, f = p[1], p[2], p[3]
@@ -160,10 +160,10 @@ def choose(pool, sentence, visual, scene_no, rnd):
         if clip_judge.fetch_image(thumb, path):
             cands.append({"image": path, "tags": ", ".join((hit.get("tags") or "").split(",")[:6]), "pool_index": k})
     if not cands:
-        return pool[0], "", "unchecked"          # no preview pictures could be fetched
+        raise RuntimeError("Could not download any candidate preview frame; refusing unchecked footage")
     res = JUDGE.judge(topic_label, sentence, visual, cands)
     if res is None:
-        return pool[0], "", "unchecked"
+        raise RuntimeError("Gemini did not complete the clip check: %s" % (JUDGE.note or "no response"))
     if res["best"] == 0:
         return None, res["reason"], "none"
     return pool[cands[res["best"] - 1]["pool_index"]], res["reason"], "picked"
@@ -171,7 +171,18 @@ def choose(pool, sentence, visual, scene_no, rnd):
 
 JUDGE = clip_judge.Gemini()
 log.append("Gemini clip check: %s" % ("on (models: %s)" % ", ".join(JUDGE.models[:3]) if JUDGE.models
-                                      else "off (%s); using tag checks only" % JUDGE.note))
+                                      else "off (%s)" % JUDGE.note))
+if not JUDGE.available:
+    log.append("BLOCKED: Gemini approval is required; no unreviewed footage will be used")
+    finish(1)
+
+
+def checked_choose(pool, sentence, visual, scene_no, rnd):
+    try:
+        return choose(pool, sentence, visual, scene_no, rnd)
+    except RuntimeError as exc:
+        log.append("BLOCKED: %s" % exc)
+        finish(1)
 
 # first words that describe the subject rather than name it, so they can't be searched alone
 ADJ_FIRST = {"blue", "red", "green", "yellow", "dark", "white", "black", "night", "close", "big", "small",
@@ -205,14 +216,19 @@ for i, sc in enumerate(scenes):
         if len(pool) >= CANDIDATES:
             break
     seen |= {p[1]["id"] for p in pool}
-    cand, reason, status = choose(pool, sentence, visual, i, 0)
+    cand, reason, status = checked_choose(pool, sentence, visual, i, 0)
 
     rnd = 0
     while cand is None and rnd < EXTRA_ROUNDS and JUDGE.available:
         rnd += 1
-        new_queries = clip_judge.improve_queries(topic_label, sentence, visual, reason, tried)
+        try:
+            new_queries = clip_judge.improve_queries(topic_label, sentence, visual, reason, tried)
+        except RuntimeError as exc:
+            log.append("BLOCKED: improved-search service failed: %s" % exc)
+            finish(1)
         if not new_queries:
-            break
+            log.append("BLOCKED: improved-search service returned no new search phrases")
+            finish(1)
         pool = []
         for q in new_queries:
             tried.append(q)
@@ -225,7 +241,7 @@ for i, sc in enumerate(scenes):
                     pool.append(item)
         seen |= {p[1]["id"] for p in pool}
         log.append("scene %d round %d: Gemini said '%s'; new searches: %s" % (i, rnd + 0, reason, ", ".join(new_queries)))
-        cand, reason, status = choose(pool, sentence, visual, i, rnd)
+        cand, reason, status = checked_choose(pool, sentence, visual, i, rnd)
 
     if cand is None:
         why = reason or "no clip passed the tag check"
@@ -252,11 +268,11 @@ failed = [c for c in chosen if not c["found"]]
 log.insert(1, "Gemini calls: %d (model used: %s)" % (JUDGE.calls, JUDGE.used_model or "none"))
 log.insert(0, "Clips found: %d of %d scenes (topic word: %s)" % (found, len(scenes), topic or "none"))
 
-if JUDGE.models and len(failed) > MAX_FAILED_SCENES:
+if failed:
     json.dump({"failed_scenes": [{"scene": c["scene"], "sentence": c.get("sentence", ""), "visual": c["term"],
                                   "reason": c.get("judge_reason", ""), "searches_tried": c.get("searches_tried", [])}
                                  for c in failed]},
               open("output/footage/drop.json", "w"), indent=2)
-    log.insert(0, "TOPIC DROPPED: %d scenes had no fitting clip (limit %d)" % (len(failed), MAX_FAILED_SCENES))
+    log.insert(0, "TOPIC DROPPED: %d scene(s) had no fitting clip after the search rounds" % len(failed))
     finish(3)
 finish(0 if found >= 3 else 1)

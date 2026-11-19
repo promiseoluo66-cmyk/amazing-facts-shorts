@@ -1,7 +1,7 @@
 """Helpers that judge stock clips BEFORE rendering.
 - Gemini (free key) looks at one preview frame per candidate clip and says which one fits the scene, or that none does.
 - DeepSeek writes better search phrases when none fit, using Gemini's reason.
-If Gemini is unavailable (no key, quota, outage), judging is skipped and the caller keeps its own ranking."""
+If Gemini is unavailable, the caller must stop rather than use unchecked footage."""
 import base64
 import json
 import os
@@ -127,9 +127,9 @@ class Gemini:
 
 def improve_queries(topic, sentence, visual, reason, tried):
     """Ask DeepSeek for 3 better stock-footage search phrases after Gemini rejected every candidate."""
-    key = os.environ.get("GONKA_API_KEY", "")
+    key = os.environ.get("GONKA_API_KEY", "").strip()
     if not key:
-        return []
+        raise RuntimeError("GONKA_API_KEY is missing; improved searches cannot run")
     system = ("A free stock-video library is searched by keyword. A YouTube Short is about: %s. For one scene, the searches "
               "listed below returned clips that did not fit, and a reviewer said why. Suggest 3 NEW search phrases of one to three "
               "words each that the library would plausibly contain and that would show what the scene needs as real footage. "
@@ -137,16 +137,23 @@ def improve_queries(topic, sentence, visual, reason, tried):
               "searches. Output only a JSON array of 3 strings. Keep your private reasoning short." % topic)
     user = "Scene sentence: %s\nIntended shot: %s\nSearches already tried: %s\nWhy they failed: %s" % (
         sentence, visual, ", ".join(tried), reason)
+    last_code = 0
     for attempt in range(3):
-        code, resp = http_json(GONKA_URL, {"model": GONKA_MODEL, "max_tokens": 6000, "messages": [
+        last_code, resp = http_json(GONKA_URL, {"model": GONKA_MODEL, "max_tokens": 6000, "messages": [
             {"role": "system", "content": system}, {"role": "user", "content": user}]},
             {"Authorization": "Bearer " + key}, 180)
-        if code == 200:
+        if last_code == 200:
             try:
                 items = first_json(resp["choices"][0]["message"]["content"], "[")
-                out = [str(x).strip() for x in items if str(x).strip() and str(x).strip().lower() not in {t.lower() for t in tried}]
+                out = [str(x).strip() for x in items if str(x).strip()
+                       and str(x).strip().lower() not in {t.lower() for t in tried}]
+                if not out:
+                    raise RuntimeError("DeepSeek returned no new search phrases")
                 return out[:3]
-            except Exception:
-                break
-        time.sleep(15)
-    return []
+            except RuntimeError:
+                raise
+            except Exception as exc:
+                raise RuntimeError("DeepSeek returned an unreadable search-phrase response: %s" % type(exc).__name__)
+        if attempt < 2:
+            time.sleep(15)
+    raise RuntimeError("DeepSeek improved-search request failed (HTTP %s)" % last_code)

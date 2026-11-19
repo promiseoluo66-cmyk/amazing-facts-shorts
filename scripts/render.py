@@ -10,6 +10,8 @@ import re
 import subprocess
 import sys
 
+from footage_policy import validate_footage_entries
+
 W, H, FPS = 1080, 1920, 30
 LEAD = 0.08          # a scene's picture starts slightly before its first spoken word
 MAX_SHOT = 3.4       # seconds; longer scenes are split into several shots
@@ -51,6 +53,12 @@ def probe_soft(path):
 
 
 entries = json.load(open("output/footage/footage.json"))
+try:
+    validate_footage_entries(entries)
+except ValueError as exc:
+    log.append("Refusing to render: %s" % exc)
+    save_log()
+    sys.exit(1)
 all_words = json.load(open("output/voice/words.json"))
 script = json.load(open("output/script.json"))
 audio = "output/voice/narration.mp3"
@@ -95,21 +103,12 @@ for k in range(1, n):                       # keep every scene at least 1 second
 starts = [min(s, D - 0.5 * (n - k)) if k else 0.0 for k, s in enumerate(starts)]
 ends = starts[1:] + [D]
 
-found_idx = [i for i, c in enumerate(entries) if c.get("found")]
-
-
-def clip_for(i):
-    if entries[i].get("found"):
-        return i
-    return min(found_idx, key=lambda j: abs(j - i))
-
-
 # 3. cut each scene into shots of at most MAX_SHOT seconds, each with a slow zoom (in, then out, then in...)
 used_count = {}
 shot_files = []
 shot_no = 0
 for s in range(n):
-    ci = clip_for(s)
+    ci = s
     c = entries[ci]
     sd = max(ends[s] - starts[s], 0.3)
     k = max(1, int(math.ceil(sd / MAX_SHOT)))

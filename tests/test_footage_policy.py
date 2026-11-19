@@ -1,0 +1,33 @@
+import unittest
+
+from scripts.footage_policy import validate_footage_entries
+
+
+class FootagePolicyTests(unittest.TestCase):
+    def test_accepts_only_complete_gemini_approved_footage(self):
+        entries = [
+            {"found": True, "judge_status": "picked"},
+            {"found": True, "judge_status": "picked"},
+        ]
+        self.assertTrue(validate_footage_entries(entries))
+
+    def test_rejects_scene_without_matching_clip(self):
+        entries = [
+            {"found": True, "judge_status": "picked"},
+            {"found": False, "judge_status": "none"},
+        ]
+        with self.assertRaisesRegex(ValueError, "scene 1 has no matching clip"):
+            validate_footage_entries(entries)
+
+    def test_rejects_unchecked_clip(self):
+        entries = [{"found": True, "judge_status": "unchecked"}]
+        with self.assertRaisesRegex(ValueError, "was not approved by Gemini"):
+            validate_footage_entries(entries)
+
+    def test_rejects_empty_footage_list(self):
+        with self.assertRaisesRegex(ValueError, "empty or invalid"):
+            validate_footage_entries([])
+
+
+if __name__ == "__main__":
+    unittest.main()
