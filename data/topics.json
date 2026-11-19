@@ -203,7 +203,15 @@
     "id": "T017",
     "topic": "How spiders can fly using electric fields",
     "query": "spiders fly electric fields ballooning study",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-19 22:21 UTC",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ballooning_(spider)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065530",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10051880",
+      "https://www.nationalgeographic.com/animals/article/spiderwebs-explained",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12318218"
+    ]
   },
   {
     "id": "T018",
