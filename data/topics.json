@@ -231,7 +231,15 @@
     "id": "T019",
     "topic": "Why does an ice skater spin faster when pulling in arms?",
     "query": "ice skater angular momentum conservation",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-20 17:05 UTC",
+    "sources": [
+      "https://www.britannica.com/science/angular-momentum",
+      "https://wikis.mit.edu/confluence/display/RELATE/Twirling+Skater",
+      "https://www.britannica.com/science/conservation-of-angular-momentum",
+      "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node90.html",
+      "https://en.wikipedia.org/wiki/Angular_momentum_coupling"
+    ]
   },
   {
     "id": "T020",
