@@ -1,86 +1,77 @@
 {
-  "title": "Spiders Fly with Electricity, Not Magic",
-  "hook": "Spiders can fly for hundreds of miles without wings.",
-  "narration": "Spiders can fly for hundreds of miles without wings. They don't flap or glide. They use electricity. A spider climbs high, points its abdomen to the sky, and releases silk threads. Those threads catch the Earth's electric field, and the spider lifts off. A 2018 study showed electric fields alone can lift spiders. They've been found over two miles high and thousands of miles out at sea. Even adults balloon, not just babies. Spiders sense the field with tiny hairs. When the field rises, they tiptoe and take off. So next time you see a spider on a thread, it might be riding electricity, not the wind.",
-  "topic_word": "spider",
+  "title": "Why Ice Skaters Spin Faster",
+  "hook": "An ice skater spins faster just by pulling in her arms.",
+  "narration": "An ice skater spins faster just by pulling in her arms. It sounds like magic, but it's physics. Her stretched arms put mass far from the spin axis, which makes her moment of inertia large. When she pulls them in, that inertia drops. Here's the twist: her angular momentum stays exactly the same. Angular momentum is moment of inertia times spin rate. If inertia shrinks, spin rate must rise to keep the product constant. So she whirls faster. No external force is needed. The ice is nearly frictionless, so nothing fights her spin. That's conservation of angular momentum.",
+  "topic_word": "ice",
   "emphasis": [
-    "hundreds of miles",
-    "electricity",
-    "two miles high",
-    "thousands of miles",
-    "sense the field",
-    "riding electricity"
+    "moment of inertia",
+    "angular momentum",
+    "spin rate",
+    "product constant",
+    "frictionless",
+    "no external force"
   ],
   "scenes": [
     {
-      "text": "Spiders can fly for hundreds of miles without wings.",
-      "visual": "spider close-up"
+      "text": "An ice skater spins faster just by pulling in her arms. It sounds like magic, but it's physics.",
+      "visual": "ice skater spin"
     },
     {
-      "text": "They don't flap or glide. They use electricity.",
-      "visual": "spider electric field"
+      "text": "Her stretched arms put mass far from the spin axis, which makes her moment of inertia large.",
+      "visual": "ice skater arms"
     },
     {
-      "text": "A spider climbs high, points its abdomen to the sky, and releases silk threads.",
-      "visual": "spider silk thread"
+      "text": "When she pulls them in, that inertia drops.",
+      "visual": "ice skater close-up"
     },
     {
-      "text": "Those threads catch the Earth's electric field, and the spider lifts off.",
-      "visual": "spider flying"
+      "text": "Here's the twist: her angular momentum stays exactly the same.",
+      "visual": "ice rink dark"
     },
     {
-      "text": "A 2018 study showed electric fields alone can lift spiders.",
-      "visual": "spider macro"
+      "text": "Angular momentum is moment of inertia times spin rate.",
+      "visual": "ice spin blur"
     },
     {
-      "text": "They've been found over two miles high and thousands of miles out at sea.",
-      "visual": "spider sky"
+      "text": "If inertia shrinks, spin rate must rise to keep the product constant.",
+      "visual": "ice skater fast"
     },
     {
-      "text": "Even adults balloon, not just babies.",
-      "visual": "spider adult"
+      "text": "So she whirls faster. No external force is needed.",
+      "visual": "ice skater whirl"
     },
     {
-      "text": "Spiders sense the field with tiny hairs. When the field rises, they tiptoe and take off.",
-      "visual": "spider hairs"
-    },
-    {
-      "text": "So next time you see a spider on a thread, it might be riding electricity, not the wind.",
-      "visual": "spider thread"
+      "text": "The ice is nearly frictionless, so nothing fights her spin. That's conservation of angular momentum.",
+      "visual": "ice rink friction"
     }
   ],
   "hashtags": [
-    "#spiderfacts",
-    "#electricspiders",
-    "#natureiswild",
-    "#amazinganimals"
+    "#iceskating",
+    "#physics",
+    "#angularmomentum",
+    "#sciencefacts"
   ],
   "claims_to_verify": [
-    "Spiders can fly hundreds of miles using electric fields.",
-    "Spiders have been found over two miles high.",
-    "Spiders have been found thousands of miles out at sea.",
-    "Adult spiders can balloon, not just spiderlings.",
-    "Electric fields alone can lift spiders into the air.",
-    "Spiders sense electric fields with tiny hairs."
+    "An ice skater spins faster when pulling in her arms.",
+    "Pulling arms inward reduces moment of inertia.",
+    "Angular momentum remains constant when no external torque acts.",
+    "Angular momentum equals moment of inertia times spin rate.",
+    "Ice is very nearly frictionless."
   ],
   "used_sources": [
-    "Spiders can fly hundreds of miles using electricity (The Atlantic).",
-    "Spiders have been found over two miles high and thousands of miles out at sea (National Geographic).",
-    "Adult spiders as well as spiderlings can balloon (Wikipedia).",
-    "2018 study found electric fields provide enough force to lift spiders (Morley & Robert).",
-    "Spiders climb to a high point, abdomen to the sky, and release silk (Wikipedia).",
-    "Mechanosensory hairs are mechanically activated by weak electric fields (Morley & Robert).",
-    "Electric fields elicit ballooning behavior and takeoff, and switching the field on/off moves spiders up/down (Morley & Robert)."
+    "When a skater draws arms inward, moment of inertia decreases while angular momentum stays constant, so angular velocity increases.",
+    "The ice is very nearly a frictionless surface.",
+    "If no external torque acts on a system, its angular momentum is conserved.",
+    "For a spinning object, angular momentum is the product of moment of inertia and angular velocity."
   ],
   "visual_terms": [
-    "spider close-up",
-    "spider electric field",
-    "spider silk thread",
-    "spider flying",
-    "spider macro",
-    "spider sky",
-    "spider adult",
-    "spider hairs",
-    "spider thread"
+    "ice skater spin",
+    "ice skater arms",
+    "ice skater close-up",
+    "ice rink dark",
+    "ice spin blur",
+    "ice skater fast",
+    "ice skater whirl",
+    "ice rink friction"
   ]
 }
