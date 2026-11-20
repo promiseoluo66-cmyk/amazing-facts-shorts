@@ -1,6 +1,4 @@
-HTTP status: 200 (attempts used: 2)
+HTTP status: 400 (attempts used: 5)
+Error body: {"error":{"message":"The model used the entire max_tokens budget (8000 tokens) on internal reasoning and produced no visible answer. This model generates a reasoning trace before the reply, and that trace counts toward max_tokens. Increase max_tokens (we recommend at least 512, ideally 1024+) or omit it to use the default budget.","type":"invalid_request_error","code":"reasoning_budget_exhausted",
 Source facts provided: yes
-finish_reason: stop
-Narration had 137 words, asked for rewrite 1
-Scenes: 9
-Parsed OK. Narration words: 107, topic word: spider
+Parse failed: KeyError('choices')
