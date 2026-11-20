@@ -217,7 +217,15 @@
     "id": "T018",
     "topic": "How can a gecko walk on a ceiling without falling?",
     "query": "gecko adhesion van der Waals forces",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-20 01:23 UTC",
+    "sources": [
+      "https://polypedal.berkeley.edu/Images/MediaPress/DailyTelegraph6_8_00",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10968063",
+      "https://web.stanford.edu/group/mota/education/Physics%2087N%20Final%20Projects/Group%20Gamma/gecko.htm",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC129431",
+      "https://pubmed.ncbi.nlm.nih.gov/12198184"
+    ]
   },
   {
     "id": "T019",
