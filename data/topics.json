@@ -245,7 +245,15 @@
     "id": "T020",
     "topic": "How do archerfish shoot down insects with a jet of water?",
     "query": "archerfish water jet hunting prey",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-20 21:55 UTC",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Banded_archerfish",
+      "https://en.wikipedia.org/wiki/Archerfish",
+      "https://www.bbc.com/news/science-environment-29046018",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4006028",
+      "https://www.nature.com/articles/s41598-025-88660-7"
+    ]
   },
   {
     "id": "T021",
