@@ -1,70 +1,38 @@
-Source: https://www.britannica.com/science/angular-momentum
-_ω_, when the arms are drawn inward, because this action reduces the moment of inertia _I_ while the product _Iω_, the skater’s angular momentum, remains constant. Because of the conservation of direction as well as magnitude, a spinning gyrocompass in an airplane remains fixed in its orientation, independent of the motion of the airplane. [...] For a given object or system isolated from external forces, the total angular momentum is a constant, a fact that is known as the law of conservation of angular momentum. A rigid spinning object, for example, continues to spin at a constant rate and with a fixed orientation unless influenced by the application of an external torque. (The rate of change of the angular momentum is, in fact, equal to the applied torque.) A figure skater spins faster, or has a greater angular velocity _ω_, when the [...] of the angular momentum of an orbiting object is equal to its linear momentum (product of its mass _m_ and linear velocity_v_) times the perpendicular distance _r_ from the centre of rotation to a line drawn in the direction of its instantaneous motion and passing through the object’s centre of gravity, or simply _mvr_. For a spinning object, on the other hand, the angular momentum must be considered as the summation of the quantity _mvr_ for all the particles composing the object. Angular
+Source: https://en.wikipedia.org/wiki/Banded_archerfish
+The banded archerfish (Toxotes jaculatrix) is a perciform fish of the archerfish genus Toxotes. Found in brackish water, it is silvery in colour and has a dorsal fin towards the posterior end. It has distinctive, semi-triangular markings along its sides. It is best known for its ability to spit a jet of water to "shoot down" prey. Larger specimens may be able to hit prey 2 to 3 metres (6 ft 7 in to 9 ft 10 in) away. The banded archerfish may reach the displaced prey within 50 milliseconds of [...] Banded archerfish are omnivorous. In the daytime, they come to the surface to feed on floating matter. Their diet comprises plant matter and insects, which they are able to "shoot down". Banded archerfish are also able to capture prey by jumping out of the water and seizing it from low overhanging branches. Young archerfish form small schools "School (fish)") while learning aim, increasing the chance that at least one shot will hit the target. Their diet also comprises underwater prey, [...] Toxotes is Greek for "bowman" or "archer", and specifically refers to Sagittarius "Sagittarius (astrology)"). The species name jaculatrix is related to the English jaculate and means "she who throws" or "she who casts" (of a dart or arrow). Both the common name and binomial name refer to the banded archerfish's habit of catching prey by shooting "arrows" of water through its mouth.
 
-Source: https://wikis.mit.edu/confluence/display/RELATE/Twirling+Skater
-For the "final" configuration the Moment of Inertia becomes:
-
-The Angular Momentum L has a magnitude given by
-
-so the initial angular momentum is
-
-and the final angular momentum is
-
-Since the Angular Momentum is unchanged, the initial and final expressions should be equal. This means that
-
-or
-
-After drawing in his or her arms, the skater is spinning much more rapidly, without the application of any external forces or torques.
-
-### Part B
-
-#### Solution [...] Yun Yea-Ji (KOR) at the 2009 South Korean Figure Skating Championships  
-Photo courtesy Wikimedia Commons
-
-Consider an ice skater performing a spin. The ice is very nearly a frictionless surface
-
-A skater spinning around has constant angular momentum, but can change his or her Moment of Inertia by changing body position. What happens to their rate of rotation when they do so?
-
-### Part A [...] ### Part A
-
-Assume that the skater originally is standing straight up while spinning, with arms extended. He or she then draws his or her arms inwards tightly to the sides. How does the angular velocity change?
-
-#### Solution
-
-System:
-
-The skater is treated as a rigid body in two configurations – one with the arms extended, the other with arms held close.
-
-Interactions:
-
-External influences – none. The skater is moving on a frictionless surface.
-
-Model:
-
-Single-Axis Rotation of a Rigid Body
-
-Source: https://www.britannica.com/science/conservation-of-angular-momentum
-For a particle, angular momentum is calculated using its mass, velocity, and its distance from a reference point. The significance of angular momentum lies in its relationship with torque; if no external torque acts on a system, its angular momentum is conserved. This principle is crucial because it explains why objects maintain their rotation unless acted upon by an external force, such as a figure skater speeding up their spin by drawing their arms inward. This law is essential for [...] conservation law Conservation of angular momentum of rotating bodies is analogous to the conservation of linear momentum. Angular momentum is a vector quantity whose conservation expresses the law that a body or system that is rotating continues to rotate at the same rate unless a twisting force,… Read More Conservation of angular momentum of rotating bodies is analogous to the conservation of linear momentum. Angular momentum is a vector quantity whose conservation expresses the law that a [...] ## Quick Summary
-
-The conservation of angular momentum is a fundamental principle in physics stating that the total angular momentum of an isolated system remains constant. Angular momentum is a measure of an object's or system's rotational motion. It's a vector quantity, meaning it has both magnitude and direction.
-
-Source: https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node90.html
-to the point of application of $ \vec{F}$ . The symbol, $ \times$ , signifies, as usual, that the vector cross-product shall be taken. Then, from Newton's law of motion, $\displaystyle \vec{T}=\vec{r}\times\frac{d}{dt}(m\vec{v}). $ We now define a vector $ \vec{H}$ as the vector product of the radius vector to the particle and the linear momentum, that is, $\displaystyle \vec{H}=\vec{r}\times m\vec{v}. $ The quantity $ \vec{H}$ is called angular momentum. Upon differentiating $ \vec{H}$ with [...] $ \vec{H}$ with respect to time, we find that $\displaystyle \frac{d\vec{H}}{dt}=\frac{d\vec{r}}{dt}\times m\vec{v}+\vec{r}\times\frac{d}{dt}(m\vec{v}). $ However, $ dr/dt =\vec{v}$ and the cross-product of a vector parallel to itself is zero. The first term in the right-hand side therefore vanishes and we have the result that |  |  | (12..1) |   Equation (12.1) states that the rate of change of angular momentum of a particle about a fixed point is equal to the torque applied to the particle. [...] |  |  |  |
- ---
-
-Source: https://en.wikipedia.org/wiki/Angular_momentum_coupling
-## General theory and detailed origin
+## Description
 
 [edit]
 
-.
+Source: https://en.wikipedia.org/wiki/Archerfish
+When an archerfish selects its prey, it rotates its eye so that the image of the prey falls on a particular portion of the eye in the ventral temporal periphery of the retina, and its lips just break the surface, squirting a jet "Jet (fluid)") of water at its victim. The archerfish does this by forming a small groove in the roof of its mouth and its tongue into a narrow channel. It then fires by contracting its gill covers and forcing water through the channel, shooting a stream that, shaped by [...] New research has found that archerfish also use jets to hunt underwater prey, such as those embedded in silt. It is not known whether they learned aerial or underwater shooting first, but the two techniques may have evolved in parallel, as improvements in one can be adapted to the other. This makes it an example of exaptation.
 
-### Angular momentum conservation
+## See also
 
 [edit]
 
-Conservation of angular momentum is the principle that the total angular momentum of a system has a constant magnitude and direction if the system is subjected to no external torque. Angular momentum is a property of a physical system that is a constant of motion (also referred to as a conserved property, time-independent and well-defined) in two situations:[citation needed] [...] In general the conservation of angular momentum implies full rotational symmetry (described by the groups SO(3) "SO(3)") and SU(2) "SU(2)")) and, conversely, spherical symmetry implies conservation of angular momentum. If two or more physical systems have conserved angular momenta, it can be useful to combine these momenta to a total angular momentum of the combined system—a conserved property of the total system. The building of eigenstates of the total conserved angular momentum from the [...] where L and S are the totals:
+ Projectile use by non-human organisms
 
-:   {\displaystyle \mathbf {L} =\sum _{i}{\boldsymbol {\ell }}_{i},\ \mathbf {S} =\sum _{i}\mathbf {s} _{i}.\,}
+## References
 
-This is an approximation which is good as long as any external magnetic fields are weak. In larger magnetic fields, these two momenta decouple, giving rise to a different splitting pattern in the energy levels (the Paschen–Back effect), and the size of LS coupling term becomes small.
+[edit] [...] The archerfish (also known as spinner fish or archer fish) or Toxotidae are a family "Family (taxonomy)") of percomorph tropical fish known for their unique predation technique of "shooting down" land-based insects and other small prey with jets of water spit from their specialized mouths. The family is small, consisting of ten species in two genera, Toxotes "Toxotes (fish)") and Protoxotes. Most archerfish live in freshwater streams, ponds and wetlands, but two or three species are euryhaline,
+
+Source: https://www.bbc.com/news/science-environment-29046018
+The jets of water that archer fish use to shoot down prey are "tuned" to arrive with maximum impact over a range of distances, according to a study.
+
+High-speed cameras were used to analyse fishes' spitting performance in detail.
+
+As they create each jet, the fish tweak the flow of water over time, causing a focussed blob of water to gather just in front of the target, wherever it is. [...] "To be ready to monitor to the right spots with reasonable spatial resolution, you have to convince the fish somehow to fire from a defined position. That was the hardest part of the study, actually."
+
+With patience, the researchers collected enough measurements to reveal that the all-important blob of water at the jet's tip, which allows archer fish to dislodge their prey, forms just before impact - no matter the target distance. [...] "They just do it with the mouth opening diameter. It is not a simple manoeuvre... The diameter is continuously changing."
+
+That makes the new study, published in Current Biology, external, the first evidence of an animal actively manipulating the dynamics of a water jet.
+
+Prof Schuster and Ms Gerullis trained two archer fish to hit targets at distances from 20cm to 60cm, under bright lights to help with filming.
+
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC4006028
+Archerfish are well known for their specialized hunting technique of spitting water at prey located above the water line. This unique ability has made them a popular focus of study as researchers try to understand the mechanisms involved in targeting and spitting. In more recent years, archerfish have also become an increasingly popular model for studying visual discrimination and learning in general. Until now, only the alternative forced-choice (AFC) task has been used with archerfish, [...] Archerfish are becoming increasingly popular as subjects for visual discrimination studies due in part to their unique hunting technique of knocking down insects in overhanging foliage using a jet of water. Several studies have focused on the mechanisms required for spitting (Milburn and Alexander, 1976; Waxman and McCleave, 1978; Elshoud and Koomen, 1985; Timmermans, 2000; Timmermans and Vossen, 2000; Timmermans, 2001; Rossel et al., 2002; Timmermans and Souren, 2004; Schuster et al., 2006; [...] In all experiments, archerfish selected a stimulus by hitting it with a jet of water (referred to as ‘a hit’). The fish were rewarded with one food pellet each time they correctly hit S+. Incorrect choices terminated the trial without a reward and stimuli were removed from the monitor, except in some initial training sessions (the first 1–2 sessions) where the fish were given the opportunity to select various stimuli until they hit S+, at which point they were rewarded. This was to help the
+
+Source: https://www.nature.com/articles/s41598-025-88660-7
+Our study focuses on visual processing in teleost fish, specifically the archerfish, as a representative of non-mammalian vertebrates. We chose archerfish due to their evolutionary distance from mammals, potentially revealing unique visual mechanisms. Notably, archerfish exhibit distinctive hunting behaviors, using water jets to target aerial insects, a trait that allows conducting behavioral experiments in controlled laboratory conditions12. Anim. Behav. 145, 39–49 [...] Archerfish hunt by shooting a jet of water at aerial targets, a behavior used to study their visual processing by presenting a set of images on a screen above the water tank and observing the behavioral response. Building on this unique behavior, it was recently shown that archerfish can be trained to distinguish between different object categories by generalizing from examples. Analysis of the archerfish’s behavior revealed that the fish visual system relies on a small set of visual features

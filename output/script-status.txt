@@ -1,5 +1,4 @@
-HTTP status: 200 (attempts used: 3)
+HTTP status: 503 (attempts used: 5)
+Error body: {"error":{"message":"The upstream model provider is temporarily unavailable. Please retry in a few seconds.","type":"upstream_unavailable","code":"provider_unavailable","request_id":"8b0920f4-8c14-4cce-b3eb-aea4d42cc561"}}
 Source facts provided: yes
-finish_reason: stop
-Scenes: 8
-Parsed OK. Narration words: 98, topic word: ice
+Parse failed: KeyError('choices')
