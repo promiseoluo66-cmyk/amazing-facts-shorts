@@ -13,6 +13,7 @@ GH_TOKEN = os.environ.get("GH_TOKEN", "").strip()
 REPO = os.environ.get("GITHUB_REPOSITORY", "promiseoluo66-cmyk/amazing-facts-shorts")
 ACTION = os.environ.get("BOT_ACTION", "help").strip().lower()
 REQUESTER = os.environ.get("REQUESTER_ID", "").strip()
+VIDEO_ID = os.environ.get("VIDEO_ID", "").strip()
 ANALYTICS = Path("data/analytics/latest.json")
 CONTROL = Path("data/bot-control.json")
 
@@ -112,13 +113,20 @@ def latest():
         send("No channel videos were returned by YouTube yet.")
         return
     lines = ["🎬 LATEST VIDEOS"]
+    keyboard = []
     for i, video in enumerate(videos, 1):
         link = "https://www.youtube.com/watch?v=" + str(video.get("id", ""))
-        lines.append("%d. %s\nViews: %s | Likes: %s | Comments: %s\nPublished: %s\n%s" % (
+        lines.append("%d. %s\nViews: %s | Likes: %s | Comments: %s\nWatch time (minutes): %s | Avg view: %s sec | Avg viewed: %s%% | Subscribers gained: %s\nPublished: %s\n%s" % (
             i, video.get("title", "Untitled"), fmt_num(video.get("views")),
             fmt_num(video.get("likes")), fmt_num(video.get("comments")),
+            fmt_num(video.get("minutes_watched")), fmt_num(video.get("avg_view_seconds")),
+            video.get("avg_view_percent", "unavailable"), fmt_num(video.get("subs_gained")),
             video.get("published", "unavailable")[:10], link))
-    send("\n\n".join(lines))
+        video_id = str(video.get("id", ""))
+        if video_id:
+            keyboard.append([{"text": "Details: " + str(video.get("title", "Video"))[:35],
+                              "callback_data": "afm:video:" + video_id}])
+    send("\n\n".join(lines), {"inline_keyboard": keyboard} if keyboard else None)
 
 def performance():
     data = load_analytics()
@@ -129,21 +137,56 @@ def performance():
     if not videos:
         send("No video performance records are available.")
         return
-    by_views = sorted(videos, key=lambda v: int(v.get("views", 0)), reverse=True)
     by_likes = sorted(videos, key=lambda v: int(v.get("likes", 0)), reverse=True)
+    by_views = sorted(videos, key=lambda v: int(v.get("views", 0)), reverse=True)
     with_retention = [v for v in videos if v.get("avg_view_percent") is not None]
     by_retention = sorted(with_retention, key=lambda v: float(v.get("avg_view_percent", 0)), reverse=True)
-    lines = ["📈 VIDEO PERFORMANCE (latest available video data)", "🏆 Most viewed:"]
-    lines += ["- %s — %s views" % (v.get("title", "Untitled"), fmt_num(v.get("views"))) for v in by_views[:3]]
-    lines.append("\n❤️ Most liked:")
-    lines += ["- %s — %s likes" % (v.get("title", "Untitled"), fmt_num(v.get("likes"))) for v in by_likes[:3]]
-    lines.append("\n⏱️ Strongest average view percentage (Analytics data):")
-    if by_retention:
-        lines += ["- %s — %s%%" % (v.get("title", "Untitled"), v.get("avg_view_percent")) for v in by_retention[:3]]
-        lines.append("\nLowest average view percentage:")
-        lines += ["- %s — %s%%" % (v.get("title", "Untitled"), v.get("avg_view_percent")) for v in by_retention[-3:]]
+    week = (data.get("periods") or {}).get("last_7_days") or {}
+    week_rows = week.get("videos") or []
+    names = {v.get("id"): v.get("title") for v in videos}
+    lines = ["📈 VIDEO PERFORMANCE"]
+    if week.get("available") and week_rows:
+        week_views = sorted(week_rows, key=lambda v: float(v.get("views") or 0), reverse=True)
+        lines.append("🏆 Most viewed in the latest processed 7-day period:")
+        lines += ["- %s — %s views" % (names.get(v.get("video_id"), v.get("video_id", "Unknown")), fmt_num(v.get("views"))) for v in week_views[:3]]
+        week_retention = [v for v in week_rows if v.get("averageViewPercentage") is not None]
+        week_retention.sort(key=lambda v: float(v.get("averageViewPercentage") or 0), reverse=True)
+        lines.append("\n⏱️ Strongest average viewed percentage (7-day period):")
+        lines += ["- %s — %s%%" % (names.get(v.get("video_id"), v.get("video_id", "Unknown")), v.get("averageViewPercentage")) for v in week_retention[:3]]
+        lines.append("\nLowest average viewed percentage:")
+        lines += ["- %s — %s%%" % (names.get(v.get("video_id"), v.get("video_id", "Unknown")), v.get("averageViewPercentage")) for v in week_retention[-3:]]
     else:
-        lines.append("- unavailable; YouTube has not returned retention data yet")
+        lines.append("7-day per-video analytics are unavailable right now.")
+    lines.append("\n❤️ Most liked (current lifetime counts):")
+    lines += ["- %s — %s likes" % (v.get("title", "Untitled"), fmt_num(v.get("likes"))) for v in by_likes[:3]]
+    lines.append("\n📊 All-time most viewed in the latest video list:")
+    lines += ["- %s — %s views" % (v.get("title", "Untitled"), fmt_num(v.get("views"))) for v in by_views[:3]]
+    send("\n".join(lines))
+
+
+def video_detail():
+    data = load_analytics()
+    if not data:
+        send("Video detail data is not available yet.")
+        return
+    video = next((v for v in data.get("videos", []) if str(v.get("id")) == VIDEO_ID), None)
+    if not video:
+        send("That video is not in the latest analytics result. Refresh analytics and try again.")
+        return
+    link = "https://www.youtube.com/watch?v=" + VIDEO_ID
+    lines = [
+        "🎬 VIDEO DETAILS",
+        video.get("title", "Untitled"),
+        "Published: %s" % video.get("published", "unavailable"),
+        "Views: %s" % fmt_num(video.get("views")),
+        "Likes: %s" % fmt_num(video.get("likes")),
+        "Comments: %s" % fmt_num(video.get("comments")),
+        "Watch time: %s minutes" % fmt_num(video.get("minutes_watched")),
+        "Average view duration: %s seconds" % fmt_num(video.get("avg_view_seconds")),
+        "Average viewed: %s%%" % (video.get("avg_view_percent") if video.get("avg_view_percent") is not None else "unavailable"),
+        "Subscribers gained: %s" % fmt_num(video.get("subs_gained")),
+        link,
+    ]
     send("\n".join(lines))
 
 def gh_request(path, method="GET", body=None):
@@ -234,6 +277,8 @@ def main():
         latest()
     elif ACTION == "performance":
         performance()
+    elif ACTION == "video":
+        video_detail()
     elif ACTION == "pipeline":
         pipeline()
     elif ACTION == "pending":
