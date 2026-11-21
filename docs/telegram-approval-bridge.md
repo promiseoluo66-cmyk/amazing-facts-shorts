@@ -87,6 +87,7 @@ Telegram permits only one webhook destination per bot. Before activating the Mak
 - The Make listener must validate both the Telegram user ID and chat ID.
 - Use a fine-grained GitHub token limited to this repository; store it as a protected Make connection/credential.
 - The GitHub approval workflow checks the stored job ID, source run ID and pending state.
-- Approvals are serialised by job ID; repeated clicks cannot upload the same job a second time.
+- The approval workflow uses one global upload concurrency group and `queue: max`, so different video jobs cannot update the shared upload history simultaneously; up to 100 runs can wait in the queue.
+- The per-job approval state blocks repeated clicks from uploading the same job twice.
 - The upload workflow explicitly sets privacyStatus to private.
 - Missing or expired artifacts produce a failure notice.
