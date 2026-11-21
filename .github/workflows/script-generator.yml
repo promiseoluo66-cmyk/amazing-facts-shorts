@@ -33,7 +33,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check saved automation pause state
+        id: pause
+        run: python3 scripts/check_pause.py
+
       - name: Generate script with DeepSeek
+        if: steps.pause.outputs.paused != 'true'
         env:
           GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
           TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
@@ -139,6 +144,7 @@ jobs:
           PY
 
       - name: Save result to repo
+        if: steps.pause.outputs.paused != 'true'
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
