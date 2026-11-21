@@ -1,6 +1,43 @@
-# Amazing Facts Explained: Shorts automation
+# Amazing Facts Explained: YouTube Shorts automation
 
-Free (₦0) YouTube Shorts pipeline. Status: setup in progress, nothing tested yet.
+## Current architecture
 
-Plan: Make.com orchestrates, GitHub Actions renders and uploads (private first), no public posting without owner approval.
-Never commit secrets, API keys or tokens to this repo.
+The production pipeline runs in **GitHub Actions**. Make.com does not orchestrate video production and does not upload to YouTube. Its intended role is only the instant Telegram callback/command listener for the existing bot @AmazingFactsDeliveryBot.
+
+The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects footage, evaluates clips, renders Shorts and performs quality checks. A completed video is sent to Telegram for owner approval.
+
+## Upload safety
+
+- A video must pass the fact-check and quality gates before an approval record is created.
+- GitHub retains the exact MP4, script and quality report as a three-day workflow artifact.
+- The Telegram message includes APPROVE & UPLOAD, REJECT VIDEO and PREVIEW VIDEO buttons.
+- The production workflow does not upload to YouTube.
+- Only the separate Telegram video approval workflow can upload, and it explicitly sets YouTube privacy to private.
+- Make must verify the owner's Telegram user ID and private chat ID before dispatching approval or control workflows.
+- Repeated approval presses are blocked by a persisted per-job state and GitHub Actions concurrency.
+- If the artifact expires or cannot be downloaded, the job is marked failed and no upload occurs.
+
+## Telegram control centre
+
+The GitHub side includes workflows and scripts for:
+- Approval, rejection, upload result and pending approval status.
+- Channel lifetime statistics and processed 7-day / 28-day analytics.
+- Latest videos and individual video details.
+- Best-performing video summaries and pipeline run/step status.
+- Pause and resume controls for new production starts.
+- Daily and weekly analytics reports.
+
+## Make listener setup still required
+
+The Make.com instant Telegram listener is not connected by this repository change. Follow docs/telegram-approval-bridge.md to configure its callback routes and GitHub workflow-dispatch calls. Before setting the Make webhook, inspect the existing Telegram webhook and do not replace an active webhook without confirming its owner.
+
+## Secrets
+
+Never commit secrets, API keys, OAuth credentials or bot tokens. Existing GitHub Actions secrets are used:
+- TELEGRAM_BOT_TOKEN
+- TELEGRAM_CHAT_ID (the current fallback in the workflows is 8056941502)
+- GOOGLE_CLIENT_ID
+- GOOGLE_CLIENT_SECRET
+- GOOGLE_REFRESH_TOKEN
+
+The Make listener separately needs a fine-grained GitHub token restricted to this repository with Actions write access. Store it as a protected Make credential, never in scenario logs or Telegram messages.
