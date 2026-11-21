@@ -40,8 +40,23 @@ except Exception:
     history = {}
 if video_hash in history:
     old = history[video_hash]
+    duplicate_id = str(old.get("video_id", ""))
+    if not duplicate_id:
+        fail("Duplicate hash record has no video ID; refusing another upload.")
+    duplicate_record = {
+        "video_id": duplicate_id,
+        "title": str(old.get("title", "Previously uploaded video")),
+        "privacy_status": str(old.get("privacy_status", "private")),
+        "url": "https://www.youtube.com/watch?v=" + duplicate_id,
+        "duplicate_skipped": True,
+    }
+    os.makedirs("output/youtube", exist_ok=True)
+    json.dump(duplicate_record, open("output/youtube/latest-upload.json", "w"), indent=2)
+    open("output/youtube/upload-status.txt", "w").write(
+        "OK DUPLICATE " + duplicate_record["privacy_status"].upper() + " " + duplicate_id + "\n")
     print("YOUTUBE_UPLOAD_SKIPPED_DUPLICATE")
-    print("Already uploaded as: " + str(old.get("video_id", "unknown")))
+    print("Already uploaded as: " + duplicate_id)
+    print("URL: " + duplicate_record["url"])
     sys.exit(0)
 
 body = urllib.parse.urlencode({
