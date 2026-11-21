@@ -55,7 +55,7 @@ jobs:
         with:
           name: pending-video-${{ inputs.job_id }}
           run-id: ${{ inputs.source_run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ github.token }}
           path: approved-artifact
 
       - name: Record rejection
