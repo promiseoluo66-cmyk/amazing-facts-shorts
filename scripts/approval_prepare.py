@@ -13,7 +13,7 @@ def stop(message):
     print("APPROVAL PREPARE BLOCKED: " + message)
     sys.exit(1)
 
-if not re.fullmatch(r"[A-Za-z0-9._-]{1,80}", JOB_ID):
+if not re.fullmatch(r"[A-Za-z0-9._-]{1,40}", JOB_ID):
     stop("JOB_ID is missing or contains unsupported characters")
 if not RUN_ID.isdigit():
     stop("GITHUB_RUN_ID is missing or invalid")
