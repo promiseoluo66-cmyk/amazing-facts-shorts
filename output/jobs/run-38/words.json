@@ -1,0 +1,588 @@
+[
+ {
+  "word": "Insects",
+  "start": 0.0,
+  "end": 0.517
+ },
+ {
+  "word": "slide",
+  "start": 0.517,
+  "end": 0.905
+ },
+ {
+  "word": "into",
+  "start": 0.905,
+  "end": 1.228
+ },
+ {
+  "word": "a",
+  "start": 1.228,
+  "end": 1.357
+ },
+ {
+  "word": "plant",
+  "start": 1.357,
+  "end": 1.745
+ },
+ {
+  "word": "and",
+  "start": 1.745,
+  "end": 2.003
+ },
+ {
+  "word": "get",
+  "start": 2.003,
+  "end": 2.262
+ },
+ {
+  "word": "dissolved",
+  "start": 2.262,
+  "end": 2.908
+ },
+ {
+  "word": "alive.",
+  "start": 2.908,
+  "end": 3.36
+ },
+ {
+  "word": "That\u2019s",
+  "start": 3.541,
+  "end": 3.997
+ },
+ {
+  "word": "the",
+  "start": 3.997,
+  "end": 4.258
+ },
+ {
+  "word": "pitcher",
+  "start": 4.258,
+  "end": 4.779
+ },
+ {
+  "word": "plant\u2019s",
+  "start": 4.779,
+  "end": 5.3
+ },
+ {
+  "word": "trap.",
+  "start": 5.3,
+  "end": 5.692
+ },
+ {
+  "word": "A",
+  "start": 5.872,
+  "end": 5.997
+ },
+ {
+  "word": "bright",
+  "start": 5.997,
+  "end": 6.435
+ },
+ {
+  "word": "rim",
+  "start": 6.435,
+  "end": 6.686
+ },
+ {
+  "word": "and",
+  "start": 6.686,
+  "end": 6.937
+ },
+ {
+  "word": "sweet",
+  "start": 6.937,
+  "end": 7.312
+ },
+ {
+  "word": "nectar",
+  "start": 7.312,
+  "end": 7.751
+ },
+ {
+  "word": "lure",
+  "start": 7.751,
+  "end": 8.064
+ },
+ {
+  "word": "them",
+  "start": 8.064,
+  "end": 8.377
+ },
+ {
+  "word": "in.",
+  "start": 8.377,
+  "end": 8.627
+ },
+ {
+  "word": "The",
+  "start": 8.808,
+  "end": 9.015
+ },
+ {
+  "word": "inner",
+  "start": 9.015,
+  "end": 9.327
+ },
+ {
+  "word": "walls",
+  "start": 9.327,
+  "end": 9.638
+ },
+ {
+  "word": "are",
+  "start": 9.638,
+  "end": 9.845
+ },
+ {
+  "word": "so",
+  "start": 9.845,
+  "end": 10.001
+ },
+ {
+  "word": "slippery",
+  "start": 10.001,
+  "end": 10.468
+ },
+ {
+  "word": "that",
+  "start": 10.468,
+  "end": 10.727
+ },
+ {
+  "word": "bugs",
+  "start": 10.727,
+  "end": 10.987
+ },
+ {
+  "word": "lose",
+  "start": 10.987,
+  "end": 11.246
+ },
+ {
+  "word": "their",
+  "start": 11.246,
+  "end": 11.557
+ },
+ {
+  "word": "footing",
+  "start": 11.557,
+  "end": 11.972
+ },
+ {
+  "word": "and",
+  "start": 11.972,
+  "end": 12.18
+ },
+ {
+  "word": "fall",
+  "start": 12.18,
+  "end": 12.439
+ },
+ {
+  "word": "into",
+  "start": 12.439,
+  "end": 12.698
+ },
+ {
+  "word": "the",
+  "start": 12.698,
+  "end": 12.906
+ },
+ {
+  "word": "pool",
+  "start": 12.906,
+  "end": 13.165
+ },
+ {
+  "word": "below.",
+  "start": 13.165,
+  "end": 13.528
+ },
+ {
+  "word": "Some",
+  "start": 13.709,
+  "end": 14.044
+ },
+ {
+  "word": "pitchers",
+  "start": 14.044,
+  "end": 14.647
+ },
+ {
+  "word": "even",
+  "start": 14.647,
+  "end": 14.982
+ },
+ {
+  "word": "hold",
+  "start": 14.982,
+  "end": 15.317
+ },
+ {
+  "word": "rainwater,",
+  "start": 15.317,
+  "end": 16.054
+ },
+ {
+  "word": "and",
+  "start": 16.054,
+  "end": 16.322
+ },
+ {
+  "word": "that",
+  "start": 16.322,
+  "end": 16.657
+ },
+ {
+  "word": "water",
+  "start": 16.657,
+  "end": 17.059
+ },
+ {
+  "word": "is",
+  "start": 17.059,
+  "end": 17.26
+ },
+ {
+  "word": "full",
+  "start": 17.26,
+  "end": 17.595
+ },
+ {
+  "word": "of",
+  "start": 17.595,
+  "end": 17.796
+ },
+ {
+  "word": "digestive",
+  "start": 17.796,
+  "end": 18.466
+ },
+ {
+  "word": "enzymes.",
+  "start": 18.466,
+  "end": 19.069
+ },
+ {
+  "word": "Enzymes",
+  "start": 19.249,
+  "end": 19.69
+ },
+ {
+  "word": "like",
+  "start": 19.69,
+  "end": 19.966
+ },
+ {
+  "word": "proteases",
+  "start": 19.966,
+  "end": 20.517
+ },
+ {
+  "word": "break",
+  "start": 20.517,
+  "end": 20.848
+ },
+ {
+  "word": "down",
+  "start": 20.848,
+  "end": 21.124
+ },
+ {
+  "word": "the",
+  "start": 21.124,
+  "end": 21.344
+ },
+ {
+  "word": "insect\u2019s",
+  "start": 21.344,
+  "end": 21.84
+ },
+ {
+  "word": "body",
+  "start": 21.84,
+  "end": 22.116
+ },
+ {
+  "word": "into",
+  "start": 22.116,
+  "end": 22.392
+ },
+ {
+  "word": "nutrients",
+  "start": 22.392,
+  "end": 22.943
+ },
+ {
+  "word": "the",
+  "start": 22.943,
+  "end": 23.163
+ },
+ {
+  "word": "plant",
+  "start": 23.163,
+  "end": 23.494
+ },
+ {
+  "word": "can",
+  "start": 23.494,
+  "end": 23.715
+ },
+ {
+  "word": "absorb.",
+  "start": 23.715,
+  "end": 24.156
+ },
+ {
+  "word": "A",
+  "start": 24.336,
+  "end": 24.469
+ },
+ {
+  "word": "tiny",
+  "start": 24.469,
+  "end": 24.801
+ },
+ {
+  "word": "midge",
+  "start": 24.801,
+  "end": 25.199
+ },
+ {
+  "word": "might",
+  "start": 25.199,
+  "end": 25.598
+ },
+ {
+  "word": "be",
+  "start": 25.598,
+  "end": 25.797
+ },
+ {
+  "word": "digested",
+  "start": 25.797,
+  "end": 26.395
+ },
+ {
+  "word": "in",
+  "start": 26.395,
+  "end": 26.594
+ },
+ {
+  "word": "just",
+  "start": 26.594,
+  "end": 26.926
+ },
+ {
+  "word": "a",
+  "start": 26.926,
+  "end": 27.059
+ },
+ {
+  "word": "few",
+  "start": 27.059,
+  "end": 27.324
+ },
+ {
+  "word": "hours.",
+  "start": 27.324,
+  "end": 27.789
+ },
+ {
+  "word": "But",
+  "start": 27.97,
+  "end": 28.225
+ },
+ {
+  "word": "a",
+  "start": 28.225,
+  "end": 28.352
+ },
+ {
+  "word": "fly",
+  "start": 28.352,
+  "end": 28.608
+ },
+ {
+  "word": "can",
+  "start": 28.608,
+  "end": 28.863
+ },
+ {
+  "word": "take",
+  "start": 28.863,
+  "end": 29.182
+ },
+ {
+  "word": "a",
+  "start": 29.182,
+  "end": 29.309
+ },
+ {
+  "word": "couple",
+  "start": 29.309,
+  "end": 29.756
+ },
+ {
+  "word": "of",
+  "start": 29.756,
+  "end": 29.947
+ },
+ {
+  "word": "days.",
+  "start": 29.947,
+  "end": 30.33
+ },
+ {
+  "word": "The",
+  "start": 30.51,
+  "end": 30.754
+ },
+ {
+  "word": "plant",
+  "start": 30.754,
+  "end": 31.12
+ },
+ {
+  "word": "doesn\u2019t",
+  "start": 31.12,
+  "end": 31.608
+ },
+ {
+  "word": "chew",
+  "start": 31.608,
+  "end": 31.913
+ },
+ {
+  "word": "or",
+  "start": 31.913,
+  "end": 32.096
+ },
+ {
+  "word": "swallow\u2014it",
+  "start": 32.096,
+  "end": 32.767
+ },
+ {
+  "word": "just",
+  "start": 32.767,
+  "end": 33.071
+ },
+ {
+  "word": "waits.",
+  "start": 33.071,
+  "end": 33.498
+ },
+ {
+  "word": "And",
+  "start": 33.679,
+  "end": 33.931
+ },
+ {
+  "word": "once",
+  "start": 33.931,
+  "end": 34.247
+ },
+ {
+  "word": "the",
+  "start": 34.247,
+  "end": 34.499
+ },
+ {
+  "word": "insect",
+  "start": 34.499,
+  "end": 34.941
+ },
+ {
+  "word": "is",
+  "start": 34.941,
+  "end": 35.13
+ },
+ {
+  "word": "gone,",
+  "start": 35.13,
+  "end": 35.508
+ },
+ {
+  "word": "the",
+  "start": 35.508,
+  "end": 35.761
+ },
+ {
+  "word": "trap",
+  "start": 35.761,
+  "end": 36.076
+ },
+ {
+  "word": "resets,",
+  "start": 36.076,
+  "end": 36.581
+ },
+ {
+  "word": "ready",
+  "start": 36.581,
+  "end": 36.96
+ },
+ {
+  "word": "for",
+  "start": 36.96,
+  "end": 37.212
+ },
+ {
+  "word": "the",
+  "start": 37.212,
+  "end": 37.465
+ },
+ {
+  "word": "next",
+  "start": 37.465,
+  "end": 37.78
+ },
+ {
+  "word": "curious",
+  "start": 37.78,
+  "end": 38.285
+ },
+ {
+  "word": "visitor.",
+  "start": 38.285,
+  "end": 38.853
+ },
+ {
+  "word": "Follow",
+  "start": 39.404,
+  "end": 39.861,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 39.861,
+  "end": 40.123,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 40.123,
+  "end": 40.449,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 40.449,
+  "end": 40.842,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 40.842,
+  "end": 41.364,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 41.364,
+  "end": 41.822,
+  "cta": true
+ }
+]

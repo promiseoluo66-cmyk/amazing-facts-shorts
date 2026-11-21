@@ -1,0 +1,82 @@
+{
+  "title": "Pitcher Plants: The Sneaky Insect Graveyard",
+  "hook": "Insects slide into a plant and get dissolved alive.",
+  "narration": "Insects slide into a plant and get dissolved alive. That’s the pitcher plant’s trap. A bright rim and sweet nectar lure them in. The inner walls are so slippery that bugs lose their footing and fall into the pool below. Some pitchers even hold rainwater, and that water is full of digestive enzymes. Enzymes like proteases break down the insect’s body into nutrients the plant can absorb. A tiny midge might be digested in just a few hours. But a fly can take a couple of days. The plant doesn’t chew or swallow—it just waits. And once the insect is gone, the trap resets, ready for the next curious visitor.",
+  "topic_word": "pitcher plant",
+  "emphasis": [
+    "slippery",
+    "digestive enzymes",
+    "proteases",
+    "a few hours",
+    "a couple of days",
+    "dissolved alive"
+  ],
+  "scenes": [
+    {
+      "text": "Insects slide into a plant and get dissolved alive.",
+      "visual": "pitcher plant insect"
+    },
+    {
+      "text": "That’s the pitcher plant’s trap.",
+      "visual": "pitcher plant close-up"
+    },
+    {
+      "text": "A bright rim and sweet nectar lure them in.",
+      "visual": "pitcher plant nectar"
+    },
+    {
+      "text": "The inner walls are so slippery that bugs lose their footing and fall into the pool below.",
+      "visual": "pitcher plant interior"
+    },
+    {
+      "text": "Some pitchers even hold rainwater, and that water is full of digestive enzymes.",
+      "visual": "pitcher plant water"
+    },
+    {
+      "text": "Enzymes like proteases break down the insect’s body into nutrients the plant can absorb.",
+      "visual": "pitcher plant digestive fluid"
+    },
+    {
+      "text": "A tiny midge might be digested in just a few hours.",
+      "visual": "pitcher plant midge"
+    },
+    {
+      "text": "But a fly can take a couple of days.",
+      "visual": "pitcher plant fly"
+    },
+    {
+      "text": "The plant doesn’t chew or swallow—it just waits. And once the insect is gone, the trap resets, ready for the next curious visitor.",
+      "visual": "pitcher plant trap"
+    }
+  ],
+  "hashtags": [
+    "#pitcherplant",
+    "#carnivorousplants",
+    "#plantfacts",
+    "#nature"
+  ],
+  "claims_to_verify": [
+    "The inner walls of pitcher plants are slippery due to waxy flakes.",
+    "Pitcher plants secrete digestive enzymes such as proteases.",
+    "A midge can be digested in a few hours.",
+    "A fly can take a couple of days to digest.",
+    "The trap resets after digestion."
+  ],
+  "used_sources": [
+    "The inner walls of most pitcher plants are covered in a loose coating of waxy flakes which are slippery for insects.",
+    "Once within the pitcher structure, digestive enzymes or mutualistic species break down the prey into an absorbable form.",
+    "A tiny insect called a midge might be digested in a few hours, but a fly takes a couple of days.",
+    "When dinner is over, the plant ejects the remains and is ready to trap again."
+  ],
+  "visual_terms": [
+    "pitcher plant insect",
+    "pitcher plant close-up",
+    "pitcher plant nectar",
+    "pitcher plant interior",
+    "pitcher plant water",
+    "pitcher plant digestive fluid",
+    "pitcher plant midge",
+    "pitcher plant fly",
+    "pitcher plant trap"
+  ]
+}

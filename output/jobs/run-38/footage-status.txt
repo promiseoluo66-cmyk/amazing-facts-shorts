@@ -1,0 +1,3 @@
+Gemini clip check: on (models: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash)
+scene 0 round 1: Gemini said 'no candidate clips were found'; new searches: nepenthes, sarracenia, carnivorous plant trap
+BLOCKED: Gemini did not complete the clip check: Gemini did not answer (last HTTP 503)
