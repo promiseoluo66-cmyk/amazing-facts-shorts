@@ -141,7 +141,7 @@ for _ in range(3):  # up to 150 recent videos
 videos = {}
 for i in range(0, len(ids), 50):
     vs = get("https://www.googleapis.com/youtube/v3/videos",
-             {"part": "snippet,statistics,contentDetails", "id": ",".join(ids[i:i + 50])})
+             {"part": "snippet,statistics,contentDetails,status", "id": ",".join(ids[i:i + 50])})
     for v in vs.get("items", []):
         st = v.get("statistics", {})
         videos[v["id"]] = {
