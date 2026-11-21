@@ -117,15 +117,37 @@ try:
 except Exception:
     script = {}
 needs_review, quality_msg = quality()
-title = script.get("title", "New video")
-caption = ("%s%s\n\n%s\n\n%s" % ("NEEDS REVIEW (see next message)\n" if needs_review else "", title, script.get("hook", ""),
-                                " ".join(script.get("hashtags", []))))[:1000]
+title = str(script.get("title", "New video"))
+duration = (json.load(open("output/quality.json")).get("technical") or {}).get("duration")
+description = str(script.get("description") or "")
+run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
+if not run_id.isdigit():
+    log.append("Missing GitHub run ID; approval buttons were not attached")
+    done()
+def callback(action):
+    value = "af:%s:%s:%s" % (action, job, run_id)
+    if len(value.encode("utf-8")) > 64:
+        raise ValueError("Telegram approval callback exceeds 64 bytes")
+    return value
+try:
+    keyboard = {"inline_keyboard": [
+        [{"text": "✅ APPROVE & UPLOAD", "callback_data": callback("approve")},
+         {"text": "❌ REJECT VIDEO", "callback_data": callback("reject")}],
+        [{"text": "▶️ PREVIEW VIDEO", "callback_data": callback("preview")}]
+    ]}
+except ValueError as exc:
+    log.append(str(exc))
+    done()
+caption = ("READY FOR YOUR APPROVAL\n%s\nDuration: %s seconds\n%s\n\n%s\n\n%s" % (
+    title, duration if duration is not None else "unavailable", script.get("hook", ""),
+    description[:250], " ".join(script.get("hashtags", []))))[:1000]
 if not os.path.exists("output/video/final.mp4"):
     log.append("No video file found, nothing sent")
     done()
 r = subprocess.run(["curl", "-sS", "-m", "600", "--form-string", "chat_id=" + chat, "-F", "video=@output/video/final.mp4",
                     "--form-string", "caption=" + caption, "--form-string", "supports_streaming=true",
                     "--form-string", "width=1080", "--form-string", "height=1920",
+                    "--form-string", "reply_markup=" + json.dumps(keyboard, ensure_ascii=False),
                     "https://api.telegram.org/bot%s/sendVideo" % token], capture_output=True, text=True)
 try:
     res = json.loads(r.stdout)
@@ -141,6 +163,7 @@ lines = ["CHECK THESE CLAIMS BEFORE POSTING"]
 lines += ["- " + str(c) for c in script.get("claims_to_verify", [])]
 lines += ["", "SOURCES THE SCRIPT USED"] + ["- " + str(s) for s in script.get("used_sources", [])]
 lines += ["", "DESCRIPTION CREDITS", read("output/video/credits.txt")]
+lines += ["", "VIDEO DESCRIPTION", description]
 msg2 = "\n".join(lines)
 for name, text in (("Quality, fact-check and script", msg1), ("Check-list", msg2)):
     if len(text) > 3900:
