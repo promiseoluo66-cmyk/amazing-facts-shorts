@@ -139,6 +139,8 @@ def main():
     key = os.environ.get("GONKA_API_KEY", "").strip()
     topic = os.environ.get("TOPIC", "").strip()
     facts = os.environ.get("FACTS", "").strip()
+    with open("output/facts.txt", "w", encoding="utf-8") as handle:
+        handle.write(facts + "\n")
     if not key:
         fail("GONKA_API_KEY secret is missing")
     if not topic:
