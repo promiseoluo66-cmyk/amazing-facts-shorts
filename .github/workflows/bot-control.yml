@@ -1,0 +1,58 @@
+name: Telegram control centre
+
+# Make receives Telegram updates and dispatches this workflow only after owner checks.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Control-panel action'
+        required: true
+        type: choice
+        options:
+          - menu
+          - stats
+          - latest
+          - performance
+          - pipeline
+          - pending
+          - refresh
+          - pause
+          - resume
+          - help
+      requester_id:
+        description: 'Telegram user ID verified by the Make listener'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: telegram-control-centre
+  cancel-in-progress: false
+
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BOT_ACTION: ${{ inputs.action }}
+      REQUESTER_ID: ${{ inputs.requester_id }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run requested control action
+        run: python3 scripts/telegram_control.py
+      - name: Save pause and resume state
+        if: inputs.action == 'pause' || inputs.action == 'resume'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/bot-control.json
+          git commit -m "Update Telegram automation control state" || echo "nothing to commit"
+          git pull --rebase --autostash origin main
+          git push
