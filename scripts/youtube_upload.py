@@ -1,4 +1,5 @@
 """Upload the rendered Short to YouTube as PRIVATE using the Google OAuth refresh token."""
+import hashlib
 import json
 import os
 import sys
@@ -24,6 +25,24 @@ for key in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"):
 
 if not os.path.isfile(VIDEO):
     fail("Video file not found: " + VIDEO)
+
+# Prevent a retry from uploading the exact same rendered file twice.
+digest = hashlib.sha256()
+with open(VIDEO, "rb") as video_file:
+    for chunk in iter(lambda: video_file.read(1024 * 1024), b""):
+        digest.update(chunk)
+video_hash = digest.hexdigest()
+history_path = "data/youtube/uploaded_hashes.json"
+os.makedirs("data/youtube", exist_ok=True)
+try:
+    history = json.load(open(history_path, encoding="utf-8"))
+except Exception:
+    history = {}
+if video_hash in history:
+    old = history[video_hash]
+    print("YOUTUBE_UPLOAD_SKIPPED_DUPLICATE")
+    print("Already uploaded as: " + str(old.get("video_id", "unknown")))
+    sys.exit(0)
 
 body = urllib.parse.urlencode({
     "client_id": os.environ["GOOGLE_CLIENT_ID"],
@@ -98,6 +117,8 @@ os.makedirs("output/youtube", exist_ok=True)
 record = {"video_id": video_id, "title": title, "privacy_status": "private",
           "url": "https://www.youtube.com/watch?v=" + video_id}
 json.dump(record, open("output/youtube/latest-upload.json", "w"), indent=2)
+history[video_hash] = {"video_id": video_id, "title": title, "privacy_status": "private"}
+json.dump(history, open(history_path, "w"), indent=2)
 open("output/youtube/upload-status.txt", "w").write("OK PRIVATE " + video_id + "\n")
 print("YOUTUBE_UPLOAD_OK")
 print("Video ID: " + video_id)
