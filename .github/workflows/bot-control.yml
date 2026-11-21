@@ -13,12 +13,17 @@ on:
           - stats
           - latest
           - performance
+          - video
           - pipeline
           - pending
           - refresh
           - pause
           - resume
           - help
+      video_id:
+        description: 'YouTube video ID for the video detail action'
+        required: false
+        type: string
       requester_id:
         description: 'Telegram user ID verified by the Make listener'
         required: true
@@ -39,6 +44,7 @@ jobs:
     env:
       BOT_ACTION: ${{ inputs.action }}
       REQUESTER_ID: ${{ inputs.requester_id }}
+      VIDEO_ID: ${{ inputs.video_id }}
       GITHUB_REPOSITORY: ${{ github.repository }}
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
