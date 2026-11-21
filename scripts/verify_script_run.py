@@ -7,8 +7,16 @@ source_event = os.environ.get("GITHUB_EVENT_NAME", "").strip()
 
 # A direct, deliberate workflow_dispatch of Make video does not depend on Script generator.
 if source_event == "workflow_dispatch" or not source_run_id:
-    ready = True
-    reason = "Manual video workflow dispatch"
+    status_text = ""
+    try:
+        status_text = open("output/script-status.txt", encoding="utf-8").read()
+    except Exception:
+        pass
+    ready = (status_text.startswith("SUCCESS") and
+             os.path.isfile("output/script.json") and
+             os.path.isfile("output/facts.txt"))
+    reason = ("Manual dispatch: a verified script and source facts are present" if ready
+              else "Manual dispatch blocked: no successful fresh script/source-facts result is present")
 else:
     path = "data/pipeline/script-runs/" + source_run_id + ".json"
     try:
