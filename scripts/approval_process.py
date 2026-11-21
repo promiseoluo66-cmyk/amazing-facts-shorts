@@ -15,7 +15,7 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 def state_path(job_id):
-    if not re.fullmatch(r"[A-Za-z0-9._-]{1,80}", job_id or ""):
+    if not re.fullmatch(r"[A-Za-z0-9._-]{1,40}", job_id or ""):
         raise ValueError("Invalid job ID")
     return os.path.join(ROOT, job_id + ".json")
 
