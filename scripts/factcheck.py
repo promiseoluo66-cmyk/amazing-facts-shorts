@@ -75,9 +75,11 @@ def main():
         for n, s in enumerate(sents, 1):
             it = by_n.get(n, {})
             out.append({"n": n, "sentence": s, "verdict": it.get("verdict", "unchecked"), "note": it.get("note", "")})
-        flagged = [o for o in out if o["verdict"] in ("partly", "unsupported", "unchecked")]
+        flagged = [o for o in out if o["verdict"] not in ("supported", "no_claim")]
         ok = sum(1 for o in out if o["verdict"] == "supported")
         save({"ran": True, "supported": ok, "total": len(out), "flagged": len(flagged), "items": out})
+        if flagged:
+            print("FACT-CHECK REVIEW REQUIRED: %d sentence(s) are not fully supported." % len(flagged))
     except Exception as e:
         save({"ran": False, "reason": "Could not read the fact-check answer (%s)" % type(e).__name__})
 
