@@ -8,13 +8,13 @@ from generate_script import first_json, validate_script
 
 def valid_script():
     texts = [
-        "Octopuses have a surprising trick hidden inside their bodies.",
-        "Their blood uses a copper based molecule called hemocyanin.",
-        "That molecule carries oxygen through the animal's body.",
-        "It works differently from the iron based hemoglobin in humans.",
-        "An octopus also has three separate hearts.",
-        "Two hearts move blood toward the gills for oxygen.",
-        "The third heart sends oxygenated blood around the rest of the body.",
+        "Octopuses have a surprising trick hidden inside their bodies that scientists have measured closely.",
+        "Their blood uses a copper based molecule called hemocyanin instead of iron based hemoglobin.",
+        "That molecule carries oxygen through the animal's body, helping its tissues keep working underwater.",
+        "It works differently from the iron based hemoglobin in humans and gives octopus blood its blue colour.",
+        "An octopus also has three separate hearts, which work together to move blood efficiently.",
+        "Two hearts move blood toward the gills for oxygen, where it picks up fresh oxygen from water.",
+        "The third heart sends oxygenated blood around the rest of the body while the octopus swims and explores.",
     ]
     return {
         "title": "The Octopus Has Three Hearts",
