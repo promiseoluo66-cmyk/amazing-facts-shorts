@@ -70,7 +70,8 @@ Body:
 {
   "ref": "main",
   "inputs": {
-    "action": "the action after afm:",
+    "action": "the action after afm: (use video for afm:video:VIDEO_ID)",
+    "video_id": "include the YouTube ID when action is video",
     "requester_id": "Telegram callback_query.from.id as a string"
   }
 }
