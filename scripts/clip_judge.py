@@ -102,7 +102,9 @@ class Gemini:
             parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(open(c["image"], "rb").read()).decode()}})
         body = {"contents": [{"role": "user", "parts": parts}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}
-        for model in self.models[:3]:
+        # Try stable Flash models first, then the listed latest/Flash-Lite fallbacks.
+        models_to_try = self.models[:5]
+        for model in models_to_try:
             for attempt in range(2):
                 self.calls += 1
                 code, resp = http_json("%s/models/%s:generateContent" % (GEMINI, model), body,
@@ -116,12 +118,14 @@ class Gemini:
                         return {"best": best if 0 <= best <= len(candidates) else 0, "reason": str(result.get("reason", ""))}
                     except Exception:
                         break
-                if code in (429, 500, 503) and attempt == 0:
-                    time.sleep(12)
+                if code in (0, 429, 500, 502, 503, 504) and attempt == 0:
+                    delay = 15 if code == 429 else 8
+                    print("Gemini model %s returned HTTP %s; retrying in %ss" % (model, code, delay))
+                    time.sleep(delay)
                     continue
                 break
         self.failures += 1
-        self.note = "Gemini did not answer (last HTTP %s)" % code
+        self.note = "Gemini did not answer (models tried: %s; last HTTP %s)" % (", ".join(models_to_try), code)
         return None
 
 
