@@ -45,11 +45,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check saved automation pause state
+        id: pause
+        run: python3 scripts/check_pause.py
+
       - name: Pick a topic, research it and start the script generator
+        if: steps.pause.outputs.paused != 'true'
         run: python3 scripts/pick_topic.py
 
       - name: Save the topic list
-        if: always()
+        if: always() && steps.pause.outputs.paused != 'true'
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
@@ -60,5 +65,5 @@ jobs:
           git push
 
       - name: Tell Telegram if picking failed
-        if: failure()
+        if: failure() && steps.pause.outputs.paused != 'true'
         run: python3 scripts/telegram_send.py fail
