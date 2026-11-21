@@ -15,6 +15,7 @@ class ApprovalWorkflowSafetyTests(unittest.TestCase):
     def test_uploads_are_serialized_globally(self):
         # Different job IDs still update the same uploaded_hashes.json file.
         self.assertRegex(self.text, r"(?m)^  group: youtube-upload$")
+        self.assertRegex(self.text, r"(?m)^  queue: max$")
         self.assertRegex(self.text, r"(?m)^  cancel-in-progress: false$")
         self.assertNotRegex(self.text, r"video-approval-\$\{\{\s*inputs\.job_id")
 
