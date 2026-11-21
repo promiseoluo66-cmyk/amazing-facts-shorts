@@ -140,7 +140,7 @@ jobs:
         run: python3 scripts/approval_process.py notify --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID"
 
       - name: Save this job's files
-        if: always()
+        if: always() && steps.pause.outputs.paused != 'true'
         run: |
           mkdir -p "output/jobs/$JOB_ID"
           cp output/script.json output/script-status.txt output/facts.txt output/factcheck.json output/quality.json output/quality-retried.txt output/footage/footage.json output/footage/footage-status.txt output/footage/drop.json output/pick-context.json \
