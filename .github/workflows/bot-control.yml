@@ -40,7 +40,7 @@ jobs:
       BOT_ACTION: ${{ inputs.action }}
       REQUESTER_ID: ${{ inputs.requester_id }}
       GITHUB_REPOSITORY: ${{ github.repository }}
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
     steps:
@@ -56,3 +56,15 @@ jobs:
           git commit -m "Update Telegram automation control state" || echo "nothing to commit"
           git pull --rebase --autostash origin main
           git push
+
+      - name: Confirm pause after saving state
+        if: inputs.action == 'pause'
+        env:
+          BOT_ACTION: pause-confirm
+        run: python3 scripts/telegram_control.py
+
+      - name: Confirm resume after saving state
+        if: inputs.action == 'resume'
+        env:
+          BOT_ACTION: resume-confirm
+        run: python3 scripts/telegram_control.py
