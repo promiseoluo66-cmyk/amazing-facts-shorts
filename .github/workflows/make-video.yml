@@ -64,12 +64,20 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v4
 
+      - name: Verify exact upstream script-generation run
+        id: upstream
+        env:
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id || '' }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: python3 scripts/verify_script_run.py
+
       - name: Check saved automation pause state
         id: pause
+        if: steps.upstream.outputs.ready == 'true'
         run: python3 scripts/check_pause.py
 
       - name: Clear generated files from earlier jobs
-        if: steps.pause.outputs.paused != 'true'
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
           rm -f output/factcheck.json output/quality.json output/quality-retried.txt
           rm -f output/footage/footage.json output/footage/footage-status.txt output/footage/drop.json
@@ -77,33 +85,33 @@ jobs:
           rm -f output/voice/narration.mp3 output/voice/words.json output/voice/voice-status.txt
 
       - name: Install FFmpeg
-        if: steps.pause.outputs.paused != 'true'
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
 
       - name: Install Piper
-        if: steps.pause.outputs.paused != 'true'
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --quiet piper-tts
 
       - name: Fact-check against the sources
-        if: steps.pause.outputs.paused != 'true'
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/factcheck.py
 
       - name: Voiceover
-        if: steps.pause.outputs.paused != 'true'
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/voice.py
 
       - name: Footage (Gemini clip check), render and quality check
-        if: steps.pause.outputs.paused != 'true'
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         id: gate
         run: bash scripts/make_gate.sh
 
       - name: Create and persist pending owner-approval record
         id: approval
-        if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
+        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
         run: |
           set -e
           python3 scripts/approval_prepare.py
@@ -116,7 +124,7 @@ jobs:
 
       - name: Keep the exact video artifact for three days
         id: artifact
-        if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
+        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: pending-video-${{ env.JOB_ID }}
@@ -130,35 +138,35 @@ jobs:
           compression-level: 0
 
       - name: Mark video unavailable if artifact retention failed
-        if: failure() && steps.approval.outcome == 'success' && steps.artifact.outcome == 'failure'
+        if: failure() && steps.upstream.outputs.ready == 'true' && steps.approval.outcome == 'success' && steps.artifact.outcome == 'failure'
         run: |
           python3 scripts/approval_process.py fail --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" \
             --reason "GitHub could not retain the video artifact, so approval and upload are unavailable."
 
       - name: Notify owner that video retention failed
-        if: failure() && steps.approval.outcome == 'success' && steps.artifact.outcome == 'failure'
+        if: failure() && steps.upstream.outputs.ready == 'true' && steps.approval.outcome == 'success' && steps.artifact.outcome == 'failure'
         run: python3 scripts/approval_process.py notify --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID"
 
       - name: Save this job's files
-        if: always() && steps.pause.outputs.paused != 'true'
+        if: always() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
           mkdir -p "output/jobs/$JOB_ID"
           cp output/script.json output/script-status.txt output/facts.txt output/factcheck.json output/quality.json output/quality-retried.txt output/footage/footage.json output/footage/footage-status.txt output/footage/drop.json output/pick-context.json \
              output/video/credits.txt output/video/render-status.txt output/voice/words.json "output/jobs/$JOB_ID/" 2>/dev/null || true
 
       - name: Send to Telegram
-        if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true' && steps.artifact.outcome == 'success'
+        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true' && steps.artifact.outcome == 'success'
         run: python3 scripts/telegram_send.py send
 
       # YouTube upload is intentionally disabled here.
       # A separate Telegram approval action must explicitly authorize the private upload.
 
       - name: Tell Telegram if the job failed
-        if: failure() && steps.pause.outputs.paused != 'true'
+        if: failure() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/telegram_send.py fail
 
       - name: Save result to repo
-        if: always() && steps.pause.outputs.paused != 'true'
+        if: always() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         env:
           DROPPED: ${{ steps.gate.outputs.dropped }}
         run: |
@@ -176,7 +184,7 @@ jobs:
           git push
 
       - name: Start the next topic if this one was dropped
-        if: always() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped == 'true' && github.event_name != 'push'
+        if: always() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped == 'true' && github.event_name != 'push'
         run: python3 scripts/drop_topic.py next
 
   script-failed:
