@@ -246,15 +246,21 @@ def main():
         entries = []
     tech = technical()
     tags = tag_check(script, entries)
-    if tags:
+    if tags is None:
+        reasons.append("Required clip-tag review did not complete")
+    else:
         judge_tags(tags)
     vision = None
     if tech.get("readable", True):
         frames = extract_frames(scene_times(), tech.get("duration", 40))
-        if frames:
+        if not frames:
+            reasons.append("No review frames could be extracted")
+        else:
             vision = vision_check(script, frames)
             if vision:
                 judge_vision(vision)
+            else:
+                reasons.append("Required Gemini visual review did not complete")
     result.update({"technical": tech, "tag_check": tags, "vision": vision, "reasons": reasons, "notes": notes,
                    "verdict": "review" if reasons else "pass"})
     json.dump(result, open("output/quality.json", "w"), indent=2, ensure_ascii=False, default=str)
