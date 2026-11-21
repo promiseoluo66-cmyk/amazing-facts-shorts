@@ -273,7 +273,15 @@
     "id": "T022",
     "topic": "Why do birds fly in a V formation?",
     "query": "birds V formation aerodynamic energy saving",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-21 16:17 UTC",
+    "sources": [
+      "https://en.wikipedia.org/wiki/V_formation",
+      "https://www.smithsonianmag.com/articles/scientists-solve-mystery-birds-flying-v-180949352",
+      "https://www.nature.com/articles/35099670",
+      "https://www.scientificamerican.com/article/migrating-birds-use-preci",
+      "https://www.bbc.com/news/science-environment-25736049"
+    ]
   },
   {
     "id": "T023",
