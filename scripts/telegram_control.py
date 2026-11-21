@@ -214,8 +214,7 @@ def set_paused(value):
     CONTROL.parent.mkdir(parents=True, exist_ok=True)
     state = {"paused": value, "updated_at": utc_now(), "updated_by": REQUESTER or "verified Telegram listener"}
     CONTROL.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-    send("⏸️ Automation paused. New scheduled production jobs will be held. A job already rendering or uploading will not be forcibly interrupted." if value
-         else "▶️ Automation resumed. New scheduled production jobs may start again. Video approval remains required.")
+    print("Pause state saved locally; confirmation will be sent after the repository commit.")
 
 def refresh():
     gh_request("actions/workflows/analytics.yml/dispatches", "POST", {"ref": "main"})
@@ -245,6 +244,10 @@ def main():
         set_paused(True)
     elif ACTION == "resume":
         set_paused(False)
+    elif ACTION == "pause-confirm":
+        send("⏸️ Automation paused. New scheduled production jobs will be held. A job already rendering or uploading will not be forcibly interrupted. Video approval remains required.")
+    elif ACTION == "resume-confirm":
+        send("▶️ Automation resumed. New scheduled production jobs may start again. Video approval remains required.")
     else:
         help_message()
 
