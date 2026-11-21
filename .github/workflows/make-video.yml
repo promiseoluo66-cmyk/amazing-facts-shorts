@@ -63,6 +63,13 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v4
 
+      - name: Clear generated files from earlier jobs
+        run: |
+          rm -f output/factcheck.json output/quality.json output/quality-retried.txt
+          rm -f output/footage/footage.json output/footage/footage-status.txt output/footage/drop.json
+          rm -f output/video/final.mp4 output/video/credits.txt output/video/render-status.txt
+          rm -f output/voice/narration.mp3 output/voice/words.json output/voice/voice-status.txt
+
       - name: Install FFmpeg
         run: |
           sudo apt-get update -qq
