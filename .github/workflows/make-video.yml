@@ -63,7 +63,12 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v4
 
+      - name: Check saved automation pause state
+        id: pause
+        run: python3 scripts/check_pause.py
+
       - name: Clear generated files from earlier jobs
+        if: steps.pause.outputs.paused != 'true'
         run: |
           rm -f output/factcheck.json output/quality.json output/quality-retried.txt
           rm -f output/footage/footage.json output/footage/footage-status.txt output/footage/drop.json
@@ -71,27 +76,32 @@ jobs:
           rm -f output/voice/narration.mp3 output/voice/words.json output/voice/voice-status.txt
 
       - name: Install FFmpeg
+        if: steps.pause.outputs.paused != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
 
       - name: Install Piper
+        if: steps.pause.outputs.paused != 'true'
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --quiet piper-tts
 
       - name: Fact-check against the sources
+        if: steps.pause.outputs.paused != 'true'
         run: python3 scripts/factcheck.py
 
       - name: Voiceover
+        if: steps.pause.outputs.paused != 'true'
         run: python3 scripts/voice.py
 
       - name: Footage (Gemini clip check), render and quality check
+        if: steps.pause.outputs.paused != 'true'
         id: gate
         run: bash scripts/make_gate.sh
 
       - name: Create and persist pending owner-approval record
-        if: success() && steps.gate.outputs.dropped != 'true'
+        if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
         run: |
           set -e
           python3 scripts/approval_prepare.py
@@ -103,7 +113,7 @@ jobs:
           git push
 
       - name: Keep the exact video artifact for three days
-        if: success() && steps.gate.outputs.dropped != 'true'
+        if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: pending-video-${{ env.JOB_ID }}
@@ -124,18 +134,18 @@ jobs:
              output/video/credits.txt output/video/render-status.txt output/voice/words.json "output/jobs/$JOB_ID/" 2>/dev/null || true
 
       - name: Send to Telegram
-        if: success() && steps.gate.outputs.dropped != 'true'
+        if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
         run: python3 scripts/telegram_send.py send
 
       # YouTube upload is intentionally disabled here.
       # A separate Telegram approval action must explicitly authorize the private upload.
 
       - name: Tell Telegram if the job failed
-        if: failure()
+        if: failure() && steps.pause.outputs.paused != 'true'
         run: python3 scripts/telegram_send.py fail
 
       - name: Save result to repo
-        if: always()
+        if: always() && steps.pause.outputs.paused != 'true'
         env:
           DROPPED: ${{ steps.gate.outputs.dropped }}
         run: |
@@ -153,7 +163,7 @@ jobs:
           git push
 
       - name: Start the next topic if this one was dropped
-        if: always() && steps.gate.outputs.dropped == 'true' && github.event_name != 'push'
+        if: always() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped == 'true' && github.event_name != 'push'
         run: python3 scripts/drop_topic.py next
 
   script-failed:
