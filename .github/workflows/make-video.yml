@@ -101,25 +101,8 @@ jobs:
         if: success() && steps.gate.outputs.dropped != 'true'
         run: python3 scripts/telegram_send.py send
 
-      - name: Upload Short to YouTube (PRIVATE only)
-        if: success() && steps.gate.outputs.dropped != 'true'
-        env:
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-          YOUTUBE_PRIVACY_STATUS: private
-        run: python3 scripts/youtube_upload.py
-
-      - name: Retrieve YouTube channel analytics
-        if: success() && steps.gate.outputs.dropped != 'true'
-        env:
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
-          EVENT_NAME: ${{ github.event_name }}
-        run: python3 scripts/analytics.py
+      # YouTube upload is intentionally disabled here.
+      # A separate Telegram approval action must explicitly authorize the private upload.
 
       - name: Tell Telegram if the job failed
         if: failure()
