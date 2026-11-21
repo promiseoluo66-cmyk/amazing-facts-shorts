@@ -1,4 +1,5 @@
-HTTP status: 503 (attempts used: 5)
-Error body: {"error":{"message":"The upstream model provider is temporarily unavailable. Please retry in a few seconds.","type":"upstream_unavailable","code":"provider_unavailable","request_id":"8b0920f4-8c14-4cce-b3eb-aea4d42cc561"}}
+HTTP status: 200 (attempts used: 2)
 Source facts provided: yes
-Parse failed: KeyError('choices')
+finish_reason: stop
+Scenes: 9
+Parsed OK. Narration words: 110, topic word: pitcher plant

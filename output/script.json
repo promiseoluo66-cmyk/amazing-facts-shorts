@@ -1,77 +1,82 @@
 {
-  "title": "Why Ice Skaters Spin Faster",
-  "hook": "An ice skater spins faster just by pulling in her arms.",
-  "narration": "An ice skater spins faster just by pulling in her arms. It sounds like magic, but it's physics. Her stretched arms put mass far from the spin axis, which makes her moment of inertia large. When she pulls them in, that inertia drops. Here's the twist: her angular momentum stays exactly the same. Angular momentum is moment of inertia times spin rate. If inertia shrinks, spin rate must rise to keep the product constant. So she whirls faster. No external force is needed. The ice is nearly frictionless, so nothing fights her spin. That's conservation of angular momentum.",
-  "topic_word": "ice",
+  "title": "Pitcher Plants: The Sneaky Insect Graveyard",
+  "hook": "Insects slide into a plant and get dissolved alive.",
+  "narration": "Insects slide into a plant and get dissolved alive. That’s the pitcher plant’s trap. A bright rim and sweet nectar lure them in. The inner walls are so slippery that bugs lose their footing and fall into the pool below. Some pitchers even hold rainwater, and that water is full of digestive enzymes. Enzymes like proteases break down the insect’s body into nutrients the plant can absorb. A tiny midge might be digested in just a few hours. But a fly can take a couple of days. The plant doesn’t chew or swallow—it just waits. And once the insect is gone, the trap resets, ready for the next curious visitor.",
+  "topic_word": "pitcher plant",
   "emphasis": [
-    "moment of inertia",
-    "angular momentum",
-    "spin rate",
-    "product constant",
-    "frictionless",
-    "no external force"
+    "slippery",
+    "digestive enzymes",
+    "proteases",
+    "a few hours",
+    "a couple of days",
+    "dissolved alive"
   ],
   "scenes": [
     {
-      "text": "An ice skater spins faster just by pulling in her arms. It sounds like magic, but it's physics.",
-      "visual": "ice skater spin"
+      "text": "Insects slide into a plant and get dissolved alive.",
+      "visual": "pitcher plant insect"
     },
     {
-      "text": "Her stretched arms put mass far from the spin axis, which makes her moment of inertia large.",
-      "visual": "ice skater arms"
+      "text": "That’s the pitcher plant’s trap.",
+      "visual": "pitcher plant close-up"
     },
     {
-      "text": "When she pulls them in, that inertia drops.",
-      "visual": "ice skater close-up"
+      "text": "A bright rim and sweet nectar lure them in.",
+      "visual": "pitcher plant nectar"
     },
     {
-      "text": "Here's the twist: her angular momentum stays exactly the same.",
-      "visual": "ice rink dark"
+      "text": "The inner walls are so slippery that bugs lose their footing and fall into the pool below.",
+      "visual": "pitcher plant interior"
     },
     {
-      "text": "Angular momentum is moment of inertia times spin rate.",
-      "visual": "ice spin blur"
+      "text": "Some pitchers even hold rainwater, and that water is full of digestive enzymes.",
+      "visual": "pitcher plant water"
     },
     {
-      "text": "If inertia shrinks, spin rate must rise to keep the product constant.",
-      "visual": "ice skater fast"
+      "text": "Enzymes like proteases break down the insect’s body into nutrients the plant can absorb.",
+      "visual": "pitcher plant digestive fluid"
     },
     {
-      "text": "So she whirls faster. No external force is needed.",
-      "visual": "ice skater whirl"
+      "text": "A tiny midge might be digested in just a few hours.",
+      "visual": "pitcher plant midge"
     },
     {
-      "text": "The ice is nearly frictionless, so nothing fights her spin. That's conservation of angular momentum.",
-      "visual": "ice rink friction"
+      "text": "But a fly can take a couple of days.",
+      "visual": "pitcher plant fly"
+    },
+    {
+      "text": "The plant doesn’t chew or swallow—it just waits. And once the insect is gone, the trap resets, ready for the next curious visitor.",
+      "visual": "pitcher plant trap"
     }
   ],
   "hashtags": [
-    "#iceskating",
-    "#physics",
-    "#angularmomentum",
-    "#sciencefacts"
+    "#pitcherplant",
+    "#carnivorousplants",
+    "#plantfacts",
+    "#nature"
   ],
   "claims_to_verify": [
-    "An ice skater spins faster when pulling in her arms.",
-    "Pulling arms inward reduces moment of inertia.",
-    "Angular momentum remains constant when no external torque acts.",
-    "Angular momentum equals moment of inertia times spin rate.",
-    "Ice is very nearly frictionless."
+    "The inner walls of pitcher plants are slippery due to waxy flakes.",
+    "Pitcher plants secrete digestive enzymes such as proteases.",
+    "A midge can be digested in a few hours.",
+    "A fly can take a couple of days to digest.",
+    "The trap resets after digestion."
   ],
   "used_sources": [
-    "When a skater draws arms inward, moment of inertia decreases while angular momentum stays constant, so angular velocity increases.",
-    "The ice is very nearly a frictionless surface.",
-    "If no external torque acts on a system, its angular momentum is conserved.",
-    "For a spinning object, angular momentum is the product of moment of inertia and angular velocity."
+    "The inner walls of most pitcher plants are covered in a loose coating of waxy flakes which are slippery for insects.",
+    "Once within the pitcher structure, digestive enzymes or mutualistic species break down the prey into an absorbable form.",
+    "A tiny insect called a midge might be digested in a few hours, but a fly takes a couple of days.",
+    "When dinner is over, the plant ejects the remains and is ready to trap again."
   ],
   "visual_terms": [
-    "ice skater spin",
-    "ice skater arms",
-    "ice skater close-up",
-    "ice rink dark",
-    "ice spin blur",
-    "ice skater fast",
-    "ice skater whirl",
-    "ice rink friction"
+    "pitcher plant insect",
+    "pitcher plant close-up",
+    "pitcher plant nectar",
+    "pitcher plant interior",
+    "pitcher plant water",
+    "pitcher plant digestive fluid",
+    "pitcher plant midge",
+    "pitcher plant fly",
+    "pitcher plant trap"
   ]
 }
