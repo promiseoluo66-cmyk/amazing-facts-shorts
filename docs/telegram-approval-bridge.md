@@ -53,12 +53,15 @@ The menu buttons use callback data:
 - afm:stats
 - afm:latest
 - afm:performance
+- afm:video:VIDEO_ID (from a video-details button)
 - afm:pipeline
 - afm:pending
 - afm:refresh
 - afm:pause
 - afm:resume
 - afm:help
+
+For afm:video:VIDEO_ID dispatch action video and include the video_id input. For /start, dispatch action menu.
 
 After applying the same owner user-ID and chat-ID checks, POST to:
 https://api.github.com/repos/promiseoluo66-cmyk/amazing-facts-shorts/actions/workflows/bot-control.yml/dispatches
