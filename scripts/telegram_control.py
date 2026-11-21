@@ -247,11 +247,18 @@ def pending():
         send("⏳ No videos are waiting for approval.")
         return
     lines = ["⏳ PENDING VIDEO APPROVALS"]
-    for item in records[:15]:
+    keyboard = []
+    for item in records[:10]:
+        job_id = str(item.get("job_id", ""))
+        run_id = str(item.get("source_run_id", ""))
         lines.append("- %s\nJob: %s | Expires: %s" % (
-            item.get("title", "Untitled"), item.get("job_id", "?"),
-            item.get("expires_at", "unknown")[:16]))
-    send("\n\n".join(lines))
+            item.get("title", "Untitled"), job_id, item.get("expires_at", "unknown")[:16]))
+        if job_id and run_id:
+            keyboard.append([
+                {"text": "✅ Approve " + job_id[:16], "callback_data": "af:approve:%s:%s" % (job_id, run_id)},
+                {"text": "❌ Reject " + job_id[:16], "callback_data": "af:reject:%s:%s" % (job_id, run_id)}
+            ])
+    send("\n\n".join(lines), {"inline_keyboard": keyboard} if keyboard else None)
 
 def set_paused(value):
     CONTROL.parent.mkdir(parents=True, exist_ok=True)
