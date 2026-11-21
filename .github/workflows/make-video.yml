@@ -90,6 +90,32 @@ jobs:
         id: gate
         run: bash scripts/make_gate.sh
 
+      - name: Create and persist pending owner-approval record
+        if: success() && steps.gate.outputs.dropped != 'true'
+        run: |
+          set -e
+          python3 scripts/approval_prepare.py
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add "data/youtube/approvals/$JOB_ID.json"
+          git commit -m "Await owner approval for $JOB_ID"
+          git pull --rebase --autostash origin main
+          git push
+
+      - name: Keep the exact video artifact for three days
+        if: success() && steps.gate.outputs.dropped != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pending-video-${{ env.JOB_ID }}
+          path: |
+            output/video/final.mp4
+            output/video/credits.txt
+            output/script.json
+            output/quality.json
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+
       - name: Save this job's files
         if: always()
         run: |
