@@ -1,0 +1,15 @@
+Gemini clip check: on (models: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash)
+scene 0 round 1: Gemini said 'no candidate clips were found'; new searches: nepenthes trap, carnivorous plant, pitcher plant prey
+scene 0 round 2: Gemini said 'Neither candidate shows pitcher plants or insects; they show alligators and a feline.'; new searches: pitcher plant fly, nepenthes pitcher, insect in pitcher
+scene 0: NO FITTING CLIP for 'pitcher plant insect' (Both candidates show butterflies on normal flowers rather than pitcher plants.)
+scene 1 round 1: Gemini said 'no candidate clips were found'; new searches: Nepenthes, Sarracenia, carnivorous plant
+scene 1 round 2: Gemini said 'The frames showed alligators and a leopard instead of a pitcher plant.'; new searches: pitcher plant macro, pitcher leaf detail, pitcher trap close-up
+scene 1: NO FITTING CLIP for 'pitcher plant close-up' (no candidate clips were found)
+scene 2 round 1: Gemini said 'no candidate clips were found'; new searches: nepenthes closeup, carnivorous plant insect, nectar drop macro
+scene 2 round 2: Gemini said 'None showed pitcher plants; they showed alligators and bees on regular flowers.'; new searches: nepenthes nectar, pitcher plant peristome, insect pitcher plant
+scene 2: NO FITTING CLIP for 'pitcher plant nectar' (Both candidates show insects on regular flowers, not pitcher plants.)
+scene 3 round 1: Gemini said 'no candidate clips were found'; new searches: nepenthes, carnivorous plant, slippery leaf surface
+scene 3 round 2: Gemini said 'Frames showed alligators, a leopard, a bird feeder, and a duck instead.'; new searches: plant trap, insect slipping, inside pitcher
+scene 3: NO FITTING CLIP for 'pitcher plant interior' (frames showed generic flowers, houseplants, and butterflies instead of pitcher plants)
+scene 4 round 1: Gemini said 'no candidate clips were found'; new searches: nepenthes, monkey cup, pitcher plant macro
+BLOCKED: Gemini became unavailable before the scene could complete all search rounds

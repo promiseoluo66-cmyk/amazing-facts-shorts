@@ -1,0 +1,68 @@
+{
+  "ran": true,
+  "supported": 9,
+  "total": 10,
+  "flagged": 0,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "An insect falls into a plant, drowns, and is slowly broken down.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "sentence": "That’s the pitcher plant’s trap.",
+      "verdict": "no_claim",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "A bright rim and nectar attract insects.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "The inner walls are so slippery that bugs lose their footing and fall into the pool below.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "Some pitchers even hold rainwater, and that water is full of digestive enzymes.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "Enzymes like proteases break down the insect’s body into nutrients the plant can absorb.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "A tiny midge might be digested in just a few hours.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "sentence": "But a fly can take a couple of days.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "The plant’s pitcher holds the prey while digestive fluids do their work.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "sentence": "And once the insect is gone, the trap resets, ready for the next curious visitor.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}
