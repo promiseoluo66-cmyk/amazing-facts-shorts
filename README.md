@@ -6,6 +6,17 @@ The production pipeline runs in **GitHub Actions**. Make.com does not orchestrat
 
 The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects footage, evaluates clips, renders Shorts and performs quality checks. A completed video is sent to Telegram for owner approval.
 
+## Daily schedule and one-week supervised test
+
+The daily workflow is scheduled three times every day for Nigeria time (WAT, UTC+1):
+- Morning delivery target: 09:00 WAT (workflow starts at 08:30 WAT / 07:30 UTC).
+- Afternoon delivery target: 15:00 WAT (workflow starts at 14:30 WAT / 13:30 UTC).
+- Night delivery target: 20:00 WAT (workflow starts at 19:30 WAT / 18:30 UTC).
+
+GitHub-hosted jobs can start late and video production time varies, so these are target delivery windows rather than guaranteed arrival times.
+
+For the first seven days, every completed video remains in Telegram approval mode. No automatic YouTube publishing is enabled during this test. At the end of the seven days, review the actual runs, fact-check/quality results, Telegram delivery and upload outcomes before deciding whether to enable automatic publishing. The approval gate must not be removed just because seven days have passed. Any upload failure must leave the already-delivered Telegram video available for manual posting and send a clear failure notice.
+
 ## Upload safety
 
 - A video must pass the fact-check and quality gates before an approval record is created.
