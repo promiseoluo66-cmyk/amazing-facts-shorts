@@ -53,23 +53,29 @@ jobs:
               else:
                   log.append("getMe failed: %s" % me.get("description"))
               wh = api("getWebhookInfo")
+              webhook_url = ""
               if wh.get("ok"):
-                  log.append("Webhook set: %s" % ("yes: " + wh["result"].get("url", "") if wh["result"].get("url") else "no"))
-              up = api("getUpdates", {"limit": 50})
-              if up.get("ok"):
-                  items = up.get("result", [])
-                  log.append("Messages waiting for this bot: %d" % len(items))
-                  seen = []
-                  for u in items:
-                      m = u.get("message") or u.get("channel_post") or {}
-                      c = m.get("chat", {})
-                      if c.get("id") and c["id"] not in seen:
-                          seen.append(c["id"])
-                          log.append("Chat found: id %s, type %s, name %s" % (c["id"], c.get("type"), c.get("first_name") or c.get("title")))
-                  if not chat and seen:
-                      chat = str(seen[-1])
+                  webhook_url = wh["result"].get("url", "")
+                  log.append("Webhook set: %s" % ("yes: " + webhook_url if webhook_url else "no"))
+              if webhook_url:
+                  # Telegram rejects getUpdates while a webhook is active. Never remove the webhook here.
+                  log.append("Skipped getUpdates because an active webhook owns bot updates")
               else:
-                  log.append("getUpdates failed: %s" % up.get("description"))
+                  up = api("getUpdates", {"limit": 50})
+                  if up.get("ok"):
+                      items = up.get("result", [])
+                      log.append("Messages waiting for this bot: %d" % len(items))
+                      seen = []
+                      for u in items:
+                          m = u.get("message") or u.get("channel_post") or {}
+                          c = m.get("chat", {})
+                          if c.get("id") and c["id"] not in seen:
+                              seen.append(c["id"])
+                              log.append("Chat found: id %s, type %s, name %s" % (c["id"], c.get("type"), c.get("first_name") or c.get("title")))
+                      if not chat and seen:
+                          chat = str(seen[-1])
+                  else:
+                      log.append("getUpdates failed: %s" % up.get("description"))
               log.append("TELEGRAM_CHAT_ID secret: %s" % ("set" if os.environ.get("TELEGRAM_CHAT_ID", "").strip() else "not set"))
               if chat:
                   s = api("sendMessage", {"chat_id": chat, "text": "Hello from Amazing Facts Explained. Telegram is connected."})
