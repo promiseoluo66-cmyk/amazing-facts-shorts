@@ -36,7 +36,7 @@ if not key:
 
 script = json.load(open("output/script.json"))
 scenes = script.get("scenes") or [{"visual": t, "fallback": "", "text": ""} for t in script["visual_terms"]]
-topic = re.sub(r"[^a-z]", "", str(script.get("topic_word") or "").lower())
+topic = " ".join(re.findall(r"[a-z]+", str(script.get("topic_word") or "").lower()))
 topic_label = script.get("title") or topic or "a science fact"
 
 cache = {}
@@ -197,9 +197,10 @@ for i, sc in enumerate(scenes):
     main = vwords[0] if vwords else ""
     # each attempt: (search query, words that must ALL be whole words among the clip's first tags, tags to look at, label)
     if topic:
-        must = list(dict.fromkeys(vwords + [topic]))
-        attempts = [(visual if topic in vwords else topic + " " + visual, must, TOP_TAGS, "visual + topic"),
-                    (topic, [topic], TOP_TAGS, "topic only")]
+        topic_words = topic.split()
+        must = list(dict.fromkeys(vwords + topic_words))
+        attempts = [(visual if all(w in vwords for w in topic_words) else topic + " " + visual, must, TOP_TAGS, "visual + topic"),
+                    (topic, topic_words, TOP_TAGS, "topic only")]
     else:
         attempts = [(visual, [main], TOP_TAGS, "subject")] if vwords else []
         if len(vwords) > 1 and main in ADJ_FIRST:
