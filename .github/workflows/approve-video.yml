@@ -44,8 +44,10 @@ jobs:
       YOUTUBE_PRIVACY_STATUS: private
       YOUTUBE_VIDEO_PATH: output/video/final.mp4
     steps:
-      - name: Check out repository
+      - name: Check out latest repository state
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Download the exact job's retained video
         id: artifact
@@ -74,13 +76,39 @@ jobs:
         if: inputs.decision == 'approve' && steps.artifact.outcome == 'success'
         run: python3 scripts/approval_process.py begin --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" --artifact-dir approved-artifact
 
+      - name: Record approval validation failure
+        if: inputs.decision == 'approve' && steps.artifact.outcome == 'success' && steps.begin.outcome == 'failure'
+        run: |
+          python3 scripts/approval_process.py fail \
+            --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" \
+            --reason "Approval validation failed. The job, source run or retained artifact did not match the pending record."
+
+      - name: Persist the uploading lock before contacting YouTube
+        id: lock
+        if: steps.begin.outcome == 'success'
+        run: |
+          set -e
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add "data/youtube/approvals/$JOB_ID.json"
+          git commit -m "Lock approved video $JOB_ID for upload"
+          git pull --rebase --autostash origin main
+          git push
+
+      - name: Mark upload blocked if the lock could not be saved
+        if: steps.begin.outcome == 'success' && steps.lock.outcome == 'failure'
+        run: |
+          python3 scripts/approval_process.py fail \
+            --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" \
+            --reason "The approval lock could not be saved to GitHub. No YouTube upload was started."
+
       - name: Upload to YouTube as PRIVATE
         id: upload
-        if: steps.begin.outcome == 'success'
+        if: steps.lock.outcome == 'success'
         run: python3 scripts/youtube_upload.py
 
       - name: Finalise upload status
-        if: always() && inputs.decision == 'approve' && steps.begin.outcome == 'success'
+        if: always() && inputs.decision == 'approve' && steps.lock.outcome == 'success'
         run: python3 scripts/approval_process.py finish --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" --result "${{ steps.upload.outcome }}"
 
       - name: Notify Telegram of the decision or result
