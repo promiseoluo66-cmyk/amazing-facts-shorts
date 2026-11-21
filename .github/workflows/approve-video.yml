@@ -24,8 +24,10 @@ permissions:
   contents: write
   actions: read
 
+# Only one upload workflow may update the shared YouTube upload-history file at a time.
+# Keep this global: separate job IDs still share data/youtube/uploaded_hashes.json.
 concurrency:
-  group: video-approval-${{ inputs.job_id }}
+  group: youtube-upload
   cancel-in-progress: false
 
 jobs:
