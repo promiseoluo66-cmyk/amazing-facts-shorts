@@ -108,7 +108,13 @@ if not chat:
     log.append("Chat found from the bot's latest message")
 
 if mode == "fail":
-    res = api("sendMessage", {"chat_id": chat, "text": "Video job %s failed.\nDetails: %s" % (job, run_url)})
+    detail = read("output/script-status.txt") or read("output/pick-status.txt")
+    message = "Video job %s failed." % job
+    if detail:
+        message += "\n\nFailure detail:\n" + detail[:2500]
+    if run_url:
+        message += "\n\nGitHub run: " + run_url
+    res = api("sendMessage", {"chat_id": chat, "text": message[:3900]})
     log.append("Failure notice sent" if res.get("ok") else "Failure notice not sent: %s" % res.get("description"))
     done()
 
