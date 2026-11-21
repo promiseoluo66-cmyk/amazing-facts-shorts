@@ -1,0 +1,98 @@
+name: Telegram video approval
+
+# The Make listener must verify the Telegram user ID and private chat ID before dispatching.
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: 'Exact pending video job ID'
+        required: true
+        type: string
+      source_run_id:
+        description: 'GitHub Actions run ID that produced the pending artifact'
+        required: true
+        type: string
+      decision:
+        description: 'Owner decision'
+        required: true
+        type: choice
+        options:
+          - approve
+          - reject
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: video-approval-${{ inputs.job_id }}
+  cancel-in-progress: false
+
+jobs:
+  approval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      JOB_ID: ${{ inputs.job_id }}
+      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+      DECISION: ${{ inputs.decision }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      YOUTUBE_PRIVACY_STATUS: private
+      YOUTUBE_VIDEO_PATH: output/video/final.mp4
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download the exact job's retained video
+        id: artifact
+        if: inputs.decision == 'approve'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: pending-video-${{ inputs.job_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: approved-artifact
+
+      - name: Record rejection
+        if: inputs.decision == 'reject'
+        run: python3 scripts/approval_process.py reject --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID"
+
+      - name: Mark missing or expired artifact
+        if: inputs.decision == 'approve' && steps.artifact.outcome != 'success'
+        run: |
+          python3 scripts/approval_process.py fail \
+            --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" \
+            --reason "The retained video artifact could not be downloaded. It may have expired after three days."
+
+      - name: Validate owner decision and prepare upload
+        id: begin
+        if: inputs.decision == 'approve' && steps.artifact.outcome == 'success'
+        run: python3 scripts/approval_process.py begin --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" --artifact-dir approved-artifact
+
+      - name: Upload to YouTube as PRIVATE
+        id: upload
+        if: steps.begin.outcome == 'success'
+        run: python3 scripts/youtube_upload.py
+
+      - name: Finalise upload status
+        if: always() && inputs.decision == 'approve' && steps.begin.outcome == 'success'
+        run: python3 scripts/approval_process.py finish --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" --result "${{ steps.upload.outcome }}"
+
+      - name: Notify Telegram of the decision or result
+        if: always()
+        run: python3 scripts/approval_process.py notify --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID"
+
+      - name: Save approval and upload history
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/youtube output/youtube
+          git commit -m "Record video approval $JOB_ID" || echo "nothing to commit"
+          git pull --rebase --autostash origin main
+          git push
