@@ -1,82 +1,73 @@
 {
-  "title": "Pitcher Plants: The Sneaky Insect Graveyard",
-  "hook": "An insect falls into a plant, drowns, and is slowly broken down.",
-  "narration": "An insect falls into a plant, drowns, and is slowly broken down. That’s the pitcher plant’s trap. A bright rim and nectar attract insects. The inner walls are so slippery that bugs lose their footing and fall into the pool below. Some pitchers even hold rainwater, and that water is full of digestive enzymes. Enzymes like proteases break down the insect’s body into nutrients the plant can absorb. A tiny midge might be digested in just a few hours. But a fly can take a couple of days. The plant’s pitcher holds the prey while digestive fluids do their work. And once the insect is gone, the trap resets, ready for the next curious visitor.",
-  "topic_word": "pitcher plant",
+  "title": "Why Birds Fly in a V Formation",
+  "hook": "Birds fly in a V because it saves serious energy.",
+  "narration": "Birds fly in a V because it saves serious energy. The leader's wingtips create swirls of moving air. Each trailing bird rides the upward part of that swirl, called upwash. They also time their wing flaps to stay in the sweet spot. In pelicans, back-of-the-V birds had slower heart rates than the front ones. A 25-bird formation can fly up to 71% farther. That extra range costs speed—about 24% slower travel. Scientists once doubted birds could coordinate this precisely. But data loggers on ibises showed they often adjust position and timing. The V is a fuel-saving formation.",
+  "topic_word": "birds",
   "emphasis": [
-    "drowns",
-    "slippery",
-    "digestive enzymes",
-    "proteases",
-    "a few hours",
-    "a couple of days"
+    "serious energy",
+    "upwash",
+    "sweet spot",
+    "slower heart rates",
+    "up to 71% farther",
+    "24% slower travel"
   ],
   "scenes": [
     {
-      "text": "An insect falls into a plant, drowns, and is slowly broken down.",
-      "visual": "pitcher plant insect"
+      "text": "Birds fly in a V because it saves serious energy.",
+      "visual": "birds V formation"
     },
     {
-      "text": "That’s the pitcher plant’s trap.",
-      "visual": "pitcher plant close-up"
+      "text": "The leader's wingtips create swirls of moving air. Each trailing bird rides the upward part of that swirl, called upwash.",
+      "visual": "birds wingtip close-up"
     },
     {
-      "text": "A bright rim and nectar attract insects.",
-      "visual": "pitcher plant nectar"
+      "text": "They also time their wing flaps to stay in the sweet spot. In pelicans, back-of-the-V birds had slower heart rates than the front ones.",
+      "visual": "birds pelicans flight"
     },
     {
-      "text": "The inner walls are so slippery that bugs lose their footing and fall into the pool below.",
-      "visual": "pitcher plant interior"
+      "text": "A 25-bird formation can fly up to 71% farther.",
+      "visual": "birds formation sky"
     },
     {
-      "text": "Some pitchers even hold rainwater, and that water is full of digestive enzymes.",
-      "visual": "pitcher plant water"
+      "text": "That extra range costs speed—about 24% slower travel.",
+      "visual": "birds flying storm"
     },
     {
-      "text": "Enzymes like proteases break down the insect’s body into nutrients the plant can absorb.",
-      "visual": "pitcher plant digestive fluid"
+      "text": "Scientists once doubted birds could coordinate this precisely. But data loggers on ibises showed they often adjust position and timing.",
+      "visual": "birds ibises flying"
     },
     {
-      "text": "A tiny midge might be digested in just a few hours.",
-      "visual": "pitcher plant midge"
-    },
-    {
-      "text": "But a fly can take a couple of days.",
-      "visual": "pitcher plant fly"
-    },
-    {
-      "text": "The plant’s pitcher holds the prey while digestive fluids do their work. And once the insect is gone, the trap resets, ready for the next curious visitor.",
-      "visual": "pitcher plant trap"
+      "text": "The V is a fuel-saving formation.",
+      "visual": "birds formation night"
     }
   ],
   "hashtags": [
-    "#pitcherplant",
-    "#carnivorousplants",
-    "#plantfacts",
-    "#nature"
+    "#Birds",
+    "#VFormation",
+    "#ScienceFacts",
+    "#BirdFacts"
   ],
   "claims_to_verify": [
-    "The inner walls of pitcher plants are slippery due to waxy flakes.",
-    "Pitcher plants secrete digestive enzymes such as proteases.",
-    "A midge can be digested in a few hours.",
-    "A fly can take a couple of days to digest.",
-    "The trap resets after digestion."
+    "Birds in V formation exploit the upwash from wingtip vortices of the bird ahead to reduce drag and save energy.",
+    "A 2001 pelican study found birds at the front of the V had faster heart rates than those further back.",
+    "A formation of 25 birds can increase their range by up to 71%, at a cost of about 24% lower speed.",
+    "Many scientists had doubted birds could coordinate the precise positioning and wing-flap timing needed.",
+    "Data loggers on northern bald ibises showed they often changed position and altered wing-beat timing for aerodynamic advantage."
   ],
   "used_sources": [
-    "The inner walls of most pitcher plants are covered in a loose coating of waxy flakes which are slippery for insects.",
-    "Once within the pitcher structure, digestive enzymes or mutualistic species break down the prey into an absorbable form.",
-    "A tiny insect called a midge might be digested in a few hours, but a fly takes a couple of days.",
-    "When dinner is over, the plant ejects the remains and is ready to trap again."
+    "Wieselsberger suggested V formation reduces induced drag by exploiting wingtip vortex upwash.",
+    "Pelican heart-rate measurements showed energy-saving benefits from flying in V formation; front birds' heart rates were faster.",
+    "Lissaman and Schollenberger calculated a 25-bird formation can increase range by up to 71% at a 24% lower speed.",
+    "Scientific American noted many scientists doubted birds could achieve the precise coordination required.",
+    "BBC/Nature study showed ibises fitted with data loggers changed position and timed wing beats to exploit upwash."
   ],
   "visual_terms": [
-    "pitcher plant insect",
-    "pitcher plant close-up",
-    "pitcher plant nectar",
-    "pitcher plant interior",
-    "pitcher plant water",
-    "pitcher plant digestive fluid",
-    "pitcher plant midge",
-    "pitcher plant fly",
-    "pitcher plant trap"
+    "birds V formation",
+    "birds wingtip close-up",
+    "birds pelicans flight",
+    "birds formation sky",
+    "birds flying storm",
+    "birds ibises flying",
+    "birds formation night"
   ]
 }
