@@ -122,6 +122,7 @@ def latest():
             fmt_num(video.get("minutes_watched")), fmt_num(video.get("avg_view_seconds")),
             video.get("avg_view_percent", "unavailable"), fmt_num(video.get("subs_gained")),
             video.get("published", "unavailable")[:10], link))
+        lines[-1] += "\nVisibility: " + str(video.get("privacy_status", "unavailable"))
         video_id = str(video.get("id", ""))
         if video_id:
             keyboard.append([{"text": "Details: " + str(video.get("title", "Video"))[:35],
@@ -178,6 +179,7 @@ def video_detail():
         "🎬 VIDEO DETAILS",
         video.get("title", "Untitled"),
         "Published: %s" % video.get("published", "unavailable"),
+        "Visibility: %s" % video.get("privacy_status", "unavailable"),
         "Views: %s" % fmt_num(video.get("views")),
         "Likes: %s" % fmt_num(video.get("likes")),
         "Comments: %s" % fmt_num(video.get("comments")),
@@ -207,26 +209,29 @@ def gh_request(path, method="GET", body=None):
         raise RuntimeError("GitHub API returned HTTP %s" % exc.code)
 
 def pipeline():
+    workflows = [
+        ("daily.yml", "Topic discovery and research"),
+        ("script-generator.yml", "Script generation"),
+        ("make-video.yml", "Fact-check, voice, footage, rendering, quality and Telegram delivery"),
+        ("approve-video.yml", "Owner approval and YouTube upload"),
+    ]
+    lines = ["⚙️ PIPELINE STATUS"]
     try:
-        runs = gh_request("actions/workflows/make-video.yml/runs?per_page=1").get("workflow_runs", [])
-        if not runs:
-            send("⚙️ PIPELINE STATUS\nNo video-production run was found.")
-            return
-        run = runs[0]
-        jobs = gh_request("actions/runs/%s/jobs?per_page=10" % run["id"]).get("jobs", [])
-        lines = [
-            "⚙️ PIPELINE STATUS",
-            "Latest production run: #%s" % run.get("run_number", "?"),
-            "Overall: %s (%s)" % (run.get("status", "unknown"), run.get("conclusion") or "in progress"),
-            "Started: %s" % run.get("run_started_at", "unknown"),
-            run.get("html_url", ""),
-        ]
-        for job in jobs[:2]:
-            lines.append("\nJob: %s — %s" % (job.get("name", "video"), job.get("status", "unknown")))
-            for step in job.get("steps", []):
-                conclusion = step.get("conclusion") or step.get("status", "waiting")
-                icon = "✅" if conclusion == "success" else ("❌" if conclusion == "failure" else "⏳")
-                lines.append("%s %s — %s" % (icon, step.get("name", "Step"), conclusion))
+        for filename, label in workflows:
+            runs = gh_request("actions/workflows/%s/runs?per_page=1" % filename).get("workflow_runs", [])
+            if not runs:
+                lines.append("\n%s: no run recorded yet" % label)
+                continue
+            run = runs[0]
+            status = run.get("conclusion") or run.get("status", "unknown")
+            lines.append("\n%s: %s" % (label, status))
+            lines.append("Run #%s — %s" % (run.get("run_number", "?"), run.get("html_url", "")))
+            jobs = gh_request("actions/runs/%s/jobs?per_page=10" % run["id"]).get("jobs", [])
+            for job in jobs[:2]:
+                for step in job.get("steps", []):
+                    result = step.get("conclusion") or step.get("status", "waiting")
+                    icon = "✅" if result == "success" else ("❌" if result == "failure" else "⏳")
+                    lines.append("%s %s — %s" % (icon, step.get("name", "Step"), result))
         send("\n".join(lines))
     except Exception as exc:
         send("⚙️ Pipeline status could not be retrieved: %s" % str(exc))
