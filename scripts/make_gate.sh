@@ -3,6 +3,7 @@
 # video is not made. If the first video needs review, one more attempt is made with different clips,
 # and whichever attempt has fewer problems is kept.
 set -u
+python3 scripts/factcheck_gate.py || exit 4
 python3 scripts/footage.py
 rc=$?
 if [ $rc -eq 3 ]; then
@@ -14,7 +15,7 @@ elif [ $rc -ne 0 ]; then
   exit 1
 fi
 python3 scripts/render.py || exit 1
-python3 scripts/video_check.py || true
+python3 scripts/video_check.py || exit 1
 
 if grep -q '"verdict": "review"' output/quality.json 2>/dev/null; then
   echo "Needs review, trying once more with different clips"
@@ -43,5 +44,9 @@ PY
     restore_first
     echo "A second attempt with different clips was tried but failed, so the first video is sent." > output/quality-retried.txt
   fi
+fi
+if grep -q '"verdict": "review"' output/quality.json 2>/dev/null; then
+  echo "BLOCKED: final video still needs quality review; it will not be delivered or uploaded"
+  exit 5
 fi
 exit 0
