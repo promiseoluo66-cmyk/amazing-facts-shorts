@@ -6,6 +6,12 @@ The production pipeline remains in GitHub Actions. Make.com is a small Telegram 
 
 Use the existing Telegram bot connection for @AmazingFactsDeliveryBot. Do not create another bot and do not use the Global Lead Automation bot.
 
+## Daily cadence and supervised test
+
+The GitHub daily workflow targets three Telegram deliveries each day in Nigeria time (WAT, UTC+1): 09:00, 15:00 and 20:00. Scheduled starts are 30 minutes earlier (08:30, 14:30 and 19:30 WAT) to leave room for production. GitHub may delay scheduled starts and each video can take a different amount of time, so delivery times are targets, not guarantees.
+
+Keep owner approval enabled for the first seven days of real runs. After the test week, review run success, fact-check and quality outcomes, Telegram delivery and upload results. Do not switch to automatic publishing based only on the calendar. Automatic publishing must be enabled deliberately after the review. During a future automatic-publishing mode, a failed upload must generate an alert and leave the Telegram-delivered MP4 available for manual posting.
+
 ## Video approval
 
 The video workflow creates a committed pending record and uploads an artifact named pending-video-JOB_ID with a three-day retention period before sending Telegram.
