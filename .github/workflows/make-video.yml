@@ -59,6 +59,7 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
       EVENT_NAME: ${{ github.event_name }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      SOURCE_RUN_ID: ${{ github.run_id }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
@@ -101,6 +102,7 @@ jobs:
         run: bash scripts/make_gate.sh
 
       - name: Create and persist pending owner-approval record
+        id: approval
         if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
         run: |
           set -e
@@ -113,6 +115,7 @@ jobs:
           git push
 
       - name: Keep the exact video artifact for three days
+        id: artifact
         if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -126,6 +129,16 @@ jobs:
           retention-days: 3
           compression-level: 0
 
+      - name: Mark video unavailable if artifact retention failed
+        if: failure() && steps.approval.outcome == 'success' && steps.artifact.outcome == 'failure'
+        run: |
+          python3 scripts/approval_process.py fail --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" \
+            --reason "GitHub could not retain the video artifact, so approval and upload are unavailable."
+
+      - name: Notify owner that video retention failed
+        if: failure() && steps.approval.outcome == 'success' && steps.artifact.outcome == 'failure'
+        run: python3 scripts/approval_process.py notify --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID"
+
       - name: Save this job's files
         if: always()
         run: |
@@ -134,7 +147,7 @@ jobs:
              output/video/credits.txt output/video/render-status.txt output/voice/words.json "output/jobs/$JOB_ID/" 2>/dev/null || true
 
       - name: Send to Telegram
-        if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
+        if: success() && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true' && steps.artifact.outcome == 'success'
         run: python3 scripts/telegram_send.py send
 
       # YouTube upload is intentionally disabled here.
