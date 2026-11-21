@@ -76,7 +76,21 @@ Body:
   }
 }
 
-For a /start message, dispatch action menu. The workflow sends the response from the existing bot.
+For owner-authenticated text messages, support these command aliases:
+- /start or /menu -> action menu
+- /help -> action help
+- /status or /pipeline -> action pipeline
+- /stats -> action stats
+- /latest -> action latest
+- /performance -> action performance
+- /pending -> action pending
+- /refresh -> action refresh
+- /pause -> action pause
+- /resume -> action resume
+
+For every text command, verify message.from.id and message.chat.id against the same owner user ID and private chat ID before dispatching. Ignore unsupported text and return the help/menu guidance only to the verified owner.
+
+The workflow sends the response from the existing bot.
 
 ## Telegram webhook ownership
 
