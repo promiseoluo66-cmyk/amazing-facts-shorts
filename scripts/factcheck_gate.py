@@ -27,7 +27,7 @@ narration=str(script.get("narration", "")).strip()
 items=check.get("items")
 if not narration or not isinstance(items, list) or not items:
     stop("script narration or sentence-level fact-check results are empty")
-sentences=[s.strip() for s in re.split(r"(?<=[.!?])\\s+", narration) if s.strip()]
+sentences=[s.strip() for s in re.split(r"(?<=[.!?])\s+", narration) if s.strip()]
 if len(items) != len(sentences):
     stop("fact-check did not return a verdict for every narration sentence")
 bad=[x for x in items if x.get("verdict") not in ("supported", "no_claim")]
