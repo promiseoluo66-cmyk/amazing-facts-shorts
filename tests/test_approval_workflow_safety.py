@@ -25,8 +25,12 @@ class ApprovalWorkflowSafetyTests(unittest.TestCase):
         self.assertLess(validate, download)
         self.assertIn("steps.validation.outcome == 'success'", self.text[download:])
 
-    def test_upload_is_private_only(self):
-        self.assertRegex(self.text, r"(?m)^      YOUTUBE_PRIVACY_STATUS: private$")
+    def test_approved_uploads_are_public_only(self):
+        self.assertRegex(self.text, r"(?m)^      YOUTUBE_PRIVACY_STATUS: public$")
+        uploader = (ROOT / "scripts" / "youtube_upload.py").read_text(encoding="utf-8")
+        self.assertIn('if PRIVACY != "public":', uploader)
+        self.assertIn('"privacyStatus": PRIVACY', uploader)
+        self.assertIn('"privacy_status": PRIVACY', uploader)
 
     def test_youtube_upload_requires_persisted_approval_lock(self):
         self.assertIn("id: lock", self.text)
