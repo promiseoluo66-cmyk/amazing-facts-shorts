@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: script-generator
@@ -65,3 +66,9 @@ jobs:
           git commit -m "Script generator result" || echo "nothing to commit"
           git pull --rebase --autostash -X theirs origin main || true
           git push
+
+      - name: Start Make video after successful script generation
+        if: success() && steps.generate.outcome == 'success' && steps.pause.outputs.paused != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run make-video.yml --ref main
