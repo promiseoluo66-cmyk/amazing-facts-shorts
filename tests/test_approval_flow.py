@@ -48,6 +48,18 @@ class ApprovalFlowTests(unittest.TestCase):
         with open(self.state_file, encoding="utf-8") as handle:
             return json.load(handle)
 
+    def test_validate_accepts_only_the_exact_pending_record(self):
+        approval_process.validate(Namespace(job_id=self.job_id, source_run_id=self.run_id))
+        with self.assertRaises(ValueError):
+            approval_process.validate(Namespace(job_id=self.job_id, source_run_id="wrong"))
+        approval_process.reject(Namespace(job_id=self.job_id, source_run_id=self.run_id))
+        with self.assertRaises(ValueError):
+            approval_process.validate(Namespace(job_id=self.job_id, source_run_id=self.run_id))
+
+    def test_validate_blocks_nonexistent_dry_run_job(self):
+        with self.assertRaises(ValueError):
+            approval_process.validate(Namespace(job_id="TEST-DRYRUN-0002", source_run_id="1"))
+
     def test_approve_moves_pending_to_uploading_and_duplicate_is_blocked(self):
         args = Namespace(job_id=self.job_id, source_run_id=self.run_id, artifact_dir=self.artifact)
         approval_process.begin(args)
