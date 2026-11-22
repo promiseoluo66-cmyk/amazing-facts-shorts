@@ -1,6 +1,6 @@
-"""Helpers that judge stock clips BEFORE rendering.
-- Gemini (free key) looks at one preview frame per candidate clip and says which one fits the scene, or that none does.
-- DeepSeek writes better search phrases when none fit, using Gemini's reason.
+"""Gemini judges stock-footage previews and writes improved Pixabay searches.
+Gemini's visual rejection reason is fed back to Gemini to create better search phrases.
+The current visual check uses one Pixabay preview image per candidate, not full-motion video.
 If Gemini is unavailable, the caller must stop rather than use unchecked footage."""
 import base64
 import json
@@ -12,8 +12,6 @@ import urllib.error
 import urllib.request
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
-GONKA_URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
-GONKA_MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
 MAX_GEMINI_CALLS = 40      # per video; a safety limit for the free tier
 
 
@@ -128,36 +126,61 @@ class Gemini:
         self.note = "Gemini did not answer (models tried: %s; last HTTP %s)" % (", ".join(models_to_try), code)
         return None
 
+    def improve_queries(self, topic, sentence, visual, reason, tried):
+        """Use Gemini's own visual rejection feedback to create up to 3 new Pixabay searches."""
+        if not self.available:
+            raise RuntimeError("Gemini is unavailable for improved searches: %s" % (self.note or "call limit reached"))
 
-def improve_queries(topic, sentence, visual, reason, tried):
-    """Ask DeepSeek for 3 better stock-footage search phrases after Gemini rejected every candidate."""
-    key = os.environ.get("GONKA_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("GONKA_API_KEY is missing; improved searches cannot run")
-    system = ("A free stock-video library is searched by keyword. A YouTube Short is about: %s. For one scene, the searches "
-              "listed below returned clips that did not fit, and a reviewer said why. Suggest 3 NEW search phrases of one to three "
-              "words each that the library would plausibly contain and that would show what the scene needs as real footage. "
-              "Use concrete filmable things, keep the topic or a close synonym where it makes sense, and do not repeat tried "
-              "searches. Output only a JSON array of 3 strings. Keep your private reasoning short." % topic)
-    user = "Scene sentence: %s\nIntended shot: %s\nSearches already tried: %s\nWhy they failed: %s" % (
-        sentence, visual, ", ".join(tried), reason)
-    last_code = 0
-    for attempt in range(3):
-        last_code, resp = http_json(GONKA_URL, {"model": GONKA_MODEL, "max_tokens": 6000, "messages": [
-            {"role": "system", "content": system}, {"role": "user", "content": user}]},
-            {"Authorization": "Bearer " + key}, 180)
-        if last_code == 200:
+        prompt = (
+            "You are improving Pixabay STOCK VIDEO search phrases for one scene in a YouTube Short.\\n"
+            "Topic: %s\\nScene narration: %s\\nIntended visual: %s\\n"
+            "Your previous visual inspection rejected the candidates for this reason: %s\\n"
+            "Search phrases already tried: %s\\n\\n"
+            "Infer what was wrong with the rejected visuals and correct the search strategy. "
+            "Suggest 3 genuinely different, concrete, filmable Pixabay search phrases, each 1 to 4 words. "
+            "Prefer real-world subjects and actions that a stock-video library is likely to contain. "
+            "Keep the actual topic or a close visual synonym where useful. Do not repeat any tried phrase. "
+            "Do not output YouTube hashtags; these are Pixabay search terms. "
+            "Return ONLY a JSON array containing exactly 3 strings."
+        ) % (topic, sentence, visual, reason, ", ".join(tried))
+        body = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+        }
+        last_code = 0
+        models_to_try = self.models[:5]
+        for model in models_to_try:
+            if self.calls >= MAX_GEMINI_CALLS:
+                break
+            self.calls += 1
+            last_code, resp = http_json(
+                "%s/models/%s:generateContent" % (GEMINI, model),
+                body, {"x-goog-api-key": self.key}, 120
+            )
+            if last_code != 200:
+                continue
             try:
-                items = first_json(resp["choices"][0]["message"]["content"], "[")
-                out = [str(x).strip() for x in items if str(x).strip()
-                       and str(x).strip().lower() not in {t.lower() for t in tried}]
-                if not out:
-                    raise RuntimeError("DeepSeek returned no new search phrases")
-                return out[:3]
-            except RuntimeError:
-                raise
-            except Exception as exc:
-                raise RuntimeError("DeepSeek returned an unreadable search-phrase response: %s" % type(exc).__name__)
-        if attempt < 2:
-            time.sleep(15)
-    raise RuntimeError("DeepSeek improved-search request failed (HTTP %s)" % last_code)
+                items = first_json(resp["candidates"][0]["content"]["parts"][0]["text"], "[")
+                if not isinstance(items, list):
+                    continue
+                tried_lower = {str(t).strip().casefold() for t in tried}
+                out = []
+                for item in items:
+                    phrase = re.sub(r"[^a-zA-Z0-9\\s-]", " ", str(item)).strip()
+                    phrase = re.sub(r"\\s+", " ", phrase)
+                    if not phrase or phrase.casefold() in tried_lower or phrase.casefold() in {x.casefold() for x in out}:
+                        continue
+                    if len(phrase.split()) > 4:
+                        phrase = " ".join(phrase.split()[:4])
+                    if phrase:
+                        out.append(phrase)
+                if out:
+                    self.used_model = model
+                    self.failures = 0
+                    return out[:3]
+            except Exception:
+                continue
+
+        self.failures += 1
+        self.note = "Gemini could not generate improved Pixabay searches (last HTTP %s)" % last_code
+        raise RuntimeError(self.note)
