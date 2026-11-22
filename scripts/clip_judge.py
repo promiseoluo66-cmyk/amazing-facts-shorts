@@ -148,40 +148,67 @@ class Gemini:
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
         }
         last_code = 0
+        last_problem = "no usable response"
         models_to_try = self.models[:5]
+        retryable_codes = {0, 408, 429, 500, 502, 503, 504}
         for model in models_to_try:
             # Reserve one call so Gemini can judge the clips found by this improved search.
+            for attempt in range(2):
+                if self.calls >= MAX_GEMINI_CALLS - 1:
+                    break
+                self.calls += 1
+                last_code, resp = http_json(
+                    "%s/models/%s:generateContent" % (GEMINI, model),
+                    body, {"x-goog-api-key": self.key}, 90
+                )
+                if last_code != 200:
+                    last_problem = "HTTP %s" % last_code
+                    if last_code in retryable_codes and attempt == 0:
+                        # A short retry helps with transient service overload without
+                        # spending the full per-video Gemini budget on one model.
+                        delay = 8 if last_code == 429 else 3
+                        print(
+                            "Gemini search model %s returned %s; retrying once in %ss"
+                            % (model, last_code, delay)
+                        )
+                        time.sleep(delay)
+                        continue
+                    break
+
+                try:
+                    items = first_json(resp["candidates"][0]["content"]["parts"][0]["text"], "[")
+                    if not isinstance(items, list):
+                        last_problem = "Gemini returned a non-list search response"
+                        break
+                    tried_lower = {str(t).strip().casefold() for t in tried}
+                    out = []
+                    for item in items:
+                        phrase = re.sub(r"[^a-zA-Z0-9\s-]", " ", str(item)).strip()
+                        phrase = re.sub(r"\s+", " ", phrase)
+                        if not phrase or phrase.casefold() in tried_lower or phrase.casefold() in {x.casefold() for x in out}:
+                            continue
+                        if len(phrase.split()) > 4:
+                            phrase = " ".join(phrase.split()[:4])
+                        if phrase:
+                            out.append(phrase)
+                    if out:
+                        self.used_model = model
+                        self.failures = 0
+                        self.note = ""
+                        return out[:3]
+                    last_problem = "Gemini returned no new search phrases"
+                except Exception:
+                    last_problem = "Gemini returned an unreadable search response"
+                # A malformed HTTP 200 is not transient; move to the next model.
+                break
+
             if self.calls >= MAX_GEMINI_CALLS - 1:
                 break
-            self.calls += 1
-            last_code, resp = http_json(
-                "%s/models/%s:generateContent" % (GEMINI, model),
-                body, {"x-goog-api-key": self.key}, 120
-            )
-            if last_code != 200:
-                continue
-            try:
-                items = first_json(resp["candidates"][0]["content"]["parts"][0]["text"], "[")
-                if not isinstance(items, list):
-                    continue
-                tried_lower = {str(t).strip().casefold() for t in tried}
-                out = []
-                for item in items:
-                    phrase = re.sub(r"[^a-zA-Z0-9\s-]", " ", str(item)).strip()
-                    phrase = re.sub(r"\s+", " ", phrase)
-                    if not phrase or phrase.casefold() in tried_lower or phrase.casefold() in {x.casefold() for x in out}:
-                        continue
-                    if len(phrase.split()) > 4:
-                        phrase = " ".join(phrase.split()[:4])
-                    if phrase:
-                        out.append(phrase)
-                if out:
-                    self.used_model = model
-                    self.failures = 0
-                    return out[:3]
-            except Exception:
-                continue
 
         self.failures += 1
-        self.note = "Gemini could not generate improved Pixabay searches (last HTTP %s)" % last_code
+        self.note = (
+            "Gemini could not generate improved Pixabay searches "
+            "(models tried: %s; last %s)"
+            % (", ".join(models_to_try), last_problem)
+        )
         raise RuntimeError(self.note)
