@@ -51,9 +51,14 @@ jobs:
         with:
           ref: main
 
+      - name: Validate the exact pending approval before downloading anything
+        id: validation
+        if: inputs.decision == 'approve'
+        run: python3 scripts/approval_process.py validate --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID"
+
       - name: Download the exact job's retained video
         id: artifact
-        if: inputs.decision == 'approve'
+        if: inputs.decision == 'approve' && steps.validation.outcome == 'success'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -67,7 +72,7 @@ jobs:
         run: python3 scripts/approval_process.py reject --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID"
 
       - name: Mark missing or expired artifact
-        if: inputs.decision == 'approve' && steps.artifact.outcome != 'success'
+        if: inputs.decision == 'approve' && steps.validation.outcome == 'success' && steps.artifact.outcome != 'success'
         run: |
           python3 scripts/approval_process.py fail \
             --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" \
@@ -75,11 +80,11 @@ jobs:
 
       - name: Validate owner decision and prepare upload
         id: begin
-        if: inputs.decision == 'approve' && steps.artifact.outcome == 'success'
+        if: inputs.decision == 'approve' && steps.validation.outcome == 'success' && steps.artifact.outcome == 'success'
         run: python3 scripts/approval_process.py begin --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" --artifact-dir approved-artifact
 
       - name: Record approval validation failure
-        if: inputs.decision == 'approve' && steps.artifact.outcome == 'success' && steps.begin.outcome == 'failure'
+        if: inputs.decision == 'approve' && steps.validation.outcome == 'success' && steps.artifact.outcome == 'success' && steps.begin.outcome == 'failure'
         run: |
           python3 scripts/approval_process.py fail \
             --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" \
