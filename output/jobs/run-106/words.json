@@ -1,0 +1,553 @@
+[
+ {
+  "word": "A",
+  "start": 0.0,
+  "end": 0.126
+ },
+ {
+  "word": "flamingo",
+  "start": 0.126,
+  "end": 0.691
+ },
+ {
+  "word": "isn\u2019t",
+  "start": 0.691,
+  "end": 1.068
+ },
+ {
+  "word": "born",
+  "start": 1.068,
+  "end": 1.382
+ },
+ {
+  "word": "pink\u2014it",
+  "start": 1.382,
+  "end": 1.885
+ },
+ {
+  "word": "earns",
+  "start": 1.885,
+  "end": 2.261
+ },
+ {
+  "word": "its",
+  "start": 2.261,
+  "end": 2.513
+ },
+ {
+  "word": "color",
+  "start": 2.513,
+  "end": 2.89
+ },
+ {
+  "word": "at",
+  "start": 2.89,
+  "end": 3.078
+ },
+ {
+  "word": "dinner.",
+  "start": 3.078,
+  "end": 3.581
+ },
+ {
+  "word": "Chicks",
+  "start": 3.761,
+  "end": 4.21
+ },
+ {
+  "word": "hatch",
+  "start": 4.21,
+  "end": 4.594
+ },
+ {
+  "word": "with",
+  "start": 4.594,
+  "end": 4.915
+ },
+ {
+  "word": "gray",
+  "start": 4.915,
+  "end": 5.236
+ },
+ {
+  "word": "feathers.",
+  "start": 5.236,
+  "end": 5.877
+ },
+ {
+  "word": "Their",
+  "start": 6.057,
+  "end": 6.414
+ },
+ {
+  "word": "famous",
+  "start": 6.414,
+  "end": 6.831
+ },
+ {
+  "word": "blush",
+  "start": 6.831,
+  "end": 7.188
+ },
+ {
+  "word": "comes",
+  "start": 7.188,
+  "end": 7.545
+ },
+ {
+  "word": "from",
+  "start": 7.545,
+  "end": 7.843
+ },
+ {
+  "word": "carotenoids,",
+  "start": 7.843,
+  "end": 8.617
+ },
+ {
+  "word": "natural",
+  "start": 8.617,
+  "end": 9.093
+ },
+ {
+  "word": "pigments",
+  "start": 9.093,
+  "end": 9.629
+ },
+ {
+  "word": "that",
+  "start": 9.629,
+  "end": 9.926
+ },
+ {
+  "word": "also",
+  "start": 9.926,
+  "end": 10.224
+ },
+ {
+  "word": "make",
+  "start": 10.224,
+  "end": 10.521
+ },
+ {
+  "word": "carrots",
+  "start": 10.521,
+  "end": 10.998
+ },
+ {
+  "word": "orange",
+  "start": 10.998,
+  "end": 11.414
+ },
+ {
+  "word": "and",
+  "start": 11.414,
+  "end": 11.653
+ },
+ {
+  "word": "tomatoes",
+  "start": 11.653,
+  "end": 12.188
+ },
+ {
+  "word": "red.",
+  "start": 12.188,
+  "end": 12.486
+ },
+ {
+  "word": "Flamingos",
+  "start": 12.666,
+  "end": 13.324
+ },
+ {
+  "word": "eat",
+  "start": 13.324,
+  "end": 13.588
+ },
+ {
+  "word": "algae",
+  "start": 13.588,
+  "end": 13.982
+ },
+ {
+  "word": "and",
+  "start": 13.982,
+  "end": 14.246
+ },
+ {
+  "word": "brine",
+  "start": 14.246,
+  "end": 14.641
+ },
+ {
+  "word": "shrimp,",
+  "start": 14.641,
+  "end": 15.167
+ },
+ {
+  "word": "which",
+  "start": 15.167,
+  "end": 15.562
+ },
+ {
+  "word": "pack",
+  "start": 15.562,
+  "end": 15.891
+ },
+ {
+  "word": "those",
+  "start": 15.891,
+  "end": 16.286
+ },
+ {
+  "word": "pigments.",
+  "start": 16.286,
+  "end": 16.944
+ },
+ {
+  "word": "Enzymes",
+  "start": 17.125,
+  "end": 17.618
+ },
+ {
+  "word": "in",
+  "start": 17.618,
+  "end": 17.803
+ },
+ {
+  "word": "the",
+  "start": 17.803,
+  "end": 18.05
+ },
+ {
+  "word": "flamingo\u2019s",
+  "start": 18.05,
+  "end": 18.729
+ },
+ {
+  "word": "liver",
+  "start": 18.729,
+  "end": 19.099
+ },
+ {
+  "word": "break",
+  "start": 19.099,
+  "end": 19.469
+ },
+ {
+  "word": "the",
+  "start": 19.469,
+  "end": 19.716
+ },
+ {
+  "word": "carotenoids",
+  "start": 19.716,
+  "end": 20.457
+ },
+ {
+  "word": "down",
+  "start": 20.457,
+  "end": 20.765
+ },
+ {
+  "word": "into",
+  "start": 20.765,
+  "end": 21.074
+ },
+ {
+  "word": "pink",
+  "start": 21.074,
+  "end": 21.382
+ },
+ {
+  "word": "and",
+  "start": 21.382,
+  "end": 21.629
+ },
+ {
+  "word": "orange",
+  "start": 21.629,
+  "end": 22.061
+ },
+ {
+  "word": "molecules.",
+  "start": 22.061,
+  "end": 22.74
+ },
+ {
+  "word": "Those",
+  "start": 22.92,
+  "end": 23.355
+ },
+ {
+  "word": "molecules",
+  "start": 23.355,
+  "end": 24.081
+ },
+ {
+  "word": "get",
+  "start": 24.081,
+  "end": 24.371
+ },
+ {
+  "word": "deposited",
+  "start": 24.371,
+  "end": 25.097
+ },
+ {
+  "word": "into",
+  "start": 25.097,
+  "end": 25.46
+ },
+ {
+  "word": "feathers,",
+  "start": 25.46,
+  "end": 26.185
+ },
+ {
+  "word": "legs,",
+  "start": 26.185,
+  "end": 26.621
+ },
+ {
+  "word": "and",
+  "start": 26.621,
+  "end": 26.911
+ },
+ {
+  "word": "beaks.",
+  "start": 26.911,
+  "end": 27.419
+ },
+ {
+  "word": "The",
+  "start": 27.599,
+  "end": 27.878
+ },
+ {
+  "word": "exact",
+  "start": 27.878,
+  "end": 28.297
+ },
+ {
+  "word": "shade",
+  "start": 28.297,
+  "end": 28.715
+ },
+ {
+  "word": "depends",
+  "start": 28.715,
+  "end": 29.273
+ },
+ {
+  "word": "on",
+  "start": 29.273,
+  "end": 29.483
+ },
+ {
+  "word": "the",
+  "start": 29.483,
+  "end": 29.762
+ },
+ {
+  "word": "menu.",
+  "start": 29.762,
+  "end": 30.18
+ },
+ {
+  "word": "American",
+  "start": 30.36,
+  "end": 30.894
+ },
+ {
+  "word": "flamingos",
+  "start": 30.894,
+  "end": 31.488
+ },
+ {
+  "word": "turn",
+  "start": 31.488,
+  "end": 31.784
+ },
+ {
+  "word": "brighter",
+  "start": 31.784,
+  "end": 32.318
+ },
+ {
+  "word": "red",
+  "start": 32.318,
+  "end": 32.556
+ },
+ {
+  "word": "from",
+  "start": 32.556,
+  "end": 32.853
+ },
+ {
+  "word": "more",
+  "start": 32.853,
+  "end": 33.149
+ },
+ {
+  "word": "beta-carotene;",
+  "start": 33.149,
+  "end": 34.039
+ },
+ {
+  "word": "lesser",
+  "start": 34.039,
+  "end": 34.455
+ },
+ {
+  "word": "flamingos",
+  "start": 34.455,
+  "end": 35.048
+ },
+ {
+  "word": "stay",
+  "start": 35.048,
+  "end": 35.345
+ },
+ {
+  "word": "paler",
+  "start": 35.345,
+  "end": 35.701
+ },
+ {
+  "word": "pink.",
+  "start": 35.701,
+  "end": 36.057
+ },
+ {
+  "word": "Even",
+  "start": 36.237,
+  "end": 36.548
+ },
+ {
+  "word": "captive",
+  "start": 36.548,
+  "end": 37.045
+ },
+ {
+  "word": "flamingos",
+  "start": 37.045,
+  "end": 37.667
+ },
+ {
+  "word": "can",
+  "start": 37.667,
+  "end": 37.916
+ },
+ {
+  "word": "fade",
+  "start": 37.916,
+  "end": 38.227
+ },
+ {
+  "word": "if",
+  "start": 38.227,
+  "end": 38.413
+ },
+ {
+  "word": "their",
+  "start": 38.413,
+  "end": 38.786
+ },
+ {
+  "word": "food",
+  "start": 38.786,
+  "end": 39.097
+ },
+ {
+  "word": "lacks",
+  "start": 39.097,
+  "end": 39.47
+ },
+ {
+  "word": "enough",
+  "start": 39.47,
+  "end": 39.905
+ },
+ {
+  "word": "carotene.",
+  "start": 39.905,
+  "end": 40.527
+ },
+ {
+  "word": "So",
+  "start": 40.707,
+  "end": 40.926
+ },
+ {
+  "word": "a",
+  "start": 40.926,
+  "end": 41.071
+ },
+ {
+  "word": "flamingo",
+  "start": 41.071,
+  "end": 41.726
+ },
+ {
+  "word": "really",
+  "start": 41.726,
+  "end": 42.236
+ },
+ {
+  "word": "is",
+  "start": 42.236,
+  "end": 42.455
+ },
+ {
+  "word": "what",
+  "start": 42.455,
+  "end": 42.819
+ },
+ {
+  "word": "it",
+  "start": 42.819,
+  "end": 43.037
+ },
+ {
+  "word": "eats.",
+  "start": 43.037,
+  "end": 43.474
+ },
+ {
+  "word": "Follow",
+  "start": 44.025,
+  "end": 44.478,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 44.478,
+  "end": 44.737,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 44.737,
+  "end": 45.06,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 45.06,
+  "end": 45.449,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 45.449,
+  "end": 45.966,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 45.966,
+  "end": 46.42,
+  "cta": true
+ }
+]

@@ -1,0 +1,81 @@
+{
+  "title": "Flamingos Aren’t Born Pink—They Earn It",
+  "hook": "A flamingo isn’t born pink—it earns its color at dinner.",
+  "narration": "A flamingo isn’t born pink—it earns its color at dinner. Chicks hatch with gray feathers. Their famous blush comes from carotenoids, natural pigments that also make carrots orange and tomatoes red. Flamingos eat algae and brine shrimp, which pack those pigments. Enzymes in the flamingo’s liver break the carotenoids down into pink and orange molecules. Those molecules get deposited into feathers, legs, and beaks. The exact shade depends on the menu. American flamingos turn brighter red from more beta-carotene; lesser flamingos stay paler pink. Even captive flamingos can fade if their food lacks enough carotene. So a flamingo really is what it eats.",
+  "topic_word": "flamingo",
+  "emphasis": [
+    "isn’t born pink",
+    "earns its color at dinner",
+    "comes from carotenoids",
+    "break the carotenoids down",
+    "depends on the menu",
+    "really is what it eats"
+  ],
+  "scenes": [
+    {
+      "text": "A flamingo isn’t born pink—it earns its color at dinner. Chicks hatch with gray feathers.",
+      "visual": "flamingo chick gray"
+    },
+    {
+      "text": "Their famous blush comes from carotenoids, natural pigments that also make carrots orange and tomatoes red.",
+      "visual": "flamingo carotenoid pigments"
+    },
+    {
+      "text": "Flamingos eat algae and brine shrimp, which pack those pigments.",
+      "visual": "flamingo eating brine shrimp"
+    },
+    {
+      "text": "Enzymes in the flamingo’s liver break the carotenoids down into pink and orange molecules.",
+      "visual": "flamingo liver anatomy"
+    },
+    {
+      "text": "Those molecules get deposited into feathers, legs, and beaks.",
+      "visual": "flamingo feathers closeup"
+    },
+    {
+      "text": "The exact shade depends on the menu. American flamingos turn brighter red from more beta-carotene; lesser flamingos stay paler pink.",
+      "visual": "flamingo color variations"
+    },
+    {
+      "text": "Even captive flamingos can fade if their food lacks enough carotene.",
+      "visual": "flamingo captive zoo"
+    },
+    {
+      "text": "So a flamingo really is what it eats.",
+      "visual": "flamingo diet pink"
+    }
+  ],
+  "hashtags": [
+    "#Flamingo",
+    "#WildlifeFacts",
+    "#AnimalColors",
+    "#NatureSecrets"
+  ],
+  "claims_to_verify": [
+    "Flamingo chicks hatch with gray feathers.",
+    "Carotenoids also give carrots and tomatoes their vivid colors.",
+    "Flamingos get carotenoids from eating algae and brine shrimp.",
+    "Liver enzymes break down carotenoids into pink and orange pigment molecules.",
+    "Pigments are deposited into flamingos’ feathers, legs, and beaks.",
+    "The shade of pink depends on the amount of carotenoids in the diet.",
+    "American flamingos can appear brighter red, while lesser flamingos appear paler pink.",
+    "Captive flamingos may turn pale if their diet lacks enough carotene."
+  ],
+  "used_sources": [
+    "Wikipedia: color comes from carotenoids in diet; American flamingos redder from beta-carotene, lesser flamingos paler; captive flamingos may fade without carotene.",
+    "Smithsonian: flamingos born gray; brine shrimp carry carotenoids from algae; liver enzymes deposit pigments in feathers, legs, and beaks.",
+    "Natural History Museum: chicks gray; carotenoids same as those in carrots and tomatoes; shade depends on dietary pigment levels.",
+    "Britannica: beta-carotene found in algae, brine fly larvae, and brine shrimp; enzymes break down carotenoids and liver absorbs them.",
+    "National Zoo: plants produce carotenoids; algae and brine shrimp; flamingos metabolize pigments into pink feathers."
+  ],
+  "visual_terms": [
+    "flamingo chick gray",
+    "flamingo carotenoid pigments",
+    "flamingo eating brine shrimp",
+    "flamingo liver anatomy",
+    "flamingo feathers closeup",
+    "flamingo color variations",
+    "flamingo captive zoo",
+    "flamingo diet pink"
+  ]
+}

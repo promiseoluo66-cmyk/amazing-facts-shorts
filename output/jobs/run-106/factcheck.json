@@ -1,0 +1,68 @@
+{
+  "ran": true,
+  "supported": 10,
+  "total": 10,
+  "flagged": 0,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "A flamingo isn’t born pink—it earns its color at dinner.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "sentence": "Chicks hatch with gray feathers.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "Their famous blush comes from carotenoids, natural pigments that also make carrots orange and tomatoes red.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "Flamingos eat algae and brine shrimp, which pack those pigments.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "Enzymes in the flamingo’s liver break the carotenoids down into pink and orange molecules.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "Those molecules get deposited into feathers, legs, and beaks.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "The exact shade depends on the menu.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "sentence": "American flamingos turn brighter red from more beta-carotene; lesser flamingos stay paler pink.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "Even captive flamingos can fade if their food lacks enough carotene.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "sentence": "So a flamingo really is what it eats.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}
