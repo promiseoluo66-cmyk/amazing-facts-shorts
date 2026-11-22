@@ -301,7 +301,15 @@
     "id": "T024",
     "topic": "How do deep-sea fish survive crushing pressure?",
     "query": "deep sea fish pressure adaptation physiology",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-22 20:24 UTC",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Deep_sea",
+      "https://www.nature.com/articles/s41559-019-0864-8",
+      "https://en.wikipedia.org/wiki/Deep-sea_fish",
+      "https://www.bbc.com/future/article/20230404-how-do-animals-survive-in-the-deep-ocean",
+      "https://www.nationalgeographic.com/animals/article/how-deep-sea-snailfish-survive-mariana-trench"
+    ]
   },
   {
     "id": "T025",
