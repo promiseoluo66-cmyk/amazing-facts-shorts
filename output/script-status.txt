@@ -1,6 +1,2 @@
-SUCCESS
-Attempts: 2
-Topic: Why does every snowflake have six sides?
-Narration words: 107
-Scenes: 8
-Source URLs supplied: 5
+FAILED
+topic_word must be one lowercase word
