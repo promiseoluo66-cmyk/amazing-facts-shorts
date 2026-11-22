@@ -75,6 +75,7 @@ class GeminiSearchImprovementTests(unittest.TestCase):
         self.assertIn("generativelanguage.googleapis.com", request.call_args.args[0])
         self.assertEqual(request.call_count, 2)
         self.assertEqual(client.calls, 2)
+        self.assertIn("last HTTP 429", client.note)
 
     def test_retries_transient_503_then_succeeds_on_same_model(self):
         client = self.make_gemini()
