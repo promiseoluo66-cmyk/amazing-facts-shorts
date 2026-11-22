@@ -1,7 +1,2 @@
 Gemini clip check: on (models: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash)
-scene 0 round 1: Gemini said 'Frames showed adult pink flamingos and a 3D render, not gray chicks.'; new searches: baby flamingo, flamingo chick, flamingo nest
-scene 0 round 2: Gemini said 'Showed human families and adult flamingos instead of gray flamingo chicks.'; new searches: flamingo hatchling, young flamingo, grey baby bird
-scene 0: NO FITTING CLIP for 'flamingo chick gray' (Frames showed adult pink flamingos, a masked woman, and hair, not gray chicks.)
-scene 1 'flamingo carotenoid pigments' -> clip 49459 (1920x1080, 22s) via topic only 'flamingo' | picked (Shows real flamingos clearly displaying their distinctive pink pigment in natural footage.) | first tags: flamingo,  pink,  animal,  birds,  feeder,  pond
-scene 2 'flamingo eating brine shrimp' -> clip 49458 (1920x1080, 20s) via topic only 'flamingo' | picked (shows flamingos actively feeding together from a feeder dish.) | first tags: flamingo,  birds,  pink,  feeding,  rush,  water
-BLOCKED: Gemini became unavailable before the scene could complete all search rounds
+BLOCKED: Gemini did not complete the clip check: Gemini did not answer (models tried: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash; last HTTP 429; rate limit persisted after waiting)
