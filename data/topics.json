@@ -287,7 +287,15 @@
     "id": "T023",
     "topic": "Why does every snowflake have six sides?",
     "query": "snowflake six-sided crystal water molecule",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-22 15:29 UTC",
+    "sources": [
+      "https://www.smithsonianmag.com/smart-news/snowflakes-may-have-different-designs-but-they-always-have-six-sides-172052136",
+      "https://www.noaa.gov/stories/how-do-snowflakes-form-science-behind-snow",
+      "https://royalsociety.org/video/the-science-of-snowflakes-with-professor-brian-cox-3duBeFEnyU8",
+      "https://ssec.si.edu/stemvisions-blog/beauty-and-science-snowflakes",
+      "https://www.britannica.com/video/snowflakes/-208085"
+    ]
   },
   {
     "id": "T024",
