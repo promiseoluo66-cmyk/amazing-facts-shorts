@@ -153,14 +153,14 @@ def notify(args):
     status = state.get("status", "unknown")
     title = state.get("title", args.job_id)
     if status == "uploaded":
-        message = "✅ YouTube upload complete\n%s\nStatus: PRIVATE\n%s" % (title, state.get("youtube_url", ""))
+        message = "✅ YouTube upload complete\n%s\nStatus: PUBLIC\n%s" % (title, state.get("youtube_url", ""))
     elif status == "rejected":
         message = "❌ Video rejected. It will not be uploaded.\n%s\nJob: %s" % (title, args.job_id)
     elif status == "failed":
         message = "⚠️ Video approval/upload failed\n%s\nJob: %s\n%s" % (
             title, args.job_id, state.get("error", "No additional error details"))
     elif status == "uploading":
-        message = "⏳ Your approval was received. Uploading privately.\n%s\nJob: %s" % (title, args.job_id)
+        message = "⏳ Your approval was received. Uploading publicly.\n%s\nJob: %s" % (title, args.job_id)
     else:
         message = "ℹ️ Video job %s status: %s" % (args.job_id, status)
     payload = urllib.parse.urlencode({"chat_id": chat, "text": message[:3900]}).encode()
