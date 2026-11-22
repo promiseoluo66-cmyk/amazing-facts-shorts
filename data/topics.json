@@ -315,7 +315,15 @@
     "id": "T025",
     "topic": "Why are flamingos pink?",
     "query": "flamingos pink color diet carotenoids",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-22 21:31 UTC",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Flamingo",
+      "https://www.smithsonianmag.com/science-nature/for-some-species-you-really-are-what-you-eat-40747423",
+      "https://www.nhm.ac.uk/discover/rainbow-nature-life-in-pink.html",
+      "https://www.britannica.com/story/why-are-flamingos-pink",
+      "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts"
+    ]
   },
   {
     "id": "T026",
