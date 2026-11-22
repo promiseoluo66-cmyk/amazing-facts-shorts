@@ -161,8 +161,9 @@ class Gemini:
         }
         last_code = 0
         last_problem = "no usable response"
-        models_to_try = self.models[:5]
+        models_to_try = self.models[:MAX_MODELS_PER_REQUEST]
         retryable_codes = {0, 408, 429, 500, 502, 503, 504}
+        rate_limited = False
         for model in models_to_try:
             # Reserve one call so Gemini can judge the clips found by this improved search.
             for attempt in range(2):
@@ -178,13 +179,16 @@ class Gemini:
                     if last_code in retryable_codes and attempt == 0:
                         # A short retry helps with transient service overload without
                         # spending the full per-video Gemini budget on one model.
-                        delay = 8 if last_code == 429 else 3
+                        delay = RATE_LIMIT_WAIT_SECONDS if last_code == 429 else 10
                         print(
                             "Gemini search model %s returned %s; retrying once in %ss"
                             % (model, last_code, delay)
                         )
                         time.sleep(delay)
                         continue
+                    if last_code == 429:
+                        rate_limited = True
+                        break
                     break
 
                 try:
@@ -214,7 +218,7 @@ class Gemini:
                 # A malformed HTTP 200 is not transient; move to the next model.
                 break
 
-            if self.calls >= MAX_GEMINI_CALLS - 1:
+            if self.calls >= MAX_GEMINI_CALLS - 1 or rate_limited:
                 break
 
         self.failures += 1
