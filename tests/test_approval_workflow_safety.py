@@ -19,6 +19,12 @@ class ApprovalWorkflowSafetyTests(unittest.TestCase):
         self.assertRegex(self.text, r"(?m)^  cancel-in-progress: false$")
         self.assertNotRegex(self.text, r"video-approval-\$\{\{\s*inputs\.job_id")
 
+    def test_approval_record_is_validated_before_artifact_download(self):
+        validate = self.text.index("name: Validate the exact pending approval")
+        download = self.text.index("name: Download the exact job's retained video")
+        self.assertLess(validate, download)
+        self.assertIn("steps.validation.outcome == 'success'", self.text[download:])
+
     def test_upload_is_private_only(self):
         self.assertRegex(self.text, r"(?m)^      YOUTUBE_PRIVACY_STATUS: private$")
 
