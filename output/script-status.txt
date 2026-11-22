@@ -1,4 +1,6 @@
-HTTP status: 503 (attempts used: 5)
-Error body: {"error":{"message":"The upstream model provider is temporarily unavailable. Please retry in a few seconds.","type":"upstream_unavailable","code":"provider_unavailable","request_id":"74a5492c-a403-4ee0-8c89-22867cb679cc"}}
-Source facts provided: no
-Parse failed: KeyError('choices')
+SUCCESS
+Attempts: 2
+Topic: Why does every snowflake have six sides?
+Narration words: 107
+Scenes: 8
+Source URLs supplied: 5
