@@ -10,7 +10,7 @@ class DailyScheduleTests(unittest.TestCase):
 
         self.assertEqual(
             cron_entries,
-            ["30 7 * * *", "30 13 * * *", "30 18 * * *"],
+            ["0 8 * * *", "0 14 * * *", "0 19 * * *"],
         )
         self.assertIn("09:00, 15:00 and 20:00", workflow)
         self.assertIn("WAT", workflow)
