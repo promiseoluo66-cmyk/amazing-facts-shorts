@@ -16,8 +16,8 @@ import clip_judge
 
 TOP_TAGS = 6
 FALLBACK_TOP_TAGS = 2
-CANDIDATES = 4          # clips shown to Gemini per round
-EXTRA_ROUNDS = 2        # improved-search rounds after the first
+CANDIDATES = 3          # fewer previews per Gemini request
+EXTRA_ROUNDS = 1        # one improved-search round; avoid request cascades
 key = os.environ.get("PIXABAY_API_KEY", "")
 log = []
 os.makedirs("output/footage", exist_ok=True)
