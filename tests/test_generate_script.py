@@ -45,6 +45,29 @@ class GenerateScriptValidationTests(unittest.TestCase):
         self.assertTrue(all(tag.startswith("#") for tag in obj["hashtags"]))
         self.assertEqual(obj["visual_terms"][0], "octopus underwater")
 
+    def test_normalizes_multiword_hyphenated_topic_word(self):
+        obj = valid_script()
+        obj["topic_word"] = "deep-sea fish"
+        for scene in obj["scenes"]:
+            scene["visual"] = "deep-sea fish underwater"
+        result = validate_script(obj)
+        self.assertEqual(result["topic_word"], "deep-sea")
+        self.assertEqual(result["visual_terms"][0], "deep-sea fish underwater")
+
+    def test_normalizes_space_separated_topic_phrase(self):
+        obj = valid_script()
+        obj["topic_word"] = "deep sea fish"
+        for scene in obj["scenes"]:
+            scene["visual"] = "deep sea fish underwater"
+        result = validate_script(obj)
+        self.assertEqual(result["topic_word"], "deep")
+
+    def test_normalizes_topic_word_case(self):
+        obj = valid_script()
+        obj["topic_word"] = "OCTOPUS"
+        result = validate_script(obj)
+        self.assertEqual(result["topic_word"], "octopus")
+
     def test_rejects_visual_search_without_topic_word(self):
         obj = valid_script()
         obj["scenes"][3]["visual"] = "underwater animal"
