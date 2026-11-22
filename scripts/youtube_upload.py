@@ -1,4 +1,4 @@
-"""Upload the rendered Short to YouTube as PRIVATE using the Google OAuth refresh token."""
+"""Upload the rendered Short after the approval workflow has persisted its lock."""
 import hashlib
 import json
 import os
@@ -9,8 +9,8 @@ import urllib.request
 
 VIDEO = os.environ.get("YOUTUBE_VIDEO_PATH", "output/video/final.mp4")
 PRIVACY = os.environ.get("YOUTUBE_PRIVACY_STATUS", "private")
-if PRIVACY != "private":
-    print("Refusing non-private upload. Initial automation is private-only.")
+if PRIVACY != "public":
+    print("Refusing upload unless the approved workflow explicitly sets public visibility.")
     sys.exit(1)
 
 def fail(message):
@@ -92,7 +92,7 @@ metadata = {
         "tags": ["facts", "amazing facts", "shorts", "education"],
     },
     "status": {
-        "privacyStatus": "private",
+        "privacyStatus": PRIVACY,
         "selfDeclaredMadeForKids": False,
     },
 }
@@ -129,13 +129,13 @@ video_id = result.get("id")
 if not video_id:
     fail("Upload response did not contain a video ID.")
 os.makedirs("output/youtube", exist_ok=True)
-record = {"video_id": video_id, "title": title, "privacy_status": "private",
+record = {"video_id": video_id, "title": title, "privacy_status": PRIVACY,
           "url": "https://www.youtube.com/watch?v=" + video_id}
 json.dump(record, open("output/youtube/latest-upload.json", "w"), indent=2)
-history[video_hash] = {"video_id": video_id, "title": title, "privacy_status": "private"}
+history[video_hash] = {"video_id": video_id, "title": title, "privacy_status": PRIVACY}
 json.dump(history, open(history_path, "w"), indent=2)
-open("output/youtube/upload-status.txt", "w").write("OK PRIVATE " + video_id + "\n")
+open("output/youtube/upload-status.txt", "w").write("OK PUBLIC " + video_id + "\n")
 print("YOUTUBE_UPLOAD_OK")
 print("Video ID: " + video_id)
-print("Privacy: PRIVATE")
+print("Privacy: " + PRIVACY.upper())
 print("URL: " + record["url"])
