@@ -1,2 +1,6 @@
-FAILED
-topic_word must be one lowercase word
+SUCCESS
+Attempts: 3
+Topic: Why are flamingos pink?
+Narration words: 103
+Scenes: 8
+Source URLs supplied: 5
