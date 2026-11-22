@@ -12,7 +12,9 @@ import urllib.error
 import urllib.request
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
-MAX_GEMINI_CALLS = 40      # per video; a safety limit for the free tier
+MAX_GEMINI_CALLS = 24      # per video; keep free-tier usage bounded
+MAX_MODELS_PER_REQUEST = 3
+RATE_LIMIT_WAIT_SECONDS = 30
 
 
 def http_json(url, payload=None, headers=None, timeout=120):
@@ -101,7 +103,8 @@ class Gemini:
         body = {"contents": [{"role": "user", "parts": parts}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}
         # Try stable Flash models first, then the listed latest/Flash-Lite fallbacks.
-        models_to_try = self.models[:5]
+        models_to_try = self.models[:MAX_MODELS_PER_REQUEST]
+        rate_limited = False
         for model in models_to_try:
             for attempt in range(2):
                 self.calls += 1
@@ -116,14 +119,23 @@ class Gemini:
                         return {"best": best if 0 <= best <= len(candidates) else 0, "reason": str(result.get("reason", ""))}
                     except Exception:
                         break
-                if code in (0, 429, 500, 502, 503, 504) and attempt == 0:
-                    delay = 15 if code == 429 else 8
+                if code == 429:
+                    if attempt == 0:
+                        print("Gemini rate limit (HTTP 429); waiting %ss before one retry" % RATE_LIMIT_WAIT_SECONDS)
+                        time.sleep(RATE_LIMIT_WAIT_SECONDS)
+                        continue
+                    rate_limited = True
+                    break
+                if code in (0, 500, 502, 503, 504) and attempt == 0:
+                    delay = 10
                     print("Gemini model %s returned HTTP %s; retrying in %ss" % (model, code, delay))
                     time.sleep(delay)
                     continue
                 break
+            if rate_limited:
+                break
         self.failures += 1
-        self.note = "Gemini did not answer (models tried: %s; last HTTP %s)" % (", ".join(models_to_try), code)
+        self.note = "Gemini did not answer (models tried: %s; last HTTP %s%s)" % (", ".join(models_to_try), code, "; rate limit persisted after waiting" if rate_limited else "")
         return None
 
     def improve_queries(self, topic, sentence, visual, reason, tried):
