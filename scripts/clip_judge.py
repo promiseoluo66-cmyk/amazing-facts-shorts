@@ -132,10 +132,10 @@ class Gemini:
             raise RuntimeError("Gemini is unavailable for improved searches: %s" % (self.note or "call limit reached"))
 
         prompt = (
-            "You are improving Pixabay STOCK VIDEO search phrases for one scene in a YouTube Short.\\n"
-            "Topic: %s\\nScene narration: %s\\nIntended visual: %s\\n"
-            "Your previous visual inspection rejected the candidates for this reason: %s\\n"
-            "Search phrases already tried: %s\\n\\n"
+            "You are improving Pixabay STOCK VIDEO search phrases for one scene in a YouTube Short.\n"
+            "Topic: %s\nScene narration: %s\nIntended visual: %s\n"
+            "Your previous visual inspection rejected the candidates for this reason: %s\n"
+            "Search phrases already tried: %s\n\n"
             "Infer what was wrong with the rejected visuals and correct the search strategy. "
             "Suggest 3 genuinely different, concrete, filmable Pixabay search phrases, each 1 to 4 words. "
             "Prefer real-world subjects and actions that a stock-video library is likely to contain. "
@@ -166,8 +166,8 @@ class Gemini:
                 tried_lower = {str(t).strip().casefold() for t in tried}
                 out = []
                 for item in items:
-                    phrase = re.sub(r"[^a-zA-Z0-9\\s-]", " ", str(item)).strip()
-                    phrase = re.sub(r"\\s+", " ", phrase)
+                    phrase = re.sub(r"[^a-zA-Z0-9\s-]", " ", str(item)).strip()
+                    phrase = re.sub(r"\s+", " ", phrase)
                     if not phrase or phrase.casefold() in tried_lower or phrase.casefold() in {x.casefold() for x in out}:
                         continue
                     if len(phrase.split()) > 4:
