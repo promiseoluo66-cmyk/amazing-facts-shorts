@@ -23,7 +23,6 @@ on:
       - '.github/workflows/make-video.yml'
       - 'scripts/**'
       - 'tests/**'
-      - 'data/run-video-now.txt'
 
 permissions:
   contents: write
@@ -46,9 +45,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
 
   video:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-video-now]'))
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -56,6 +53,7 @@ jobs:
       JOB_ID: ${{ github.event.inputs.job_id || (github.event_name == 'workflow_run' && format('S{0}', github.event.workflow_run.run_number)) || format('run-{0}', github.run_number) }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
@@ -174,7 +172,11 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add output/jobs output/footage output/video/*.txt output/voice/words.json data/topics.json data/youtube
+          mkdir -p output/jobs output/footage output/video data/youtube
+          git add -A -- output/jobs output/footage data/topics.json data/youtube
+          if compgen -G 'output/video/*.txt' > /dev/null; then
+            git add -A -- output/video/*.txt
+          fi
           # keep the MP4 in the repo only when it could not be delivered to Telegram (never for a dropped topic)
           if [ "${DROPPED:-}" != "true" ] && [ ! -f "output/jobs/$JOB_ID/delivered" ] && [ -f output/video/final.mp4 ]; then
             cp output/video/final.mp4 "output/jobs/$JOB_ID/final.mp4"
