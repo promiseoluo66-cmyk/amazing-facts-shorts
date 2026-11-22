@@ -37,6 +37,14 @@ def verify_run(state, source_run_id):
     if str(state.get("source_run_id")) != str(source_run_id):
         raise ValueError("The source run ID does not match this approval record")
 
+def validate(args):
+    _, state = load_state(args.job_id)
+    verify_run(state, args.source_run_id)
+    if state.get("status") != "pending":
+        raise ValueError("Approval is not pending; current status is " + str(state.get("status")))
+    print("APPROVAL_VALIDATED: " + args.job_id)
+
+
 def reject(args):
     path, state = load_state(args.job_id)
     verify_run(state, args.source_run_id)
@@ -119,11 +127,28 @@ def finish(args):
     save(path, state)
 
 def notify(args):
-    _, state = load_state(args.job_id)
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or "8056941502"
     if not token:
         print("Telegram status notice skipped: bot token is not configured")
+        return
+    try:
+        _, state = load_state(args.job_id)
+        verify_run(state, args.source_run_id)
+    except Exception:
+        message = (
+            "⚠️ Approval was not processed. No matching pending approval record "
+            "was found for job %s and source run %s. No YouTube upload was attempted."
+            % (args.job_id, args.source_run_id)
+        )
+        payload = urllib.parse.urlencode({"chat_id": chat, "text": message[:3900]}).encode()
+        request = urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % token, data=payload)
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                result = json.load(response)
+            print("Telegram status notification: " + ("sent" if result.get("ok") else "not sent"))
+        except Exception as exc:
+            print("Telegram status notification failed: " + type(exc).__name__)
         return
     status = state.get("status", "unknown")
     title = state.get("title", args.job_id)
@@ -150,7 +175,7 @@ def notify(args):
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ("reject", "begin", "fail", "finish", "notify"):
+    for command in ("validate", "reject", "begin", "fail", "finish", "notify"):
         p = sub.add_parser(command)
         p.add_argument("--job-id", required=True)
         p.add_argument("--source-run-id", required=True)
@@ -162,7 +187,7 @@ def main():
             p.add_argument("--result", required=True)
     args = parser.parse_args()
     try:
-        {"reject": reject, "begin": begin, "fail": fail, "finish": finish, "notify": notify}[args.command](args)
+        {"validate": validate, "reject": reject, "begin": begin, "fail": fail, "finish": finish, "notify": notify}[args.command](args)
     except Exception as exc:
         print("APPROVAL PROCESS ERROR: " + str(exc))
         sys.exit(1)
