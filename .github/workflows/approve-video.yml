@@ -43,7 +43,7 @@ jobs:
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-      YOUTUBE_PRIVACY_STATUS: private
+      YOUTUBE_PRIVACY_STATUS: public
       YOUTUBE_VIDEO_PATH: output/video/final.mp4
     steps:
       - name: Check out latest repository state
@@ -109,7 +109,7 @@ jobs:
             --job-id "$JOB_ID" --source-run-id "$SOURCE_RUN_ID" \
             --reason "The approval lock could not be saved to GitHub. No YouTube upload was started."
 
-      - name: Upload to YouTube as PRIVATE
+      - name: Upload to YouTube as PUBLIC
         id: upload
         if: steps.lock.outcome == 'success'
         run: python3 scripts/youtube_upload.py
