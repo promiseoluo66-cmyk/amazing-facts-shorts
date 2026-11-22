@@ -23,6 +23,7 @@ on:
       - '.github/workflows/make-video.yml'
       - 'scripts/**'
       - 'tests/**'
+      - 'data/run-video-now.txt'
 
 permissions:
   contents: write
@@ -45,7 +46,9 @@ jobs:
         run: python3 -m unittest discover -s tests -v
 
   video:
-    if: github.event_name != 'push' && (github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success'))
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-video-now]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
