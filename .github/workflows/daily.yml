@@ -1,15 +1,15 @@
 name: Daily video
 
-# Three videos a day. Nigeria time (WAT, UTC+1): target Telegram delivery near 09:00, 15:00 and 20:00.
-# Start each run 30 minutes early: 07:30, 13:30 and 18:30 UTC (08:30, 14:30 and 19:30 WAT).
+# Three daily runs start at 09:00, 15:00 and 20:00 Nigeria time (WAT, UTC+1).
+# GitHub Actions uses UTC, so these are 08:00, 14:00 and 19:00 UTC.
 # Each run picks the next topic, researches it, starts the script generator, and the rest chains on by itself.
 # A run can also be started by changing the file data/run-now.txt (lets Claude start one without the Actions page).
 # The input "drops" counts topics dropped in a row because no fitting footage was found (the video workflow sets it).
 on:
   schedule:
-    - cron: '30 7 * * *'
-    - cron: '30 13 * * *'
-    - cron: '30 18 * * *'
+    - cron: '0 8 * * *'
+    - cron: '0 14 * * *'
+    - cron: '0 19 * * *'
   workflow_dispatch:
     inputs:
       drops:
