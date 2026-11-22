@@ -150,7 +150,8 @@ class Gemini:
         last_code = 0
         models_to_try = self.models[:5]
         for model in models_to_try:
-            if self.calls >= MAX_GEMINI_CALLS:
+            # Reserve one call so Gemini can judge the clips found by this improved search.
+            if self.calls >= MAX_GEMINI_CALLS - 1:
                 break
             self.calls += 1
             last_code, resp = http_json(
