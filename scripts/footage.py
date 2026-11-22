@@ -1,9 +1,9 @@
 """Step 6: find and approve real stock footage before rendering.
 For each scene, Pixabay is searched and Gemini must inspect preview frames and approve a matching clip.
-If Gemini rejects all candidates, DeepSeek suggests better search phrases for up to two additional search rounds.
+If Gemini rejects all candidates, Gemini uses its own visual feedback to suggest better search phrases for up to two additional search rounds.
 If a scene still has no fitting clip after the three search rounds, the whole topic is dropped.
 No unchecked clip or neighbouring-scene substitute is ever accepted.
-Missing/unavailable Gemini, DeepSeek, or Pixabay services stop the job as an error; they do not falsely mark a topic as having no footage.
+Missing/unavailable Gemini or Pixabay services stop the job as an error; they do not falsely mark a topic as having no footage.
 FOOTAGE_AVOID=<path to an earlier footage.json> makes the quality-gate retry choose different clips."""
 import json
 import os
@@ -223,7 +223,7 @@ for i, sc in enumerate(scenes):
     while cand is None and rnd < EXTRA_ROUNDS and JUDGE.available:
         rnd += 1
         try:
-            new_queries = clip_judge.improve_queries(topic_label, sentence, visual, reason, tried)
+            new_queries = JUDGE.improve_queries(topic_label, sentence, visual, reason, tried)
         except RuntimeError as exc:
             log.append("BLOCKED: improved-search service failed: %s" % exc)
             finish(1)
