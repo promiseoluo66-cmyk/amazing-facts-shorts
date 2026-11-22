@@ -1,1 +1,1 @@
-Run requested 2026-11-14 21:35 UTC (first manual test after adding the Tavily key)
+Manual full production run requested 2026-11-22. Start one end-to-end video job; require Telegram owner approval before any YouTube publication.
