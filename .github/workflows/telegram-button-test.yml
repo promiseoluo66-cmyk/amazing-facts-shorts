@@ -1,0 +1,40 @@
+name: Telegram button test
+
+# Sends two test messages to the owner. The buttons point at a job that does not exist (TEST-DRYRUN), so pressing them
+# can only produce a safe "not found" result from the approval workflow. Nothing is uploaded.
+# Start it by changing data/button-test.txt.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/button-test.txt'
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
+    steps:
+      - name: Send test buttons
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          token, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
+          def send(text, keyboard):
+              payload = {"chat_id": chat, "text": text, "reply_markup": {"inline_keyboard": keyboard}}
+              req = urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % token,
+                                           data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+              print(json.load(urllib.request.urlopen(req, timeout=60)).get("ok"))
+          send("TEST 1 of 2 (dry run). These buttons use a job that does not exist, so nothing can be uploaded. "
+               "Tap APPROVE once, then tap it again if the buttons are still there.",
+               [[{"text": "\u2705 APPROVE (test)", "callback_data": "af:approve:TEST-DRYRUN:1"},
+                 {"text": "\u274c REJECT (test)", "callback_data": "af:reject:TEST-DRYRUN:1"}]])
+          send("TEST 2 of 2 (dry run). Tap each: the first should answer that the preview is above, the second should be ignored as an invalid button.",
+               [[{"text": "PREVIEW (test)", "callback_data": "af:preview:TEST-DRYRUN:1"},
+                 {"text": "INVALID (test)", "callback_data": "af:approve:bad"}]])
+          PY

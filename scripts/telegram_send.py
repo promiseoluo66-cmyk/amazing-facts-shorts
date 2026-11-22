@@ -1,6 +1,8 @@
 """Send the finished video and the check-list to Telegram, or report a failed job.
 Usage: python3 scripts/telegram_send.py send|fail
-Needs TELEGRAM_BOT_TOKEN. TELEGRAM_CHAT_ID is optional: if missing, it is read from the bot's latest message."""
+Needs TELEGRAM_BOT_TOKEN. TELEGRAM_CHAT_ID is optional: if missing, it is read from the bot's latest message.
+The video is sent as a playable video with two buttons (APPROVE and REJECT) attached to the same message.
+If the video cannot be sent, a failure message says so (nothing is dropped silently)."""
 import json
 import os
 import subprocess
@@ -47,6 +49,15 @@ def read(path, default=""):
         return open(path).read().strip()
     except Exception:
         return default
+
+
+def alert(text):
+    """Tell the owner something went wrong with this job, so a video is never dropped silently."""
+    message = "Video job %s needs your attention.\n\n%s" % (job, text)
+    if run_url:
+        message += "\n\nGitHub run: " + run_url
+    res = api("sendMessage", {"chat_id": chat, "text": message[:3900]})
+    log.append("Alert sent" if res.get("ok") else "Alert not sent: %s" % res.get("description"))
 
 
 def factcheck_text():
@@ -124,31 +135,41 @@ except Exception:
     script = {}
 needs_review, quality_msg = quality()
 title = str(script.get("title", "New video"))
-duration = (json.load(open("output/quality.json")).get("technical") or {}).get("duration")
+try:
+    duration = (json.load(open("output/quality.json")).get("technical") or {}).get("duration")
+except Exception:
+    duration = None
 description = str(script.get("description") or "")
 run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
 if not run_id.isdigit():
     log.append("Missing GitHub run ID; approval buttons were not attached")
+    alert("The video was built but the approval buttons could not be attached (missing run ID).")
     done()
+
+
 def callback(action):
     value = "af:%s:%s:%s" % (action, job, run_id)
     if len(value.encode("utf-8")) > 64:
         raise ValueError("Telegram approval callback exceeds 64 bytes")
     return value
+
+
 try:
+    # two buttons only, on the same message as the playable video
     keyboard = {"inline_keyboard": [
-        [{"text": "✅ APPROVE & UPLOAD", "callback_data": callback("approve")},
-         {"text": "❌ REJECT VIDEO", "callback_data": callback("reject")}],
-        [{"text": "▶️ PREVIEW VIDEO", "callback_data": callback("preview")}]
+        [{"text": "\u2705 APPROVE", "callback_data": callback("approve")},
+         {"text": "\u274c REJECT", "callback_data": callback("reject")}]
     ]}
 except ValueError as exc:
     log.append(str(exc))
+    alert("The video was built but the approval buttons could not be created: %s" % exc)
     done()
 caption = ("READY FOR YOUR APPROVAL\n%s\nDuration: %s seconds\n%s\n\n%s\n\n%s" % (
     title, duration if duration is not None else "unavailable", script.get("hook", ""),
     description[:250], " ".join(script.get("hashtags", []))))[:1000]
 if not os.path.exists("output/video/final.mp4"):
     log.append("No video file found, nothing sent")
+    alert("The job finished but there is no video file to send.")
     done()
 r = subprocess.run(["curl", "-sS", "-m", "600", "--form-string", "chat_id=" + chat, "-F", "video=@output/video/final.mp4",
                     "--form-string", "caption=" + caption, "--form-string", "supports_streaming=true",
@@ -161,8 +182,9 @@ except Exception:
     res = {"ok": False, "description": "no readable reply from Telegram"}
 if not res.get("ok"):
     log.append("Video not sent: %s" % res.get("description"))
+    alert("The video could not be sent to Telegram: %s\nThe file is kept in the GitHub run artifacts for manual posting." % res.get("description"))
     done()
-log.append("Video sent")
+log.append("Video sent with APPROVE and REJECT buttons")
 
 msg1 = "\n".join(["Job " + job, "", "VIDEO QUALITY CHECK", quality_msg, "", "AUTO FACT-CHECK", factcheck_text(), "", "SCRIPT", script.get("narration", "")])
 lines = ["CHECK THESE CLAIMS BEFORE POSTING"]
