@@ -10,7 +10,7 @@ import urllib.request
 API_URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
 MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
 
-SYSTEM_PROMPT = """You write scripts for YouTube Shorts on Amazing Facts Explained. Output exactly one JSON object. Required keys: title, hook, narration, topic_word, emphasis, scenes, hashtags, claims_to_verify, used_sources. Narration should preferably be 95–115 words, plain spoken English, and include the hook as its first sentence. Scenes must contain 7–9 objects in spoken order, each with text and visual. Scene texts joined with spaces are the complete narration. Each visual must start with topic_word and add one or two useful search terms. Emphasis is 4–6 short phrases copied exactly from narration. Hashtags is an array of 4 starting with #. claims_to_verify is a list of factual claims. used_sources is a list of short paraphrases of the supplied source facts. Every factual claim in the narration must be supported by the supplied source facts. Do not guess or generalize beyond them. Match the strength of sources. If source facts are too thin for 95 words, write a shorter script rather than adding unsupported claims. Prefer dramatic footage and close-ups. Avoid ambiguous topic words when a clearer one exists. Tone: sharp, curious friend; conversational and playful; no grand or poetic phrasing. Open a curiosity loop in the first two lines. The hook must be exactly true and not exaggerated. Never start with Did you know, Have you ever wondered or Here is why. Use short sentences and concrete details. Put the biggest surprising number or fact in its own short sentence. Avoid filler transitions and the words fascinating, amazing, incredible and wonder. End with a concrete fact or callback, never a question. Do not add like, follow or subscribe lines. Output JSON only."""
+SYSTEM_PROMPT = """You write scripts for YouTube Shorts on Amazing Facts Explained. Output exactly one JSON object. Required keys: title, hook, narration, topic_word, emphasis, scenes, hashtags, claims_to_verify, used_sources. Narration should preferably be 95–115 words, plain spoken English, and include the hook as its first sentence. Scenes must contain 7–9 objects in spoken order, each with text and visual. Scene texts joined with spaces are the complete narration. topic_word must be one lowercase word; a single hyphenated compound is allowed (for example, deep-sea), but never include spaces. Each visual must start with topic_word and add one or two useful search terms. Emphasis is 4–6 short phrases copied exactly from narration. Hashtags is an array of 4 starting with #. claims_to_verify is a list of factual claims. used_sources is a list of short paraphrases of the supplied source facts. Every factual claim in the narration must be supported by the supplied source facts. Do not guess or generalize beyond them. Match the strength of sources. If source facts are too thin for 95 words, write a shorter script rather than adding unsupported claims. Prefer dramatic footage and close-ups. Avoid ambiguous topic words when a clearer one exists. Tone: sharp, curious friend; conversational and playful; no grand or poetic phrasing. Open a curiosity loop in the first two lines. The hook must be exactly true and not exaggerated. Never start with Did you know, Have you ever wondered or Here is why. Use short sentences and concrete details. Put the biggest surprising number or fact in its own short sentence. Avoid filler transitions and the words fascinating, amazing, incredible and wonder. End with a concrete fact or callback, never a question. Do not add like, follow or subscribe lines. Output JSON only."""
 
 def write_status(message):
     os.makedirs("output", exist_ok=True)
@@ -49,9 +49,13 @@ def validate_script(obj):
         if not isinstance(obj.get(key), str) or not obj[key].strip():
             raise ValueError("Script field is empty or invalid: " + key)
 
-    topic = obj["topic_word"].strip().lower()
-    if not re.fullmatch(r"[a-z0-9]+", topic):
-        raise ValueError("topic_word must be one lowercase word")
+    # Models sometimes return a phrase such as "deep-sea fish". Keep its first
+    # complete word (including a legitimate hyphenated compound) as the search anchor.
+    # This keeps the field machine-friendly without throwing away the scene search phrases.
+    topic_match = re.search(r"[a-z0-9]+(?:-[a-z0-9]+)*", obj["topic_word"].strip().lower())
+    if not topic_match:
+        raise ValueError("topic_word must contain at least one lowercase word")
+    topic = topic_match.group(0)
     scenes = obj.get("scenes")
     if not isinstance(scenes, list) or not 7 <= len(scenes) <= 9:
         raise ValueError("Script must contain 7 to 9 scenes")
