@@ -1,0 +1,20 @@
+name: Dispatch saved video
+
+on:
+  push:
+    paths:
+      - 'data/run-video-now.txt'
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    if: contains(github.event.head_commit.message, '[run-video-now]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the real Make video workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run make-video.yml --repo "$GITHUB_REPOSITORY" --ref main
