@@ -119,8 +119,15 @@ if not chat:
     log.append("Chat found from the bot's latest message")
 
 if mode == "fail":
-    detail = read("output/script-status.txt") or read("output/pick-status.txt")
+    # Report the stage that actually failed; script status may say SUCCESS even when a later stage fails.
+    detail = (read("output/footage/footage-status.txt")
+              or read("output/factcheck-status.txt")
+              or read("output/video/render-status.txt")
+              or read("output/script-status.txt")
+              or read("output/pick-status.txt"))
     message = "Video job %s failed." % job
+    if read("output/footage/footage-status.txt"):
+        message += "\\n\\nFailed stage: Pixabay footage selection / Gemini clip check"
     if detail:
         message += "\n\nFailure detail:\n" + detail[:2500]
     if run_url:
