@@ -1,81 +1,83 @@
 {
-  "title": "Flamingos Aren’t Born Pink—They Earn It",
-  "hook": "A flamingo isn’t born pink—it earns its color at dinner.",
-  "narration": "A flamingo isn’t born pink—it earns its color at dinner. Chicks hatch with gray feathers. Their famous blush comes from carotenoids, natural pigments that also make carrots orange and tomatoes red. Flamingos eat algae and brine shrimp, which pack those pigments. Enzymes in the flamingo’s liver break the carotenoids down into pink and orange molecules. Those molecules get deposited into feathers, legs, and beaks. The exact shade depends on the menu. American flamingos turn brighter red from more beta-carotene; lesser flamingos stay paler pink. Even captive flamingos can fade if their food lacks enough carotene. So a flamingo really is what it eats.",
-  "topic_word": "flamingo",
+  "title": "The Hummingbird’s Upstroke Isn’t Wasted",
+  "hook": "A hummingbird’s upstroke isn’t wasted.",
+  "narration": "A hummingbird’s upstroke isn’t wasted. Most birds collapse their wings on the way up, so the upstroke gives almost no lift. Hummingbirds twist the wrist instead, flipping the wing through a 140-degree arc. That inverted wing makes the upstroke generate lift too. It’s the same trick insects use, but with bird bones. The secret is a compressed skeleton: the wrist sits close to the shoulder, so a small twist spins the whole wing. The chest muscles fire in high gear, and wings can beat 80 times a second. That’s how they hover, fly straight up, and straight down. In a courtship dive, a male can hit 60 miles per hour.",
+  "topic_word": "hummingbird",
   "emphasis": [
-    "isn’t born pink",
-    "earns its color at dinner",
-    "comes from carotenoids",
-    "break the carotenoids down",
-    "depends on the menu",
-    "really is what it eats"
+    "upstroke isn’t wasted",
+    "twist the wrist",
+    "140-degree arc",
+    "upstroke generate lift",
+    "beat 80 times a second",
+    "hit 60 miles per hour"
   ],
   "scenes": [
     {
-      "text": "A flamingo isn’t born pink—it earns its color at dinner. Chicks hatch with gray feathers.",
-      "visual": "flamingo chick gray"
+      "text": "A hummingbird’s upstroke isn’t wasted.",
+      "visual": "hummingbird hovering close-up"
     },
     {
-      "text": "Their famous blush comes from carotenoids, natural pigments that also make carrots orange and tomatoes red.",
-      "visual": "flamingo carotenoid pigments"
+      "text": "Most birds collapse their wings on the way up, so the upstroke gives almost no lift.",
+      "visual": "hummingbird wing movement slow motion"
     },
     {
-      "text": "Flamingos eat algae and brine shrimp, which pack those pigments.",
-      "visual": "flamingo eating brine shrimp"
+      "text": "Hummingbirds twist the wrist instead, flipping the wing through a 140-degree arc.",
+      "visual": "hummingbird wing twist skeleton"
     },
     {
-      "text": "Enzymes in the flamingo’s liver break the carotenoids down into pink and orange molecules.",
-      "visual": "flamingo liver anatomy"
+      "text": "That inverted wing makes the upstroke generate lift too.",
+      "visual": "hummingbird wing rotation upside down"
     },
     {
-      "text": "Those molecules get deposited into feathers, legs, and beaks.",
-      "visual": "flamingo feathers closeup"
+      "text": "It’s the same trick insects use, but with bird bones.",
+      "visual": "hummingbird insect wing comparison"
     },
     {
-      "text": "The exact shade depends on the menu. American flamingos turn brighter red from more beta-carotene; lesser flamingos stay paler pink.",
-      "visual": "flamingo color variations"
+      "text": "The secret is a compressed skeleton: the wrist sits close to the shoulder, so a small twist spins the whole wing.",
+      "visual": "hummingbird skeleton x-ray wing"
     },
     {
-      "text": "Even captive flamingos can fade if their food lacks enough carotene.",
-      "visual": "flamingo captive zoo"
+      "text": "The chest muscles fire in high gear, and wings can beat 80 times a second.",
+      "visual": "hummingbird chest muscles high speed"
     },
     {
-      "text": "So a flamingo really is what it eats.",
-      "visual": "flamingo diet pink"
+      "text": "That’s how they hover, fly straight up, and straight down.",
+      "visual": "hummingbird flying up and down"
+    },
+    {
+      "text": "In a courtship dive, a male can hit 60 miles per hour.",
+      "visual": "hummingbird courtship dive speed"
     }
   ],
   "hashtags": [
-    "#Flamingo",
-    "#WildlifeFacts",
-    "#AnimalColors",
-    "#NatureSecrets"
+    "#hummingbird",
+    "#nature",
+    "#science",
+    "#wildlife"
   ],
   "claims_to_verify": [
-    "Flamingo chicks hatch with gray feathers.",
-    "Carotenoids also give carrots and tomatoes their vivid colors.",
-    "Flamingos get carotenoids from eating algae and brine shrimp.",
-    "Liver enzymes break down carotenoids into pink and orange pigment molecules.",
-    "Pigments are deposited into flamingos’ feathers, legs, and beaks.",
-    "The shade of pink depends on the amount of carotenoids in the diet.",
-    "American flamingos can appear brighter red, while lesser flamingos appear paler pink.",
-    "Captive flamingos may turn pale if their diet lacks enough carotene."
+    "Most birds get almost no lift from the upstroke.",
+    "Hummingbirds twist their wrists to flip their wings.",
+    "The wing flips through a 140-degree arc.",
+    "Hummingbirds create lift on both the upstroke and downstroke, like insects.",
+    "Hummingbird wings can beat up to 80 times per second.",
+    "Male hummingbirds can dive at up to 60 miles per hour during courtship."
   ],
   "used_sources": [
-    "Wikipedia: color comes from carotenoids in diet; American flamingos redder from beta-carotene, lesser flamingos paler; captive flamingos may fade without carotene.",
-    "Smithsonian: flamingos born gray; brine shrimp carry carotenoids from algae; liver enzymes deposit pigments in feathers, legs, and beaks.",
-    "Natural History Museum: chicks gray; carotenoids same as those in carrots and tomatoes; shade depends on dietary pigment levels.",
-    "Britannica: beta-carotene found in algae, brine fly larvae, and brine shrimp; enzymes break down carotenoids and liver absorbs them.",
-    "National Zoo: plants produce carotenoids; algae and brine shrimp; flamingos metabolize pigments into pink feathers."
+    "National Geographic: Hummingbirds invert wings by twisting wrists, making the upstroke aerodynamically effective, unlike most birds.",
+    "Nature: Hedrick confirmed the 1939 hypothesis; flight muscle works in high gear and flips wing through a 140-degree arc.",
+    "Smithsonian Gardens: Rotating wings create lift on up and down strokes, allowing hover; wings beat up to 80 times per second.",
+    "Britannica: Hummingbird wings attach only at the shoulder, enabling hover and straight up/down flight; courtship dives reach 55-60 mph."
   ],
   "visual_terms": [
-    "flamingo chick gray",
-    "flamingo carotenoid pigments",
-    "flamingo eating brine shrimp",
-    "flamingo liver anatomy",
-    "flamingo feathers closeup",
-    "flamingo color variations",
-    "flamingo captive zoo",
-    "flamingo diet pink"
+    "hummingbird hovering close-up",
+    "hummingbird wing movement slow motion",
+    "hummingbird wing twist skeleton",
+    "hummingbird wing rotation upside down",
+    "hummingbird insect wing comparison",
+    "hummingbird skeleton x-ray wing",
+    "hummingbird chest muscles high speed",
+    "hummingbird flying up and down",
+    "hummingbird courtship dive speed"
   ]
 }
