@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import urllib.request
 
 import clip_judge
 
@@ -153,3 +154,78 @@ else:
 print("GROQ_IMAGE_INPUT_ACCEPTED=true")
 print("Probe response parsed as JSON: " + str(parsed))
 print("NOTE: This confirms image-input transport only; it does not prove accurate subject recognition.")
+
+# Real-world, licensed visual-identity evaluation. These images are downloaded
+# temporarily in the Actions runner and are not committed to the repository.
+# Positive: Ruby-Throated Hummingbird in flight, Gareth Rasberry, CC BY-SA 3.0.
+# https://commons.wikimedia.org/wiki/File:Ruby-Throated_Hummingbird_in_flight.jpg
+# Negative: Hemaris thysbe (hummingbird clearwing moth), Jacy Lucier, CC BY-SA 4.0.
+# https://commons.wikimedia.org/wiki/File:Hemaris_thysbe_1.jpg
+TEST_IMAGES = {
+    "real_hummingbird": (
+        "https://upload.wikimedia.org/wikipedia/commons/c/c2/Ruby-Throated_Hummingbird_in_flight.jpg",
+        "hummingbird, ruby-throated hummingbird, bird, flying",
+    ),
+    "hummingbird_hawk_moth": (
+        "https://upload.wikimedia.org/wikipedia/commons/6/63/Hemaris_thysbe_1.jpg",
+        "hummingbird, hummingbird hawk moth, insect, moth, hovering",
+    ),
+}
+
+
+def download_test_image(url, destination):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "AmazingFactsShorts-GroqVisualEval/1.0 (+https://github.com/promiseoluo66-cmyk/amazing-facts-shorts)",
+        "Accept": "image/jpeg",
+    })
+    with urllib.request.urlopen(request, timeout=45) as response:
+        content_type = response.headers.get("Content-Type", "").lower()
+        data = response.read(8 * 1024 * 1024 + 1)
+    if not content_type.startswith("image/jpeg"):
+        raise ValueError("test asset did not return JPEG content")
+    if len(data) < 2000 or len(data) > 8 * 1024 * 1024:
+        raise ValueError("test asset size was outside the expected range")
+    with open(destination, "wb") as handle:
+        handle.write(data)
+
+
+with tempfile.TemporaryDirectory() as temp_dir:
+    paths = {}
+    for name, (url, tags) in TEST_IMAGES.items():
+        image_path = os.path.join(temp_dir, name + ".jpg")
+        download_test_image(url, image_path)
+        paths[name] = {"image": image_path, "tags": tags}
+        print("VISUAL_EVAL_ASSET_READY=" + name)
+
+    judge = clip_judge.GroqJudge()
+    if not judge.check_model_access():
+        fail("Groq model access failed before visual identity evaluation: " + judge.note)
+
+    topic = "hummingbird"
+    sentence = "A real hummingbird hovers in flight."
+    visual = "hummingbird bird flying"
+
+    positive = judge.judge(topic, sentence, visual, [paths["real_hummingbird"]])
+    print("VISUAL_EVAL_POSITIVE=" + json.dumps(positive, ensure_ascii=False))
+    negative = judge.judge(topic, sentence, visual, [paths["hummingbird_hawk_moth"]])
+    print("VISUAL_EVAL_LOOKALIKE_ONLY=" + json.dumps(negative, ensure_ascii=False))
+    comparison = judge.judge(
+        topic, sentence, visual,
+        [paths["hummingbird_hawk_moth"], paths["real_hummingbird"]],
+    )
+    print("VISUAL_EVAL_HEAD_TO_HEAD=" + json.dumps(comparison, ensure_ascii=False))
+
+    results_ok = (
+        isinstance(positive, dict) and positive.get("best") == 1
+        and isinstance(negative, dict) and negative.get("best") == 0
+        and isinstance(comparison, dict) and comparison.get("best") == 2
+    )
+    if not results_ok:
+        fail(
+            "Visual identity test did not meet every expected result. "
+            "Expected positive=1, moth-only=0, head-to-head=2. "
+            "Do not enable automatic clip selection on this evidence."
+        )
+
+print("GROQ_VISUAL_IDENTITY_EVAL_PASS=true")
+print("Expected: accept real hummingbird, reject moth-only, choose hummingbird over moth.")
