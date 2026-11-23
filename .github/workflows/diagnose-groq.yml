@@ -4,6 +4,12 @@ name: Diagnose Groq vision
 # writes approval records, sends Telegram messages, or publishes content.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - diagnose-groq-curl-versus-python
+    paths:
+      - '.github/workflows/diagnose-groq.yml'
+      - 'scripts/check_groq.py'
 
 permissions:
   contents: read
