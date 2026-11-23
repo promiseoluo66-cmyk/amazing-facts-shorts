@@ -1,0 +1,2 @@
+Groq vision preflight failed
+BLOCKED: Groq model-list request answered HTTP 403 (provider returned no error detail)

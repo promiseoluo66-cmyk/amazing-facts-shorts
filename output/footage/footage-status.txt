@@ -1,5 +1,2 @@
 Groq vision preflight failed
-The Groq model-list request returned HTTP 403.
-This run did not reach Pixabay footage selection or the Groq visual clip check.
-The Gemini 429 text previously shown was stale footage status from an earlier run.
-No new video was rendered by run-119.
+BLOCKED: Groq model-list request answered HTTP 403 (provider returned no error detail)
