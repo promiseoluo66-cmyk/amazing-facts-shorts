@@ -12,12 +12,12 @@ import subprocess
 import sys
 import urllib.parse
 
-import cloudflare_clip_judge as clip_judge
+import clip_judge
 
 TOP_TAGS = 6
 FALLBACK_TOP_TAGS = 2
-CANDIDATES = 3          # fewer previews per Groq request
-EXTRA_ROUNDS = 0        # no automatic broadening; reject topics without strict matches
+CANDIDATES = 3          # inspect a small candidate set per Groq request
+EXTRA_ROUNDS = 0        # do not broaden searches; drop topics without strict matches
 key = os.environ.get("PIXABAY_API_KEY", "")
 log = []
 os.makedirs("output/footage", exist_ok=True)
@@ -169,11 +169,11 @@ def choose(pool, sentence, visual, scene_no, rnd):
     return pool[cands[res["best"] - 1]["pool_index"]], res["reason"], "picked"
 
 
-JUDGE = clip_judge.CloudflareJudge()
-log.append("Cloudflare Vision check: %s" % ("on (%s)" % clip_judge.MODEL_ID if JUDGE.available
-                                             else "off (%s)" % JUDGE.note))
+JUDGE = clip_judge.GroqJudge()
+log.append("Groq vision check: %s" % ("on (%s)" % clip_judge.MODEL_ID if JUDGE.available
+                                      else "off (%s)" % JUDGE.note))
 if not JUDGE.available:
-    log.append("BLOCKED: Cloudflare Vision approval is required; no unreviewed footage will be used")
+    log.append("BLOCKED: Groq visual approval is required; no unreviewed footage will be used")
     finish(1)
 
 
@@ -201,7 +201,7 @@ for i, sc in enumerate(scenes):
         must = list(dict.fromkeys(vwords + topic_words))
         attempts = [(visual if all(w in vwords for w in topic_words) else topic + " " + visual, must, TOP_TAGS, "visual + topic")]
         # Search a scene-specific fallback before the broad topic-only query.
-        # The visual checker judges each preview against the original scene; unrelated clips must be rejected.
+        # Groq still judges the preview against the original scene, so unrelated clips stay rejected.
         if fb and fb.casefold() != visual.casefold():
             attempts.append((fb, topic_words, TOP_TAGS, "scene fallback"))
     else:
@@ -225,12 +225,30 @@ for i, sc in enumerate(scenes):
     rnd = 0
     while cand is None and rnd < EXTRA_ROUNDS and JUDGE.available:
         rnd += 1
-        # Search expansion is deliberately disabled. Drop the topic rather than
-        # broadening terms and risking unrelated footage.
-        break
+        try:
+            new_queries = JUDGE.improve_queries(topic_label, sentence, visual, reason, tried)
+        except RuntimeError as exc:
+            log.append("BLOCKED: improved-search service failed: %s" % exc)
+            finish(1)
+        if not new_queries:
+            log.append("BLOCKED: improved-search service returned no new search phrases")
+            finish(1)
+        pool = []
+        for q in new_queries:
+            tried.append(q)
+            qw = [w for w in re.findall(r"[a-z]+", q.lower()) if w not in SKIP_WORDS]
+            # Groq judges the picture, so the tag rule is relaxed: the search's first word within the first 10 tags
+            sub = []
+            add_unique(sub, rank(q, qw[:1], 10, seen), "improved search '%s'" % q, 2)
+            for item in sub:
+                if len(pool) < CANDIDATES:
+                    pool.append(item)
+        seen |= {p[1]["id"] for p in pool}
+        log.append("scene %d round %d: Groq said '%s'; new searches: %s" % (i, rnd + 0, reason, ", ".join(new_queries)))
+        cand, reason, status = checked_choose(pool, sentence, visual, i, rnd)
 
     if cand is None and not JUDGE.available:
-        log.append("BLOCKED: Cloudflare Vision became unavailable before the scene could be approved")
+        log.append("BLOCKED: Groq became unavailable before the scene could complete all search rounds")
         finish(1)
 
     if cand is None:
@@ -255,7 +273,7 @@ for i, sc in enumerate(scenes):
 json.dump(chosen, open("output/footage/footage.json", "w"), indent=2)
 found = sum(1 for c in chosen if c["found"])
 failed = [c for c in chosen if not c["found"]]
-log.insert(1, "Cloudflare Vision calls: %d (model used: %s)" % (JUDGE.calls, JUDGE.used_model or "none"))
+log.insert(1, "Groq vision calls: %d (model used: %s)" % (JUDGE.calls, JUDGE.used_model or "none"))
 log.insert(0, "Clips found: %d of %d scenes (topic word: %s)" % (found, len(scenes), topic or "none"))
 
 if failed:
