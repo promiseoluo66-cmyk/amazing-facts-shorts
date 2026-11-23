@@ -1,9 +1,7 @@
-"""Step 6: find and approve real stock footage before rendering.
-For each scene, Pixabay is searched and Groq must inspect preview frames and approve a matching clip.
-If Groq rejects all candidates, Groq uses its own visual feedback to suggest better search phrases for up to two additional search rounds.
-If a scene still has no fitting clip after the three search rounds, the whole topic is dropped.
-No unchecked clip or neighbouring-scene substitute is ever accepted.
-Missing/unavailable Groq or Pixabay services stop the job as an error; they do not falsely mark a topic as having no footage.
+"""Step 6: select stock footage before rendering.
+Normally Groq judges preview images. The explicitly requested one-video trial may skip that judge,
+but it keeps strict Pixabay subject-tag requirements and never substitutes a neighbouring scene.
+If no tag-matching clips exist, the topic is dropped. Missing Pixabay access always stops the job.
 FOOTAGE_AVOID=<path to an earlier footage.json> makes the quality-gate retry choose different clips."""
 import json
 import os
@@ -18,6 +16,7 @@ TOP_TAGS = 6
 FALLBACK_TOP_TAGS = 2
 CANDIDATES = 3          # inspect a small candidate set per Groq request
 EXTRA_ROUNDS = 0        # do not broaden searches; drop topics without strict matches
+SKIP_CLIP_JUDGE = os.environ.get("SKIP_GROQ_CLIP_CHECK", "").strip() == "1"
 key = os.environ.get("PIXABAY_API_KEY", "")
 log = []
 os.makedirs("output/footage", exist_ok=True)
@@ -146,9 +145,13 @@ def add_unique(pool, ranked, label, limit):
 
 
 def choose(pool, sentence, visual, scene_no, rnd):
-    """Return an approved clip, or None only when Groq explicitly rejects all candidates."""
+    """Choose a clip; the one-video trial may skip Groq but never relaxes the tag filters."""
     if not pool:
         return None, "no candidate clips were found", "empty"
+    if SKIP_CLIP_JUDGE:
+        # This branch is enabled only by the dedicated one-run workflow input.
+        # rank() has already required every subject/search word in the clip's first tags.
+        return pool[0], "Groq clip judging skipped for the explicitly requested one-video trial", "skipped_trial"
     if not JUDGE.available:
         raise RuntimeError("Groq clip judging is unavailable: %s" % (JUDGE.note or "limit reached"))
     cands = []
@@ -170,11 +173,15 @@ def choose(pool, sentence, visual, scene_no, rnd):
 
 
 JUDGE = clip_judge.GroqJudge()
-log.append("Groq vision check: %s" % ("on (%s)" % clip_judge.MODEL_ID if JUDGE.available
-                                      else "off (%s)" % JUDGE.note))
-if not JUDGE.available:
-    log.append("BLOCKED: Groq visual approval is required; no unreviewed footage will be used")
-    finish(1)
+if SKIP_CLIP_JUDGE:
+    log.append("WARNING: Groq per-clip visual checker SKIPPED for this one-video trial")
+    log.append("Safety retained: strict Pixabay subject-tag matching, fact-check and finished-video quality gates")
+else:
+    log.append("Groq vision check: %s" % ("on (%s)" % clip_judge.MODEL_ID if JUDGE.available
+                                          else "off (%s)" % JUDGE.note))
+    if not JUDGE.available:
+        log.append("BLOCKED: Groq visual approval is required; no unreviewed footage will be used")
+        finish(1)
 
 
 def checked_choose(pool, sentence, visual, scene_no, rnd):
@@ -247,7 +254,7 @@ for i, sc in enumerate(scenes):
         log.append("scene %d round %d: Groq said '%s'; new searches: %s" % (i, rnd + 0, reason, ", ".join(new_queries)))
         cand, reason, status = checked_choose(pool, sentence, visual, i, rnd)
 
-    if cand is None and not JUDGE.available:
+    if cand is None and not SKIP_CLIP_JUDGE and not JUDGE.available:
         log.append("BLOCKED: Groq became unavailable before the scene could complete all search rounds")
         finish(1)
 

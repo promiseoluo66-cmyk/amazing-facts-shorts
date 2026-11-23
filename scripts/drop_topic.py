@@ -66,8 +66,10 @@ elif mode == "next":
     if drops + 1 >= MAX_DROPS:
         print("Drop limit reached, not starting another topic")
         sys.exit(0)
-    r = subprocess.run(["gh", "workflow", "run", "daily.yml", "--ref", "main", "-f", "drops=%d" % (drops + 1)],
-                       capture_output=True, text=True)
+    command = ["gh", "workflow", "run", "daily.yml", "--ref", "main", "-f", "drops=%d" % (drops + 1)]
+    if os.environ.get("SKIP_GROQ_CLIP_CHECK", "").strip() == "1":
+        command.extend(["-f", "visual_check=skip_for_one_trial"])
+    r = subprocess.run(command, capture_output=True, text=True)
     if r.returncode != 0:
         tell("Could not start the next topic after a drop: %s" % r.stderr.strip()[-300:])
         sys.exit(1)

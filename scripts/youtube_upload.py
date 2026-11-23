@@ -9,8 +9,8 @@ import urllib.request
 
 VIDEO = os.environ.get("YOUTUBE_VIDEO_PATH", "output/video/final.mp4")
 PRIVACY = os.environ.get("YOUTUBE_PRIVACY_STATUS", "private")
-if PRIVACY != "public":
-    print("Refusing upload unless the approved workflow explicitly sets public visibility.")
+if PRIVACY != "private":
+    print("Refusing upload unless the approved workflow explicitly sets private visibility.")
     sys.exit(1)
 
 def fail(message):
@@ -134,7 +134,7 @@ record = {"video_id": video_id, "title": title, "privacy_status": PRIVACY,
 json.dump(record, open("output/youtube/latest-upload.json", "w"), indent=2)
 history[video_hash] = {"video_id": video_id, "title": title, "privacy_status": PRIVACY}
 json.dump(history, open(history_path, "w"), indent=2)
-open("output/youtube/upload-status.txt", "w").write("OK PUBLIC " + video_id + "\n")
+open("output/youtube/upload-status.txt", "w").write("OK " + PRIVACY.upper() + " " + video_id + "\n")
 print("YOUTUBE_UPLOAD_OK")
 print("Video ID: " + video_id)
 print("Privacy: " + PRIVACY.upper())

@@ -16,6 +16,14 @@ on:
         description: 'Topics dropped in a row (set automatically)'
         required: false
         default: '0'
+      visual_check:
+        description: 'Continue the one-video trial without Groq clip judging'
+        required: false
+        type: choice
+        options:
+          - checked
+          - skip_for_one_trial
+        default: checked
   push:
     paths:
       - 'data/run-now.txt'
@@ -49,8 +57,21 @@ jobs:
         id: pause
         run: python3 scripts/check_pause.py
 
+      - name: Read one-video trial option
+        id: visual
+        run: |
+          mode=checked
+          if [ "${{ github.event_name }}" = "push" ] && [ -f data/run-now.txt ] && grep -Fxq "ONE_VIDEO_TRIAL_SKIP_CLIP_JUDGE" data/run-now.txt; then
+            mode=skip_for_one_trial
+          elif [ "${{ github.event.inputs.visual_check || 'checked' }}" = "skip_for_one_trial" ]; then
+            mode=skip_for_one_trial
+          fi
+          echo "visual_check=$mode" >> "$GITHUB_OUTPUT"
+
       - name: Pick a topic, research it and start the script generator
         if: steps.pause.outputs.paused != 'true'
+        env:
+          VIDEO_VISUAL_CHECK: ${{ steps.visual.outputs.visual_check }}
         run: python3 scripts/pick_topic.py
 
       - name: Save the topic list
@@ -63,6 +84,22 @@ jobs:
           git commit -m "Topic list update" || echo "nothing to commit"
           git pull --rebase --autostash -X theirs origin main || true
           git push
+
+      - name: Consume one-video trial trigger
+        if: github.event_name == 'push' && steps.visual.outputs.visual_check == 'skip_for_one_trial' && steps.pause.outputs.paused != 'true'
+        run: |
+          set -e
+          rm -f data/run-now.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A data/run-now.txt
+          if git diff --cached --quiet; then
+            echo "One-video marker was already consumed"
+          else
+            git commit -m "Consume one-video trial trigger [skip ci]"
+            git pull --rebase --autostash origin main
+            git push
+          fi
 
       - name: Tell Telegram if picking failed
         if: failure() && steps.pause.outputs.paused != 'true'

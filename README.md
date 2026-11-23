@@ -4,7 +4,7 @@
 
 The production pipeline runs in **GitHub Actions**. Make.com does not orchestrate video production and does not upload to YouTube. Its intended role is only the instant Telegram callback/command listener for the existing bot @AmazingFactsDeliveryBot.
 
-The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects Pixabay footage, and uses Groq's Qwen 3.8 vision model to inspect one still preview image per candidate clip before rendering Shorts and performing quality checks. It does not inspect every frame of the full-motion clip. A completed video is sent to Telegram for owner approval.
+The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects Pixabay footage, and normally uses Groq's Qwen 3.8 vision model to inspect one still preview image per candidate clip before rendering Shorts and performing quality checks. A dedicated one-video trial option can skip only this per-clip judge while retaining strict Pixabay tag matching, fact-checking and finished-video quality checks. It does not inspect every frame of the full-motion clip. A completed video is sent to Telegram for owner approval.
 
 ## Daily schedule and one-week supervised test
 
@@ -23,7 +23,7 @@ For the first seven days, every completed video remains in Telegram approval mod
 - GitHub retains the exact MP4, script and quality report as a three-day workflow artifact.
 - The Telegram message includes APPROVE & UPLOAD, REJECT VIDEO and PREVIEW VIDEO buttons.
 - The production workflow does not upload to YouTube.
-- Only the separate Telegram video approval workflow can upload, and it explicitly sets YouTube privacy to private.
+- Only the separate Telegram video approval workflow can upload after the owner's explicit approval, and it enforces private YouTube visibility.
 - Make must verify the owner's Telegram user ID and private chat ID before dispatching approval or control workflows.
 - Repeated approval presses are blocked by a persisted per-job state and GitHub Actions concurrency.
 - If the artifact expires or cannot be downloaded, the job is marked failed and no upload occurs.
