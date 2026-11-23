@@ -21,22 +21,76 @@ RATE_LIMIT_WAIT_SECONDS = 45
 TRANSIENT_WAIT_SECONDS = 20
 
 
+LAST_HTTP_DIAGNOSTICS = {}
+DIAGNOSTIC_HEADER_NAMES = (
+    "content-type", "x-request-id", "request-id", "retry-after",
+    "x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset",
+    "x-ratelimit-limit-requests", "x-ratelimit-remaining-requests", "x-ratelimit-reset-requests",
+    "x-ratelimit-limit-tokens", "x-ratelimit-remaining-tokens", "x-ratelimit-reset-tokens",
+)
+
+
+def _response_payload(raw):
+    text = raw.decode("utf-8", errors="replace")
+    try:
+        return json.loads(text)
+    except Exception:
+        return {"_raw_body": text[:1000]}
+
+
 def http_json(url, payload=None, headers=None, timeout=120):
+    """Make a JSON request and retain safe response diagnostics without logging credentials."""
     data = json.dumps(payload).encode() if payload is not None else None
     h = dict(headers or {})
     if payload is not None:
         h["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=h)
+    LAST_HTTP_DIAGNOSTICS.clear()
+    started = time.monotonic()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, json.load(r)
+            raw = r.read()
+            LAST_HTTP_DIAGNOSTICS.update({
+                "status": r.status,
+                "latency_ms": round((time.monotonic() - started) * 1000, 1),
+                "headers": {k.lower(): str(v)[:160] for k, v in r.headers.items()
+                            if k.lower() in DIAGNOSTIC_HEADER_NAMES},
+            })
+            return r.status, _response_payload(raw)
     except urllib.error.HTTPError as e:
-        try:
-            return e.code, json.load(e)
-        except Exception:
-            return e.code, {}
+        raw = e.read()
+        LAST_HTTP_DIAGNOSTICS.update({
+            "status": e.code,
+            "latency_ms": round((time.monotonic() - started) * 1000, 1),
+            "headers": {k.lower(): str(v)[:160] for k, v in e.headers.items()
+                        if k.lower() in DIAGNOSTIC_HEADER_NAMES},
+        })
+        return e.code, _response_payload(raw)
     except Exception as e:
-        return 0, {"error": {"message": type(e).__name__}}
+        LAST_HTTP_DIAGNOSTICS.update({
+            "status": 0,
+            "latency_ms": round((time.monotonic() - started) * 1000, 1),
+            "exception": type(e).__name__,
+            "exception_message": str(e)[:300],
+        })
+        return 0, {"error": {"message": "%s: %s" % (type(e).__name__, str(e)[:300])}}
+
+
+def http_diagnostic_summary(code, response):
+    details = dict(LAST_HTTP_DIAGNOSTICS)
+    headers = details.pop("headers", {})
+    safe_headers = {k: headers[k] for k in DIAGNOSTIC_HEADER_NAMES if k in headers}
+    body = response
+    if isinstance(response, dict):
+        if "choices" in response:
+            body = {"choices": "present", "usage": response.get("usage")}
+        elif len(json.dumps(response, ensure_ascii=False)) > 1000:
+            body = {"response_preview": json.dumps(response, ensure_ascii=False)[:1000]}
+    return "HTTP %s | headers=%s | response=%s | transport=%s" % (
+        code, json.dumps(safe_headers, sort_keys=True),
+        json.dumps(body, ensure_ascii=False)[:1100],
+        json.dumps(details, ensure_ascii=False)[:500],
+    )
 
 
 def first_json(content, opener="{"):
@@ -75,6 +129,7 @@ class GroqJudge:
             headers={"Authorization": "Bearer " + self.key},
             timeout=45,
         )
+        print("Groq model-list diagnostic: " + http_diagnostic_summary(code, resp))
         if code != 200:
             error = resp.get("error", {}) if isinstance(resp, dict) else {}
             if not isinstance(error, dict):
@@ -120,6 +175,7 @@ class GroqJudge:
                 {"Authorization": "Bearer " + self.key}, 120
             )
             last_code = code
+            print("Groq chat diagnostic: " + http_diagnostic_summary(code, resp))
             if code == 200:
                 try:
                     content = resp["choices"][0]["message"]["content"]
@@ -127,6 +183,7 @@ class GroqJudge:
                         raise ValueError("empty model response")
                     self.used_model = MODEL_ID
                     self.note = ""
+                    print("Groq raw model content (before parsing): " + content[:1000])
                     return content
                 except Exception:
                     last_error = "Groq returned an empty or unreadable response"

@@ -104,7 +104,7 @@ jobs:
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/voice.py
 
-      - name: Footage (temporary visual-check bypass), render and quality check
+      - name: Strict Groq visual footage selection, render and quality check
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         id: gate
         run: bash scripts/make_gate.sh
