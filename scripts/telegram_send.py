@@ -91,7 +91,7 @@ def quality():
     lines += ["- " + r for r in q.get("reasons", [])]
     v = q.get("vision") or {}
     if v.get("overall"):
-        lines.append("Frame check (%s): %s" % (v.get("_model", "Gemini"), v["overall"]))
+        lines.append("Frame check (%s): %s" % (v.get("_model", "visual checker"), v["overall"]))
     lines += ["(" + n + ")" for n in q.get("notes", [])]
     retried = read("output/quality-retried.txt")
     if retried:
@@ -119,17 +119,21 @@ if not chat:
     log.append("Chat found from the bot's latest message")
 
 if mode == "fail":
-    # Report the stage that actually failed; script status may say SUCCESS even when a later stage fails.
-    detail = (read("output/footage/footage-status.txt")
+    # Report only this run's fresh failure details; never label the Groq path as Gemini.
+    footage_detail = read("output/footage/footage-status.txt")
+    detail = (footage_detail
               or read("output/factcheck-status.txt")
               or read("output/video/render-status.txt")
               or read("output/script-status.txt")
               or read("output/pick-status.txt"))
     message = "Video job %s failed." % job
-    if read("output/footage/footage-status.txt"):
-        message += "\n\nFailed stage: Pixabay footage selection / Gemini clip check"
+    if footage_detail:
+        if "Groq vision preflight failed" in footage_detail:
+            message += "\\n\\nFailed stage: Groq vision model access preflight"
+        else:
+            message += "\\n\\nFailed stage: Pixabay footage selection / Groq vision clip check"
     if detail:
-        message += "\n\nFailure detail:\n" + detail[:2500]
+        message += "\\n\\nFailure detail:\\n" + detail[:2500]
     if run_url:
         message += "\n\nGitHub run: " + run_url
     res = api("sendMessage", {"chat_id": chat, "text": message[:3900]})
