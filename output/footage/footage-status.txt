@@ -1,2 +1,5 @@
-Gemini clip check: on (models: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash)
-BLOCKED: Gemini did not complete the clip check: Gemini did not answer (models tried: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash; last HTTP 429; rate limit persisted after waiting)
+Groq vision preflight failed
+The Groq model-list request returned HTTP 403.
+This run did not reach Pixabay footage selection or the Groq visual clip check.
+The Gemini 429 text previously shown was stale footage status from an earlier run.
+No new video was rendered by run-119.
