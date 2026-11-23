@@ -2,7 +2,7 @@
 
 
 def validate_footage_entries(entries):
-    """Require explicit approval from the real visual checker for every scene."""
+    """Require explicit visual-checker approval for every scene."""
     if not isinstance(entries, list) or not entries:
         raise ValueError("footage list is empty or invalid")
     for index, item in enumerate(entries):
