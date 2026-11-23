@@ -23,7 +23,7 @@ TRANSIENT_WAIT_SECONDS = 20
 
 LAST_HTTP_DIAGNOSTICS = {}
 DIAGNOSTIC_HEADER_NAMES = (
-    "content-type", "x-request-id", "request-id", "retry-after",
+    "content-type", "server", "cf-ray", "cf-cache-status", "x-request-id", "request-id", "retry-after",
     "x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset",
     "x-ratelimit-limit-requests", "x-ratelimit-remaining-requests", "x-ratelimit-reset-requests",
     "x-ratelimit-limit-tokens", "x-ratelimit-remaining-tokens", "x-ratelimit-reset-tokens",
@@ -44,6 +44,10 @@ def http_json(url, payload=None, headers=None, timeout=120):
     h = dict(headers or {})
     if payload is not None:
         h["Content-Type"] = "application/json"
+    # Identify this non-browser API client explicitly. Cloudflare Error 1010 can
+    # reject generic library signatures before a request reaches the API.
+    h.setdefault("User-Agent", "amazing-facts-shorts/1.0 (+https://github.com/promiseoluo66-cmyk/amazing-facts-shorts)")
+    h.setdefault("Accept", "application/json")
     req = urllib.request.Request(url, data=data, headers=h)
     LAST_HTTP_DIAGNOSTICS.clear()
     started = time.monotonic()
