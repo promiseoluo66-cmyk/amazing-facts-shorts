@@ -149,6 +149,8 @@ def choose(pool, sentence, visual, scene_no, rnd):
     """Return an approved clip, or None only when Groq explicitly rejects all candidates."""
     if not pool:
         return None, "no candidate clips were found", "empty"
+    if os.environ.get("SKIP_VISUAL_CHECK", "").lower() == "true":
+        return pool[0], "temporary visual-check bypass; Pixabay topic/tag filters retained", "skipped-temporary"
     if not JUDGE.available:
         raise RuntimeError("Groq clip judging is unavailable: %s" % (JUDGE.note or "limit reached"))
     cands = []
@@ -169,12 +171,16 @@ def choose(pool, sentence, visual, scene_no, rnd):
     return pool[cands[res["best"] - 1]["pool_index"]], res["reason"], "picked"
 
 
+SKIP_VISUAL_CHECK = os.environ.get("SKIP_VISUAL_CHECK", "").lower() == "true"
 JUDGE = clip_judge.GroqJudge()
-log.append("Groq vision check: %s" % ("on (models: %s)" % ", ".join(JUDGE.models[:3]) if JUDGE.models
-                                      else "off (%s)" % JUDGE.note))
-if not JUDGE.available:
-    log.append("BLOCKED: Groq approval is required; no unreviewed footage will be used")
-    finish(1)
+if SKIP_VISUAL_CHECK:
+    log.append("TEMPORARY MODE: Groq visual check skipped; Pixabay topic/tag filters remain active")
+else:
+    log.append("Groq vision check: %s" % ("on (models: %s)" % ", ".join(JUDGE.models[:3]) if JUDGE.models
+                                          else "off (%s)" % JUDGE.note))
+    if not JUDGE.available:
+        log.append("BLOCKED: Groq approval is required; no unreviewed footage will be used")
+        finish(1)
 
 
 def checked_choose(pool, sentence, visual, scene_no, rnd):
