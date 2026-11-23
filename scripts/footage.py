@@ -201,10 +201,9 @@ for i, sc in enumerate(scenes):
         must = list(dict.fromkeys(vwords + topic_words))
         attempts = [(visual if all(w in vwords for w in topic_words) else topic + " " + visual, must, TOP_TAGS, "visual + topic")]
         # Search a scene-specific fallback before the broad topic-only query.
-        # Groq still judges the preview against the original scene, so unrelated clips stay rejected.
+        # The visual checker judges each preview against the original scene; unrelated clips must be rejected.
         if fb and fb.casefold() != visual.casefold():
             attempts.append((fb, topic_words, TOP_TAGS, "scene fallback"))
-        attempts.append((topic, topic_words, TOP_TAGS, "topic only"))
     else:
         attempts = [(visual, [main], TOP_TAGS, "subject")] if vwords else []
         if len(vwords) > 1 and main in ADJ_FIRST:
@@ -231,7 +230,7 @@ for i, sc in enumerate(scenes):
         break
 
     if cand is None and not JUDGE.available:
-        log.append("BLOCKED: Groq became unavailable before the scene could complete all search rounds")
+        log.append("BLOCKED: Cloudflare Vision became unavailable before the scene could be approved")
         finish(1)
 
     if cand is None:
