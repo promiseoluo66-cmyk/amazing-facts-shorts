@@ -25,7 +25,7 @@ class GroqVisionTests(unittest.TestCase):
         with patch.object(clip_judge, "http_json", return_value=(200, {"data": [{"id": clip_judge.MODEL_ID}]})) as request:
             self.assertTrue(client.check_model_access())
         self.assertEqual(request.call_args.args[0], clip_judge.GROQ_MODELS)
-        self.assertEqual(request.call_args.args[2], {"Authorization": "Bearer test-key"})
+        self.assertEqual(request.call_args.kwargs["headers"], {"Authorization": "Bearer test-key"})
 
     def test_judge_sends_preview_as_groq_image_url_and_parses_approval(self):
         client = self.make_groq()
@@ -67,9 +67,12 @@ class GroqVisionTests(unittest.TestCase):
 
     def test_rate_limit_retries_once_then_fails_closed(self):
         client = self.make_groq()
-        with patch.object(clip_judge, "http_json", return_value=(429, {"error": {"message": "rate limited"}})) as request, \
-             patch.object(clip_judge.time, "sleep") as sleeper:
-            result = client.judge("Topic", "Sentence", "visual", [{"image": "unused", "tags": ""}])
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as image_file:
+            image_file.write(b"image")
+            image_file.flush()
+            with patch.object(clip_judge, "http_json", return_value=(429, {"error": {"message": "rate limited"}})) as request, \
+                 patch.object(clip_judge.time, "sleep") as sleeper:
+                result = client.judge("Topic", "Sentence", "visual", [{"image": image_file.name, "tags": ""}])
         self.assertIsNone(result)
         self.assertEqual(request.call_count, 2)
         sleeper.assert_called_once_with(clip_judge.RATE_LIMIT_WAIT_SECONDS)
