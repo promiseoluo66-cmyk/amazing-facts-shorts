@@ -343,7 +343,15 @@
     "id": "T027",
     "topic": "Why does Saturn have rings?",
     "query": "Saturn rings origin formation",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-23 19:44 UTC",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+      "https://www.esa.int/articles/about-us/directorates/science/cassini-huygens/saturn-s-rings-have-own-atmosphere",
+      "https://www.nationalgeographic.com/science/article/saturn-rings-formation-theories",
+      "http://large.stanford.edu/courses/2007/ph210/vo2",
+      "https://www.amnh.org/explore/news-blogs/saturns-rings-solar-system-formation"
+    ]
   },
   {
     "id": "T028",
@@ -355,6 +363,78 @@
     "id": "T029",
     "topic": "Why do leaves change color in autumn?",
     "query": "leaves change color chlorophyll breakdown",
+    "status": "Ready"
+  },
+  {
+    "id": "T030",
+    "topic": "Why do cats' eyes glow in the dark?",
+    "query": "why cats eyes glow dark",
+    "status": "Ready"
+  },
+  {
+    "id": "T031",
+    "topic": "How do chameleons change color?",
+    "query": "how chameleons change color physics",
+    "status": "Ready"
+  },
+  {
+    "id": "T032",
+    "topic": "Why do soap bubbles make a pop when they burst?",
+    "query": "why soap bubbles pop sound",
+    "status": "Ready"
+  },
+  {
+    "id": "T033",
+    "topic": "How do rockets push forward in empty space?",
+    "query": "how rocket works in vacuum space",
+    "status": "Ready"
+  },
+  {
+    "id": "T034",
+    "topic": "Why do we get goosebumps?",
+    "query": "why humans get goosebumps evolution",
+    "status": "Ready"
+  },
+  {
+    "id": "T035",
+    "topic": "How do migratory birds find their way across continents?",
+    "query": "how migratory birds navigate Earth magnetic field",
+    "status": "Ready"
+  },
+  {
+    "id": "T036",
+    "topic": "Why do stars twinkle like diamonds?",
+    "query": "why stars twinkle atmosphere",
+    "status": "Ready"
+  },
+  {
+    "id": "T037",
+    "topic": "How does a microwave oven cook food from the inside?",
+    "query": "how microwave oven heats food water molecules",
+    "status": "Ready"
+  },
+  {
+    "id": "T038",
+    "topic": "Why do onions make people cry?",
+    "query": "why onions make you cry chemical",
+    "status": "Ready"
+  },
+  {
+    "id": "T039",
+    "topic": "Why do sunflowers track the sun during the day?",
+    "query": "why sunflowers face the sun heliotropism",
+    "status": "Ready"
+  },
+  {
+    "id": "T040",
+    "topic": "Why do oil slicks show rainbows?",
+    "query": "why oil slick rainbow colors thin film",
+    "status": "Ready"
+  },
+  {
+    "id": "T041",
+    "topic": "How do woodpeckers hammer trees without hurting their brains?",
+    "query": "how woodpeckers protect brain from pecking",
     "status": "Ready"
   }
 ]
