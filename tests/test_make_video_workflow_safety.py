@@ -14,9 +14,9 @@ class MakeVideoWorkflowSafetyTests(unittest.TestCase):
     def test_optional_video_artifact_is_staged_only_when_present(self):
         self.assertIn("git add -A -- output/jobs output/footage data/youtube", self.text)
         self.assertIn(
-            "if [ -f output/video/final.mp4 ]; then\n"
-            "  git add -A -- output/video/final.mp4\n"
-            "fi",
+            "          if [ -f output/video/final.mp4 ]; then\n"
+            "            git add -A -- output/video/final.mp4\n"
+            "          fi",
             self.text,
         )
         self.assertNotIn(
@@ -26,9 +26,9 @@ class MakeVideoWorkflowSafetyTests(unittest.TestCase):
 
     def test_topics_file_is_staged_only_when_present(self):
         self.assertIn(
-            "if [ -f data/topics.json ]; then\n"
-            "  git add -A -- data/topics.json\n"
-            "fi",
+            "          if [ -f data/topics.json ]; then\n"
+            "            git add -A -- data/topics.json\n"
+            "          fi",
             self.text,
         )
 
