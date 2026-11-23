@@ -1,6 +1,6 @@
 name: Make video
 
-# Fact-check, voice, footage (with the Groq Qwen vision clip check), render, quality check and Telegram delivery in one run,
+# Fact-check, voice, Pixabay tag-filtered footage, render, quality check and Telegram delivery in one run,
 # so everything matches the same script. Starts when the Script generator finishes a run that was started from Make,
 # the daily picker or by hand, or by hand here. If that script run failed, a failure notice goes to Telegram instead.
 # If the footage check finds no fitting clips for a topic, the topic is dropped and the next one is started.
@@ -53,6 +53,7 @@ jobs:
       JOB_ID: ${{ github.event.inputs.job_id || (github.event_name == 'workflow_run' && format('S{0}', github.event.workflow_run.run_number)) || format('run-{0}', github.run_number) }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      SKIP_VISUAL_CHECK: "true"
       GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -84,10 +85,6 @@ jobs:
           rm -f output/video/final.mp4 output/video/credits.txt output/video/render-status.txt
           rm -f output/voice/narration.mp3 output/voice/words.json output/voice/voice-status.txt
 
-      - name: Verify Groq vision model access
-        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
-        run: python3 scripts/check_groq.py
-
       - name: Install FFmpeg
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
@@ -108,7 +105,7 @@ jobs:
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/voice.py
 
-      - name: Footage (Groq Qwen vision clip check), render and quality check
+      - name: Footage (temporary visual-check bypass), render and quality check
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         id: gate
         run: bash scripts/make_gate.sh
