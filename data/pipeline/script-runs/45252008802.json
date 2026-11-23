@@ -1,0 +1,7 @@
+{
+  "run_id": "45252008802",
+  "status": "failed",
+  "generation_step_outcome": "failure",
+  "recorded_at": "2026-11-23T19:52:02.415674+00:00",
+  "detail": "FAILED\nUnterminated string starting at: line 20 column 15 (char 1261)"
+}
