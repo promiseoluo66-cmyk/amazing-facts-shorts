@@ -7,11 +7,17 @@ import base64
 import json
 import os
 import re
+import subprocess
 import urllib.error
 import urllib.request
 
 MODEL_ID = "@cf/meta/llama-3.2-11b-vision-instruct"
 MAX_CALLS = 30
+
+
+def fetch_image(url, path):
+    result = subprocess.run(["curl", "-fsSL", "-m", "30", "-o", path, url], capture_output=True, text=True)
+    return result.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > 2000
 
 
 def first_json(content):
