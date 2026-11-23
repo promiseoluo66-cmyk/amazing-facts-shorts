@@ -5,7 +5,6 @@ name: Diagnose Groq vision
 on:
   workflow_dispatch:
 
-
 permissions:
   contents: read
 
