@@ -13,7 +13,7 @@ import urllib.request
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 MAX_GEMINI_CALLS = 24      # per video; keep free-tier usage bounded
-MAX_MODELS_PER_REQUEST = 3
+MAX_MODELS_PER_REQUEST = 2
 RATE_LIMIT_WAIT_SECONDS = 30
 
 
@@ -47,7 +47,9 @@ def rank_models(names):
     stable = sorted([n for n in names if ver(n, "flash") is not None], key=lambda n: ver(n, "flash"), reverse=True)
     lite = sorted([n for n in names if ver(n, "flash-lite") is not None], key=lambda n: ver(n, "flash-lite"), reverse=True)
     latest = [n for n in names if n == "gemini-flash-latest"]
-    chosen = stable[:3] + latest + lite[:2]
+    # Try lighter Flash-Lite models first; keep regular Flash as backup.
+    # Names are discovered from the API, so unavailable models are never hard-coded.
+    chosen = lite[:2] + stable[:2] + latest
     if not chosen:
         chosen = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "audio", "embedding", "exp"))][:3]
     return chosen
@@ -127,7 +129,7 @@ class Gemini:
                     rate_limited = True
                     break
                 if code in (0, 500, 502, 503, 504) and attempt == 0:
-                    delay = 10
+                    delay = 20 if code in (0, 503, 504) else 10
                     print("Gemini model %s returned HTTP %s; retrying in %ss" % (model, code, delay))
                     time.sleep(delay)
                     continue
