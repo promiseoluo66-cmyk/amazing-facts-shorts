@@ -106,6 +106,34 @@ class GroqVisionTests(unittest.TestCase):
         sleeper.assert_called_once_with(clip_judge.TRANSIENT_WAIT_SECONDS)
         self.assertEqual(client.failures, 0)
 
+    def test_http_json_preserves_safe_headers_and_non_json_error_body(self):
+        class FakeResponse:
+            status = 502
+            headers = {
+                "Content-Type": "text/plain",
+                "X-Request-Id": "request-123",
+                "Retry-After": "4",
+                "Set-Cookie": "must-not-be-logged",
+            }
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b"upstream gateway failure"
+
+        with patch.object(clip_judge.urllib.request, "urlopen", return_value=FakeResponse()):
+            code, response = clip_judge.http_json("https://example.invalid/test")
+
+        self.assertEqual(code, 502)
+        self.assertEqual(response["_raw_body"], "upstream gateway failure")
+        self.assertEqual(clip_judge.LAST_HTTP_DIAGNOSTICS["headers"]["x-request-id"], "request-123")
+        self.assertEqual(clip_judge.LAST_HTTP_DIAGNOSTICS["headers"]["retry-after"], "4")
+        self.assertNotIn("set-cookie", clip_judge.LAST_HTTP_DIAGNOSTICS["headers"])
+
     def test_missing_key_is_unavailable_and_blocks(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": ""}):
             client = clip_judge.GroqJudge()
