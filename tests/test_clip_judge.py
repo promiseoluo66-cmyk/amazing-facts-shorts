@@ -8,6 +8,19 @@ import clip_judge
 
 
 class GeminiSearchImprovementTests(unittest.TestCase):
+    def test_flash_lite_is_tried_before_regular_flash_with_regular_backup(self):
+        ranked = clip_judge.rank_models([
+            "gemini-3.8-flash",
+            "gemini-3.7-flash",
+            "gemini-3.6-flash",
+            "gemini-3.6-flash-lite",
+            "gemini-3.5-flash-lite",
+        ])
+        self.assertEqual(
+            ranked[:3],
+            ["gemini-3.6-flash-lite", "gemini-3.8-flash", "gemini-3.7-flash"],
+        )
+
     def make_gemini(self):
         # Construct the client without making a real API request.
         client = clip_judge.Gemini.__new__(clip_judge.Gemini)
@@ -87,13 +100,14 @@ class GeminiSearchImprovementTests(unittest.TestCase):
         with patch.object(
             clip_judge, "http_json",
             side_effect=[(503, {"error": "overloaded"}), (200, response)]
-        ) as request, patch.object(clip_judge.time, "sleep"):
+        ) as request, patch.object(clip_judge.time, "sleep") as sleeper:
             result = client.improve_queries(
                 "Honeybees", "A bee collects nectar.", "bee on flower",
                 "The first preview did not clearly show nectar collection.", ["bee on flower"]
             )
         self.assertEqual(result, ["honey bee", "nectar collection"])
         self.assertEqual(request.call_count, 2)
+        sleeper.assert_called_once_with(20)
         self.assertEqual(client.used_model, "gemini-2.5-flash")
         self.assertEqual(client.failures, 0)
 
