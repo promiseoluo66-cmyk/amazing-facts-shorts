@@ -49,7 +49,7 @@ def rank_models(names):
     latest = [n for n in names if n == "gemini-flash-latest"]
     # Try lighter Flash-Lite models first; keep regular Flash as backup.
     # Names are discovered from the API, so unavailable models are never hard-coded.
-    chosen = lite[:2] + stable[:2] + latest
+    chosen = lite[:1] + stable[:2] + lite[1:2] + latest
     if not chosen:
         chosen = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "audio", "embedding", "exp"))][:3]
     return chosen
@@ -104,7 +104,7 @@ class Gemini:
             parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(open(c["image"], "rb").read()).decode()}})
         body = {"contents": [{"role": "user", "parts": parts}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}
-        # Try stable Flash models first, then the listed latest/Flash-Lite fallbacks.
+        # Try the best available Flash-Lite model first, then regular Flash as backup.
         models_to_try = self.models[:MAX_MODELS_PER_REQUEST]
         rate_limited = False
         for model in models_to_try:
@@ -181,7 +181,7 @@ class Gemini:
                     if last_code in retryable_codes and attempt == 0:
                         # A short retry helps with transient service overload without
                         # spending the full per-video Gemini budget on one model.
-                        delay = RATE_LIMIT_WAIT_SECONDS if last_code == 429 else 10
+                        delay = RATE_LIMIT_WAIT_SECONDS if last_code == 429 else (20 if last_code in (0, 503, 504) else 10)
                         print(
                             "Gemini search model %s returned %s; retrying once in %ss"
                             % (model, last_code, delay)
