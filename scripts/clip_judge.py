@@ -25,6 +25,8 @@ LAST_HTTP_DIAGNOSTICS = {}
 DIAGNOSTIC_HEADER_NAMES = (
     "content-type", "x-request-id", "request-id", "retry-after",
     "x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset",
+    "x-ratelimit-limit-requests", "x-ratelimit-remaining-requests", "x-ratelimit-reset-requests",
+    "x-ratelimit-limit-tokens", "x-ratelimit-remaining-tokens", "x-ratelimit-reset-tokens",
 )
 
 
