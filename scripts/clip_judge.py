@@ -44,7 +44,11 @@ def http_json(url, payload=None, headers=None, timeout=120):
     h = dict(headers or {})
     if payload is not None:
         h["Content-Type"] = "application/json"
-    # Identify this non-browser API client explicitly. Cloudflare Error 1010 can\n    # reject generic library signatures before a request reaches the API.\n    h.setdefault("User-Agent", "amazing-facts-shorts/1.0 (+https://github.com/promiseoluo66-cmyk/amazing-facts-shorts)")\n    h.setdefault("Accept", "application/json")\n    req = urllib.request.Request(url, data=data, headers=h)
+    # Identify this non-browser API client explicitly. Cloudflare Error 1010 can
+    # reject generic library signatures before a request reaches the API.
+    h.setdefault("User-Agent", "amazing-facts-shorts/1.0 (+https://github.com/promiseoluo66-cmyk/amazing-facts-shorts)")
+    h.setdefault("Accept", "application/json")
+    req = urllib.request.Request(url, data=data, headers=h)
     LAST_HTTP_DIAGNOSTICS.clear()
     started = time.monotonic()
     try:
