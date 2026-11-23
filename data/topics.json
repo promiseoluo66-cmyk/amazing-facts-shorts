@@ -372,7 +372,15 @@
     "id": "T029",
     "topic": "Why do leaves change color in autumn?",
     "query": "leaves change color chlorophyll breakdown",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-23 20:49 UTC",
+    "sources": [
+      "https://www.smithsonianmag.com/science-nature/watch-leaves-change-color-matter-of-seconds-180972903",
+      "https://www.nationalgeographic.com/travel/article/why-leaves-change-color",
+      "https://www.earthdata.nasa.gov/learn/data-in-action/why-do-leaves-change-color",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9804425",
+      "https://www.si.edu/stories/why-do-leaves-change-color-fall"
+    ]
   },
   {
     "id": "T030",
