@@ -4,6 +4,9 @@ name: Diagnose Groq vision
 # writes approval records, sends Telegram messages, or publishes content.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - "fix/groq-1010-client-identification"
 
 permissions:
   contents: read
