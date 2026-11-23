@@ -199,8 +199,12 @@ for i, sc in enumerate(scenes):
     if topic:
         topic_words = topic.split()
         must = list(dict.fromkeys(vwords + topic_words))
-        attempts = [(visual if all(w in vwords for w in topic_words) else topic + " " + visual, must, TOP_TAGS, "visual + topic"),
-                    (topic, topic_words, TOP_TAGS, "topic only")]
+        attempts = [(visual if all(w in vwords for w in topic_words) else topic + " " + visual, must, TOP_TAGS, "visual + topic")]
+        # Search a scene-specific fallback before the broad topic-only query.
+        # Gemini still judges the preview against the original scene, so unrelated clips stay rejected.
+        if fb and fb.casefold() != visual.casefold():
+            attempts.append((fb, topic_words, TOP_TAGS, "scene fallback"))
+        attempts.append((topic, topic_words, TOP_TAGS, "topic only"))
     else:
         attempts = [(visual, [main], TOP_TAGS, "subject")] if vwords else []
         if len(vwords) > 1 and main in ADJ_FIRST:
