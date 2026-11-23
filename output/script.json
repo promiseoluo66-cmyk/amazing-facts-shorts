@@ -1,83 +1,84 @@
 {
-  "title": "Why Sunspots Are Dark",
-  "hook": "The Sun's surface blazes at 10,000 degrees Fahrenheit, but its black spots are thousands of degrees cooler.",
-  "narration": "The Sun's surface blazes at 10,000 degrees Fahrenheit, but its black spots are thousands of degrees cooler. Sunspots are magnetic roadblocks. The Sun is made of charged gas called plasma, and its churning motion tangles magnetic fields. Those snarled field lines choke off the normal flow of heat, so the spot below runs cooler. A typical sunspot is around 6,000 degrees Fahrenheit, while the rest of the photosphere is near 10,000. They can stretch 80,000 kilometers wide—that's over six Earths side by side. And they usually come in pairs, like magnetic north and south. They can last for weeks or more. That's why sunspots look dark.",
-  "topic_word": "sunspots",
+  "title": "Autumn Leaves: The Yellow Was There All Along",
+  "hook": "The yellow in fall leaves was hiding inside the leaf all summer.",
+  "narration": "The yellow in fall leaves was hiding inside the leaf all summer. So when leaves turn red, that's a different trick entirely. Green chlorophyll breaks down as days shorten and temperatures drop. That exposes yellow and orange carotenoids that were already there—the same pigments in carrots and pumpkins. But red comes from anthocyanin, a new pigment the dying leaf makes. Sugar trapped in the leaf helps create it. Red oaks and dogwoods often go red; other leaves fade to brown as tannins form. The best fall color needs warm sunny days and cool nights above freezing. So a glowing hillside is really a leaf taking itself apart, slowly, in full view.",
+  "topic_word": "autumn-leaves",
   "emphasis": [
-    "Sunspots are magnetic roadblocks",
-    "choke off the normal flow of heat",
-    "around 6,000 degrees Fahrenheit",
-    "over six Earths side by side",
-    "come in pairs",
-    "That's why sunspots look dark"
+    "The yellow in fall leaves was hiding inside the leaf all summer",
+    "red comes from anthocyanin, a new pigment the dying leaf makes",
+    "the same pigments in carrots and pumpkins",
+    "warm sunny days and cool nights above freezing",
+    "a leaf taking itself apart, slowly, in full view"
   ],
   "scenes": [
     {
-      "text": "The Sun's surface blazes at 10,000 degrees Fahrenheit, but its black spots are thousands of degrees cooler.",
-      "visual": "sunspots sun surface"
+      "text": "The yellow in fall leaves was hiding inside the leaf all summer.",
+      "visual": "autumn-leaves yellow close-up"
     },
     {
-      "text": "Sunspots are magnetic roadblocks.",
-      "visual": "sunspots magnetic field"
+      "text": "So when leaves turn red, that's a different trick entirely.",
+      "visual": "autumn-leaves red tree"
     },
     {
-      "text": "The Sun is made of charged gas called plasma, and its churning motion tangles magnetic fields.",
-      "visual": "sunspots plasma convection"
+      "text": "Green chlorophyll breaks down as days shorten and temperatures drop.",
+      "visual": "autumn-leaves chlorophyll breakdown"
     },
     {
-      "text": "Those snarled field lines choke off the normal flow of heat, so the spot below runs cooler.",
-      "visual": "sunspots heat flow blocked"
+      "text": "That exposes yellow and orange carotenoids that were already there—the same pigments in carrots and pumpkins.",
+      "visual": "autumn-leaves carotenoids carrots pumpkin"
     },
     {
-      "text": "A typical sunspot is around 6,000 degrees Fahrenheit, while the rest of the photosphere is near 10,000.",
-      "visual": "sunspots temperature comparison"
+      "text": "But red comes from anthocyanin, a new pigment the dying leaf makes.",
+      "visual": "autumn-leaves anthocyanin red pigment"
     },
     {
-      "text": "They can stretch 80,000 kilometers wide—that's over six Earths side by side.",
-      "visual": "sunspots size comparison earth"
+      "text": "Sugar trapped in the leaf helps create it.",
+      "visual": "autumn-leaves sugar trapped leaf"
     },
     {
-      "text": "And they usually come in pairs, like magnetic north and south.",
-      "visual": "sunspots bipolar pairs"
+      "text": "Red oaks and dogwoods often go red; other leaves fade to brown as tannins form.",
+      "visual": "autumn-leaves oak dogwood brown tannins"
     },
     {
-      "text": "They can last for weeks or more.",
-      "visual": "sunspots time lapse"
+      "text": "The best fall color needs warm sunny days and cool nights above freezing.",
+      "visual": "autumn-leaves sunny cool nights"
     },
     {
-      "text": "That's why sunspots look dark.",
-      "visual": "sunspots dark appearance"
+      "text": "So a glowing hillside is really a leaf taking itself apart, slowly, in full view.",
+      "visual": "autumn-leaves glowing hillside"
     }
   ],
   "hashtags": [
-    "#sunspots",
-    "#sun",
-    "#astronomy",
-    "#spacefacts"
+    "#fallcolors",
+    "#autumnleaves",
+    "#science",
+    "#nature"
   ],
   "claims_to_verify": [
-    "Sunspots are thousands of degrees cooler than the surrounding solar surface.",
-    "A typical sunspot is about 6,000 degrees Fahrenheit while the photosphere is near 10,000 degrees Fahrenheit.",
-    "Sunspots can be as large as 80,000 kilometers wide, over six Earths.",
-    "Sunspots usually come in pairs of opposite magnetic polarity.",
-    "Sunspots can last for weeks or more."
+    "Yellow and orange carotenoids are present in leaves all along, hidden under chlorophyll.",
+    "Chlorophyll breaks down as days shorten and temperatures drop.",
+    "Red anthocyanin is newly produced as the leaf dies, not just unmasked.",
+    "Trapped sugars in leaves help produce anthocyanins.",
+    "Oaks and dogwoods are likely to produce red leaves.",
+    "Tannins make leaves turn brown.",
+    "Warm sunny days and cool nights above freezing produce the most vibrant fall colors."
   ],
   "used_sources": [
-    "NASA: Sunspots are cooler regions caused by magnetic field lines preventing heat flow; typical temperature 6,000 F vs 10,000 F.",
-    "NASA: Sunspots can be as large as 80,000 km and last for weeks or more.",
-    "Stanford: Sunspots group in pairs of opposite magnetic polarity.",
-    "NOAA: Sunspots are dark, cooler areas at the photosphere due to intense magnetic flux.",
-    "Wikipedia: Sunspots are concentrations of magnetic flux that inhibit convection."
+    "Smithsonian Magazine: chlorophyll breakdown unmasks carotenoids; red anthocyanin is synthesized during chlorophyll breakdown, not simply unmasked; tannins turn leaves brown.",
+    "National Geographic: carotenoids stay in leaves and appear when chlorophyll breaks down due to longer, colder nights.",
+    "NASA Earthdata: shorter daylight and cooler temperatures cause chlorophyll breakdown, exposing carotenoids and anthocyanins; warm sunny days with cool above-freezing nights create vivid colors.",
+    "PMC study: red anthocyanins are synthesized anew in autumn leaves, distinct from the unmasking of yellow pigments.",
+    "Smithsonian Institution: trapped sugars in leaves create new anthocyanin pigments; oaks and dogwoods are likely to produce red leaves."
   ],
   "visual_terms": [
-    "sunspots sun surface",
-    "sunspots magnetic field",
-    "sunspots plasma convection",
-    "sunspots heat flow blocked",
-    "sunspots temperature comparison",
-    "sunspots size comparison earth",
-    "sunspots bipolar pairs",
-    "sunspots time lapse",
-    "sunspots dark appearance"
+    "autumn-leaves yellow close-up",
+    "autumn-leaves red tree",
+    "autumn-leaves chlorophyll breakdown",
+    "autumn-leaves carotenoids carrots pumpkin",
+    "autumn-leaves anthocyanin red pigment",
+    "autumn-leaves sugar trapped leaf",
+    "autumn-leaves oak dogwood brown tannins",
+    "autumn-leaves sunny cool nights",
+    "autumn-leaves glowing hillside"
   ]
 }

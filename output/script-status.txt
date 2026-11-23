@@ -1,6 +1,6 @@
 SUCCESS
-Attempts: 4
-Topic: Why do sunspots appear dark?
-Narration words: 106
+Attempts: 5
+Topic: Why do leaves change color in autumn?
+Narration words: 111
 Scenes: 9
 Source URLs supplied: 5
