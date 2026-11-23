@@ -30,14 +30,14 @@ def curl_json(url, payload=None, use_app_user_agent=True):
             "curl", "--config", "-", "--silent", "--show-error",
             "--connect-timeout", "15", "--max-time", "90",
             "--dump-header", header_path, "--output", body_path,
-            "--write-out", "%{http_code}\\t%{time_total}",
+            "--write-out", "%{http_code}",
         ]
         config = [
-            'header = "Authorization: Bearer ' + client.key.replace("\\\\", "\\\\\\\\").replace('"', '\\\\"') + '"',
-            'header = "Accept: application/json"',
+            "header = " + json.dumps("Authorization: Bearer " + client.key),
+            "header = " + json.dumps("Accept: application/json"),
         ]
         if use_app_user_agent:
-            config.append('user-agent = "amazing-facts-shorts-groq-diagnostic/1.0"')
+            config.append("user-agent = " + json.dumps("amazing-facts-shorts-groq-diagnostic/1.0"))
         if payload is not None:
             payload_path = os.path.join(directory, "request.json")
             with open(payload_path, "w", encoding="utf-8") as handle:
@@ -45,10 +45,10 @@ def curl_json(url, payload=None, use_app_user_agent=True):
             command.extend(["--header", "Content-Type: application/json",
                             "--data-binary", "@" + payload_path])
         command.append(url)
-        result = subprocess.run(command, input="\\n".join(config) + "\\n",
+        result = subprocess.run(command, input="\n".join(config) + "\n",
                                 capture_output=True, text=True, timeout=100)
-        parts = result.stdout.strip().split("\\t")
-        status = int(parts[0]) if parts and parts[0].isdigit() else 0
+        status_text = result.stdout.strip()
+        status = int(status_text) if status_text.isdigit() else 0
         body_text = ""
         try:
             body_text = open(body_path, encoding="utf-8", errors="replace").read()
