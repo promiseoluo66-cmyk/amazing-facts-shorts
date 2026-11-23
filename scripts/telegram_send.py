@@ -203,6 +203,7 @@ lines += ["- " + str(c) for c in script.get("claims_to_verify", [])]
 lines += ["", "SOURCES THE SCRIPT USED"] + ["- " + str(s) for s in script.get("used_sources", [])]
 lines += ["", "DESCRIPTION CREDITS", read("output/video/credits.txt")]
 lines += ["", "VIDEO DESCRIPTION", description]
+lines += ["", "FOOTAGE SELECTION", read("output/footage/footage-status.txt", "No footage-selection report available.")]
 msg2 = "\n".join(lines)
 for name, text in (("Quality, fact-check and script", msg1), ("Check-list", msg2)):
     if len(text) > 3900:
