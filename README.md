@@ -4,7 +4,7 @@
 
 The production pipeline runs in **GitHub Actions**. Make.com does not orchestrate video production and does not upload to YouTube. Its intended role is only the instant Telegram callback/command listener for the existing bot @AmazingFactsDeliveryBot.
 
-The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects Pixabay footage, and uses Groq's Qwen 3.8 vision model to inspect one still preview image per candidate clip before rendering Shorts and performing quality checks. It does not inspect every frame of the full-motion clip. A completed video is sent to Telegram for owner approval.
+The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects Pixabay footage, and uses Cloudflare Workers AI's Llama 3.2 11B Vision model to inspect one still preview image per candidate clip before rendering Shorts and performing quality checks. Search expansion is disabled: if strict candidates do not match, the topic is dropped. It does not inspect every frame of the full-motion clip. A completed video is sent to Telegram for owner approval.
 
 ## Daily schedule and one-week supervised test
 
@@ -50,6 +50,7 @@ Never commit secrets, API keys, OAuth credentials or bot tokens. Existing GitHub
 - GOOGLE_CLIENT_ID
 - GOOGLE_CLIENT_SECRET
 - GOOGLE_REFRESH_TOKEN
-- GROQ_API_KEY (Groq Qwen vision footage checker)
+- CLOUDFLARE_ACCOUNT_ID (Cloudflare account ID for Workers AI)
+- CLOUDFLARE_API_TOKEN (Cloudflare API token with Workers AI permission)
 
 The Make listener separately needs a fine-grained GitHub token restricted to this repository with Actions write access. Store it as a protected Make credential, never in scenario logs or Telegram messages.
