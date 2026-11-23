@@ -177,7 +177,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           mkdir -p output/jobs output/footage output/video data/youtube
-          git add -A -- output/jobs output/footage data/topics.json data/youtube
+          git add -A -- output/jobs output/footage output/video/final.mp4 data/topics.json data/youtube
           if compgen -G 'output/video/*.txt' > /dev/null; then
             git add -A -- output/video/*.txt
           fi
