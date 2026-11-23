@@ -1,12 +1,14 @@
-Clips found: 9 of 9 scenes (topic word: hummingbird)
-TEMPORARY MODE: Groq visual check skipped; Pixabay topic/tag filters remain active
-Groq calls: 0 (model used: none)
-scene 0 'hummingbird hovering close-up' -> clip 84863 (1920x1080, 16s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: bird,  hummingbird,  rain,  bath,  sucker,  colombia
-scene 1 'hummingbird wing movement slow motion' -> clip 20500 (1906x1080, 10s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: hummingbird,  birds,  fly
-scene 2 'hummingbird wing twist skeleton' -> clip 56128 (1920x1080, 12s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: hummingbird,  bird,  beak,  feathers,  female,  nature
-scene 3 'hummingbird wing rotation upside down' -> clip 110462 (1920x1080, 17s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: hummingbird,  bird,  feeder,  landing,  taking off,  flying
-scene 4 'hummingbird insect wing comparison' -> clip 26973 (1920x1080, 9s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: nature,  ave,  bird,  hummingbird,  colombia
-scene 5 'hummingbird skeleton x-ray wing' -> clip 17507 (1920x1080, 40s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: hummingbird in slow motion,  hummingbird,  ruby-throated hummingbird,  archilochus colubris,  ruby,  throated
-scene 6 'hummingbird chest muscles high speed' -> clip 36646 (1920x1080, 30s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: spring,  nature,  flying,  hummingbird,  wing,  fly
-scene 7 'hummingbird flying up and down' -> clip 92600 (1920x1080, 20s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: hummingbird,  bird,  beak,  feathers,  plumage,  avian
-scene 8 'hummingbird courtship dive speed' -> clip 144777 (1920x1080, 15s) via topic only 'hummingbird' | skipped-temporary (temporary visual-check bypass; Pixabay topic/tag filters retained) | first tags: hummingbird,  bird,  rain,  feathers,  plumage,  nature
+TOPIC DROPPED: 9 scene(s) had no fitting clip after the search rounds
+Clips found: 0 of 9 scenes (topic word: sunspots)
+WARNING: Groq per-clip visual checker SKIPPED for this one-video trial
+Groq vision calls: 0 (model used: none)
+Safety retained: strict Pixabay subject-tag matching, fact-check and finished-video quality gates
+scene 0: NO FITTING CLIP for 'sunspots sun surface' (no candidate clips were found)
+scene 1: NO FITTING CLIP for 'sunspots magnetic field' (no candidate clips were found)
+scene 2: NO FITTING CLIP for 'sunspots plasma convection' (no candidate clips were found)
+scene 3: NO FITTING CLIP for 'sunspots heat flow blocked' (no candidate clips were found)
+scene 4: NO FITTING CLIP for 'sunspots temperature comparison' (no candidate clips were found)
+scene 5: NO FITTING CLIP for 'sunspots size comparison earth' (no candidate clips were found)
+scene 6: NO FITTING CLIP for 'sunspots bipolar pairs' (no candidate clips were found)
+scene 7: NO FITTING CLIP for 'sunspots time lapse' (no candidate clips were found)
+scene 8: NO FITTING CLIP for 'sunspots dark appearance' (no candidate clips were found)

@@ -1,0 +1,62 @@
+{
+  "ran": true,
+  "supported": 9,
+  "total": 9,
+  "flagged": 0,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "The Sun's surface blazes at 10,000 degrees Fahrenheit, but its black spots are thousands of degrees cooler.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "sentence": "Sunspots are magnetic roadblocks.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "The Sun is made of charged gas called plasma, and its churning motion tangles magnetic fields.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "Those snarled field lines choke off the normal flow of heat, so the spot below runs cooler.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "A typical sunspot is around 6,000 degrees Fahrenheit, while the rest of the photosphere is near 10,000.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "They can stretch 80,000 kilometers wide—that's over six Earths side by side.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "And they usually come in pairs, like magnetic north and south.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "sentence": "They can last for weeks or more.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "That's why sunspots look dark.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}

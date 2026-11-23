@@ -1,0 +1,85 @@
+{
+  "failed_scenes": [
+    {
+      "scene": 0,
+      "sentence": "The Sun's surface blazes at 10,000 degrees Fahrenheit, but its black spots are thousands of degrees cooler.",
+      "visual": "sunspots sun surface",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots sun surface"
+      ]
+    },
+    {
+      "scene": 1,
+      "sentence": "Sunspots are magnetic roadblocks.",
+      "visual": "sunspots magnetic field",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots magnetic field"
+      ]
+    },
+    {
+      "scene": 2,
+      "sentence": "The Sun is made of charged gas called plasma, and its churning motion tangles magnetic fields.",
+      "visual": "sunspots plasma convection",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots plasma convection"
+      ]
+    },
+    {
+      "scene": 3,
+      "sentence": "Those snarled field lines choke off the normal flow of heat, so the spot below runs cooler.",
+      "visual": "sunspots heat flow blocked",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots heat flow blocked"
+      ]
+    },
+    {
+      "scene": 4,
+      "sentence": "A typical sunspot is around 6,000 degrees Fahrenheit, while the rest of the photosphere is near 10,000.",
+      "visual": "sunspots temperature comparison",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots temperature comparison"
+      ]
+    },
+    {
+      "scene": 5,
+      "sentence": "They can stretch 80,000 kilometers wide\u2014that's over six Earths side by side.",
+      "visual": "sunspots size comparison earth",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots size comparison earth"
+      ]
+    },
+    {
+      "scene": 6,
+      "sentence": "And they usually come in pairs, like magnetic north and south.",
+      "visual": "sunspots bipolar pairs",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots bipolar pairs"
+      ]
+    },
+    {
+      "scene": 7,
+      "sentence": "They can last for weeks or more.",
+      "visual": "sunspots time lapse",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots time lapse"
+      ]
+    },
+    {
+      "scene": 8,
+      "sentence": "That's why sunspots look dark.",
+      "visual": "sunspots dark appearance",
+      "reason": "no candidate clips were found",
+      "searches_tried": [
+        "sunspots dark appearance"
+      ]
+    }
+  ]
+}
