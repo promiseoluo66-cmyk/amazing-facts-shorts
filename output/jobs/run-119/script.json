@@ -1,0 +1,83 @@
+{
+  "title": "The Hummingbird’s Upstroke Isn’t Wasted",
+  "hook": "A hummingbird’s upstroke isn’t wasted.",
+  "narration": "A hummingbird’s upstroke isn’t wasted. Most birds collapse their wings on the way up, so the upstroke gives almost no lift. Hummingbirds twist the wrist instead, flipping the wing through a 140-degree arc. That inverted wing makes the upstroke generate lift too. It’s the same trick insects use, but with bird bones. The secret is a compressed skeleton: the wrist sits close to the shoulder, so a small twist spins the whole wing. The chest muscles fire in high gear, and wings can beat 80 times a second. That’s how they hover, fly straight up, and straight down. In a courtship dive, a male can hit 60 miles per hour.",
+  "topic_word": "hummingbird",
+  "emphasis": [
+    "upstroke isn’t wasted",
+    "twist the wrist",
+    "140-degree arc",
+    "upstroke generate lift",
+    "beat 80 times a second",
+    "hit 60 miles per hour"
+  ],
+  "scenes": [
+    {
+      "text": "A hummingbird’s upstroke isn’t wasted.",
+      "visual": "hummingbird hovering close-up"
+    },
+    {
+      "text": "Most birds collapse their wings on the way up, so the upstroke gives almost no lift.",
+      "visual": "hummingbird wing movement slow motion"
+    },
+    {
+      "text": "Hummingbirds twist the wrist instead, flipping the wing through a 140-degree arc.",
+      "visual": "hummingbird wing twist skeleton"
+    },
+    {
+      "text": "That inverted wing makes the upstroke generate lift too.",
+      "visual": "hummingbird wing rotation upside down"
+    },
+    {
+      "text": "It’s the same trick insects use, but with bird bones.",
+      "visual": "hummingbird insect wing comparison"
+    },
+    {
+      "text": "The secret is a compressed skeleton: the wrist sits close to the shoulder, so a small twist spins the whole wing.",
+      "visual": "hummingbird skeleton x-ray wing"
+    },
+    {
+      "text": "The chest muscles fire in high gear, and wings can beat 80 times a second.",
+      "visual": "hummingbird chest muscles high speed"
+    },
+    {
+      "text": "That’s how they hover, fly straight up, and straight down.",
+      "visual": "hummingbird flying up and down"
+    },
+    {
+      "text": "In a courtship dive, a male can hit 60 miles per hour.",
+      "visual": "hummingbird courtship dive speed"
+    }
+  ],
+  "hashtags": [
+    "#hummingbird",
+    "#nature",
+    "#science",
+    "#wildlife"
+  ],
+  "claims_to_verify": [
+    "Most birds get almost no lift from the upstroke.",
+    "Hummingbirds twist their wrists to flip their wings.",
+    "The wing flips through a 140-degree arc.",
+    "Hummingbirds create lift on both the upstroke and downstroke, like insects.",
+    "Hummingbird wings can beat up to 80 times per second.",
+    "Male hummingbirds can dive at up to 60 miles per hour during courtship."
+  ],
+  "used_sources": [
+    "National Geographic: Hummingbirds invert wings by twisting wrists, making the upstroke aerodynamically effective, unlike most birds.",
+    "Nature: Hedrick confirmed the 1939 hypothesis; flight muscle works in high gear and flips wing through a 140-degree arc.",
+    "Smithsonian Gardens: Rotating wings create lift on up and down strokes, allowing hover; wings beat up to 80 times per second.",
+    "Britannica: Hummingbird wings attach only at the shoulder, enabling hover and straight up/down flight; courtship dives reach 55-60 mph."
+  ],
+  "visual_terms": [
+    "hummingbird hovering close-up",
+    "hummingbird wing movement slow motion",
+    "hummingbird wing twist skeleton",
+    "hummingbird wing rotation upside down",
+    "hummingbird insect wing comparison",
+    "hummingbird skeleton x-ray wing",
+    "hummingbird chest muscles high speed",
+    "hummingbird flying up and down",
+    "hummingbird courtship dive speed"
+  ]
+}
