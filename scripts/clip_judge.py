@@ -46,11 +46,13 @@ def http_json(url, payload=None, headers=None, timeout=120):
         h["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=h)
     LAST_HTTP_DIAGNOSTICS.clear()
+    started = time.monotonic()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read()
             LAST_HTTP_DIAGNOSTICS.update({
                 "status": r.status,
+                "latency_ms": round((time.monotonic() - started) * 1000, 1),
                 "headers": {k.lower(): str(v)[:160] for k, v in r.headers.items()
                             if k.lower() in DIAGNOSTIC_HEADER_NAMES},
             })
@@ -59,6 +61,7 @@ def http_json(url, payload=None, headers=None, timeout=120):
         raw = e.read()
         LAST_HTTP_DIAGNOSTICS.update({
             "status": e.code,
+            "latency_ms": round((time.monotonic() - started) * 1000, 1),
             "headers": {k.lower(): str(v)[:160] for k, v in e.headers.items()
                         if k.lower() in DIAGNOSTIC_HEADER_NAMES},
         })
@@ -66,6 +69,7 @@ def http_json(url, payload=None, headers=None, timeout=120):
     except Exception as e:
         LAST_HTTP_DIAGNOSTICS.update({
             "status": 0,
+            "latency_ms": round((time.monotonic() - started) * 1000, 1),
             "exception": type(e).__name__,
             "exception_message": str(e)[:300],
         })
