@@ -16,6 +16,14 @@ on:
         description: 'Source facts (from Tavily)'
         required: false
         default: ''
+      visual_check:
+        description: 'Clip judging mode for the next video'
+        required: false
+        type: choice
+        options:
+          - checked
+          - skip_for_one_trial
+        default: checked
 
 permissions:
   contents: write
@@ -71,4 +79,5 @@ jobs:
         if: success() && steps.generate.outcome == 'success' && steps.pause.outputs.paused != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run make-video.yml --ref main
+          VISUAL_CHECK: ${{ github.event.inputs.visual_check || 'checked' }}
+        run: gh workflow run make-video.yml --ref main -f visual_check="$VISUAL_CHECK"
