@@ -1,9 +1,7 @@
-"""Step 6: find and approve real stock footage before rendering.
-For each scene, Pixabay is searched and Groq must inspect preview frames and approve a matching clip.
-If Groq rejects all candidates, Groq uses its own visual feedback to suggest better search phrases for up to two additional search rounds.
-If a scene still has no fitting clip after the three search rounds, the whole topic is dropped.
-No unchecked clip or neighbouring-scene substitute is ever accepted.
-Missing/unavailable Groq or Pixabay services stop the job as an error; they do not falsely mark a topic as having no footage.
+"""Step 6: select stock footage before rendering.
+Normally Groq judges preview images. The explicitly requested one-video trial may skip that judge,
+but it keeps strict Pixabay subject-tag requirements and never substitutes a neighbouring scene.
+If no tag-matching clips exist, the topic is dropped. Missing Pixabay access always stops the job.
 FOOTAGE_AVOID=<path to an earlier footage.json> makes the quality-gate retry choose different clips."""
 import json
 import os
