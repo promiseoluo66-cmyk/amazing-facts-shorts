@@ -2,7 +2,7 @@
 
 
 def validate_footage_entries(entries):
-    """Require one Gemini-approved clip for every scene; never substitute a neighbour."""
+    """Require one vision-approved clip for every scene; never substitute a neighbour."""
     if not isinstance(entries, list) or not entries:
         raise ValueError("footage list is empty or invalid")
     for index, item in enumerate(entries):
@@ -11,5 +11,5 @@ def validate_footage_entries(entries):
         if item.get("found") is not True:
             raise ValueError("scene %d has no matching clip" % index)
         if item.get("judge_status") != "picked":
-            raise ValueError("scene %d was not approved by Gemini" % index)
+            raise ValueError("scene %d was not approved by the visual checker" % index)
     return True

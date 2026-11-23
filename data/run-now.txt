@@ -1,1 +1,3 @@
-Manual full production run requested 2026-11-22 22:30 WAT. Fresh run after topic_word normalization fix. Run one end-to-end video; require Telegram owner approval before any YouTube publication.
+Manual full production run requested after Groq vision migration on 2026-11-23.
+Use the existing daily-pick -> script-generator -> make-video chain.
+Require Groq visual approval for every selected clip and Telegram owner approval before any YouTube publication.

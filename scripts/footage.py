@@ -1,9 +1,9 @@
 """Step 6: find and approve real stock footage before rendering.
-For each scene, Pixabay is searched and Gemini must inspect preview frames and approve a matching clip.
-If Gemini rejects all candidates, Gemini uses its own visual feedback to suggest better search phrases for up to two additional search rounds.
+For each scene, Pixabay is searched and Groq must inspect preview frames and approve a matching clip.
+If Groq rejects all candidates, Groq uses its own visual feedback to suggest better search phrases for up to two additional search rounds.
 If a scene still has no fitting clip after the three search rounds, the whole topic is dropped.
 No unchecked clip or neighbouring-scene substitute is ever accepted.
-Missing/unavailable Gemini or Pixabay services stop the job as an error; they do not falsely mark a topic as having no footage.
+Missing/unavailable Groq or Pixabay services stop the job as an error; they do not falsely mark a topic as having no footage.
 FOOTAGE_AVOID=<path to an earlier footage.json> makes the quality-gate retry choose different clips."""
 import json
 import os
@@ -16,7 +16,7 @@ import clip_judge
 
 TOP_TAGS = 6
 FALLBACK_TOP_TAGS = 2
-CANDIDATES = 3          # fewer previews per Gemini request
+CANDIDATES = 3          # fewer previews per Groq request
 EXTRA_ROUNDS = 1        # one improved-search round; avoid request cascades
 key = os.environ.get("PIXABAY_API_KEY", "")
 log = []
@@ -146,11 +146,11 @@ def add_unique(pool, ranked, label, limit):
 
 
 def choose(pool, sentence, visual, scene_no, rnd):
-    """Return an approved clip, or None only when Gemini explicitly rejects all candidates."""
+    """Return an approved clip, or None only when Groq explicitly rejects all candidates."""
     if not pool:
         return None, "no candidate clips were found", "empty"
     if not JUDGE.available:
-        raise RuntimeError("Gemini clip judging is unavailable: %s" % (JUDGE.note or "limit reached"))
+        raise RuntimeError("Groq clip judging is unavailable: %s" % (JUDGE.note or "limit reached"))
     cands = []
     for k, p in enumerate(pool):
         hit, size, f = p[1], p[2], p[3]
@@ -163,17 +163,17 @@ def choose(pool, sentence, visual, scene_no, rnd):
         raise RuntimeError("Could not download any candidate preview frame; refusing unchecked footage")
     res = JUDGE.judge(topic_label, sentence, visual, cands)
     if res is None:
-        raise RuntimeError("Gemini did not complete the clip check: %s" % (JUDGE.note or "no response"))
+        raise RuntimeError("Groq did not complete the clip check: %s" % (JUDGE.note or "no response"))
     if res["best"] == 0:
         return None, res["reason"], "none"
     return pool[cands[res["best"] - 1]["pool_index"]], res["reason"], "picked"
 
 
-JUDGE = clip_judge.Gemini()
-log.append("Gemini clip check: %s" % ("on (models: %s)" % ", ".join(JUDGE.models[:3]) if JUDGE.models
+JUDGE = clip_judge.GroqJudge()
+log.append("Groq vision check: %s" % ("on (models: %s)" % ", ".join(JUDGE.models[:3]) if JUDGE.models
                                       else "off (%s)" % JUDGE.note))
 if not JUDGE.available:
-    log.append("BLOCKED: Gemini approval is required; no unreviewed footage will be used")
+    log.append("BLOCKED: Groq approval is required; no unreviewed footage will be used")
     finish(1)
 
 
@@ -201,7 +201,7 @@ for i, sc in enumerate(scenes):
         must = list(dict.fromkeys(vwords + topic_words))
         attempts = [(visual if all(w in vwords for w in topic_words) else topic + " " + visual, must, TOP_TAGS, "visual + topic")]
         # Search a scene-specific fallback before the broad topic-only query.
-        # Gemini still judges the preview against the original scene, so unrelated clips stay rejected.
+        # Groq still judges the preview against the original scene, so unrelated clips stay rejected.
         if fb and fb.casefold() != visual.casefold():
             attempts.append((fb, topic_words, TOP_TAGS, "scene fallback"))
         attempts.append((topic, topic_words, TOP_TAGS, "topic only"))
@@ -238,18 +238,18 @@ for i, sc in enumerate(scenes):
         for q in new_queries:
             tried.append(q)
             qw = [w for w in re.findall(r"[a-z]+", q.lower()) if w not in SKIP_WORDS]
-            # Gemini judges the picture, so the tag rule is relaxed: the search's first word within the first 10 tags
+            # Groq judges the picture, so the tag rule is relaxed: the search's first word within the first 10 tags
             sub = []
             add_unique(sub, rank(q, qw[:1], 10, seen), "improved search '%s'" % q, 2)
             for item in sub:
                 if len(pool) < CANDIDATES:
                     pool.append(item)
         seen |= {p[1]["id"] for p in pool}
-        log.append("scene %d round %d: Gemini said '%s'; new searches: %s" % (i, rnd + 0, reason, ", ".join(new_queries)))
+        log.append("scene %d round %d: Groq said '%s'; new searches: %s" % (i, rnd + 0, reason, ", ".join(new_queries)))
         cand, reason, status = checked_choose(pool, sentence, visual, i, rnd)
 
     if cand is None and not JUDGE.available:
-        log.append("BLOCKED: Gemini became unavailable before the scene could complete all search rounds")
+        log.append("BLOCKED: Groq became unavailable before the scene could complete all search rounds")
         finish(1)
 
     if cand is None:
@@ -274,7 +274,7 @@ for i, sc in enumerate(scenes):
 json.dump(chosen, open("output/footage/footage.json", "w"), indent=2)
 found = sum(1 for c in chosen if c["found"])
 failed = [c for c in chosen if not c["found"]]
-log.insert(1, "Gemini calls: %d (model used: %s)" % (JUDGE.calls, JUDGE.used_model or "none"))
+log.insert(1, "Groq calls: %d (model used: %s)" % (JUDGE.calls, JUDGE.used_model or "none"))
 log.insert(0, "Clips found: %d of %d scenes (topic word: %s)" % (found, len(scenes), topic or "none"))
 
 if failed:

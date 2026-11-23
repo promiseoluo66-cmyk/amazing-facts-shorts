@@ -1,6 +1,6 @@
 name: Make video
 
-# Fact-check, voice, footage (with the Gemini clip check), render, quality check and Telegram delivery in one run,
+# Fact-check, voice, footage (with the Groq Qwen vision clip check), render, quality check and Telegram delivery in one run,
 # so everything matches the same script. Starts when the Script generator finishes a run that was started from Make,
 # the daily picker or by hand, or by hand here. If that script run failed, a failure notice goes to Telegram instead.
 # If the footage check finds no fitting clips for a topic, the topic is dropped and the next one is started.
@@ -52,7 +52,7 @@ jobs:
       VOICE: ${{ github.event.inputs.voice || 'en_US-joe-medium' }}
       JOB_ID: ${{ github.event.inputs.job_id || (github.event_name == 'workflow_run' && format('S{0}', github.event.workflow_run.run_number)) || format('run-{0}', github.run_number) }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -75,6 +75,10 @@ jobs:
         id: pause
         if: steps.upstream.outputs.ready == 'true'
         run: python3 scripts/check_pause.py
+
+      - name: Verify Groq vision model access
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
+        run: python3 scripts/check_groq.py
 
       - name: Clear generated files from earlier jobs
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
@@ -104,7 +108,7 @@ jobs:
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/voice.py
 
-      - name: Footage (Gemini clip check), render and quality check
+      - name: Footage (Groq Qwen vision clip check), render and quality check
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         id: gate
         run: bash scripts/make_gate.sh

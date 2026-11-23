@@ -1,5 +1,7 @@
+import base64
 import os
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -7,140 +9,98 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import clip_judge
 
 
-class GeminiSearchImprovementTests(unittest.TestCase):
-    def test_flash_lite_is_tried_before_regular_flash_with_regular_backup(self):
-        ranked = clip_judge.rank_models([
-            "gemini-3.8-flash",
-            "gemini-3.7-flash",
-            "gemini-3.6-flash",
-            "gemini-3.6-flash-lite",
-            "gemini-3.5-flash-lite",
-        ])
-        self.assertEqual(
-            ranked[:3],
-            ["gemini-3.6-flash-lite", "gemini-3.8-flash", "gemini-3.7-flash"],
-        )
-
-    def make_gemini(self):
-        # Construct the client without making a real API request.
-        client = clip_judge.Gemini.__new__(clip_judge.Gemini)
+class GroqVisionTests(unittest.TestCase):
+    def make_groq(self):
+        client = clip_judge.GroqJudge.__new__(clip_judge.GroqJudge)
         client.key = "test-key"
-        client.models = ["gemini-2.5-flash"]
+        client.models = [clip_judge.MODEL_ID]
         client.calls = 0
         client.failures = 0
         client.note = ""
         client.used_model = ""
         return client
 
-    def test_gemini_uses_visual_rejection_reason_to_write_new_pixabay_terms(self):
-        client = self.make_gemini()
-        response = {
-            "candidates": [{
-                "content": {
-                    "parts": [{
-                        "text": '["molten lava", "volcanic eruption", "glowing rock"]'
-                    }]
-                }
-            }]
-        }
+    def test_model_access_check_confirms_qwen_vision_is_listed(self):
+        client = self.make_groq()
+        with patch.object(clip_judge, "http_json", return_value=(200, {"data": [{"id": clip_judge.MODEL_ID}]})) as request:
+            self.assertTrue(client.check_model_access())
+        self.assertEqual(request.call_args.args[0], clip_judge.GROQ_MODELS)
+        self.assertEqual(request.call_args.args[2], {"Authorization": "Bearer test-key"})
+
+    def test_judge_sends_preview_as_groq_image_url_and_parses_approval(self):
+        client = self.make_groq()
+        response = {"choices": [{"message": {"content": '{"best": 1, "reason": "A real flamingo is visible"}'}}]}
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as image_file:
+            image_file.write(b"sample-jpeg-bytes")
+            image_file.flush()
+            with patch.object(clip_judge, "http_json", return_value=(200, response)) as request:
+                result = client.judge(
+                    "Flamingos", "The bird wades through shallow water.", "flamingo in water",
+                    [{"image": image_file.name, "tags": "bird, water"}]
+                )
+        self.assertEqual(result["best"], 1)
+        self.assertIn("real flamingo", result["reason"])
+        url, payload, headers, timeout = request.call_args.args
+        self.assertEqual(url, clip_judge.GROQ_CHAT)
+        self.assertEqual(payload["model"], clip_judge.MODEL_ID)
+        self.assertEqual(payload["response_format"], {"type": "json_object"})
+        self.assertEqual(headers, {"Authorization": "Bearer test-key"})
+        image_content = payload["messages"][0]["content"]
+        image_item = next(item for item in image_content if item.get("type") == "image_url")
+        self.assertTrue(image_item["image_url"]["url"].startswith("data:image/jpeg;base64,"))
+        self.assertEqual(base64.b64decode(image_item["image_url"]["url"].split(",", 1)[1]), b"sample-jpeg-bytes")
+        self.assertEqual(client.used_model, clip_judge.MODEL_ID)
+
+    def test_improved_searches_use_groq_and_filter_repeated_phrases(self):
+        client = self.make_groq()
+        response = {"choices": [{"message": {"content": '{"queries":["flowing lava","Molten lava","molten lava","volcanic eruption"]}'}}]}
         with patch.object(clip_judge, "http_json", return_value=(200, response)) as request:
             result = client.improve_queries(
-                "Why volcanoes glow",
-                "The lava is extremely hot.",
-                "flowing lava",
+                "Why volcanoes glow", "The lava is extremely hot.", "flowing lava",
                 "The preview showed a barbecue grill instead of volcanic lava",
                 ["flowing lava", "volcano"]
             )
-
-        self.assertEqual(result, ["molten lava", "volcanic eruption", "glowing rock"])
-        url, payload, headers, timeout = request.call_args.args
-        self.assertIn("generativelanguage.googleapis.com", url)
-        self.assertIn("barbecue grill", payload["contents"][0]["parts"][0]["text"])
-        self.assertIn("flowing lava, volcano", payload["contents"][0]["parts"][0]["text"])
-        self.assertEqual(headers, {"x-goog-api-key": "test-key"})
-        self.assertEqual(client.calls, 1)
-        self.assertEqual(client.used_model, "gemini-2.5-flash")
-
-    def test_gemini_filters_previously_tried_and_duplicate_terms(self):
-        client = self.make_gemini()
-        response = {
-            "candidates": [{
-                "content": {
-                    "parts": [{
-                        "text": '["flowing lava", "Molten lava", "molten lava", "volcanic eruption"]'
-                    }]
-                }
-            }]
-        }
-        with patch.object(clip_judge, "http_json", return_value=(200, response)):
-            result = client.improve_queries(
-                "Volcanoes", "Lava flows.", "flowing lava", "Wrong scene",
-                ["flowing lava"]
-            )
         self.assertEqual(result, ["Molten lava", "volcanic eruption"])
+        self.assertEqual(request.call_args.args[0], clip_judge.GROQ_CHAT)
+        self.assertIn("barbecue grill", request.call_args.args[1]["messages"][0]["content"])
+        self.assertEqual(client.calls, 1)
 
-    def test_gemini_failure_blocks_instead_of_using_another_provider(self):
-        client = self.make_gemini()
-        with patch.object(clip_judge, "http_json", return_value=(429, {"error": "rate limited"})) as request, \
-             patch.object(clip_judge.time, "sleep"):
-            with self.assertRaisesRegex(RuntimeError, "Gemini could not generate improved Pixabay searches"):
-                client.improve_queries("Topic", "Sentence", "visual", "reason", ["visual"])
-        self.assertIn("generativelanguage.googleapis.com", request.call_args.args[0])
+    def test_rate_limit_retries_once_then_fails_closed(self):
+        client = self.make_groq()
+        with patch.object(clip_judge, "http_json", return_value=(429, {"error": {"message": "rate limited"}})) as request, \
+             patch.object(clip_judge.time, "sleep") as sleeper:
+            result = client.judge("Topic", "Sentence", "visual", [{"image": "unused", "tags": ""}])
+        self.assertIsNone(result)
         self.assertEqual(request.call_count, 2)
+        sleeper.assert_called_once_with(clip_judge.RATE_LIMIT_WAIT_SECONDS)
+        self.assertIn("rate limit persisted", client.note)
         self.assertEqual(client.calls, 2)
-        self.assertIn("last HTTP 429", client.note)
 
-    def test_retries_transient_503_then_succeeds_on_same_model(self):
-        client = self.make_gemini()
-        response = {
-            "candidates": [{
-                "content": {"parts": [{"text": '["honey bee", "bee on flower", "nectar collection"]'}]}
-            }]
-        }
-        with patch.object(
-            clip_judge, "http_json",
-            side_effect=[(503, {"error": "overloaded"}), (200, response)]
-        ) as request, patch.object(clip_judge.time, "sleep") as sleeper:
-            result = client.improve_queries(
-                "Honeybees", "A bee collects nectar.", "bee on flower",
-                "The first preview did not clearly show nectar collection.", ["bee on flower"]
-            )
-        self.assertEqual(result, ["honey bee", "nectar collection"])
+    def test_retries_temporary_503_once_then_succeeds(self):
+        client = self.make_groq()
+        response = {"choices": [{"message": {"content": '{"best": 1, "reason": "matches"}'}}]}
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as image_file:
+            image_file.write(b"image")
+            image_file.flush()
+            with patch.object(clip_judge, "http_json", side_effect=[(503, {"error": {"message": "overloaded"}}), (200, response)]) as request, \
+                 patch.object(clip_judge.time, "sleep") as sleeper:
+                result = client.judge("Topic", "Sentence", "visual", [{"image": image_file.name, "tags": "subject"}])
+        self.assertEqual(result["best"], 1)
         self.assertEqual(request.call_count, 2)
-        sleeper.assert_called_once_with(20)
-        self.assertEqual(client.used_model, "gemini-2.5-flash")
+        sleeper.assert_called_once_with(clip_judge.TRANSIENT_WAIT_SECONDS)
         self.assertEqual(client.failures, 0)
 
-    def test_falls_back_to_next_model_after_retrying_transient_failures(self):
-        client = self.make_gemini()
-        client.models = ["gemini-3.8-flash", "gemini-3.7-flash"]
-        response = {
-            "candidates": [{
-                "content": {"parts": [{"text": '["bee collecting nectar", "flower closeup"]'}]}
-            }]
-        }
-        with patch.object(
-            clip_judge, "http_json",
-            side_effect=[
-                (503, {"error": "overloaded"}),
-                (503, {"error": "overloaded"}),
-                (200, response),
-            ]
-        ) as request, patch.object(clip_judge.time, "sleep"):
-            result = client.improve_queries(
-                "Honeybees", "A bee collects nectar.", "bee on flower",
-                "The first model was temporarily unavailable.", ["bee on flower"]
-            )
-        self.assertEqual(result, ["bee collecting nectar", "flower closeup"])
-        self.assertEqual(request.call_count, 3)
-        self.assertEqual(client.calls, 3)
-        self.assertEqual(client.used_model, "gemini-3.7-flash")
+    def test_missing_key_is_unavailable_and_blocks(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": ""}):
+            client = clip_judge.GroqJudge()
+        self.assertFalse(client.available)
+        self.assertEqual(client.note, "no GROQ_API_KEY")
 
-    def test_gemini_call_budget_is_respected(self):
-        client = self.make_gemini()
-        client.calls = clip_judge.MAX_GEMINI_CALLS
-        with self.assertRaisesRegex(RuntimeError, "Gemini is unavailable"):
-            client.improve_queries("Topic", "Sentence", "visual", "reason", ["visual"])
+    def test_per_video_call_budget_is_respected(self):
+        client = self.make_groq()
+        client.calls = clip_judge.MAX_GROQ_CALLS
+        self.assertFalse(client.available)
+        self.assertIsNone(client.judge("Topic", "Sentence", "visual", [{"image": "unused", "tags": ""}]))
 
 
 if __name__ == "__main__":

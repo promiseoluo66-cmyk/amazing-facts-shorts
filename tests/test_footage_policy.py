@@ -4,7 +4,7 @@ from scripts.footage_policy import validate_footage_entries
 
 
 class FootagePolicyTests(unittest.TestCase):
-    def test_accepts_only_complete_gemini_approved_footage(self):
+    def test_accepts_only_complete_visual_checker_approved_footage(self):
         entries = [
             {"found": True, "judge_status": "picked"},
             {"found": True, "judge_status": "picked"},
@@ -21,7 +21,7 @@ class FootagePolicyTests(unittest.TestCase):
 
     def test_rejects_unchecked_clip(self):
         entries = [{"found": True, "judge_status": "unchecked"}]
-        with self.assertRaisesRegex(ValueError, "was not approved by Gemini"):
+        with self.assertRaisesRegex(ValueError, "was not approved by the visual checker"):
             validate_footage_entries(entries)
 
     def test_rejects_empty_footage_list(self):

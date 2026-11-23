@@ -1,7 +1,9 @@
-"""Gemini judges stock-footage previews and writes improved Pixabay searches.
-Gemini's visual rejection reason is fed back to Gemini to create better search phrases.
-The current visual check uses one Pixabay preview image per candidate, not full-motion video.
-If Gemini is unavailable, the caller must stop rather than use unchecked footage."""
+"""Groq Qwen vision judges stock-footage previews and writes improved Pixabay searches.
+
+The checker inspects one still preview image per candidate clip, not the full-motion video.
+If Groq is unavailable or cannot clearly approve a candidate, the caller must stop rather
+than use unchecked footage.
+"""
 import base64
 import json
 import os
@@ -11,10 +13,12 @@ import time
 import urllib.error
 import urllib.request
 
-GEMINI = "https://generativelanguage.googleapis.com/v1beta"
-MAX_GEMINI_CALLS = 24      # per video; keep free-tier usage bounded
-MAX_MODELS_PER_REQUEST = 2
-RATE_LIMIT_WAIT_SECONDS = 30
+GROQ_CHAT = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS = "https://api.groq.com/openai/v1/models"
+MODEL_ID = "qwen/qwen3.8-27b"
+MAX_GROQ_CALLS = 24
+RATE_LIMIT_WAIT_SECONDS = 45
+TRANSIENT_WAIT_SECONDS = 20
 
 
 def http_json(url, payload=None, headers=None, timeout=120):
@@ -32,27 +36,15 @@ def http_json(url, payload=None, headers=None, timeout=120):
         except Exception:
             return e.code, {}
     except Exception as e:
-        return 0, {"error": type(e).__name__}
+        return 0, {"error": {"message": type(e).__name__}}
 
 
-def first_json(content, opener):
-    obj, _ = json.JSONDecoder().raw_decode(content[content.find(opener):])
+def first_json(content, opener="{"):
+    start = content.find(opener)
+    if start < 0:
+        raise ValueError("No JSON value in model response")
+    obj, _ = json.JSONDecoder().raw_decode(content[start:])
     return obj
-
-
-def rank_models(names):
-    def ver(n, tail):
-        m = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-" + tail, n)
-        return float(m.group(1)) if m else None
-    stable = sorted([n for n in names if ver(n, "flash") is not None], key=lambda n: ver(n, "flash"), reverse=True)
-    lite = sorted([n for n in names if ver(n, "flash-lite") is not None], key=lambda n: ver(n, "flash-lite"), reverse=True)
-    latest = [n for n in names if n == "gemini-flash-latest"]
-    # Try lighter Flash-Lite models first; keep regular Flash as backup.
-    # Names are discovered from the API, so unavailable models are never hard-coded.
-    chosen = lite[:1] + stable[:2] + lite[1:2] + latest
-    if not chosen:
-        chosen = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "audio", "embedding", "exp"))][:3]
-    return chosen
 
 
 def fetch_image(url, path):
@@ -60,173 +52,184 @@ def fetch_image(url, path):
     return r.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > 2000
 
 
-class Gemini:
+class GroqJudge:
     def __init__(self):
-        self.key = os.environ.get("GEMINI_API_KEY", "").strip()
-        self.models = []
+        self.key = os.environ.get("GROQ_API_KEY", "").strip()
+        self.models = [MODEL_ID] if self.key else []
         self.calls = 0
         self.failures = 0
-        self.note = ""
+        self.note = "" if self.key else "no GROQ_API_KEY"
         self.used_model = ""
-        if not self.key:
-            self.note = "no GEMINI_API_KEY"
-            return
-        code, resp = http_json(GEMINI + "/models?pageSize=200", headers={"x-goog-api-key": self.key}, timeout=60)
-        if code != 200:
-            self.note = "model list answered HTTP %s" % code
-            return
-        names = [m["name"].split("/")[-1] for m in resp.get("models", [])
-                 if "generateContent" in m.get("supportedGenerationMethods", [])]
-        self.models = rank_models(names)
-        if not self.models:
-            self.note = "no usable Gemini model"
 
     @property
     def available(self):
-        return bool(self.models) and self.failures < 3 and self.calls < MAX_GEMINI_CALLS
+        return bool(self.key) and self.failures < 3 and self.calls < MAX_GROQ_CALLS
 
-    def judge(self, topic, sentence, visual, candidates):
-        """candidates: list of dicts with 'image' (path to a preview jpg) and 'tags'.
-        Returns {'best': 0..N, 'reason': str} (0 means none fits), or None if Gemini could not answer."""
-        if not self.available or not candidates:
+    def check_model_access(self):
+        """Check key validity and whether this account can access the selected vision model."""
+        if not self.key:
+            self.note = "GROQ_API_KEY is missing"
+            return False
+        code, resp = http_json(
+            GROQ_MODELS,
+            headers={"Authorization": "Bearer " + self.key},
+            timeout=45,
+        )
+        if code != 200:
+            self.note = "Groq model-access check answered HTTP %s" % code
+            return False
+        ids = [item.get("id") for item in resp.get("data", []) if isinstance(item, dict)]
+        if MODEL_ID not in ids:
+            self.note = "Groq account did not list the required vision model %s" % MODEL_ID
+            return False
+        self.note = ""
+        return True
+
+    def _chat(self, messages, max_tokens=256):
+        if not self.available:
+            self.note = self.note or "Groq call budget reached or checker unavailable"
             return None
-        parts = [{"text": (
-            "You choose stock footage for one scene of a vertical YouTube Short about: %s.\n"
-            "The sentence spoken during the scene: %s\nThe intended shot: %s\n"
-            "Below are %d candidate clips, each shown by one preview frame and its first tags. Pick the one whose picture best "
-            "illustrates the sentence and clearly shows the topic as real footage. Answer 0 (none fits) when no candidate shows the "
-            "topic or fits the sentence: for example it shows a different subject, a cartoon or render, a logo or text, or food "
-            "when the topic is not food. Judge the picture, not the tags. Reply with JSON only: "
-            "{\"best\": a number from 0 to %d, \"reason\": \"under 15 words; if best is 0, say what the frames showed instead of what is needed\"}"
-            % (topic, sentence, visual, len(candidates), len(candidates)))}]
-        for k, c in enumerate(candidates, 1):
-            parts.append({"text": "Candidate %d (tags: %s):" % (k, c.get("tags", ""))})
-            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(open(c["image"], "rb").read()).decode()}})
-        body = {"contents": [{"role": "user", "parts": parts}],
-                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}
-        # Try the best available Flash-Lite model first, then regular Flash as backup.
-        models_to_try = self.models[:MAX_MODELS_PER_REQUEST]
-        rate_limited = False
-        for model in models_to_try:
-            for attempt in range(2):
-                self.calls += 1
-                code, resp = http_json("%s/models/%s:generateContent" % (GEMINI, model), body,
-                                       {"x-goog-api-key": self.key}, 120)
-                if code == 200:
-                    try:
-                        result = first_json(resp["candidates"][0]["content"]["parts"][0]["text"], "{")
-                        best = int(result.get("best", 0))
-                        self.used_model = model
-                        self.failures = 0
-                        return {"best": best if 0 <= best <= len(candidates) else 0, "reason": str(result.get("reason", ""))}
-                    except Exception:
-                        break
-                if code == 429:
-                    if attempt == 0:
-                        print("Gemini rate limit (HTTP 429); waiting %ss before one retry" % RATE_LIMIT_WAIT_SECONDS)
-                        time.sleep(RATE_LIMIT_WAIT_SECONDS)
-                        continue
-                    rate_limited = True
+        payload = {
+            "model": MODEL_ID,
+            "messages": messages,
+            "temperature": 0.1,
+            "max_tokens": max_tokens,
+            "response_format": {"type": "json_object"},
+        }
+        last_code = 0
+        last_error = ""
+        for attempt in range(2):
+            if self.calls >= MAX_GROQ_CALLS:
+                self.note = "Groq per-video call budget reached"
+                return None
+            self.calls += 1
+            code, resp = http_json(
+                GROQ_CHAT, payload,
+                {"Authorization": "Bearer " + self.key}, 120
+            )
+            last_code = code
+            if code == 200:
+                try:
+                    content = resp["choices"][0]["message"]["content"]
+                    if not isinstance(content, str) or not content.strip():
+                        raise ValueError("empty model response")
+                    self.used_model = MODEL_ID
+                    self.note = ""
+                    return content
+                except Exception:
+                    last_error = "Groq returned an empty or unreadable response"
                     break
-                if code in (0, 500, 502, 503, 504) and attempt == 0:
-                    delay = 20 if code in (0, 503, 504) else 10
-                    print("Gemini model %s returned HTTP %s; retrying in %ss" % (model, code, delay))
-                    time.sleep(delay)
-                    continue
-                break
-            if rate_limited:
-                break
+            error = resp.get("error", {}) if isinstance(resp, dict) else {}
+            if isinstance(error, dict):
+                last_error = str(error.get("message") or error.get("type") or "")
+            else:
+                last_error = str(error)
+            last_error = last_error[:180]
+            if code == 429 and attempt == 0:
+                print("Groq rate limit (HTTP 429); waiting %ss before one retry" % RATE_LIMIT_WAIT_SECONDS)
+                time.sleep(RATE_LIMIT_WAIT_SECONDS)
+                continue
+            if code in (0, 408, 500, 502, 503, 504) and attempt == 0:
+                print("Groq returned HTTP %s; retrying once in %ss" % (code, TRANSIENT_WAIT_SECONDS))
+                time.sleep(TRANSIENT_WAIT_SECONDS)
+                continue
+            break
         self.failures += 1
-        self.note = "Gemini did not answer (models tried: %s; last HTTP %s%s)" % (", ".join(models_to_try), code, "; rate limit persisted after waiting" if rate_limited else "")
+        suffix = (": " + last_error) if last_error else ""
+        if last_code == 429:
+            self.note = "Groq rate limit persisted after one retry (HTTP 429)" + suffix
+        else:
+            self.note = "Groq did not complete the request (HTTP %s)%s" % (last_code, suffix)
         return None
 
-    def improve_queries(self, topic, sentence, visual, reason, tried):
-        """Use Gemini's own visual rejection feedback to create up to 3 new Pixabay searches."""
-        if not self.available:
-            raise RuntimeError("Gemini is unavailable for improved searches: %s" % (self.note or "call limit reached"))
+    def judge(self, topic, sentence, visual, candidates):
+        """Return {'best': 0..N, 'reason': str}; 0 means none fits; None means checker failed."""
+        if not self.available or not candidates:
+            return None
+        if len(candidates) > 3:
+            self.note = "Groq vision accepts at most 3 images in one request"
+            return None
+        prompt = (
+            "You choose real stock footage for one scene of a vertical YouTube Short about: %s.\n"
+            "Narration sentence: %s\nIntended shot: %s\n"
+            "Each candidate below is represented by one still preview frame and its first tags. "
+            "Choose the image that best illustrates the sentence and clearly shows the subject as real footage. "
+            "Answer best=0 when no image clearly shows the requested subject or scene. Reject different subjects, "
+            "cartoons, illustrations, CGI, logos, and misleading food or toy imagery. Judge the image, not only its tags. "
+            "Return a JSON object only: {\"best\": 0, \"reason\": \"brief explanation under 15 words\"}. "
+            "The best value must be an integer from 0 to %d."
+        ) % (topic, sentence, visual, len(candidates))
+        content = [{"type": "text", "text": prompt}]
+        for index, candidate in enumerate(candidates, 1):
+            content.append({"type": "text", "text": "Candidate %d tags: %s" % (index, candidate.get("tags", ""))})
+            with open(candidate["image"], "rb") as image_file:
+                encoded = base64.b64encode(image_file.read()).decode("ascii")
+            content.append({
+                "type": "image_url",
+                "image_url": {"url": "data:image/jpeg;base64," + encoded},
+            })
+        output = self._chat([{"role": "user", "content": content}], max_tokens=220)
+        if output is None:
+            return None
+        try:
+            result = first_json(output, "{")
+            raw_best = result.get("best", 0)
+            if isinstance(raw_best, bool):
+                raise ValueError("boolean best value")
+            best = int(raw_best)
+            if best < 0 or best > len(candidates):
+                best = 0
+            reason = re.sub(r"\s+", " ", str(result.get("reason", ""))).strip()[:180]
+            return {"best": best, "reason": reason}
+        except Exception:
+            self.failures += 1
+            self.note = "Groq returned an unreadable clip-check JSON response"
+            return None
 
+    def improve_queries(self, topic, sentence, visual, reason, tried):
+        """Use Groq's visual rejection reason to create up to 3 new Pixabay search phrases."""
+        if not self.available:
+            raise RuntimeError("Groq is unavailable for improved searches: %s" % (self.note or "call limit reached"))
         prompt = (
             "You are improving Pixabay STOCK VIDEO search phrases for one scene in a YouTube Short.\n"
             "Topic: %s\nScene narration: %s\nIntended visual: %s\n"
-            "Your previous visual inspection rejected the candidates for this reason: %s\n"
+            "The previous candidate images were rejected for this reason: %s\n"
             "Search phrases already tried: %s\n\n"
-            "Infer what was wrong with the rejected visuals and correct the search strategy. "
             "Suggest 3 genuinely different, concrete, filmable Pixabay search phrases, each 1 to 4 words. "
             "Prefer real-world subjects and actions that a stock-video library is likely to contain. "
-            "Keep the actual topic or a close visual synonym where useful. Do not repeat any tried phrase. "
-            "Do not output YouTube hashtags; these are Pixabay search terms. "
-            "Return ONLY a JSON array containing exactly 3 strings."
+            "Keep the actual topic or a close visual synonym where useful. Do not repeat a tried phrase. "
+            "Do not output hashtags. Return a JSON object only in this form: "
+            "{\"queries\": [\"phrase one\", \"phrase two\", \"phrase three\"]}."
         ) % (topic, sentence, visual, reason, ", ".join(tried))
-        body = {
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
-        }
-        last_code = 0
-        last_problem = "no usable response"
-        models_to_try = self.models[:MAX_MODELS_PER_REQUEST]
-        retryable_codes = {0, 408, 429, 500, 502, 503, 504}
-        rate_limited = False
-        for model in models_to_try:
-            # Reserve one call so Gemini can judge the clips found by this improved search.
-            for attempt in range(2):
-                if self.calls >= MAX_GEMINI_CALLS - 1:
-                    break
-                self.calls += 1
-                last_code, resp = http_json(
-                    "%s/models/%s:generateContent" % (GEMINI, model),
-                    body, {"x-goog-api-key": self.key}, 90
-                )
-                if last_code != 200:
-                    last_problem = "HTTP %s" % last_code
-                    if last_code in retryable_codes and attempt == 0:
-                        # A short retry helps with transient service overload without
-                        # spending the full per-video Gemini budget on one model.
-                        delay = RATE_LIMIT_WAIT_SECONDS if last_code == 429 else (20 if last_code in (0, 503, 504) else 10)
-                        print(
-                            "Gemini search model %s returned %s; retrying once in %ss"
-                            % (model, last_code, delay)
-                        )
-                        time.sleep(delay)
-                        continue
-                    if last_code == 429:
-                        rate_limited = True
-                        break
-                    break
-
-                try:
-                    items = first_json(resp["candidates"][0]["content"]["parts"][0]["text"], "[")
-                    if not isinstance(items, list):
-                        last_problem = "Gemini returned a non-list search response"
-                        break
-                    tried_lower = {str(t).strip().casefold() for t in tried}
-                    out = []
-                    for item in items:
-                        phrase = re.sub(r"[^a-zA-Z0-9\s-]", " ", str(item)).strip()
-                        phrase = re.sub(r"\s+", " ", phrase)
-                        if not phrase or phrase.casefold() in tried_lower or phrase.casefold() in {x.casefold() for x in out}:
-                            continue
-                        if len(phrase.split()) > 4:
-                            phrase = " ".join(phrase.split()[:4])
-                        if phrase:
-                            out.append(phrase)
-                    if out:
-                        self.used_model = model
-                        self.failures = 0
-                        self.note = ""
-                        return out[:3]
-                    last_problem = "Gemini returned no new search phrases"
-                except Exception:
-                    last_problem = "Gemini returned an unreadable search response"
-                # A malformed HTTP 200 is not transient; move to the next model.
-                break
-
-            if self.calls >= MAX_GEMINI_CALLS - 1 or rate_limited:
-                break
-
-        self.failures += 1
-        self.note = (
-            "Gemini could not generate improved Pixabay searches "
-            "(models tried: %s; last %s)"
-            % (", ".join(models_to_try), last_problem)
-        )
-        raise RuntimeError(self.note)
+        output = self._chat([{"role": "user", "content": prompt}], max_tokens=180)
+        if output is None:
+            raise RuntimeError("Groq could not generate improved Pixabay searches: %s" % (self.note or "no response"))
+        try:
+            response = first_json(output, "{")
+            items = response.get("queries", [])
+            if not isinstance(items, list):
+                raise ValueError("queries is not a list")
+            tried_lower = {str(item).strip().casefold() for item in tried}
+            out = []
+            for item in items:
+                phrase = re.sub(r"[^a-zA-Z0-9\s-]", " ", str(item)).strip()
+                phrase = re.sub(r"\s+", " ", phrase)
+                if not phrase or phrase.casefold() in tried_lower:
+                    continue
+                if phrase.casefold() in {value.casefold() for value in out}:
+                    continue
+                words = phrase.split()
+                if len(words) > 4:
+                    phrase = " ".join(words[:4])
+                if phrase:
+                    out.append(phrase)
+            if not out:
+                raise ValueError("no new search phrases")
+            self.failures = 0
+            self.note = ""
+            self.used_model = MODEL_ID
+            return out[:3]
+        except Exception as exc:
+            self.failures += 1
+            self.note = "Groq returned unusable improved searches: %s" % type(exc).__name__
+            raise RuntimeError(self.note)
