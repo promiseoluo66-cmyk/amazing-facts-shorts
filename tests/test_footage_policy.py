@@ -1,4 +1,6 @@
+import os
 import unittest
+from unittest.mock import patch
 
 from scripts.footage_policy import validate_footage_entries
 
@@ -19,10 +21,11 @@ class FootagePolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "scene 1 has no matching clip"):
             validate_footage_entries(entries)
 
-    def test_rejects_unchecked_clip(self):
-        entries = [{"found": True, "judge_status": "unchecked"}]
-        with self.assertRaisesRegex(ValueError, "was not approved by the visual checker"):
-            validate_footage_entries(entries)
+    def test_rejects_unchecked_clip_even_if_old_bypass_flag_is_set(self):
+        entries = [{"found": True, "judge_status": "skipped-temporary"}]
+        with patch.dict(os.environ, {"SKIP_VISUAL_CHECK": "true"}):
+            with self.assertRaisesRegex(ValueError, "was not approved by the visual checker"):
+                validate_footage_entries(entries)
 
     def test_rejects_empty_footage_list(self):
         with self.assertRaisesRegex(ValueError, "empty or invalid"):
