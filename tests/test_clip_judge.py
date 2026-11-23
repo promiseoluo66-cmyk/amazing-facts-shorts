@@ -27,6 +27,19 @@ class GroqVisionTests(unittest.TestCase):
         self.assertEqual(request.call_args.args[0], clip_judge.GROQ_MODELS)
         self.assertEqual(request.call_args.kwargs["headers"], {"Authorization": "Bearer test-key"})
 
+    def test_model_access_403_preserves_provider_error_details(self):
+        client = self.make_groq()
+        response = {"error": {
+            "type": "permissions_error",
+            "code": "model_permission_blocked_project",
+            "message": "The model is blocked at the project level."
+        }}
+        with patch.object(clip_judge, "http_json", return_value=(403, response)):
+            self.assertFalse(client.check_model_access())
+        self.assertIn("HTTP 403", client.note)
+        self.assertIn("model_permission_blocked_project", client.note)
+        self.assertIn("blocked at the project level", client.note)
+
     def test_judge_sends_preview_as_groq_image_url_and_parses_approval(self):
         client = self.make_groq()
         response = {"choices": [{"message": {"content": '{"best": 1, "reason": "A real flamingo is visible"}'}}]}
