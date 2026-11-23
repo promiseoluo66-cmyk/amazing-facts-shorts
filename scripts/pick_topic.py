@@ -154,8 +154,12 @@ def main():
         say("Picked %s: %s (%d sources from %s)" % (t["id"], t["topic"], len(results), label))
         os.makedirs("output", exist_ok=True)
         json.dump({"id": t["id"], "topic": t["topic"], "drops": DROPS}, open("output/pick-context.json", "w"))
-        r = subprocess.run(["gh", "workflow", "run", "script-generator.yml", "--ref", "main",
-                            "-f", "topic=" + t["topic"], "-f", "facts=" + facts], capture_output=True, text=True)
+        command = ["gh", "workflow", "run", "script-generator.yml", "--ref", "main",
+                   "-f", "topic=" + t["topic"], "-f", "facts=" + facts]
+        visual_check = os.environ.get("VIDEO_VISUAL_CHECK", "checked").strip()
+        if visual_check == "skip_for_one_trial":
+            command.extend(["-f", "visual_check=skip_for_one_trial"])
+        r = subprocess.run(command, capture_output=True, text=True)
         if r.returncode != 0:
             say("Could not start the script generator: %s" % r.stderr.strip()[-300:])
             sys.exit(1)
