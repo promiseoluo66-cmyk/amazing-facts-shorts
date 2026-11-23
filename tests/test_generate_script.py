@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-from generate_script import first_json, validate_script
+from generate_script import SYSTEM_PROMPT, first_json, validate_script
 
 
 def valid_script():
@@ -79,6 +79,10 @@ class GenerateScriptValidationTests(unittest.TestCase):
         obj["used_sources"] = []
         with self.assertRaisesRegex(ValueError, "used_sources"):
             validate_script(obj)
+
+    def test_prompt_distinguishes_shared_pigment_type_from_identical_compounds(self):
+        self.assertIn("same type of pigment", SYSTEM_PROMPT)
+        self.assertIn("exact chemical compounds are identical", SYSTEM_PROMPT)
 
 
 if __name__ == "__main__":
