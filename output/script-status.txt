@@ -1,2 +1,6 @@
-FAILED
-Unterminated string starting at: line 20 column 15 (char 1261)
+SUCCESS
+Attempts: 4
+Topic: Why do sunspots appear dark?
+Narration words: 106
+Scenes: 9
+Source URLs supplied: 5
