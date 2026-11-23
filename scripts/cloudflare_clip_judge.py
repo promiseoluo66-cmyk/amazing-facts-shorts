@@ -106,15 +106,15 @@ class CloudflareJudge:
             self.note = "Vision checker accepts at most 3 images per request"
             return None
         prompt = (
-            "You are a strict stock-footage reviewer for a factual YouTube Short.\\n"
-            "Topic: %s\\nNarration: %s\\nRequired visual: %s\\n"
+            "You are a strict stock-footage reviewer for a factual YouTube Short.\n"
+            "Topic: %s\nNarration: %s\nRequired visual: %s\n"
             "Each candidate is a single still preview frame plus stock tags. "
             "Approve only a candidate that clearly depicts the actual subject or action requested. "
             "Do not approve merely because the image shares a broad category, setting, colour, or keyword. "
             "Reject different species, similar-looking but different objects, generic nature footage, "
             "cartoons, CGI, illustrations, toys, food, logos, and anything uncertain. "
             "If no candidate is clearly relevant, return best=0. "
-            "Return JSON only: {\\\"best\\\": 0, \\\"reason\\\": \\\"short reason\\\"}. "
+            'Return JSON only: {"best": 0, "reason": "short reason"}. '
             "best must be an integer from 0 to %d."
         ) % (topic, sentence, visual, len(candidates))
         output = self._chat(prompt, candidates)
@@ -128,7 +128,7 @@ class CloudflareJudge:
             best = int(raw_best)
             if best < 0 or best > len(candidates):
                 best = 0
-            reason = re.sub(r"\\s+", " ", str(result.get("reason", ""))).strip()[:180]
+            reason = re.sub(r"\s+", " ", str(result.get("reason", ""))).strip()[:180]
             return {"best": best, "reason": reason}
         except Exception:
             self.failures += 1
