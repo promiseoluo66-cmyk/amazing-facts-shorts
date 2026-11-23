@@ -357,7 +357,15 @@
     "id": "T028",
     "topic": "Why do sunspots appear dark?",
     "query": "sunspots dark magnetic fields why",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-23 20:42 UTC",
+    "sources": [
+      "https://solar-center.stanford.edu/solar-images/magnetograms.html",
+      "https://svs.gsfc.nasa.gov/stories/SOHO_20011106/index.html",
+      "https://en.wikipedia.org/wiki/Sunspot",
+      "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle",
+      "https://science.nasa.gov/sun/sunspots"
+    ]
   },
   {
     "id": "T029",
