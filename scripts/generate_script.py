@@ -161,7 +161,21 @@ def main():
     ]
     try:
         content, attempts = call_model(messages, key)
-        obj = first_json(content)
+        try:
+            obj = first_json(content)
+        except (ValueError, json.JSONDecodeError) as parse_error:
+            print("Model returned malformed JSON (%s); requesting one strict JSON repair" % type(parse_error).__name__, flush=True)
+            messages.extend([
+                {"role": "assistant", "content": content[:18000]},
+                {"role": "user", "content":
+                    "Your previous response was not valid JSON. Return the same script as one complete, valid JSON object. "
+                    "Use double quotes for keys and strings, escape any double quotes inside strings, do not include comments, "
+                    "do not include markdown fences, and do not truncate the output. Keep every required field and obey the "
+                    "original source constraints. Output JSON only."},
+            ])
+            repaired, used = call_model(messages, key, max_attempts=3)
+            attempts += used
+            obj = first_json(repaired)
         words = len(str(obj.get("narration", "")).split())
         for _ in range(2):
             if 85 <= words <= 125:
