@@ -1,0 +1,62 @@
+{
+  "ran": true,
+  "supported": 9,
+  "total": 9,
+  "flagged": 0,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "A hummingbird’s upstroke isn’t wasted.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "sentence": "Most birds collapse their wings on the way up, so the upstroke gives almost no lift.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "Hummingbirds twist the wrist instead, flipping the wing through a 140-degree arc.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "That inverted wing makes the upstroke generate lift too.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "It’s the same trick insects use, but with bird bones.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "The secret is a compressed skeleton: the wrist sits close to the shoulder, so a small twist spins the whole wing.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "The chest muscles fire in high gear, and wings can beat 80 times a second.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "sentence": "That’s how they hover, fly straight up, and straight down.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "In a courtship dive, a male can hit 60 miles per hour.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}

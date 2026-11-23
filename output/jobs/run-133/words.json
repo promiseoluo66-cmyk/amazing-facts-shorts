@@ -1,0 +1,591 @@
+[
+ {
+  "word": "A",
+  "start": 0.0,
+  "end": 0.136
+ },
+ {
+  "word": "hummingbird\u2019s",
+  "start": 0.136,
+  "end": 1.092
+ },
+ {
+  "word": "upstroke",
+  "start": 1.092,
+  "end": 1.706
+ },
+ {
+  "word": "isn\u2019t",
+  "start": 1.706,
+  "end": 2.116
+ },
+ {
+  "word": "wasted.",
+  "start": 2.116,
+  "end": 2.662
+ },
+ {
+  "word": "Most",
+  "start": 2.842,
+  "end": 3.135
+ },
+ {
+  "word": "birds",
+  "start": 3.135,
+  "end": 3.487
+ },
+ {
+  "word": "collapse",
+  "start": 3.487,
+  "end": 4.015
+ },
+ {
+  "word": "their",
+  "start": 4.015,
+  "end": 4.367
+ },
+ {
+  "word": "wings",
+  "start": 4.367,
+  "end": 4.719
+ },
+ {
+  "word": "on",
+  "start": 4.719,
+  "end": 4.895
+ },
+ {
+  "word": "the",
+  "start": 4.895,
+  "end": 5.129
+ },
+ {
+  "word": "way",
+  "start": 5.129,
+  "end": 5.364
+ },
+ {
+  "word": "up,",
+  "start": 5.364,
+  "end": 5.599
+ },
+ {
+  "word": "so",
+  "start": 5.599,
+  "end": 5.775
+ },
+ {
+  "word": "the",
+  "start": 5.775,
+  "end": 6.009
+ },
+ {
+  "word": "upstroke",
+  "start": 6.009,
+  "end": 6.537
+ },
+ {
+  "word": "gives",
+  "start": 6.537,
+  "end": 6.889
+ },
+ {
+  "word": "almost",
+  "start": 6.889,
+  "end": 7.3
+ },
+ {
+  "word": "no",
+  "start": 7.3,
+  "end": 7.476
+ },
+ {
+  "word": "lift.",
+  "start": 7.476,
+  "end": 7.828
+ },
+ {
+  "word": "Hummingbirds",
+  "start": 8.378,
+  "end": 9.209,
+  "reveal": true
+ },
+ {
+  "word": "twist",
+  "start": 9.209,
+  "end": 9.593
+ },
+ {
+  "word": "the",
+  "start": 9.593,
+  "end": 9.848
+ },
+ {
+  "word": "wrist",
+  "start": 9.848,
+  "end": 10.232
+ },
+ {
+  "word": "instead,",
+  "start": 10.232,
+  "end": 10.807
+ },
+ {
+  "word": "flipping",
+  "start": 10.807,
+  "end": 11.383
+ },
+ {
+  "word": "the",
+  "start": 11.383,
+  "end": 11.638
+ },
+ {
+  "word": "wing",
+  "start": 11.638,
+  "end": 11.958
+ },
+ {
+  "word": "through",
+  "start": 11.958,
+  "end": 12.469
+ },
+ {
+  "word": "a",
+  "start": 12.469,
+  "end": 12.597
+ },
+ {
+  "word": "140-degree",
+  "start": 12.597,
+  "end": 13.3
+ },
+ {
+  "word": "arc.",
+  "start": 13.3,
+  "end": 13.62
+ },
+ {
+  "word": "That",
+  "start": 13.8,
+  "end": 14.095
+ },
+ {
+  "word": "inverted",
+  "start": 14.095,
+  "end": 14.625
+ },
+ {
+  "word": "wing",
+  "start": 14.625,
+  "end": 14.92
+ },
+ {
+  "word": "makes",
+  "start": 14.92,
+  "end": 15.273
+ },
+ {
+  "word": "the",
+  "start": 15.273,
+  "end": 15.509
+ },
+ {
+  "word": "upstroke",
+  "start": 15.509,
+  "end": 16.039
+ },
+ {
+  "word": "generate",
+  "start": 16.039,
+  "end": 16.57
+ },
+ {
+  "word": "lift",
+  "start": 16.57,
+  "end": 16.864
+ },
+ {
+  "word": "too.",
+  "start": 16.864,
+  "end": 17.159
+ },
+ {
+  "word": "It\u2019s",
+  "start": 17.339,
+  "end": 17.681
+ },
+ {
+  "word": "the",
+  "start": 17.681,
+  "end": 17.955
+ },
+ {
+  "word": "same",
+  "start": 17.955,
+  "end": 18.297
+ },
+ {
+  "word": "trick",
+  "start": 18.297,
+  "end": 18.708
+ },
+ {
+  "word": "insects",
+  "start": 18.708,
+  "end": 19.256
+ },
+ {
+  "word": "use,",
+  "start": 19.256,
+  "end": 19.598
+ },
+ {
+  "word": "but",
+  "start": 19.598,
+  "end": 19.872
+ },
+ {
+  "word": "with",
+  "start": 19.872,
+  "end": 20.214
+ },
+ {
+  "word": "bird",
+  "start": 20.214,
+  "end": 20.556
+ },
+ {
+  "word": "bones.",
+  "start": 20.556,
+  "end": 21.035
+ },
+ {
+  "word": "The",
+  "start": 21.215,
+  "end": 21.43
+ },
+ {
+  "word": "secret",
+  "start": 21.43,
+  "end": 21.805
+ },
+ {
+  "word": "is",
+  "start": 21.805,
+  "end": 21.966
+ },
+ {
+  "word": "a",
+  "start": 21.966,
+  "end": 22.073
+ },
+ {
+  "word": "compressed",
+  "start": 22.073,
+  "end": 22.663
+ },
+ {
+  "word": "skeleton:",
+  "start": 22.663,
+  "end": 23.199
+ },
+ {
+  "word": "the",
+  "start": 23.199,
+  "end": 23.414
+ },
+ {
+  "word": "wrist",
+  "start": 23.414,
+  "end": 23.736
+ },
+ {
+  "word": "sits",
+  "start": 23.736,
+  "end": 24.004
+ },
+ {
+  "word": "close",
+  "start": 24.004,
+  "end": 24.326
+ },
+ {
+  "word": "to",
+  "start": 24.326,
+  "end": 24.486
+ },
+ {
+  "word": "the",
+  "start": 24.486,
+  "end": 24.701
+ },
+ {
+  "word": "shoulder,",
+  "start": 24.701,
+  "end": 25.237
+ },
+ {
+  "word": "so",
+  "start": 25.237,
+  "end": 25.398
+ },
+ {
+  "word": "a",
+  "start": 25.398,
+  "end": 25.505
+ },
+ {
+  "word": "small",
+  "start": 25.505,
+  "end": 25.827
+ },
+ {
+  "word": "twist",
+  "start": 25.827,
+  "end": 26.149
+ },
+ {
+  "word": "spins",
+  "start": 26.149,
+  "end": 26.471
+ },
+ {
+  "word": "the",
+  "start": 26.471,
+  "end": 26.685
+ },
+ {
+  "word": "whole",
+  "start": 26.685,
+  "end": 27.007
+ },
+ {
+  "word": "wing.",
+  "start": 27.007,
+  "end": 27.329
+ },
+ {
+  "word": "The",
+  "start": 27.879,
+  "end": 28.122,
+  "reveal": true
+ },
+ {
+  "word": "chest",
+  "start": 28.122,
+  "end": 28.487
+ },
+ {
+  "word": "muscles",
+  "start": 28.487,
+  "end": 28.973
+ },
+ {
+  "word": "fire",
+  "start": 28.973,
+  "end": 29.276
+ },
+ {
+  "word": "in",
+  "start": 29.276,
+  "end": 29.459
+ },
+ {
+  "word": "high",
+  "start": 29.459,
+  "end": 29.762
+ },
+ {
+  "word": "gear,",
+  "start": 29.762,
+  "end": 30.127
+ },
+ {
+  "word": "and",
+  "start": 30.127,
+  "end": 30.37
+ },
+ {
+  "word": "wings",
+  "start": 30.37,
+  "end": 30.734
+ },
+ {
+  "word": "can",
+  "start": 30.734,
+  "end": 30.977
+ },
+ {
+  "word": "beat",
+  "start": 30.977,
+  "end": 31.281
+ },
+ {
+  "word": "80",
+  "start": 31.281,
+  "end": 31.463
+ },
+ {
+  "word": "times",
+  "start": 31.463,
+  "end": 31.828
+ },
+ {
+  "word": "a",
+  "start": 31.828,
+  "end": 31.949
+ },
+ {
+  "word": "second.",
+  "start": 31.949,
+  "end": 32.435
+ },
+ {
+  "word": "That\u2019s",
+  "start": 32.615,
+  "end": 33.014
+ },
+ {
+  "word": "how",
+  "start": 33.014,
+  "end": 33.242
+ },
+ {
+  "word": "they",
+  "start": 33.242,
+  "end": 33.526
+ },
+ {
+  "word": "hover,",
+  "start": 33.526,
+  "end": 33.925
+ },
+ {
+  "word": "fly",
+  "start": 33.925,
+  "end": 34.152
+ },
+ {
+  "word": "straight",
+  "start": 34.152,
+  "end": 34.665
+ },
+ {
+  "word": "up,",
+  "start": 34.665,
+  "end": 34.893
+ },
+ {
+  "word": "and",
+  "start": 34.893,
+  "end": 35.12
+ },
+ {
+  "word": "straight",
+  "start": 35.12,
+  "end": 35.633
+ },
+ {
+  "word": "down.",
+  "start": 35.633,
+  "end": 35.974
+ },
+ {
+  "word": "In",
+  "start": 36.525,
+  "end": 36.745,
+  "reveal": true
+ },
+ {
+  "word": "a",
+  "start": 36.745,
+  "end": 36.892
+ },
+ {
+  "word": "courtship",
+  "start": 36.892,
+  "end": 37.628
+ },
+ {
+  "word": "dive,",
+  "start": 37.628,
+  "end": 38.069
+ },
+ {
+  "word": "a",
+  "start": 38.069,
+  "end": 38.216
+ },
+ {
+  "word": "male",
+  "start": 38.216,
+  "end": 38.584
+ },
+ {
+  "word": "can",
+  "start": 38.584,
+  "end": 38.878
+ },
+ {
+  "word": "hit",
+  "start": 38.878,
+  "end": 39.172
+ },
+ {
+  "word": "60",
+  "start": 39.172,
+  "end": 39.393
+ },
+ {
+  "word": "miles",
+  "start": 39.393,
+  "end": 39.834
+ },
+ {
+  "word": "per",
+  "start": 39.834,
+  "end": 40.128
+ },
+ {
+  "word": "hour.",
+  "start": 40.128,
+  "end": 40.569
+ },
+ {
+  "word": "Follow",
+  "start": 41.12,
+  "end": 41.564,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 41.564,
+  "end": 41.818,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 41.818,
+  "end": 42.135,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 42.135,
+  "end": 42.516,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 42.516,
+  "end": 43.024,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 43.024,
+  "end": 43.468,
+  "cta": true
+ }
+]

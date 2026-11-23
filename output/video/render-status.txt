@@ -1,0 +1,16 @@
+Downloaded 9 clips
+scene 0: 0.0s-2.8s  clip 84863  1 shot(s)  hummingbird hovering close-up
+scene 1: 2.8s-8.3s  clip 20500  2 shot(s)  hummingbird wing movement slow motion
+scene 2: 8.3s-13.7s  clip 56128  2 shot(s)  hummingbird wing twist skeleton
+scene 3: 13.7s-17.3s  clip 110462  2 shot(s)  hummingbird wing rotation upside down
+scene 4: 17.3s-21.1s  clip 26973  2 shot(s)  hummingbird insect wing comparison
+scene 5: 21.1s-27.8s  clip 17507  2 shot(s)  hummingbird skeleton x-ray wing
+scene 6: 27.8s-32.5s  clip 36646  2 shot(s)  hummingbird chest muscles high speed
+scene 7: 32.5s-36.4s  clip 92600  2 shot(s)  hummingbird flying up and down
+scene 8: 36.4s-43.8s  clip 144777  3 shot(s)  hummingbird courtship dive speed
+Cut 18 shots (total 43.8s)
+Captions: 45 groups, 18 key words
+Sound effects: made (4 booms, 5 whooshes)
+Music download Unlight -> 200
+Music: "Unlight" by Kevin MacLeod (incompetech.com)
+Final video: 43.4s, 14.6 MB

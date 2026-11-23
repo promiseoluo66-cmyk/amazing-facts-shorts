@@ -1,0 +1,66 @@
+{
+  "verdict": "review",
+  "reasons": [
+    "Audio peaks at -0.1 dB, it may be distorted",
+    "Required Gemini visual review did not complete"
+  ],
+  "notes": [
+    "Frame check skipped: no GEMINI_API_KEY"
+  ],
+  "technical": {
+    "duration": 43.4,
+    "width": 1080,
+    "height": 1920,
+    "has_audio": true,
+    "mean_volume_db": -16.1,
+    "max_volume_db": -0.1
+  },
+  "tag_check": {
+    "1": {
+      "n": 1,
+      "verdict": "weak",
+      "note": "Hummingbird bathing, no upstroke shown"
+    },
+    "2": {
+      "n": 2,
+      "verdict": "fits",
+      "note": "Birds flying, wing movement relevant"
+    },
+    "3": {
+      "n": 3,
+      "verdict": "weak",
+      "note": "No wing twist or arc visible"
+    },
+    "4": {
+      "n": 4,
+      "verdict": "fits",
+      "note": "Flying and takeoff show wing lift"
+    },
+    "5": {
+      "n": 5,
+      "verdict": "weak",
+      "note": "Generic hummingbird, no insect comparison"
+    },
+    "6": {
+      "n": 6,
+      "verdict": "fits",
+      "note": "Slow motion shows wing mechanics"
+    },
+    "7": {
+      "n": 7,
+      "verdict": "fits",
+      "note": "Flying hummingbird with wing action"
+    },
+    "8": {
+      "n": 8,
+      "verdict": "weak",
+      "note": "No hovering or vertical flight shown"
+    },
+    "9": {
+      "n": 9,
+      "verdict": "weak",
+      "note": "No dive or courtship behavior in tags"
+    }
+  },
+  "vision": null
+}
