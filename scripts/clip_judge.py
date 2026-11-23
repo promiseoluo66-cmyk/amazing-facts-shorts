@@ -87,7 +87,7 @@ class GroqJudge:
             if error.get("message"):
                 parts.append(str(error["message"]))
             detail = " / ".join(parts).strip() or "provider returned no error detail"
-            detail = re.sub(r"\\s+", " ", detail)[:260]
+            detail = re.sub(r"\s+", " ", detail)[:260]
             self.note = "Groq model-list request answered HTTP %s (%s)" % (code, detail)
             return False
         ids = [item.get("id") for item in resp.get("data", []) if isinstance(item, dict)]
