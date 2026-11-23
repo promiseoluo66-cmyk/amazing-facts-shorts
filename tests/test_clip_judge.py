@@ -132,6 +132,7 @@ class GroqVisionTests(unittest.TestCase):
         self.assertEqual(response["_raw_body"], "upstream gateway failure")
         self.assertEqual(clip_judge.LAST_HTTP_DIAGNOSTICS["headers"]["x-request-id"], "request-123")
         self.assertEqual(clip_judge.LAST_HTTP_DIAGNOSTICS["headers"]["retry-after"], "4")
+        self.assertGreaterEqual(clip_judge.LAST_HTTP_DIAGNOSTICS["latency_ms"], 0)
         self.assertNotIn("set-cookie", clip_judge.LAST_HTTP_DIAGNOSTICS["headers"])
 
     def test_missing_key_is_unavailable_and_blocks(self):
