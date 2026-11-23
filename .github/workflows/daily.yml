@@ -16,6 +16,14 @@ on:
         description: 'Topics dropped in a row (set automatically)'
         required: false
         default: '0'
+      visual_check:
+        description: 'Continue the one-video trial without Groq clip judging'
+        required: false
+        type: choice
+        options:
+          - checked
+          - skip_for_one_trial
+        default: checked
   push:
     paths:
       - 'data/run-now.txt'
@@ -54,6 +62,8 @@ jobs:
         run: |
           mode=checked
           if [ "${{ github.event_name }}" = "push" ] && [ -f data/run-now.txt ] && grep -Fxq "ONE_VIDEO_TRIAL_SKIP_CLIP_JUDGE" data/run-now.txt; then
+            mode=skip_for_one_trial
+          elif [ "${{ github.event.inputs.visual_check || 'checked' }}" = "skip_for_one_trial" ]; then
             mode=skip_for_one_trial
           fi
           echo "visual_check=$mode" >> "$GITHUB_OUTPUT"
