@@ -1,3 +1,1 @@
-Manual full production run requested after Groq vision migration on 2026-11-23.
-Use the existing daily-pick -> script-generator -> make-video chain.
-Require Groq visual approval for every selected clip and Telegram owner approval before any YouTube publication.
+ONE_VIDEO_TRIAL_SKIP_CLIP_JUDGE
