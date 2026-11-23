@@ -329,7 +329,15 @@
     "id": "T026",
     "topic": "How can hummingbirds hover and even fly backwards?",
     "query": "hummingbird flight wing rotation hovering",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-11-23 13:56 UTC",
+    "sources": [
+      "https://www.nationalgeographic.com/science/article/the-two-twists-that-let-hummingbirds-fly-like-insects",
+      "https://www.nature.com/articles/nature.2011.9639",
+      "https://gardens.si.edu/exhibitions/traveling/habitat/hovering",
+      "https://www.britannica.com/science/How-Fast-Do-Hummingbirds-Fly",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2817280"
+    ]
   },
   {
     "id": "T027",
