@@ -129,11 +129,11 @@ if mode == "fail":
     message = "Video job %s failed." % job
     if footage_detail:
         if "Groq vision preflight failed" in footage_detail:
-            message += "\\n\\nFailed stage: Groq vision model access preflight"
+            message += "\n\nFailed stage: Groq vision model access preflight"
         else:
-            message += "\\n\\nFailed stage: Pixabay footage selection / Groq vision clip check"
+            message += "\n\nFailed stage: Pixabay footage selection / Groq vision clip check"
     if detail:
-        message += "\\n\\nFailure detail:\\n" + detail[:2500]
+        message += "\n\nFailure detail:\n" + detail[:2500]
     if run_url:
         message += "\n\nGitHub run: " + run_url
     res = api("sendMessage", {"chat_id": chat, "text": message[:3900]})
