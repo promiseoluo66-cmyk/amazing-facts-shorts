@@ -102,16 +102,28 @@ def _duration_seconds(value):
 
 
 def rate_limit_wait_seconds():
-    """Respect Groq's 429 retry/reset headers, with a bounded safe fallback."""
+    """Return a safe in-job retry delay, or None when the provider reset is too distant."""
     headers = LAST_HTTP_DIAGNOSTICS.get("headers", {})
     retry_after = _duration_seconds(headers.get("retry-after"))
     token_reset = _duration_seconds(headers.get("x-ratelimit-reset-tokens"))
+    request_reset = _duration_seconds(headers.get("x-ratelimit-reset-requests"))
+
     supplied = [value for value in (retry_after, token_reset) if value is not None]
+    # Groq reports the daily request reset on every response. Only treat it as
+    # the active limit when the remaining daily request count is explicitly zero.
+    remaining_requests = headers.get("x-ratelimit-remaining-requests")
+    if remaining_requests is not None and str(remaining_requests).strip() == "0" and request_reset is not None:
+        supplied.append(request_reset)
+
     if not supplied:
         return float(RATE_LIMIT_WAIT_SECONDS)
-    # Wait for the longer provider signal plus a small margin so we do not retry early.
+
+    # Never cap a provider reset and retry early. If the required wait is too
+    # long for a sensible Actions job, fail closed and let a later run retry.
     wait = max(supplied) + RATE_LIMIT_SAFETY_SECONDS
-    return round(min(float(MAX_RATE_LIMIT_WAIT_SECONDS), max(1.0, wait)), 1)
+    if wait > MAX_RATE_LIMIT_WAIT_SECONDS:
+        return None
+    return round(max(1.0, wait), 1)
 
 
 def http_diagnostic_summary(code, response):
@@ -234,7 +246,11 @@ class GroqJudge:
             last_error = last_error[:180]
             if code == 429 and attempt == 0:
                 wait_seconds = rate_limit_wait_seconds()
-                print("Groq rate limit (HTTP 429); waiting %.1fs using Retry-After/reset headers before one retry" % wait_seconds)
+                if wait_seconds is None:
+                    last_error = "provider reset exceeds the safe in-job wait; stopping without an early retry"
+                    print("Groq rate limit (HTTP 429); " + last_error)
+                    break
+                print("Groq rate limit (HTTP 429); waiting %.1fs using provider reset headers before one retry" % wait_seconds)
                 time.sleep(wait_seconds)
                 continue
             if code in (0, 408, 500, 502, 503, 504) and attempt == 0:
