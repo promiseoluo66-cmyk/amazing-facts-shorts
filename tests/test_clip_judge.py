@@ -146,7 +146,7 @@ class GroqVisionTests(unittest.TestCase):
                 "x-ratelimit-remaining-requests": "0",
             },
         })
-        with patch.object(clip_judge, "http_json", return_value=(429, {"error": {"message": "rate limited"}})) as request, \\
+        with patch.object(clip_judge, "http_json", return_value=(429, {"error": {"message": "rate limited"}})) as request, \
              patch.object(clip_judge.time, "sleep") as sleeper:
             result = client._chat([{"role": "user", "content": "test"}])
         self.assertIsNone(result)
