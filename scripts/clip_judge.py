@@ -261,7 +261,10 @@ class GroqJudge:
         self.failures += 1
         suffix = (": " + last_error) if last_error else ""
         if last_code == 429:
-            self.note = "Groq rate limit persisted after one retry (HTTP 429)" + suffix
+            if "safe in-job wait" in last_error:
+                self.note = "Groq rate limit reset is too distant for a safe in-job retry (HTTP 429)" + suffix
+            else:
+                self.note = "Groq rate limit persisted after one retry (HTTP 429)" + suffix
         else:
             self.note = "Groq did not complete the request (HTTP %s)%s" % (last_code, suffix)
         return None
