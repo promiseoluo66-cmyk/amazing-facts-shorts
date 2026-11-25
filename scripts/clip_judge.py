@@ -18,6 +18,8 @@ GROQ_MODELS = "https://api.groq.com/openai/v1/models"
 MODEL_ID = "qwen/qwen3.8-27b"
 MAX_GROQ_CALLS = 24
 RATE_LIMIT_WAIT_SECONDS = 45
+MAX_RATE_LIMIT_WAIT_SECONDS = 180
+RATE_LIMIT_SAFETY_SECONDS = 2
 TRANSIENT_WAIT_SECONDS = 20
 
 
@@ -78,6 +80,38 @@ def http_json(url, payload=None, headers=None, timeout=120):
             "exception_message": str(e)[:300],
         })
         return 0, {"error": {"message": "%s: %s" % (type(e).__name__, str(e)[:300])}}
+
+
+def _duration_seconds(value):
+    """Parse Groq duration headers such as '19', '7.66s', or '5m45.6s'."""
+    if value is None:
+        return None
+    raw = str(value).strip().lower()
+    if not raw:
+        return None
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        pass
+    match = re.fullmatch(r"(?:(\\d+(?:\\.\\d+)?)m)?\\s*(?:(\\d+(?:\\.\\d+)?)s)?", raw)
+    if not match or not any(match.groups()):
+        return None
+    minutes = float(match.group(1) or 0)
+    seconds = float(match.group(2) or 0)
+    return minutes * 60 + seconds
+
+
+def rate_limit_wait_seconds():
+    """Respect Groq's 429 retry/reset headers, with a bounded safe fallback."""
+    headers = LAST_HTTP_DIAGNOSTICS.get("headers", {})
+    retry_after = _duration_seconds(headers.get("retry-after"))
+    token_reset = _duration_seconds(headers.get("x-ratelimit-reset-tokens"))
+    supplied = [value for value in (retry_after, token_reset) if value is not None]
+    if not supplied:
+        return float(RATE_LIMIT_WAIT_SECONDS)
+    # Wait for the longer provider signal plus a small margin so we do not retry early.
+    wait = max(supplied) + RATE_LIMIT_SAFETY_SECONDS
+    return round(min(float(MAX_RATE_LIMIT_WAIT_SECONDS), max(1.0, wait)), 1)
 
 
 def http_diagnostic_summary(code, response):
@@ -199,8 +233,9 @@ class GroqJudge:
                 last_error = str(error)
             last_error = last_error[:180]
             if code == 429 and attempt == 0:
-                print("Groq rate limit (HTTP 429); waiting %ss before one retry" % RATE_LIMIT_WAIT_SECONDS)
-                time.sleep(RATE_LIMIT_WAIT_SECONDS)
+                wait_seconds = rate_limit_wait_seconds()
+                print("Groq rate limit (HTTP 429); waiting %.1fs using Retry-After/reset headers before one retry" % wait_seconds)
+                time.sleep(wait_seconds)
                 continue
             if code in (0, 408, 500, 502, 503, 504) and attempt == 0:
                 print("Groq returned HTTP %s; retrying once in %ss" % (code, TRANSIENT_WAIT_SECONDS))
