@@ -104,12 +104,55 @@ class GroqVisionTests(unittest.TestCase):
         })
         self.assertEqual(clip_judge.rate_limit_wait_seconds(), 55.5)
 
-    def test_rate_limit_wait_parses_minutes_and_caps_wait(self):
+    def test_rate_limit_wait_refuses_to_retry_before_long_provider_reset(self):
         clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
         clip_judge.LAST_HTTP_DIAGNOSTICS.update({
             "headers": {"x-ratelimit-reset-tokens": "5m45.6s"},
         })
-        self.assertEqual(clip_judge.rate_limit_wait_seconds(), float(clip_judge.MAX_RATE_LIMIT_WAIT_SECONDS))
+        self.assertIsNone(clip_judge.rate_limit_wait_seconds())
+
+    def test_rate_limit_wait_uses_daily_reset_only_when_daily_requests_are_exhausted(self):
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+            "headers": {
+                "retry-after": "2",
+                "x-ratelimit-reset-tokens": "3s",
+                "x-ratelimit-reset-requests": "5m45.6s",
+                "x-ratelimit-remaining-requests": "0",
+            },
+        })
+        self.assertIsNone(clip_judge.rate_limit_wait_seconds())
+
+        clip_judge.LAST_HTTP_DIAGNOSTICS["headers"]["x-ratelimit-remaining-requests"] = "17"
+        self.assertEqual(clip_judge.rate_limit_wait_seconds(), 5.0)
+
+    def test_rate_limit_wait_ignores_daily_reset_when_header_says_requests_remain(self):
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+            "headers": {
+                "retry-after": "2",
+                "x-ratelimit-reset-requests": "5m45.6s",
+                "x-ratelimit-remaining-requests": "12",
+            },
+        })
+        self.assertEqual(clip_judge.rate_limit_wait_seconds(), 4.0)
+
+    def test_long_daily_reset_stops_without_second_request(self):
+        client = self.make_groq()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+            "headers": {
+                "x-ratelimit-reset-requests": "5m45.6s",
+                "x-ratelimit-remaining-requests": "0",
+            },
+        })
+        with patch.object(clip_judge, "http_json", return_value=(429, {"error": {"message": "rate limited"}})) as request, \\
+             patch.object(clip_judge.time, "sleep") as sleeper:
+            result = client._chat([{"role": "user", "content": "test"}])
+        self.assertIsNone(result)
+        request.assert_called_once()
+        sleeper.assert_not_called()
+        self.assertIn("safe in-job wait", client.note)
 
     def test_rate_limit_retry_uses_provider_headers_before_retrying(self):
         client = self.make_groq()
