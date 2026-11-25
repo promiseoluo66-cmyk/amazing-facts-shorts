@@ -93,7 +93,7 @@ def _duration_seconds(value):
         return max(0.0, float(raw))
     except ValueError:
         pass
-    match = re.fullmatch(r"(?:(\\d+(?:\\.\\d+)?)m)?\\s*(?:(\\d+(?:\\.\\d+)?)s)?", raw)
+    match = re.fullmatch(r"(?:(\d+(?:\.\d+)?)m)?\s*(?:(\d+(?:\.\d+)?)s)?", raw)
     if not match or not any(match.groups()):
         return None
     minutes = float(match.group(1) or 0)
