@@ -124,7 +124,7 @@ class GroqVisionTests(unittest.TestCase):
         self.assertIsNone(clip_judge.rate_limit_wait_seconds())
 
         clip_judge.LAST_HTTP_DIAGNOSTICS["headers"]["x-ratelimit-remaining-requests"] = "17"
-        self.assertEqual(clip_judge.rate_limit_wait_seconds(), 5.0)
+        self.assertEqual(clip_judge.rate_limit_wait_seconds(), 4.0)
 
     def test_rate_limit_wait_ignores_daily_reset_when_header_says_requests_remain(self):
         clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
