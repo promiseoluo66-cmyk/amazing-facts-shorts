@@ -1,0 +1,2 @@
+# Runtime dependency for strict Draft 2020-12 scene-plan validation.
+jsonschema>=4.23,<5
