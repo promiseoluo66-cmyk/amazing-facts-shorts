@@ -2,9 +2,19 @@
 
 This folder contains Engine 2 only. It must not import or execute `scripts/render.py`, which is the existing stock-footage renderer.
 
-Planned modules:
-- `schema.py`: versioned visual-scene data contract.
-- `validate.py`: strict schema, value, timing and resource limits.
+## Scene contract (Task 2.1)
+
+- `scene.schema.json` is the authoritative JSON Schema Draft 2020-12 contract, version 1.
+- `schema.py` loads the schema using only the Python standard library.
+- Each scene points to one existing approved-script scene through `script_scene_index`. Scene order and the approved script's wording remain authoritative.
+- The plan contains only bounded visual choices: preset backgrounds/layouts, stickman poses and expressions, known prop types, connectors and preset camera/motion choices.
+- Captions are not accepted from model output. Any on-screen narration or caption text must be drawn from the approved `output/script.json`; audio timing must come from Piper's `output/voice/words.json`.
+- Unknown fields, free-form text, arbitrary URLs, SVG/HTML/code, external asset paths, and unlisted visual instructions are rejected by the schema.
+- The schema caps the scene count and per-scene visual elements so generated output cannot request unbounded rendering work.
+
+## Planned modules
+
+- `validate.py`: runtime validation and cross-scene checks (next task).
 - `scene_generate.py`: visual-only scene generation from an already approved script.
 - `characters.py`: deterministic 2D stickman drawing primitives and poses.
 - `props.py`: reusable safe educational objects and diagram elements.
