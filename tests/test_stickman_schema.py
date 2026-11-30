@@ -99,7 +99,10 @@ class StickmanSceneSchemaTests(unittest.TestCase):
         self.assertTrue(list(validator.iter_errors(bad_coordinate)))
 
         too_many_scenes = valid_document()
-        too_many_scenes["scenes"].append(dict(too_many_scenes["scenes"][-1]))
+        too_many_scenes["scenes"].extend(
+            dict(too_many_scenes["scenes"][-1]) for _ in range(3)
+        )
+        self.assertEqual(len(too_many_scenes["scenes"]), 10)
         self.assertTrue(list(validator.iter_errors(too_many_scenes)))
 
 
