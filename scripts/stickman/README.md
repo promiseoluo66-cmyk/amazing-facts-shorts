@@ -14,7 +14,7 @@ This folder contains Engine 2 only. It must not import or execute `scripts/rende
 
 ## Planned modules
 
-- `validate.py`: runtime validation and cross-scene checks (next task).
+- `validate.py`: fail-closed runtime validation, exact approved-script SHA-256 binding, and ordered one-to-one scene mapping.
 - `scene_generate.py`: visual-only scene generation from an already approved script.
 - `characters.py`: deterministic 2D stickman drawing primitives and poses.
 - `props.py`: reusable safe educational objects and diagram elements.
@@ -23,4 +23,4 @@ This folder contains Engine 2 only. It must not import or execute `scripts/rende
 - `qc.py`: fail-closed media and visual-output checks.
 - `model_test.py`: manual, non-production comparison of the three configured GonkaRouter models.
 
-The renderer must consume the existing script, Piper narration and word timings. It writes the shared video and quality handoff files only inside its own selected workflow. Never accept executable instructions from generated JSON.
+Install the runtime validator dependency with `python3 -m pip install -r requirements-stickman.txt`. Run validation with `python3 -m scripts.stickman.validate --scene-plan output/stickman/scenes.json --script output/script.json`. Validation fails closed for malformed/oversized JSON, duplicate keys, invalid schema fields, mismatched script hashes, changed narration, missing/duplicate/reordered scenes, or scene-count mismatch. The validator reads but never modifies the approved script.\n\nThe renderer must consume the existing script, Piper narration and word timings. It writes the shared video and quality handoff files only inside its own selected workflow. Never accept executable instructions from generated JSON.
