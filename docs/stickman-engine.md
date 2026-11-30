@@ -1,0 +1,118 @@
+# Stickman Explainer Engine — Draft Architecture
+
+Status: design draft only. No production routing or publishing is enabled by this document.
+
+## 1. Purpose
+
+Add a second video renderer to Amazing Facts Explained. The existing stock-footage renderer remains Engine 1. The new JSON-to-video stickman renderer is Engine 2.
+
+Both engines share the existing topic queue, source research, approved script, fact-check gate, and Piper narration. Engine 2 turns visual scene instructions into clean 2D stickman explainer scenes rather than searching for stock clips.
+
+Initial output target:
+- 1080 × 1920 vertical video
+- 30 frames per second
+- H.264 MP4 with the existing narration audio
+- Existing Shorts duration window: 15–59.5 seconds
+
+The first version does not add landscape output.
+
+## 2. Existing pipeline findings
+
+The current repository provides these reusable stages:
+
+1. `scripts/pick_topic.py` selects a topic from `data/topics.json`, researches it through Tavily, and passes source material to the Script generator workflow.
+2. `.github/workflows/script-generator.yml` runs `scripts/generate_script.py`, which writes `output/script.json` and `output/facts.txt`.
+3. `scripts/factcheck.py` and `scripts/factcheck_gate.py` check the supplied sources and require scene text to match the narration exactly.
+4. `scripts/voice.py` creates `output/voice/narration.mp3` and `output/voice/words.json`. The word file contains approximate word start/end timings and separately flags the spoken CTA.
+5. The current stock pipeline uses `scripts/make_gate.sh`, `scripts/footage.py`, `scripts/render.py`, and `scripts/video_check.py`.
+6. `scripts/approval_prepare.py` expects the final MP4, script JSON, and a passing quality JSON. The separate Telegram approval workflow checks out `main` and uploads privately only after owner approval.
+
+Important integration constraint: `scripts/render.py` is a top-level executable script, not a safe importable renderer. It expects stock-footage files. Engine 2 must have its own renderer and quality checker and must not call the stock footage gate.
+
+## 3. Routing design
+
+Use one shared topic queue and one routing decision per selected topic. Do not create a second topic feed.
+
+Configuration will live in `data/engine_routing.json` and support:
+- `fixed`: select the configured engine for each topic.
+- `alternate`: alternate between the two engines for successive used topics.
+- `default_engine`: remains `stock_footage` unless the owner explicitly changes it.
+
+Valid engine names:
+- `stock_footage`
+- `json_animation`
+
+The selected engine must travel with the topic's existing pick context and script/video workflow inputs. Missing or invalid routing data must fall back safely to the stock engine, never silently switch production to Engine 2. Engine 2 remains opt-in until the owner changes the routing setting.
+
+## 4. Engine 2 data flow
+
+Engine 2 receives:
+- `output/script.json`: approved title, narration, scenes and factual/script metadata.
+- `output/voice/narration.mp3`: final Piper narration.
+- `output/voice/words.json`: timing reference for scene placement and captions.
+- A separate visual-scene JSON document generated from the approved script.
+
+The visual-scene document may describe only permitted visual elements: stickman characters and poses, facial expressions, simple props, shapes, labels, diagrams, arrows, backgrounds and scene transitions.
+
+It must not rewrite, summarise, extend or replace approved narration or factual claims. The script and Piper timing files remain authoritative. Scene JSON must be validated against a strict schema; no arbitrary Python, shell, HTML or executable instructions may be accepted.
+
+The renderer should use Python with Pillow drawing primitives and supersampling for smooth vector-like graphics. FFmpeg will assemble the timed frames/scenes, attach the existing narration, and encode the MP4. Avoid adding a large graphics stack unless a tested requirement justifies it.
+
+## 5. GonkaRouter model evaluation
+
+The repository's current DeepSeek calls use the existing Supabase proxy endpoint:
+
+`https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions`
+
+Reuse the existing `GONKA_API_KEY` GitHub Actions secret. Never print, store in artifacts, or commit the key.
+
+The model evaluation is a manual-only diagnostic and will make exactly one controlled test request per candidate model:
+- DeepSeek: `deepseek-ai/DeepSeek-V4-Flash-0731` (already used in the current repository).
+- GLM: `zai-org/GLM-5.3-Flash` (candidate ID supplied for the existing account; verify acceptance before selection).
+- MiniMax: `MiniMaxAI/MiniMax-M2.7` (candidate ID supplied for the existing account; verify acceptance before selection).
+
+The diagnostic will record model acceptance, HTTP outcome, latency, response validity and token-usage metadata when supplied. It will redact credentials and avoid saving raw sensitive response data. No model will be declared the winner before measured results are reviewed. Do not add Groq to Engine 2.
+
+## 6. Output contract
+
+Engine 2 must write the same handoff files as Engine 1:
+
+- `output/video/final.mp4`
+- `output/script.json` (the existing approved script, unchanged)
+- `output/quality.json` with `verdict: "pass"` only after every required technical check succeeds.
+
+The quality report should include technical duration, dimensions, frame rate, codecs, audio presence, and clear reasons for any failure. Missing files, invalid scene JSON, render errors, invalid media, blank frames, audio problems, or duration mismatch must fail closed.
+
+Engine 2 must not mark a video as passing merely because rendering completed. Automated checks cover technical correctness; the owner still reviews the actual video before any upload.
+
+## 7. Workflow and safety boundaries
+
+- New Engine 2 workflows are manual-dispatch only during development.
+- Model comparison is manual-dispatch only and must not create a production video.
+- Engine 2 must not send Telegram delivery messages or trigger YouTube uploads during branch testing.
+- Use a shared video-production concurrency group for workflows that write to the common `output/` paths.
+- Do not weaken Engine 1's strict footage matching, fact-checking, quality gate or current defaults.
+- Do not modify Groq configuration or the Groq retry pull request as part of this work.
+- Draft branch tests must stop before the live approval workflow. The current approval workflow checks out `main`; reuse the existing private-upload approval path only after the new engine is reviewed and merged into `main`.
+- No merge, production dispatch, public-repository change, billing activation, message sending or publishing is authorised by this design document.
+
+## 8. Planned implementation areas
+
+Proposed Engine 2 code:
+- `scripts/stickman/schema.py`
+- `scripts/stickman/validate.py`
+- `scripts/stickman/scene_generate.py`
+- `scripts/stickman/characters.py`
+- `scripts/stickman/props.py`
+- `scripts/stickman/templates.py`
+- `scripts/stickman/render.py`
+- `scripts/stickman/qc.py`
+- `scripts/stickman/model_test.py`
+
+Proposed supporting files:
+- `data/engine_routing.json`
+- `.github/workflows/stickman-model-test.yml`
+- `.github/workflows/stickman-video.yml`
+- `tests/test_stickman_*.py`
+
+These are proposed paths, not claims that the files already exist. Implementation will proceed in small tasks with tests and file-by-file verification.
