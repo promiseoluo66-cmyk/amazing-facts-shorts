@@ -386,7 +386,15 @@
     "id": "T030",
     "topic": "Why do cats' eyes glow in the dark?",
     "query": "why cats eyes glow dark",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-01 04:25 UTC",
+    "sources": [
+      "https://www.britannica.com/animal/Why-do-a-cats-eyes-appear-to-shine-at-night",
+      "https://www.nationalgeographic.com/animals/article/what-its-like-to-be-a-cat",
+      "https://www.nhm.ac.uk/discover/colour-in-collection-reindeer-eye.html",
+      "https://en.wikipedia.org/wiki/Cat_senses",
+      "https://www.livescience.com/40459-what-do-cats-see.html"
+    ]
   },
   {
     "id": "T031",
