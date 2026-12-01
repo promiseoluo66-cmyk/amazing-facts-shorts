@@ -38,6 +38,12 @@ class StickmanModelTestTests(unittest.TestCase):
         self.assertIn("deepseek-ai/DeepSeek-V4-Flash-0731", model_test.CANDIDATE_MODELS)
         self.assertIn("zai-org/GLM-5.3-Flash", model_test.CANDIDATE_MODELS)
 
+    def test_retired_minimax_model_is_rejected_before_network_call(self):
+        with patch("scripts.stickman.model_test.urllib.request.urlopen") as call:
+            with self.assertRaises(ValueError):
+                model_test.test_model("MiniMaxAI/MiniMax-M2.7", "secret")
+            call.assert_not_called()
+
     def test_rejects_unknown_model_before_network_call(self):
         with patch("scripts.stickman.model_test.urllib.request.urlopen") as call:
             with self.assertRaises(ValueError):
