@@ -18,7 +18,7 @@ Install with `python3 -m pip install -r requirements-stickman.txt`. Validate wit
 
 - `model_test.py` performs a short API/JSON-format smoke test.
 - `scene_benchmark.py` performs a controlled, realistic scene-planning comparison using one fixed seven-scene sample, the production JSON Schema and the production approved-script binding validator.
-- Both diagnostics use the existing GonkaRouter proxy and `GONKA_API_KEY` environment secret. Each makes exactly one request per allow-listed model, sequentially, with no retries.
+- Both diagnostics use the existing GonkaRouter proxy and `GONKA_API_KEY` environment secret. The active allowlist contains DeepSeek and GLM only. Each makes exactly one request per allow-listed model, sequentially, with no retries.
 - The benchmark reports schema validity, approved-script binding, latency, token usage and objective visual-structure metrics. It never prints generated scene JSON or credentials, and never creates a video or contacts Telegram/YouTube.
 - The benchmark is manual-only: run `python -m scripts.stickman.scene_benchmark` from the stickman-engine branch's dedicated GitHub Actions workflow. A passing result indicates technical schema compliance, not factual verification or final artistic quality.
 
@@ -30,12 +30,3 @@ Install with `python3 -m pip install -r requirements-stickman.txt`. Validate wit
 - `qc.py`: fail-closed media and visual-output checks.
 
 Never accept executable instructions from generated JSON. Stock-footage Engine 1 remains the production default; no production routing or publishing is enabled by this benchmark.
-
-
-### MiniMax batching diagnostic
-
-- `minimax_diagnostic.py` confirmed that a single seven-scene response was cut off at the provider's 5,000-token output ceiling (`finish_reason=length`).
-- `minimax_batched_diagnostic.py` tests a safer alternative: sequential batches of at most two scenes, each with a 900-token output allowance (up to 3,600 output tokens across four requests). Each batch is checked against the production scene schema and expected scene indices before proceeding.
-- The complete combined plan must still pass the existing production validator and approved-script hash binding.
-- It stops at the first failed batch, does not retry, and never logs raw generated content or credentials. It is a manual diagnostic only; it does not write production files or create/publish a video.
-- Each diagnostic run can make up to four live MiniMax requests. Run it only after explicit approval because it consumes API quota.
