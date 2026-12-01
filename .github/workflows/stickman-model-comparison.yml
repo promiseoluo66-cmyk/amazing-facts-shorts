@@ -1,0 +1,29 @@
+name: Stickman live model comparison
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stickman-model-comparison
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run exactly one diagnostic request per model
+        env:
+          GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
+        run: python -m scripts.stickman.model_test
