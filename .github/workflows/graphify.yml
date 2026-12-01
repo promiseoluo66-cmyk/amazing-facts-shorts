@@ -1,0 +1,98 @@
+name: Graphify Codebase Map
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly refresh; GitHub Actions uses UTC.
+    - cron: "17 3 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "docs/**"
+      - ".github/workflows/**"
+      - "*.py"
+      - "*.js"
+      - "*.ts"
+      - "*.json"
+      - "*.yml"
+      - "*.yaml"
+      - "*.toml"
+      - "README.md"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "docs/**"
+      - ".github/workflows/**"
+      - "*.py"
+      - "*.js"
+      - "*.ts"
+      - "*.json"
+      - "*.yml"
+      - "*.yaml"
+      - "*.toml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graphify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-knowledge-graph:
+    name: Build and validate project graph
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install official Graphify CLI
+        run: python -m pip install "graphifyy==0.9.124"
+
+      - name: Build code-only knowledge graph
+        env:
+          GRAPHIFY_BACKEND: none
+          GRAPHIFY_QUERY_LOG_DISABLE: "1"
+        run: |
+          graphify --version
+          graphify extract . --code-only --out .
+
+      - name: Validate graph output
+        run: |
+          test -s graphify-out/graph.json
+          echo "Graph JSON created."
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("graphify-out/graph.json")
+          graph = json.loads(path.read_text(encoding="utf-8"))
+          if not isinstance(graph, dict):
+              raise SystemExit("Graph output is not a JSON object")
+          print(f"Graph JSON valid: {path.stat().st_size:,} bytes")
+          print("Top-level keys:", ", ".join(sorted(graph.keys())))
+          for name in ("GRAPH_REPORT.md", "graph.html"):
+              candidate = Path("graphify-out") / name
+              print(f"{name}: {'present' if candidate.exists() else 'not emitted by this CLI mode'}")
+          PY
+
+      - name: Upload Graphify outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: amazing-facts-graphify-${{ github.run_number }}
+          path: graphify-out/
+          if-no-files-found: error
+          retention-days: 14
