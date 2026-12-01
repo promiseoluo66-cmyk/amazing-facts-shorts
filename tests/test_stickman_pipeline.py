@@ -29,11 +29,12 @@ class StickmanPipelineTests(unittest.TestCase):
                  patch.object(pipeline, "run_quality_gate") as qc:
                 result = pipeline.run_pipeline("script.json", "scenes.json", "words.json",
                                                "voice.mp3", "final.mp4", str(report))
-            saved = json.loads(report.read_text(encoding="utf-8"))
+            saved_text = report.read_text(encoding="utf-8")
+            saved = json.loads(saved_text)
         self.assertEqual(result["verdict"], "fail")
         self.assertIn("render_failed:RenderError", result["reasons"])
         self.assertEqual(saved["verdict"], "fail")
-        self.assertNotIn("private detail", report.read_text(encoding="utf-8"))
+        self.assertNotIn("private detail", saved_text)
         qc.assert_not_called()
 
 
