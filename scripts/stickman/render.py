@@ -4,11 +4,9 @@ Only validated visual choices are rendered. Approved narration and Piper audio
 remain read-only inputs; scene text shown on screen is copied from the script.
 """
 import argparse
-import hashlib
 import json
 import math
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -70,6 +68,8 @@ def scene_intervals(script, words):
         tokens = _tokens(item["word"])
         if len(tokens) != 1:
             raise RenderError("Piper word entry must contain exactly one word")
+        if word_tokens and start < word_tokens[-1][2]:
+            raise RenderError("Piper word timings overlap or are out of order")
         word_tokens.append((tokens[0], float(start), float(end)))
 
     intervals = []
@@ -309,6 +309,7 @@ def render_video(script_path="output/script.json", scene_plan_path="output/stick
                  words_path="output/voice/words.json", audio_path="output/voice/narration.mp3",
                  output_path="output/video/final.mp4", width=WIDTH, height=HEIGHT, fps=FPS):
     """Render to a temporary file and replace the final output only on success."""
+    validate_output_profile(width, height, fps)
     for binary in ("ffmpeg", "ffprobe"):
         if shutil.which(binary) is None:
             raise RenderError(binary + " is not installed")
@@ -328,10 +329,7 @@ def render_video(script_path="output/script.json", scene_plan_path="output/stick
         raise RenderError("Narration audio duration could not be read")
     if probe.returncode or not math.isfinite(audio_duration) or not 15 <= audio_duration <= MAX_DURATION:
         raise RenderError("Narration duration is outside the Shorts limit")
-    # Preserve Piper pauses: each scene holds until the next scene begins.
-    intervals = [(intervals[i][0], intervals[i + 1][0]) for i in range(len(intervals) - 1)] + [
-        (intervals[-1][0], max(intervals[-1][1], audio_duration))
-    ]
+    intervals = fit_scene_intervals(intervals, audio_duration)
     if intervals[-1][1] - intervals[0][0] > MAX_DURATION:
         raise RenderError("Rendered scene timeline exceeds the Shorts limit")
 
