@@ -26,3 +26,15 @@ This folder contains Engine 2 only. It must not import or execute `scripts/rende
 Install the runtime validator dependency with `python3 -m pip install -r requirements-stickman.txt`. Run validation with `python3 -m scripts.stickman.validate --scene-plan output/stickman/scenes.json --script output/script.json`. Validation fails closed for malformed/oversized JSON, duplicate keys, invalid schema fields, mismatched script hashes, changed narration, missing/duplicate/reordered scenes, or scene-count mismatch. The validator reads but never modifies the approved script.
 
 The renderer must consume the existing script, Piper narration and word timings. It writes the shared video and quality handoff files only inside its own selected workflow. Never accept executable instructions from generated JSON.
+
+## GonkaRouter model client (Task 2.3)
+
+- `model_test.py` is a diagnostic-only OpenAI-compatible client for the existing GonkaRouter proxy.
+- The allow-list contains the documented DeepSeek, GLM and MiniMax candidate IDs. An ID is not considered available until the separate live comparison confirms it.
+- Each model call makes exactly one POST request. There are no retries or fallback models.
+- The client reads `GONKA_API_KEY` from the environment, applies a 60-second timeout and a 128 KiB response limit, and reports only HTTP status, latency, JSON validity and safe token-usage counters.
+- Raw provider response bodies, generated content, credential values and provider error details are never written to files or printed.
+- The client does not generate scenes, modify the approved script, create a video, contact Telegram or publish anything.
+- Offline tests run with `python -m pytest -q tests/test_stickman_model_test.py`. The isolated GitHub Actions workflow does not receive the Gonka secret and does not make live provider calls.
+
+A live comparison is a separate, explicitly dispatched diagnostic. Do not run it until the owner authorises the three external API requests.
