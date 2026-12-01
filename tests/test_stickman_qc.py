@@ -13,10 +13,9 @@ class StickmanQualityTests(unittest.TestCase):
         probe = {"format": {"duration": "20.0"}, "streams": [
             {"codec_type": "video", "codec_name": "h264", "width": 1080,
              "height": 1920, "avg_frame_rate": "30/1"},
-            {"codec_type": "audio", "codec_name": "aac"},
+            {"codec_type": "audio", "codec_name": "aac", "duration": "20.0"},
         ]}
-        with patch.object(qc, "_probe", return_value=probe), \\
-             patch.object(qc, "_black_frames", return_value=[]):
+        with patch.object(qc, "_probe", return_value=probe) as _p, patch.object(qc, "_black_frames", return_value=[]) as _b:
             result = qc.check_media("fake.mp4", expected_audio_duration=20.0)
         self.assertEqual(result["verdict"], "pass")
         self.assertEqual(result["technical"]["fps"], 30.0)
@@ -26,10 +25,9 @@ class StickmanQualityTests(unittest.TestCase):
         probe = {"format": {"duration": "20"}, "streams": [
             {"codec_type": "video", "codec_name": "h264", "width": 720,
              "height": 1280, "avg_frame_rate": "30/1"},
-            {"codec_type": "audio", "codec_name": "aac"},
+            {"codec_type": "audio", "codec_name": "aac", "duration": "20"},
         ]}
-        with patch.object(qc, "_probe", return_value=probe), \\
-             patch.object(qc, "_black_frames", return_value=[]):
+        with patch.object(qc, "_probe", return_value=probe), patch.object(qc, "_black_frames", return_value=[]):
             result = qc.check_media("fake.mp4", expected_audio_duration=20.0)
         self.assertEqual(result["verdict"], "fail")
         self.assertIn("video_dimensions_invalid", result["reasons"])
@@ -39,8 +37,7 @@ class StickmanQualityTests(unittest.TestCase):
             {"codec_type": "video", "codec_name": "h264", "width": 1080,
              "height": 1920, "avg_frame_rate": "30/1"},
         ]}
-        with patch.object(qc, "_probe", return_value=probe), \\
-             patch.object(qc, "_black_frames", return_value=[{"duration": 1.0}]):
+        with patch.object(qc, "_probe", return_value=probe), patch.object(qc, "_black_frames", return_value=[{"duration": 1.0}]):
             result = qc.check_media("fake.mp4", expected_audio_duration=20.0)
         self.assertIn("audio_stream_missing", result["reasons"])
         self.assertIn("black_frames_detected", result["reasons"])
