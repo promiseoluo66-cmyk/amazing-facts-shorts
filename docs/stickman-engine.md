@@ -1,6 +1,6 @@
 # Stickman Explainer Engine — Draft Architecture
 
-Status: implementation in progress on the stickman-engine branch. Tasks 2.1–2.3 are implemented and validated; live model comparison and production rendering remain separate future tasks. No production routing or publishing is enabled.
+Status: implementation in progress on the stickman-engine branch. Tasks 2.1–2.3 are implemented and validated. Scene Generation V2 is implemented on the isolated `scene-generation-v2` branch; live model testing and production rendering remain separate future tasks. No production routing or publishing is enabled.
 
 ## 1. Purpose
 
@@ -124,3 +124,14 @@ These are proposed paths, not claims that the files already exist. Implementatio
 - Task 2.2: fail-closed runtime validation, approved-script hash binding and order checks implemented.
 - Task 2.3: secure one-shot GonkaRouter client implemented for the three documented model candidates. It uses the existing `GONKA_API_KEY` secret through environment injection, never retries, limits response size, and emits only safe diagnostics. Offline tests run without credentials or network access.
 - Task 2.4: manual live comparison is not yet run. It requires a separately approved dispatch because it makes three external API requests. No candidate is selected until those measured results exist.
+
+
+## 10. Scene Generation V2
+
+The original full-scene model output was too verbose and frequently truncated or failed schema validation. V2 changes the boundary: the AI returns compact, enum-only creative decisions for each approved scene. It still chooses the visual composition, background, camera, movement, actor pose/expression and visual props. Python supplies exact positions, scales, facing and connector endpoints.
+
+The V2 generator sends each approved scene's text and visual hint rather than duplicating the full narration, and it does not ask the model to reproduce the production schema or source hash. Python attaches the SHA-256 of the exact approved script file, expands the decisions, and runs the unchanged production validator before writing the scene plan.
+
+Safety limits: one request, no retries, 1,200 maximum completion tokens, 60-second timeout, 64 KiB response cap. Offline tests mock the HTTP response and never call the AI provider. A live model test remains separately gated by explicit owner approval.
+
+Implementation branch: `scene-generation-v2`. The branch is isolated from `stickman-engine`; no merge or production routing change is performed by this task.
