@@ -42,3 +42,12 @@ Main implementation: `scripts/stickman/pipeline.py`, `scripts/stickman/qc.py`, `
 - No production engine routing changes; Stock-footage Engine 1 remains the default.
 - No production workflow dispatch, Telegram delivery, YouTube upload, or merge to `main`.
 - A technical pass does not replace owner review of the rendered video.
+
+
+## Verification results
+
+- GitHub Actions run [#46724611366](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/46724611366): **105 tests passed**.
+- The run installed FFmpeg and executed the real MP4 render → quality-gate integration test; it was not skipped.
+- `python -m compileall -q scripts/stickman` passed.
+- The Make video push-validation run [#46724611415](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/46724611415) passed; its separate video job was skipped as required for a push event.
+- No AI/API request, model credit, production dispatch, Telegram delivery or YouTube upload occurred.
