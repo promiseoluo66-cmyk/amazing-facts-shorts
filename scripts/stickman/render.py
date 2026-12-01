@@ -6,6 +6,7 @@ remain read-only inputs; scene text shown on screen is copied from the script.
 import argparse
 import json
 import math
+import re
 import os
 import shutil
 import subprocess
@@ -90,6 +91,34 @@ def scene_intervals(script, words):
         raise RenderError("Piper word timings do not cover approved narration")
     return intervals
 
+
+
+def fit_scene_intervals(intervals, audio_duration):
+    """Keep Piper pauses, start at video time zero, and end with the audio."""
+    if not intervals or not isinstance(audio_duration, (int, float)) or isinstance(audio_duration, bool):
+        raise RenderError("Scene timeline or audio duration is invalid")
+    if not math.isfinite(audio_duration) or audio_duration <= 0:
+        raise RenderError("Scene timeline or audio duration is invalid")
+    if intervals[-1][1] > audio_duration:
+        raise RenderError("Piper narration timings extend beyond the audio")
+    if len(intervals) == 1:
+        fitted = [(0.0, float(audio_duration))]
+    else:
+        fitted = [(0.0, intervals[i + 1][0]) for i in range(len(intervals) - 1)]
+        fitted.append((intervals[-1][0], float(audio_duration)))
+    previous_end = -1.0
+    for start, end in fitted:
+        if (not math.isfinite(start) or not math.isfinite(end)
+                or start < previous_end or end <= start):
+            raise RenderError("Scene timeline contains an invalid or overlapping interval")
+        previous_end = end
+    return fitted
+
+
+def validate_output_profile(width, height, fps):
+    """Enforce the existing vertical Shorts output contract."""
+    if (width, height, fps) != (WIDTH, HEIGHT, FPS):
+        raise RenderError("Output profile must be 1080x1920 at 30 fps")
 
 def _font(size, bold=False):
     candidates = (
