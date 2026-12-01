@@ -35,7 +35,7 @@ Never accept executable instructions from generated JSON. Stock-footage Engine 1
 ### MiniMax batching diagnostic
 
 - `minimax_diagnostic.py` confirmed that a single seven-scene response was cut off at the provider's 5,000-token output ceiling (`finish_reason=length`).
-- `minimax_batched_diagnostic.py` tests a safer alternative: sequential batches of at most two scenes, each with an 1,800-token output allowance. Each batch is checked against the production scene schema and expected scene indices before proceeding.
+- `minimax_batched_diagnostic.py` tests a safer alternative: sequential batches of at most two scenes, each with a 900-token output allowance (up to 3,600 output tokens across four requests). Each batch is checked against the production scene schema and expected scene indices before proceeding.
 - The complete combined plan must still pass the existing production validator and approved-script hash binding.
 - It stops at the first failed batch, does not retry, and never logs raw generated content or credentials. It is a manual diagnostic only; it does not write production files or create/publish a video.
 - Each diagnostic run can make up to four live MiniMax requests. Run it only after explicit approval because it consumes API quota.
