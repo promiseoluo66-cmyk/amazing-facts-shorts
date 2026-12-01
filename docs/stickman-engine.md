@@ -1,6 +1,6 @@
 # Stickman Explainer Engine — Draft Architecture
 
-Status: implementation in progress on the stickman-engine branch. Tasks 2.1–2.3 are implemented and validated. Scene Generation V2 is implemented on the isolated `scene-generation-v2` branch; live model testing and production rendering remain separate future tasks. No production routing or publishing is enabled.
+Status: Stage 2 scene planning, Stage 3 deterministic graphics/rendering, and Stage 4 offline quality integration are implemented on the isolated `scene-generation-v2` branch. Live model integration and production routing remain separate future tasks. No production routing or publishing is enabled.
 
 ## 1. Purpose
 
@@ -96,27 +96,18 @@ Engine 2 must not mark a video as passing merely because rendering completed. Au
 - Draft branch tests must stop before the live approval workflow. The current approval workflow checks out `main`; reuse the existing private-upload approval path only after the new engine is reviewed and merged into `main`.
 - No merge, production dispatch, public-repository change, billing activation, message sending or publishing is authorised by this design document.
 
-## 8. Planned implementation areas
+## 8. Implemented Engine 2 files
 
-Proposed Engine 2 code:
-- `scripts/stickman/schema.py`
-- `scripts/stickman/validate.py`
-- `scripts/stickman/scene_generate.py`
-- `scripts/stickman/characters.py`
-- `scripts/stickman/props.py`
-- `scripts/stickman/templates.py`
-- `scripts/stickman/render.py`
-- `scripts/stickman/qc.py`
-- `scripts/stickman/model_test.py`
+- `scripts/stickman/schema.py` and `scene.schema.json`: strict visual scene contract.
+- `scripts/stickman/validate.py`: fail-closed scene-plan validation and SHA-256 binding to the approved script.
+- `scripts/stickman/scene_generate.py`: compact AI visual-decision generation; live calls remain separately approved.
+- `scripts/stickman/model_test.py` and `scene_benchmark.py`: manual-only model diagnostics.
+- `scripts/stickman/render.py`: deterministic Pillow graphics, scene timing, FFmpeg camera effects and H.264 encoding.
+- `scripts/stickman/qc.py`: fail-closed media inspection and quality report.
+- `scripts/stickman/pipeline.py`: validation → render → quality orchestration.
+- `tests/test_stickman_*.py`: schema, validation, generation, rendering, media QC and pipeline regression tests.
 
-Proposed supporting files:
-- `data/engine_routing.json`
-- `.github/workflows/stickman-model-test.yml`
-- `.github/workflows/stickman-video.yml`
-- `tests/test_stickman_*.py`
-
-These are proposed paths, not claims that the files already exist. Implementation will proceed in small tasks with tests and file-by-file verification.
-
+The current renderer keeps its graphics primitives in `render.py`; separate character/prop/template modules are not required for this first working version. Engine 1's `scripts/render.py` remains untouched.
 
 ## 9. Implementation progress
 
@@ -137,4 +128,27 @@ Safety limits: one request, no retries, 1,200 maximum completion tokens, 60-seco
 Implementation branch: `scene-generation-v2`. The branch is isolated from `stickman-engine`; no merge or production routing change is performed by this task.
 
 
-Latest offline verification on the isolated branch: 92 tests passed and `python -m compileall -q scripts/stickman` passed. The model API was not called; live testing remains separately gated.
+Latest offline verification is recorded by the Stage 3/4 plan and the linked GitHub Actions run. The model API was not called; live testing remains separately gated.
+
+
+## 11. Stage 3 — graphics and rendering
+
+Implemented on `scene-generation-v2`:
+
+- Pillow renders 2D stickman characters, props, connectors, preset backgrounds and caption panels at 2× supersampling before resizing to the fixed vertical frame.
+- Scene text comes only from the approved script. The renderer does not let the model supply captions or modify narration.
+- Piper word timings determine scene intervals. Inter-scene pauses are preserved, the opening scene begins at video time zero, and the final scene ends with the audio.
+- FFmpeg applies allow-listed camera movement and motion treatments, joins scene segments, and muxes the existing narration.
+- The output profile is fixed to 1080×1920 at 30 fps, H.264 video and AAC audio.
+
+## 12. Stage 4 — QA and integration
+
+Implemented on `scene-generation-v2`:
+
+- `pipeline.py` validates the script-bound scene plan, renders the MP4 and runs the quality gate in sequence.
+- `qc.py` checks duration, dimensions, frame rate, H.264/AAC streams and black-frame segments. Missing media/tools or failed checks produce a fail verdict.
+- The integration test generates temporary approved script/scene/audio fixtures, renders a real MP4 with FFmpeg, then verifies it through the quality gate.
+- The dedicated offline workflow runs the full suite and Python compile check. The Make video push-validation job also runs the repository tests; its actual video job is skipped for push events.
+- These checks do not call the AI provider, deliver to Telegram, publish to YouTube or change production engine routing.
+
+A passing technical report is not a substitute for owner review of the rendered video.
