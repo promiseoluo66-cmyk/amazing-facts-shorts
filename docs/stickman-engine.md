@@ -123,7 +123,7 @@ These are proposed paths, not claims that the files already exist. Implementatio
 - Task 2.1: strict visual scene JSON Schema and schema tests implemented.
 - Task 2.2: fail-closed runtime validation, approved-script hash binding and order checks implemented.
 - Task 2.3: secure one-shot GonkaRouter client implemented for the two remaining model candidates (DeepSeek and GLM). It uses the existing `GONKA_API_KEY` secret through environment injection, never retries, limits response size, and emits only safe diagnostics. Offline tests run without credentials or network access.
-- Task 2.4: manual live comparison is not yet run. It requires a separately approved dispatch because it makes three external API requests. No candidate is selected until those measured results exist.
+- Task 2.4: manual live comparison is not yet run. It requires a separately approved dispatch because it makes two external API requests. No candidate is selected until those measured results exist.
 
 
 ## 10. Scene Generation V2
