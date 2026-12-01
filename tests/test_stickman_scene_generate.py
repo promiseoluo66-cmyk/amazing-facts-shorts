@@ -102,6 +102,21 @@ class SceneGenerationV2Tests(unittest.TestCase):
                 with self.assertRaises(SceneValidationError):
                     gen.materialize_scene_plan(data, self.script, self.digest)
 
+    def test_rejects_more_connectors_than_available_prop_links(self):
+        data = decisions(self.script)
+        data["scenes"][0]["p"] = ["book", "lightning"]
+        data["scenes"][0]["x"] = ["arrow", "dotted_arrow"]
+        with self.assertRaisesRegex(SceneValidationError, "Connector count"):
+            gen.materialize_scene_plan(data, self.script, self.digest)
+
+    @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
+    def test_invalid_script_hash_is_rejected_before_network(self, open_url):
+        with self.assertRaises(ValueError):
+            gen.generate_scene_plan(
+                self.script, "z" * 64, api_key="key", model=gen.ALLOWED_MODELS[0]
+            )
+        open_url.assert_not_called()
+
     def test_generated_plan_never_changes_approved_script(self):
         original = json.dumps(self.script, sort_keys=True)
         gen.materialize_scene_plan(decisions(self.script), self.script, self.digest)
