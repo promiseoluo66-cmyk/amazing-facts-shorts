@@ -80,7 +80,7 @@ class StickmanRenderIntegrationTests(unittest.TestCase):
         import tempfile
         import wave
         from pathlib import Path
-        from scripts.stickman import qc
+        from scripts.stickman import pipeline
 
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -124,15 +124,15 @@ class StickmanRenderIntegrationTests(unittest.TestCase):
                     frames.extend(struct.pack("<h", value))
                 audio.writeframes(frames)
             output = root / "final.mp4"
-            result = render.render_video(str(script_path), str(plan_path), str(words_path),
-                                         str(audio_path), str(output))
-            self.assertEqual(result["validation"], "pass")
+            quality_path = root / "quality.json"
+            quality = pipeline.run_pipeline(str(script_path), str(plan_path), str(words_path),
+                                            str(audio_path), str(output), str(quality_path))
+            self.assertEqual(quality["verdict"], "pass", quality["reasons"])
             self.assertTrue(output.is_file())
             self.assertGreater(output.stat().st_size, 10000)
-            quality = qc.check_media(str(output))
-            self.assertEqual(quality["verdict"], "pass", quality["reasons"])
             self.assertEqual(quality["technical"]["width"], 1080)
             self.assertEqual(quality["technical"]["height"], 1920)
+            self.assertEqual(json.loads(quality_path.read_text(encoding="utf-8"))["verdict"], "pass")
 
 
 if __name__ == "__main__":
