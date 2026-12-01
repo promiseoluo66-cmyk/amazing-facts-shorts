@@ -132,7 +132,7 @@ The original full-scene model output was too verbose and frequently truncated or
 
 The V2 generator sends each approved scene's text and visual hint rather than duplicating the full narration, and it does not ask the model to reproduce the production schema or source hash. Python attaches the SHA-256 of the exact approved script file, expands the decisions, and runs the unchanged production validator before writing the scene plan.
 
-Safety limits: one request, no retries, 1,200 maximum completion tokens, 60-second timeout, 64 KiB response cap, 16 KiB compact prompt cap, 500-character per-scene narration limit and 350-character visual-hint limit. Offline tests mock the HTTP response and never call the AI provider. A live model test remains separately gated by explicit owner approval.
+Safety limits: one request, no retries, 1,200 maximum completion tokens, 60-second socket-operation timeout, 64 KiB response cap, 16 KiB compact prompt cap, 500-character per-scene narration limit and 350-character visual-hint limit. Safe diagnostics record whether a failure occurs before response headers, while reading the body, or while parsing the response. A timeout before headers does not identify whether the Supabase proxy or upstream model is responsible. Offline tests mock the HTTP response and never call the AI provider. A live model test remains separately gated by explicit owner approval.
 
 Implementation branch: `scene-generation-v2`. The branch is isolated from `stickman-engine`; no merge or production routing change is performed by this task.
 
