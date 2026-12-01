@@ -37,4 +37,4 @@ The renderer must consume the existing script, Piper narration and word timings.
 - The client does not generate scenes, modify the approved script, create a video, contact Telegram or publish anything.
 - Offline tests run with `python -m pytest -q tests/test_stickman_model_test.py`. The isolated GitHub Actions workflow does not receive the Gonka secret and does not make live provider calls.
 
-A live comparison is a separate, explicitly dispatched diagnostic. Do not run it until the owner authorises the three external API requests.
+A live comparison is isolated in `.github/workflows/stickman-model-comparison.yml` and is triggered only with `workflow_dispatch`. It passes `GONKA_API_KEY` only to the diagnostic step, makes one request per allow-listed model with no retries, prints a sanitized JSON report, and has read-only repository permissions. It does not create artifacts or invoke production video, Telegram, or publishing workflows. Start it from the Actions tab while viewing the `stickman-engine` branch, selecting **Stickman live model comparison** and **Run workflow**.
