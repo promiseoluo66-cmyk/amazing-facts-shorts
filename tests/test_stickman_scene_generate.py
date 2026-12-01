@@ -2,6 +2,7 @@
 import hashlib
 import json
 import unittest
+import urllib.error
 from unittest.mock import patch
 
 from scripts.stickman import scene_generate as gen
@@ -159,6 +160,36 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertIsNone(plan)
         self.assertFalse(report["plan_valid"])
         self.assertEqual(report["error"], "invalid_model_decisions")
+
+
+    @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
+    def test_timeout_while_opening_request_reports_header_wait_phase(self, open_url):
+        open_url.side_effect = urllib.error.URLError(TimeoutError("private timeout detail"))
+        plan, report = gen.generate_scene_plan(
+            self.script, self.digest, api_key="key", model=gen.ALLOWED_MODELS[0]
+        )
+        self.assertIsNone(plan)
+        self.assertEqual(report["error"], "network_timeout")
+        self.assertEqual(report["failure_stage"], "opening_connection_or_waiting_for_headers")
+        self.assertEqual(report["http_status"], None)
+        self.assertNotIn("private timeout detail", json.dumps(report))
+        self.assertEqual(open_url.call_count, 1)
+
+    @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
+    def test_timeout_while_reading_body_reports_body_read_phase(self, open_url):
+        class BodyTimeoutResponse(FakeResponse):
+            def read(self, size=-1):
+                raise TimeoutError("private body timeout")
+        open_url.return_value = BodyTimeoutResponse(json.dumps(decisions(self.script)))
+        plan, report = gen.generate_scene_plan(
+            self.script, self.digest, api_key="key", model=gen.ALLOWED_MODELS[0]
+        )
+        self.assertIsNone(plan)
+        self.assertEqual(report["error"], "network_timeout")
+        self.assertEqual(report["failure_stage"], "reading_response_body")
+        self.assertEqual(report["http_status"], 200)
+        self.assertNotIn("private body timeout", json.dumps(report))
+        self.assertEqual(open_url.call_count, 1)
 
 
 if __name__ == "__main__":
