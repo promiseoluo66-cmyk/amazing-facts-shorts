@@ -128,7 +128,7 @@ Safety limits: one request, no retries, 1,200 maximum completion tokens, 60-seco
 Implementation branch: `scene-generation-v2`. The branch is isolated from `stickman-engine`; no merge or production routing change is performed by this task.
 
 
-Latest offline verification is recorded by the Stage 3/4 plan and the linked GitHub Actions run. The model API was not called; live testing remains separately gated.
+Latest offline verification: **105 tests passed**, including the real FFmpeg MP4 render → quality-gate integration test; `python -m compileall -q scripts/stickman` passed. See [GitHub Actions run #46724611366](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/46724611366). The model API was not called; live testing remains separately gated.
 
 
 ## 11. Stage 3 — graphics and rendering
