@@ -174,3 +174,24 @@ def run_comparison(api_key=None):
         "request_policy": "exactly_one_request_per_model_no_retries",
         "results": results,
     }
+
+def main():
+    """CLI entry point for the manual GitHub Actions comparison."""
+    try:
+        report = run_comparison()
+    except ValueError:
+        # Keep the diagnostic output free of environment values and secrets.
+        print(json.dumps({
+            "diagnostic": "stickman_gonka_model_comparison",
+            "completed": False,
+            "error": "configuration_error",
+        }, sort_keys=True))
+        return 2
+
+    report["completed"] = True
+    print(json.dumps(report, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
