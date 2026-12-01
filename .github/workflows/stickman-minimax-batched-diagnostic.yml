@@ -1,4 +1,4 @@
-name: MiniMax batched scene diagnostic
+name: Stickman Scene Generation V2 — one live MiniMax test
 
 on:
   workflow_dispatch:
@@ -7,13 +7,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: stickman-model-comparison
+  group: stickman-scene-generation-v2-live
   cancel-in-progress: false
 
 jobs:
-  minimax-batched-diagnostic:
+  scene-generation-v2-live:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - name: Check out selected stickman engine branch
         uses: actions/checkout@v4
@@ -23,7 +23,20 @@ jobs:
           python-version: "3.12"
       - name: Install validator dependency
         run: python -m pip install -r requirements-stickman.txt
-      - name: Run sequential MiniMax batches (live API usage)
+      - name: Generate scenes with one bounded MiniMax request
         env:
           GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
-        run: python -m scripts.stickman.minimax_batched_diagnostic
+          STICKMAN_MODEL: MiniMaxAI/MiniMax-M2.7
+        run: >-
+          python -m scripts.stickman.scene_generate
+          --script output/script.json
+          --output output/stickman/scenes.json
+          --model MiniMaxAI/MiniMax-M2.7
+      - name: Upload validated scene plan
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-scene-generation-v2-result
+          path: output/stickman/scenes.json
+          if-no-files-found: error
+          retention-days: 7
