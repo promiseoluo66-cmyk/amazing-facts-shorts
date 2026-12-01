@@ -41,7 +41,8 @@ class StickmanRenderTests(unittest.TestCase):
         self.assertIsInstance(image, Image.Image)
         self.assertEqual(image.mode, "RGB")
         self.assertEqual(image.size, (360, 640))
-        self.assertGreater(len(set(image.getdata())), 8)
+        sampled = {image.getpixel((x, y)) for x in range(0, image.width, 10) for y in range(0, image.height, 10)}
+        self.assertGreater(len(sampled), 8)
 
     def test_ffmpeg_filter_uses_fixed_fps_and_valid_camera_presets(self):
         filt = render.camera_filter(self.plan["scenes"][1], 60, 360, 640, 30)
@@ -49,6 +50,17 @@ class StickmanRenderTests(unittest.TestCase):
         self.assertIn("fps=30", filt)
         self.assertIn("s=360x640", filt)
         self.assertNotIn("eval", filt.lower())
+
+    def test_pan_camera_uses_overscan_so_the_pan_is_visible(self):
+        scene = dict(self.plan["scenes"][0], camera="pan_left")
+        filt = render.camera_filter(scene, 60, 360, 640, 30)
+        self.assertIn("1.08", filt)
+        self.assertIn("iw-iw/zoom", filt)
+
+    def test_subtle_bob_has_vertical_overscan(self):
+        scene = dict(self.plan["scenes"][0], motion="subtle_bob")
+        filt = render.camera_filter(scene, 60, 360, 640, 30)
+        self.assertIn("1.025", filt)
 
     def test_unknown_camera_is_rejected(self):
         scene = dict(self.plan["scenes"][0], camera="run arbitrary command")
