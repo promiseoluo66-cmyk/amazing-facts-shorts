@@ -87,8 +87,8 @@ def scene_intervals(script, words):
         selected = word_tokens[cursor:cursor + len(expected)]
         intervals.append((selected[0][1], selected[-1][2]))
         cursor += len(expected)
-    if cursor > len(word_tokens):
-        raise RenderError("Piper word timings do not cover approved narration")
+    if cursor != len(word_tokens):
+        raise RenderError("Piper word timings do not exactly match approved narration")
     return intervals
 
 
