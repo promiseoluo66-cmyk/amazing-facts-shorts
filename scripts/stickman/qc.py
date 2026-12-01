@@ -56,7 +56,7 @@ def _black_frames(video_path):
             continue
         values = {}
         for key in ("black_start", "black_end", "black_duration"):
-            match = re.search(r"\\b" + key + r":([0-9.]+)", line)
+            match = re.search(r"\b" + key + r":([0-9.]+)", line)
             if match:
                 values[key] = float(match.group(1))
         if values:
