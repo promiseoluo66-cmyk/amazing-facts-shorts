@@ -159,6 +159,12 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
         raise SceneValidationError("Approved script must contain 7 to 9 scenes")
     if not isinstance(script_sha256, str) or len(script_sha256) != 64:
         raise SceneValidationError("Approved script SHA-256 is invalid")
+    if (
+        not isinstance(decisions, dict)
+        or not isinstance(decisions.get("scenes"), list)
+        or len(decisions["scenes"]) != len(scenes_in)
+    ):
+        raise SceneValidationError("Expected exactly one decision for every approved scene")
     schema = _decision_schema(len(scenes_in))
     try:
         Draft202012Validator.check_schema(schema)
