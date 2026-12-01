@@ -111,6 +111,13 @@ def check_media(video_path, expected_audio_duration=None):
         reasons.append("audio_stream_missing")
     elif audio_codec != "aac":
         reasons.append("audio_codec_invalid")
+    if audio is not None and duration is not None and audio.get("duration") is not None:
+        try:
+            audio_duration = float(audio["duration"])
+            if not math.isfinite(audio_duration) or abs(duration - audio_duration) > 0.75:
+                reasons.append("audio_video_duration_mismatch")
+        except (TypeError, ValueError):
+            reasons.append("audio_duration_invalid")
     if expected_audio_duration is not None and duration is not None:
         if abs(duration - float(expected_audio_duration)) > 0.75:
             reasons.append("audio_video_duration_mismatch")
