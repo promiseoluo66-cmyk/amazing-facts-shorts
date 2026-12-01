@@ -56,14 +56,15 @@ Main implementation: `scripts/stickman/pipeline.py`, `scripts/stickman/qc.py`, `
 ## Stage 5 — Final regression and release-readiness review
 
 - [x] Re-review production routing and confirm `stock_footage` remains the default.
-- [x] Confirm the normal production workflow only runs its validation job on push; its video job remains manual-dispatch-only.
+- [x] Confirm the normal production workflow only runs its validation job on push; its video job remains manual-dispatch-only. The validation job is now read-only (`contents: read`) and installs FFmpeg/fonts so the real integration test is not silently skipped.
 - [x] Confirm model requests remain separate manual-only workflows and the live V2 test workflow is absent.
 - [x] Confirm the model allowlist contains DeepSeek and GLM only; reject the retired MiniMax model before any network call.
 - [x] Remove the byte-for-byte duplicate scene-benchmark workflow; retain `.github/workflows/stickman-scene-benchmark.yml`.
 - [x] Compare branch history with `main` and the original `stickman-engine` branch; both are divergent, so no merge or rebase is performed.
 - [x] Fix a narration integrity gap: reject extra Piper word timings beyond the exact approved script.
 - [x] Add a regression test for trailing unapproved Piper words.
-- [ ] Run and verify the complete offline test suite on the final Stage 5 code revision.
-- [ ] Confirm the real FFmpeg integration test and compile check pass on that revision.
+- [x] Run the complete offline test suite on the Stage 5 code revision: **106 tests passed**; one real-media test was skipped because FFmpeg was not installed in that validation job (run #46726450447).
+- [x] Python syntax/compile validation passed on the Stage 5 code revision (run #46727112660, step `Check Python syntax`).
+- [ ] Confirm the real FFmpeg integration test passes again on the final Stage 5 code revision; the follow-up job is installing FFmpeg and fonts (run #46727112660).
 
 Stage 5 remains offline-only. No model request, credit spend, production routing change, merge, Telegram delivery or YouTube upload is permitted as part of this review.
