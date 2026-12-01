@@ -55,6 +55,12 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertLess(len(payload["messages"][1]["content"]), 5000)
         self.assertEqual(payload["max_tokens"], gen.MAX_COMPLETION_TOKENS)
 
+    def test_invalid_script_narration_is_rejected_before_network_request(self):
+        broken = json.loads(json.dumps(self.script))
+        broken["narration"] = "A different narration."
+        with self.assertRaisesRegex(SceneValidationError, "does not match narration"):
+            gen.build_request_payload(broken, gen.ALLOWED_MODELS[0])
+
     def test_compact_decisions_expand_to_production_scene_schema_and_validate(self):
         plan = gen.materialize_scene_plan(decisions(self.script), self.script, self.digest)
         summary = validate_scene_plan(plan, self.script, self.digest)
