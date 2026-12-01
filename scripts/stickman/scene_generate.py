@@ -97,13 +97,20 @@ def build_request_payload(approved_script, model):
     if not isinstance(scenes, list) or not 7 <= len(scenes) <= 9:
         raise SceneValidationError("Approved script must contain 7 to 9 scenes")
     compact_scenes = []
+    narration = approved_script.get("narration")
+    if not isinstance(narration, str) or not narration.strip():
+        raise SceneValidationError("Approved script narration is missing")
+    scene_texts = []
     for index, scene in enumerate(scenes):
         if not isinstance(scene, dict):
             raise SceneValidationError("Approved script scene is invalid")
         text, visual = scene.get("text"), scene.get("visual")
         if not isinstance(text, str) or not text.strip() or not isinstance(visual, str) or not visual.strip():
             raise SceneValidationError("Approved script scene text or visual hint is missing")
+        scene_texts.append(text.strip())
         compact_scenes.append({"i": index, "t": text.strip(), "v": visual.strip()})
+    if " ".join(scene_texts) != narration.strip():
+        raise SceneValidationError("Approved script scene text does not match narration")
     system = (
         "Plan visuals for a vertical stickman explainer. Return only compact JSON matching "
         "decision_schema. For every scene choose a fitting background, layout, camera, "
