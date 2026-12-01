@@ -82,8 +82,8 @@ class StickmanRuntimeValidationTests(unittest.TestCase):
 
     def test_scene_count_must_match_approved_script(self):
         broken = json.loads(json.dumps(self.plan))
-        broken["scenes"].pop()
-        with self.assertRaisesRegex(SceneValidationError, "has 6 scenes"):
+        broken["scenes"].append(dict(broken["scenes"][-1]))
+        with self.assertRaisesRegex(SceneValidationError, "has 8 scenes"):
             validate_scene_plan(broken, self.script, self.script_hash)
 
     def test_approved_script_scene_text_must_match_narration_exactly(self):
