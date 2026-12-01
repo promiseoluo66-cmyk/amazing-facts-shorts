@@ -1,84 +1,75 @@
 {
-  "title": "Autumn Leaves: The Yellow Was There All Along",
-  "hook": "The yellow in fall leaves was hiding inside the leaf all summer.",
-  "narration": "The yellow in fall leaves was hiding inside the leaf all summer. So when leaves turn red, that's a different trick entirely. Green chlorophyll breaks down as days shorten and temperatures drop. That exposes yellow and orange carotenoids that were already there—the same pigments in carrots and pumpkins. But red comes from anthocyanin, a new pigment the dying leaf makes. Sugar trapped in the leaf helps create it. Red oaks and dogwoods often go red; other leaves fade to brown as tannins form. The best fall color needs warm sunny days and cool nights above freezing. So a glowing hillside is really a leaf taking itself apart, slowly, in full view.",
-  "topic_word": "autumn-leaves",
+  "title": "Why Do Cats' Eyes Glow in the Dark?",
+  "hook": "Your cat’s eyes don’t actually glow in the dark—but they pull off a trick that makes them look like they do.",
+  "narration": "Your cat’s eyes don’t actually glow in the dark—but they pull off a trick that makes them look like they do. Behind the retina sits a shiny, mirrored layer called the tapetum lucidum. When light enters the eye, it hits the retina, but sometimes misses the mark. The tapetum gives that light a second chance, reflecting it back onto the retina. This boosts dim-light vision so much that cats need only one-sixth the light we do. And their pupils can expand up to 300 times, while human pupils expand just 15 times. So when you see a green or yellow flash from your cat’s eyes at night, that’s the tapetum bouncing light back at you. It’s not a glow—it’s a second chance for every photon.",
+  "topic_word": "cat-eyeshine",
   "emphasis": [
-    "The yellow in fall leaves was hiding inside the leaf all summer",
-    "red comes from anthocyanin, a new pigment the dying leaf makes",
-    "the same pigments in carrots and pumpkins",
-    "warm sunny days and cool nights above freezing",
-    "a leaf taking itself apart, slowly, in full view"
+    "don’t actually glow in the dark",
+    "shiny, mirrored layer called the tapetum lucidum",
+    "reflecting it back onto the retina",
+    "one-sixth the light we do",
+    "pupils can expand up to 300 times"
   ],
   "scenes": [
     {
-      "text": "The yellow in fall leaves was hiding inside the leaf all summer.",
-      "visual": "autumn-leaves yellow close-up"
+      "text": "Your cat’s eyes don’t actually glow in the dark—but they pull off a trick that makes them look like they do.",
+      "visual": "cat-eyeshine close-up cat eye reflecting light"
     },
     {
-      "text": "So when leaves turn red, that's a different trick entirely.",
-      "visual": "autumn-leaves red tree"
+      "text": "Behind the retina sits a shiny, mirrored layer called the tapetum lucidum.",
+      "visual": "cat-eyeshine tapetum lucidum illustration"
     },
     {
-      "text": "Green chlorophyll breaks down as days shorten and temperatures drop.",
-      "visual": "autumn-leaves chlorophyll breakdown"
+      "text": "When light enters the eye, it hits the retina, but sometimes misses the mark.",
+      "visual": "cat-eyeshine light path in eye diagram"
     },
     {
-      "text": "That exposes yellow and orange carotenoids that were already there—the same pigments in carrots and pumpkins.",
-      "visual": "autumn-leaves carotenoids carrots pumpkin"
+      "text": "The tapetum gives that light a second chance, reflecting it back onto the retina.",
+      "visual": "cat-eyeshine reflection light off tapetum"
     },
     {
-      "text": "But red comes from anthocyanin, a new pigment the dying leaf makes.",
-      "visual": "autumn-leaves anthocyanin red pigment"
+      "text": "This boosts dim-light vision so much that cats need only one-sixth the light we do.",
+      "visual": "cat-eyeshine cat hunting at dusk"
     },
     {
-      "text": "Sugar trapped in the leaf helps create it.",
-      "visual": "autumn-leaves sugar trapped leaf"
+      "text": "And their pupils can expand up to 300 times, while human pupils expand just 15 times.",
+      "visual": "cat-eyeshine cat pupil dilation comparison"
     },
     {
-      "text": "Red oaks and dogwoods often go red; other leaves fade to brown as tannins form.",
-      "visual": "autumn-leaves oak dogwood brown tannins"
+      "text": "So when you see a green or yellow flash from your cat’s eyes at night, that’s the tapetum bouncing light back at you.",
+      "visual": "cat-eyeshine cat eyes glowing in dark"
     },
     {
-      "text": "The best fall color needs warm sunny days and cool nights above freezing.",
-      "visual": "autumn-leaves sunny cool nights"
-    },
-    {
-      "text": "So a glowing hillside is really a leaf taking itself apart, slowly, in full view.",
-      "visual": "autumn-leaves glowing hillside"
+      "text": "It’s not a glow—it’s a second chance for every photon.",
+      "visual": "cat-eyeshine photon reflecting in eye"
     }
   ],
   "hashtags": [
-    "#fallcolors",
-    "#autumnleaves",
-    "#science",
-    "#nature"
+    "#CatFacts",
+    "#EyeShine",
+    "#CatVision",
+    "#NightVision"
   ],
   "claims_to_verify": [
-    "Yellow and orange carotenoids are present in leaves all along, hidden under chlorophyll.",
-    "Chlorophyll breaks down as days shorten and temperatures drop.",
-    "Red anthocyanin is newly produced as the leaf dies, not just unmasked.",
-    "Trapped sugars in leaves help produce anthocyanins.",
-    "Oaks and dogwoods are likely to produce red leaves.",
-    "Tannins make leaves turn brown.",
-    "Warm sunny days and cool nights above freezing produce the most vibrant fall colors."
+    "Cats' eyes do not actually glow in the dark.",
+    "The tapetum lucidum is a reflective layer behind the retina.",
+    "The tapetum reflects unabsorbed light back to the retina.",
+    "Cats need only one-sixth the light humans need to see.",
+    "Cat pupils can expand up to 300 times; human pupils expand 15 times."
   ],
   "used_sources": [
-    "Smithsonian Magazine: chlorophyll breakdown unmasks carotenoids; red anthocyanin is synthesized during chlorophyll breakdown, not simply unmasked; tannins turn leaves brown.",
-    "National Geographic: carotenoids stay in leaves and appear when chlorophyll breaks down due to longer, colder nights.",
-    "NASA Earthdata: shorter daylight and cooler temperatures cause chlorophyll breakdown, exposing carotenoids and anthocyanins; warm sunny days with cool above-freezing nights create vivid colors.",
-    "PMC study: red anthocyanins are synthesized anew in autumn leaves, distinct from the unmasking of yellow pigments.",
-    "Smithsonian Institution: trapped sugars in leaves create new anthocyanin pigments; oaks and dogwoods are likely to produce red leaves."
+    "Britannica: tapetum lucidum reflects light, pupil control",
+    "Wikipedia: tapetum lucidum sends light back, need one-sixth light",
+    "National Geographic: tapetum lucidum reflects unabsorbed light, causes eye shine"
   ],
   "visual_terms": [
-    "autumn-leaves yellow close-up",
-    "autumn-leaves red tree",
-    "autumn-leaves chlorophyll breakdown",
-    "autumn-leaves carotenoids carrots pumpkin",
-    "autumn-leaves anthocyanin red pigment",
-    "autumn-leaves sugar trapped leaf",
-    "autumn-leaves oak dogwood brown tannins",
-    "autumn-leaves sunny cool nights",
-    "autumn-leaves glowing hillside"
+    "cat-eyeshine close-up cat eye reflecting light",
+    "cat-eyeshine tapetum lucidum illustration",
+    "cat-eyeshine light path in eye diagram",
+    "cat-eyeshine reflection light off tapetum",
+    "cat-eyeshine cat hunting at dusk",
+    "cat-eyeshine cat pupil dilation comparison",
+    "cat-eyeshine cat eyes glowing in dark",
+    "cat-eyeshine photon reflecting in eye"
   ]
 }
