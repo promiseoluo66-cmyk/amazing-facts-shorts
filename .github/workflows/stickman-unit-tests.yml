@@ -5,7 +5,10 @@ on:
   push:
     branches:
       - stickman-engine
+      - scene-generation-v2
     paths:
+      - "scripts/stickman/scene_generate.py"
+      - "tests/test_stickman_scene_generate.py"
       - "scripts/stickman/model_test.py"
       - "scripts/stickman/scene_benchmark.py"
       - "scripts/stickman/minimax_diagnostic.py"
