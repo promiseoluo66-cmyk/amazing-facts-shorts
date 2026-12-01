@@ -152,12 +152,20 @@ def _scene_positions(layout, count):
     return _LAYOUT_PROP_POSITIONS[layout][:count]
 
 
+def _valid_sha256(value):
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(character in "0123456789abcdef" for character in value)
+    )
+
+
 def materialize_scene_plan(decisions, approved_script, script_sha256):
     """Validate compact AI choices, expand geometry, then apply production validation."""
     scenes_in = approved_script.get("scenes") if isinstance(approved_script, dict) else None
     if not isinstance(scenes_in, list) or not 7 <= len(scenes_in) <= 9:
         raise SceneValidationError("Approved script must contain 7 to 9 scenes")
-    if not isinstance(script_sha256, str) or len(script_sha256) != 64:
+    if not _valid_sha256(script_sha256):
         raise SceneValidationError("Approved script SHA-256 is invalid")
     if (
         not isinstance(decisions, dict)
@@ -186,8 +194,8 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
             {"kind": kind, "x": point[0], "y": point[1], "scale": 0.9}
             for kind, point in zip(choice["p"], positions)
         ]
-        if choice["x"] and len(choice["p"]) < 2:
-            raise SceneValidationError("Connectors require at least two props")
+        if len(choice["x"]) > max(0, len(choice["p"]) - 1):
+            raise SceneValidationError("Connector count exceeds available prop links")
         connectors = []
         for connector_index, kind in enumerate(choice["x"]):
             start, end = positions[connector_index], positions[connector_index + 1]
@@ -259,6 +267,8 @@ def _usage(envelope):
 
 def generate_scene_plan(approved_script, script_sha256, api_key=None, model=None):
     """Make one model request. Never retries; returns no raw model output."""
+    if not _valid_sha256(script_sha256):
+        raise ValueError("Approved script SHA-256 is invalid")
     model = model or os.environ.get("STICKMAN_MODEL", "")
     if model not in ALLOWED_MODELS:
         raise ValueError("STICKMAN_MODEL must be an allow-listed model")
