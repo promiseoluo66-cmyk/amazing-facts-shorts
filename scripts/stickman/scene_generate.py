@@ -293,11 +293,14 @@ def generate_scene_plan(approved_script, script_sha256, api_key=None, model=None
     }, method="POST")
     started = time.monotonic()
     status, error, finish_reason, usage = None, None, None, None
+    failure_stage = "opening_connection_or_waiting_for_headers"
     plan = None
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
             status = int(response.status)
+            failure_stage = "reading_response_body"
             raw = response.read(MAX_RESPONSE_BYTES_V2 + 1)
+        failure_stage = "parsing_provider_response"
         if len(raw) > MAX_RESPONSE_BYTES_V2:
             error = "response_too_large"
         else:
@@ -342,6 +345,7 @@ def generate_scene_plan(approved_script, script_sha256, api_key=None, model=None
         "usage": usage,
         "plan_valid": plan is not None,
         "error": error,
+        "failure_stage": failure_stage if error is not None else None,
         "prompt_characters": len(payload["messages"][1]["content"]),
         "response_characters": len(content) if "content" in locals() and isinstance(content, str) else None,
     }
