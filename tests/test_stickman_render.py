@@ -56,5 +56,72 @@ class StickmanRenderTests(unittest.TestCase):
             render.camera_filter(scene, 60, 360, 640, 30)
 
 
+class StickmanRenderIntegrationTests(unittest.TestCase):
+    @unittest.skipUnless(__import__("shutil").which("ffmpeg") and __import__("shutil").which("ffprobe"),
+                         "FFmpeg is required for the end-to-end render test")
+    def test_real_mp4_render_passes_stickman_quality_gate(self):
+        import hashlib
+        import json
+        import math
+        import shutil
+        import struct
+        import tempfile
+        import wave
+        from pathlib import Path
+        from scripts.stickman import qc
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            texts = ["Fact number one.", "Fact number two.", "Fact number three.",
+                     "Fact number four.", "Fact number five.", "Fact number six.",
+                     "Fact number seven."]
+            script = {"title": "Render test", "narration": " ".join(texts),
+                      "scenes": [{"text": t, "visual": "A simple stickman test scene"} for t in texts]}
+            script_path = root / "script.json"
+            script_path.write_text(json.dumps(script, separators=(",", ":")) + "\n", encoding="utf-8")
+            digest = hashlib.sha256(script_path.read_bytes()).hexdigest()
+            plan = {"schema_version": 1, "source_script_sha256": digest, "scenes": []}
+            words = []
+            number_words = ["one", "two", "three", "four", "five", "six", "seven"]
+            for index, text in enumerate(texts):
+                plan["scenes"].append({
+                    "script_scene_index": index, "background": "paper", "layout": "center",
+                    "camera": "static", "motion": "none",
+                    "characters": [{"pose": "explaining", "expression": "curious",
+                                    "x": 0.5, "y": 0.52, "scale": 0.8, "facing": "right"}],
+                    "props": [{"kind": "book", "x": 0.75, "y": 0.4, "scale": 0.7}],
+                    "connectors": [],
+                })
+                start = float(index * 2)
+                for offset, token in enumerate(("Fact", "number", number_words[index] + ".")):
+                    words.append({"word": token, "start": start + offset * 0.35,
+                                  "end": start + offset * 0.35 + 0.3})
+            plan_path = root / "scenes.json"
+            plan_path.write_text(json.dumps(plan), encoding="utf-8")
+            words_path = root / "words.json"
+            words_path.write_text(json.dumps(words), encoding="utf-8")
+            audio_path = root / "voice.wav"
+            sample_rate = 16000
+            with wave.open(str(audio_path), "wb") as audio:
+                audio.setnchannels(1)
+                audio.setsampwidth(2)
+                audio.setframerate(sample_rate)
+                frames = bytearray()
+                for sample in range(sample_rate * 15):
+                    value = int(5000 * math.sin(2 * math.pi * 440 * sample / sample_rate))
+                    frames.extend(struct.pack("<h", value))
+                audio.writeframes(frames)
+            output = root / "final.mp4"
+            result = render.render_video(str(script_path), str(plan_path), str(words_path),
+                                         str(audio_path), str(output))
+            self.assertEqual(result["validation"], "pass")
+            self.assertTrue(output.is_file())
+            self.assertGreater(output.stat().st_size, 10000)
+            quality = qc.check_media(str(output))
+            self.assertEqual(quality["verdict"], "pass", quality["reasons"])
+            self.assertEqual(quality["technical"]["width"], 1080)
+            self.assertEqual(quality["technical"]["height"], 1920)
+
+
 if __name__ == "__main__":
     unittest.main()
