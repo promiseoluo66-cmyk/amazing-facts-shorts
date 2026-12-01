@@ -2,45 +2,73 @@
 
 This folder contains Engine 2 only. It must not import or execute `scripts/render.py`, which is the existing stock-footage renderer.
 
-## Scene contract (Task 2.1)
+## Scene contract and validation
 
 - `scene.schema.json` is the authoritative JSON Schema Draft 2020-12 contract, version 1.
-- `schema.py` loads the schema using only the Python standard library.
-- Each scene points to one existing approved-script scene through `script_scene_index`. Scene order and the approved script's wording remain authoritative.
+- `schema.py` loads the schema.
+- Each scene points to one existing approved-script scene through `script_scene_index`. Scene order and approved wording remain authoritative.
 - The plan contains only bounded visual choices: preset backgrounds/layouts, stickman poses and expressions, known prop types, connectors and preset camera/motion choices.
-- Captions are not accepted from model output. Any on-screen narration or caption text must be drawn from the approved `output/script.json`; audio timing must come from Piper's `output/voice/words.json`.
-- Unknown fields, free-form text, arbitrary URLs, SVG/HTML/code, external asset paths, and unlisted visual instructions are rejected by the schema.
-- The schema caps scene count and per-scene visual elements to bound rendering work.
+- Captions are not accepted from model output. On-screen scene text is copied from `output/script.json`; audio timing comes from Piper's `output/voice/words.json`.
+- Unknown fields, free-form instructions, arbitrary URLs, SVG/HTML/code and unlisted visual instructions are rejected.
+- The validator binds the plan to the exact approved script using SHA-256 and fails closed.
 
-Install with `python3 -m pip install -r requirements-stickman.txt`. Validate with `python3 -m scripts.stickman.validate --scene-plan output/stickman/scenes.json --script output/script.json`. The validator reads but never modifies the approved script.
+Install with `python3 -m pip install -r requirements-stickman.txt`. Validate with:
+
+```bash
+python3 -m scripts.stickman.validate --scene-plan output/stickman/scenes.json --script output/script.json
+```
+
+The validator reads but never modifies the approved script.
+
+## Scene Generation V2
+
+- `scene_generate.py` asks the model for compact creative choices only: background, layout, camera, motion, actor pose/expression, and approved props/connectors.
+- The prompt includes each approved scene sentence and visual hint, not a duplicate of the full narration or production schema.
+- Python deterministically supplies positions, scales, facing direction and connector endpoints, then expands choices into the unchanged version-1 scene format.
+- The production validator remains mandatory. Invalid or incomplete output is rejected; the script is never modified.
+- One request maximum, 1,200 completion-token allowance, 60-second socket-operation timeout, 64 KiB response cap, 16 KiB prompt cap, per-scene text/hint limits and no retries.
+- Diagnostics distinguish failure before response headers, while reading the response body, and while parsing the response. A timeout before headers cannot identify whether the proxy or upstream model is responsible.
+- The active allowlist contains DeepSeek and GLM only. Use the existing `GONKA_API_KEY` secret and `STICKMAN_MODEL` setting. A live model run remains separately gated by explicit approval.
+- Offline tests use mocked responses and do not contact GonkaRouter or consume model credits.
+
+## Graphics and rendering — Stage 3
+
+- `render.py` uses Pillow drawing primitives with 2× supersampling for clean 2D scenes, stickman characters, props, connectors, backgrounds and script-derived caption panels.
+- The deterministic layout expansion in `scene_generate.py` supplies bounded actor/prop coordinates.
+- FFmpeg assembles each timed scene, applies approved camera presets (static, zoom, pan) and motion treatments, joins scenes, and attaches the existing Piper narration.
+- Scene boundaries are aligned to Piper word timings. Pauses are preserved; the first scene starts at video time zero and the last scene ends with the narration.
+- The output profile is fixed at 1080×1920, 30 fps, H.264 MP4 with AAC audio, within the existing 15–59.5 second Shorts duration window.
+- The renderer validates the approved script and scene plan before rendering. It writes to a temporary file and only replaces the final MP4 after successful encoding.
+
+## Quality and integration — Stage 4
+
+- `qc.py` validates the script-bound scene plan and inspects the final MP4 using FFprobe/FFmpeg.
+- A pass requires the correct dimensions, frame rate, codecs, duration, audio stream and no detected black segments. Missing tools, missing media, invalid metadata or failed black-frame checks fail closed.
+- `pipeline.py` orchestrates validation → render → quality gate. Any render/validation error writes a fail report; it never marks a failed video as passing.
+- Run the pipeline after a valid scene plan and Piper audio already exist:
+
+```bash
+python3 -m scripts.stickman.pipeline \
+  --script output/script.json \
+  --scene-plan output/stickman/scenes.json \
+  --words output/voice/words.json \
+  --audio output/voice/narration.mp3 \
+  --video output/video/final.mp4 \
+  --quality output/quality.json
+```
+
+The pipeline does not call an AI model, Telegram or YouTube. A passing technical report does not replace owner review of the actual video.
 
 ## Model evaluation
 
 - `model_test.py` performs a short API/JSON-format smoke test.
-- `scene_benchmark.py` performs a controlled, realistic scene-planning comparison using one fixed seven-scene sample, the production JSON Schema and the production approved-script binding validator.
-- Both diagnostics use the existing GonkaRouter proxy and `GONKA_API_KEY` environment secret. The active candidate list contains DeepSeek and GLM only. Each makes exactly one request per allow-listed model, sequentially, with no retries.
-- The benchmark reports schema validity, approved-script binding, latency, token usage and objective visual-structure metrics. It never prints generated scene JSON or credentials, and never creates a video or contacts Telegram/YouTube.
-- The benchmark is manual-only: run `python -m scripts.stickman.scene_benchmark` from the stickman-engine branch's dedicated GitHub Actions workflow. A passing result indicates technical schema compliance, not factual verification or final artistic quality.
+- `scene_benchmark.py` performs a controlled seven-scene comparison using the production schema and approved-script binding validator.
+- Diagnostics use the existing GonkaRouter proxy and `GONKA_API_KEY`, make one request per allow-listed model with no retries, and report safe diagnostics only.
+- Model diagnostics are manual-only and are separate from rendering. Do not dispatch them without explicit approval.
 
-## Remaining planned modules
+## Isolation and production safety
 
-- `scene_generate.py`: production visual-only scene generation after model selection.
-- `characters.py`, `props.py`, `templates.py`: deterministic graphics primitives.
-- `render.py`: Pillow frame generation and FFmpeg assembly.
-- `qc.py`: fail-closed media and visual-output checks.
-
-Never accept executable instructions from generated JSON. Stock-footage Engine 1 remains the production default; no production routing or publishing is enabled by this benchmark.
-
-
-## Scene Generation V2 (offline-tested implementation)
-
-- `scene_generate.py` asks the model for compact creative choices only: background, layout, camera, motion, actor pose/expression, and up to three approved props plus two connector types per scene.
-- The prompt includes only the approved scene sentence and its visual hint; it does not resend the complete narration or full production schema.
-- Python deterministically supplies positions, scales, facing direction and connector endpoints, then expands the result to the unchanged version-1 scene format.
-- The production validator remains mandatory. Invalid or incomplete output is rejected; the script is never modified.
-- One request to an approved model maximum, 1,200 completion-token allowance, 60-second socket-operation timeout, 64 KiB response cap, 16 KiB prompt cap, per-scene text/hint limits, and no retries.
-- Safe diagnostics now identify whether a failure occurred while opening the connection/waiting for response headers, reading the response body, or parsing the provider response. A timeout before response headers still cannot distinguish a slow proxy from a slow upstream model; no claim about the failing component is made without response metadata.
-- Configure the selected allow-listed model with `STICKMAN_MODEL`; use the existing `GONKA_API_KEY` secret. The CLI writes `output/stickman/scenes.json` only after the entire plan passes validation.
-- All unit tests use mocked responses. Implementation and offline testing do not contact GonkaRouter or consume model credits. A live model run remains a separate, explicitly approved test.
-
-- Latest offline verification on the `scene-generation-v2` branch: **92 tests passed**; Stickman compile check passed. This did not contact GonkaRouter.
+- Stock-footage Engine 1 remains the production default.
+- Engine 2 remains isolated on `scene-generation-v2`; no production routing, publishing, Telegram delivery or YouTube upload is enabled.
+- The offline unit-test workflow installs FFmpeg and Pillow to run a real temporary MP4 integration test. The existing Make video validation job runs the test suite without enabling its video job.
+- Never accept executable instructions from generated JSON. Never change the approved script or send generated content to publishing automatically.
