@@ -33,11 +33,10 @@ def provider_payload(content='{"ok":true}', usage=None):
 
 
 class StickmanModelTestTests(unittest.TestCase):
-    def test_candidate_allow_list_has_three_expected_models(self):
-        self.assertEqual(len(model_test.CANDIDATE_MODELS), 3)
+    def test_candidate_allow_list_contains_only_remaining_models(self):
+        self.assertEqual(len(model_test.CANDIDATE_MODELS), 2)
         self.assertIn("deepseek-ai/DeepSeek-V4-Flash-0731", model_test.CANDIDATE_MODELS)
         self.assertIn("zai-org/GLM-5.3-Flash", model_test.CANDIDATE_MODELS)
-        self.assertIn("MiniMaxAI/MiniMax-M2.7", model_test.CANDIDATE_MODELS)
 
     def test_rejects_unknown_model_before_network_call(self):
         with patch("scripts.stickman.model_test.urllib.request.urlopen") as call:
@@ -99,15 +98,14 @@ class StickmanModelTestTests(unittest.TestCase):
         test_one.side_effect = [
             {"model": model_test.CANDIDATE_MODELS[0], "accepted": True},
             {"model": model_test.CANDIDATE_MODELS[1], "accepted": False},
-            {"model": model_test.CANDIDATE_MODELS[2], "accepted": True},
         ]
         report = model_test.run_comparison("key")
-        self.assertEqual(test_one.call_count, 3)
+        self.assertEqual(test_one.call_count, 2)
         self.assertEqual(
             [call.args[0] for call in test_one.call_args_list],
             list(model_test.CANDIDATE_MODELS),
         )
-        self.assertEqual(len(report["results"]), 3)
+        self.assertEqual(len(report["results"]), 2)
         self.assertEqual(
             report["request_policy"], "exactly_one_request_per_model_no_retries"
         )
