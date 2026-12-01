@@ -267,12 +267,27 @@ def camera_filter(scene, frames, width=WIDTH, height=HEIGHT, fps=FPS):
         raise RenderError("Scene motion preset is not supported")
     if not isinstance(frames, int) or frames < 1 or frames > round(MAX_DURATION * fps):
         raise RenderError("Scene frame count is outside the safe range")
+
     if camera == "zoom_in":
-        zoom = "min(zoom+0.0012,1.08)"
+        zoom = "min(1.0+on*0.0012,1.08)"
     elif camera == "zoom_out":
-        zoom = "max(zoom-0.0012,1.0)"
+        zoom = "max(1.08-on*0.0012,1.0)"
+    elif camera in ("pan_left", "pan_right"):
+        # Overscan gives the camera room to pan without exposing empty edges.
+        zoom = "1.08"
     else:
         zoom = "1.0"
+
+    if motion == "subtle_bob" and camera == "static":
+        zoom = "1.025"
+    elif motion == "pulse_props":
+        zoom = "1.0+0.025*(0.5+0.5*sin(on*6.28318/%d))" % max(1, frames // 2)
+    elif motion == "entrance_pop":
+        zoom = "max(1.0,1.14-on*0.004)"
+    elif motion == "draw_connectors":
+        # A slow, restrained push-in draws attention to the already-rendered diagram.
+        zoom = "min(1.0+on*0.0005,1.04)"
+
     x_expr = "iw/2-(iw/zoom/2)"
     if camera == "pan_left":
         x_expr = "min(iw-iw/zoom,max(0,(iw-iw/zoom)*on/%d))" % frames
