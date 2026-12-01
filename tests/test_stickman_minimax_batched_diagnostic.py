@@ -32,7 +32,7 @@ class FakeResponse:
 class MiniMaxBatchedDiagnosticTests(unittest.TestCase):
     def test_batches_are_two_scenes_max_and_token_budget_is_bounded(self):
         self.assertEqual(diag.BATCH_SIZE, 2)
-        self.assertEqual(diag.BATCH_MAX_TOKENS, 1800)
+        self.assertEqual(diag.BATCH_MAX_TOKENS, 900)
         self.assertEqual(diag.MODEL, "MiniMaxAI/MiniMax-M2.7")
 
     def test_missing_key_makes_no_requests(self):
