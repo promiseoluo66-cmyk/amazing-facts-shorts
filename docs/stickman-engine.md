@@ -1,6 +1,6 @@
 # Stickman Explainer Engine — Draft Architecture
 
-Status: design draft only. No production routing or publishing is enabled by this document.
+Status: implementation in progress on the stickman-engine branch. Tasks 2.1–2.3 are implemented and validated; live model comparison and production rendering remain separate future tasks. No production routing or publishing is enabled.
 
 ## 1. Purpose
 
@@ -116,3 +116,11 @@ Proposed supporting files:
 - `tests/test_stickman_*.py`
 
 These are proposed paths, not claims that the files already exist. Implementation will proceed in small tasks with tests and file-by-file verification.
+
+
+## 9. Implementation progress
+
+- Task 2.1: strict visual scene JSON Schema and schema tests implemented.
+- Task 2.2: fail-closed runtime validation, approved-script hash binding and order checks implemented.
+- Task 2.3: secure one-shot GonkaRouter client implemented for the three documented model candidates. It uses the existing `GONKA_API_KEY` secret through environment injection, never retries, limits response size, and emits only safe diagnostics. Offline tests run without credentials or network access.
+- Task 2.4: manual live comparison is not yet run. It requires a separately approved dispatch because it makes three external API requests. No candidate is selected until those measured results exist.
