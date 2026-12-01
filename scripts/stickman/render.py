@@ -313,7 +313,10 @@ def render_video(script_path="output/script.json", scene_plan_path="output/stick
         raise RenderError("Narration audio duration could not be read")
     if probe.returncode or not math.isfinite(audio_duration) or not 15 <= audio_duration <= MAX_DURATION:
         raise RenderError("Narration duration is outside the Shorts limit")
-    intervals[-1] = (intervals[-1][0], max(intervals[-1][1], audio_duration))
+    # Preserve Piper pauses: each scene holds until the next scene begins.
+    intervals = [(intervals[i][0], intervals[i + 1][0]) for i in range(len(intervals) - 1)] + [
+        (intervals[-1][0], max(intervals[-1][1], audio_duration))
+    ]
     if intervals[-1][1] - intervals[0][0] > MAX_DURATION:
         raise RenderError("Rendered scene timeline exceeds the Shorts limit")
 
