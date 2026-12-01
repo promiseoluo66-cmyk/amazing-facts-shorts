@@ -400,7 +400,15 @@
     "id": "T031",
     "topic": "How do chameleons change color?",
     "query": "how chameleons change color physics",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-01 08:48 UTC",
+    "sources": [
+      "https://www.britannica.com/video/how-do-chameleons-change-color/-307786",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488",
+      "https://www.nationalgeographic.com/magazine/article/chameleons-color-change-mimicry-science",
+      "https://pubmed.ncbi.nlm.nih.gov/25757068",
+      "https://www.cam.ac.uk/research/news/colour-changing-artificial-chameleon-skin-powered-by-nanomachines"
+    ]
   },
   {
     "id": "T032",
