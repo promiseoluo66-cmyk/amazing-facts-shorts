@@ -61,6 +61,12 @@ class SceneGenerationV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(SceneValidationError, "does not match narration"):
             gen.build_request_payload(broken, gen.ALLOWED_MODELS[0])
 
+    def test_oversized_visual_hint_is_rejected_before_request_construction(self):
+        broken = json.loads(json.dumps(self.script))
+        broken["scenes"][0]["visual"] = "x" * (gen.MAX_VISUAL_HINT_CHARS + 1)
+        with self.assertRaisesRegex(SceneValidationError, "visual hint exceeds"):
+            gen.build_request_payload(broken, gen.ALLOWED_MODELS[0])
+
     def test_compact_decisions_expand_to_production_scene_schema_and_validate(self):
         plan = gen.materialize_scene_plan(decisions(self.script), self.script, self.digest)
         summary = validate_scene_plan(plan, self.script, self.digest)
