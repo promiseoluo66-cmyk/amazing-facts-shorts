@@ -47,6 +47,11 @@ class StickmanRenderTests(unittest.TestCase):
             render.validate_output_profile(720, 1280, 30)
         render.validate_output_profile(1080, 1920, 30)
 
+    def test_scene_intervals_reject_extra_words_after_approved_narration(self):
+        extra = self.words + [{"word": "Extra", "start": 2.1, "end": 2.3}]
+        with self.assertRaises(render.RenderError):
+            render.scene_intervals(self.script, extra)
+
     def test_scene_intervals_reject_missing_or_reordered_words(self):
         with self.assertRaises(render.RenderError):
             render.scene_intervals(self.script, self.words[:2])
