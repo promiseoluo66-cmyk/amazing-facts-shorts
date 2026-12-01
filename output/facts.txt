@@ -1,32 +1,42 @@
-Source: https://www.britannica.com/animal/Why-do-a-cats-eyes-appear-to-shine-at-night
-# Why do a cat’s eyes appear to shine at night?
+Source: https://www.britannica.com/video/how-do-chameleons-change-color/-307786
+When a chameleon is in a relaxed state, the nanocrystals are close together and reflect short wavelengths of light, which can turn skin green and blue.
 
-Despite popular belief, a cat’s eyes do not actually glow in the dark. The phenomenon known as "eyeshine" occurs because of a specialized layer of cells located behind the retina called the tapetum lucidum.1 [...] - Tapetum Lucidum: Contrary to the belief that their eyes glow, cats possess a layer of cells behind the retina called the tapetum lucidum. This layer reflects light back through the eye, allowing the cat to utilize ambient light with high efficiency.1 [...] - Pupillary Control: Cats have vertical slit pupils that provide precise control over the amount of light entering the eye. In low-light conditions, these pupils can expand significantly to capture as much light as possible, which is essential for hunting and navigation.2
+But when the chameleon gets excited, the skin cells and their nanocrystals spread apart to reflect longer wavelengths of light, turning the skin red, yellow, and other colors.
 
-Source: https://www.nationalgeographic.com/animals/article/what-its-like-to-be-a-cat
-The backs of a cat’s eyes have a layer called the tapetum lucidum, which reflects unabsorbed light back into the retinas, an adaptation to help the cat see in dim light, and causes eye shine, the glow that can be seen when light shines on them in the dark. Their peripheral vision is also better than ours.
+A chameleon’s color is controlled by several factors, including hormones, temperature, and the autonomic nervous system. [...] But when the chameleon gets excited, the skin cells and their nanocrystals spread apart to reflect longer wavelengths of light, turning the skin red, yellow, and other colors.
 
-(Why is aspirin toxic to cats?) [...] Light enters the eye through the cornea, the round, transparent surface of the cat’s eye. The cornea focuses light on the retina, which lines the back of the eye on the inside. A cat’s cornea is large and dome-shaped, letting cat eyes gather the maximum number of photons—a key adaptation to their low-light living. Cat pupils are long and vertical, narrowing to a slit in broad daylight but expanding up to 300-fold when it’s darker (human pupils grow only 15 times bigger). [...] Other aspects of feline vision are not as sharp. Because their retinas have fewer cones—the photoreceptors that perceive color—cats are thought to see the world less vibrantly and in fewer hues than humans. These cones are also responsible for sharpness of vision, so a cat’s eyesight is blurrier, despite their superior low-light vision. What cats can see from 20 feet away, we can see at 100 feet.
+A chameleon’s color is controlled by several factors, including hormones, temperature, and the autonomic nervous system.
 
-Source: https://www.nhm.ac.uk/discover/colour-in-collection-reindeer-eye.html
-The part that changes colour is called the tapetum lucidum. It’s a shiny, mirrored layer behind the retina that helps some animals to see in the dark.
+Contrary to popular belief, chameleons do not change color to blend into their background. [...] But in 2015 researchers announced that a second process allows these lizards to exhibit rapid shifts in color.
 
-When light enters the eye much of it hits the sensitive cells in the retina. But sometimes it misses the mark. The tapetum lucidum gives the eye a second chance to detect the light by reflecting it back towards the retina again.
+Chameleons possess two layers of skin cells called iridophores.
 
-It’s the reason some mammals, including cats, have eyes that seem to glow when light is shined on them.
+These specialized cells contain a lattice of nanocrystals that reflect different wavelengths of light depending on their spacing.
 
-Source: https://en.wikipedia.org/wiki/Cat_senses
-Cats have a tapetum lucidum, which is a reflective layer behind the retina that sends light that passes through the retina back into the eye. They also have a high number of rods in their retina that are sensitive to dim light. While these improve the ability to see in darkness and enable cats to see using roughly one-sixth the amount of light that humans need, they appear to reduce net visual acuity, thus detracting when light is abundant. A cat's visual acuity is anywhere from 20/100 to [...] of colors that humans can. A 2014 study found that, along with several other mammals, cats' lenses transmit significant amounts of ultraviolet (UVA 315–400 nm) light, which suggests that they possess sensitivity to this part of the spectrum. [...] to a round point. Variation in color of cats' eyes in flash photographs is largely due to the reflection of the flash by the tapetum.
+When a chameleon is in a relaxed state, the nanocrystals are close together and reflect short wavelengths of light, which can turn skin green and blue.
 
-Source: https://www.livescience.com/40459-what-do-cats-see.html
-In addition, cats' elliptical eye shape and larger corneas and tapetum, a layer of tissue that may reflect light back to the retina, help gather more light as well. The tapetum may also shift the wavelengths of light that cats see, making prey or other objects silhouetted against a night sky more prominent, Kerry Ketring, a veterinarian with the All Animal Eye Clinic in Whitehall, Mich., wrote in an email. \[10 Surprising Facts About Cats] [...] Get the world’s most fascinating discoveries delivered straight to your inbox.
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488
+## Web Summary
 
-Their extra rod cells also allow cats to sense motion in the dark much better than their human companions can.
+Colour change in many vertebrates originates from pigment dispersion or aggregation. Here, Teyssier et al. show that chameleons rapidly shift colour through a physical mechanism involving a lattice of nanocrystals in dermal iridophores, a second and deeper iridophore layer strongly reflects near-infrared light. [...] (xanthophores, Supplementary Fig. 1a). Hence, it is likely to be that the increase in mean distance among nanocrystals in excited male panther chameleons causes S-iridophores to shift their selective reflectivity from short (blue) to long (red or infrared) wavelengths, causing the corresponding shift from green to yellow/orange skin. Note that in red skin, the upper layer of S-iridophores remains well developed but a large proportion of iridophores is replaced by red-pigment chromatophores [...] Combining experimental methods from biology and physics, as well as optical modelling, we have shown that panther chameleons rapidly change colour (hue) by actively tuning the photonic response of a lattice of small guanine nanocrystals in S-iridophores. The molecular mechanisms involved in this process remain to be determined; however, given that iridophores share the same neural-crest origin as pigmented chromatophores, the active tuning of guanine crystal spacing we describe here could be
 
-Color vision
+Source: https://www.nationalgeographic.com/magazine/article/chameleons-color-change-mimicry-science
+By exposing samples of chameleon skin to pressure and chemicals, the researchers discovered that these crystals can be “tuned” to alter the spacing between them. That in turn affects the color of light that the lattice of crystals reflects. As the distance between the crystals increases, the reflected colors shift from blue to green to yellow to orange to red—a kaleidoscopic display that’s common among some panther chameleons as they progress from relaxed to agitated or amorous. (See a video [...] The understanding of chameleon coloration also has changed over time—and dramatically earlier this year, when Michel Milinkovitch’s research was published. Scientists had long thought that chameleons changed color when skin cell pigments spread out along veinlike cell extensions. Milinkovitch, an evolutionary geneticist and biophysicist, says that theory didn’t wash, because there are many green chameleons but no green pigments in their skin cells.
 
-But felines don't have the edge in all areas. The human retina has about 10 times more cones, the light receptors that function best in bright light, than cats' eyes have. [...] Night creatures
+Source: https://pubmed.ncbi.nlm.nih.gov/25757068
+Many chameleons, and panther chameleons in particular, have the remarkable ability to exhibit complex and rapid colour changes during social interactions such as male contests or courtship. It is generally interpreted that these changes are due to dispersion/aggregation of pigment-containing organelles within dermal chromatophores. Here, combining microscopy, photometric videography and photonic band-gap modelling, we show that chameleons shift colour through active tuning of a lattice of [...] of a lattice of guanine nanocrystals within a superficial thick layer of dermal iridophores. In addition, we show that a deeper population of iridophores with larger crystals reflects a substantial proportion of sunlight especially in the near-infrared range. The organization of iridophores into two superposed layers constitutes an evolutionary novelty for chameleons, which allows some species to combine efficient camouflage with spectacular display, while potentially providing passive thermal [...] ## MeSH Terms
 
-Cats have a wider field of view — about 200 degrees, compared with humans' 180-degree view. Cats also have a greater range of peripheral vision, all the better to spot that mouse (or toy) wriggling in the corner.
+- Animals
+- Biological Evolution
+- Chromatophores / chemistry, physiology
+- Color
+- Guanine / chemistry, physiology
+- Male
+- Nanoparticles / chemistry
+- Optical Phenomena
+- Photons
+- Pigments, Biological / chemistry, physiology
+- Skin Pigmentation / physiology, radiation effects
 
-Cats are crepuscular, meaning they are active at dawn and dusk. That may be why they need such good night vision. Their eyes have six to eight times more rod cells, which are more sensitive to low light, than humans do.
+Source: https://www.cam.ac.uk/research/news/colour-changing-artificial-chameleon-skin-powered-by-nanomachines
+In nature, animals such as chameleons and cuttlefish are able to change colour thanks to chromatophores: skin cells with contractile fibres that move pigments around. The pigments are spread out to show their colour, or squeezed together to make the cell clear.

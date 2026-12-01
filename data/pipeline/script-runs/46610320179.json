@@ -1,0 +1,7 @@
+{
+  "run_id": "46610320179",
+  "status": "failed",
+  "generation_step_outcome": "failure",
+  "recorded_at": "2026-12-01T08:58:04.266588+00:00",
+  "detail": "FAILED\nModel provider failed after 3 attempts: HTTP 429: The upstream model provider is rate-limiting requests right now. Please retry in a few seconds."
+}

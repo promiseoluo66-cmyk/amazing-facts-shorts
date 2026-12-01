@@ -1,22 +1,31 @@
 {
   "choices": [
     {
-      "finish_reason": "stop",
+      "finish_reason": "abort",
       "index": 0,
       "message": {
-        "content": "{\n  \"title\": \"Why Do Cats' Eyes Glow in the Dark?\",\n  \"hook\": \"Your cat’s eyes don’t actually glow in the dark—but they pull off a trick that makes them look like they do.\",\n  \"narration\": \"Your cat’s eyes don’t actually glow in the dark—but they pull off a trick that makes them look like they do. Behind the retina sits a shiny, mirrored layer called the tapetum lucidum. When light enters the eye, it hits the retina, but sometimes misses the mark. The tapetum gives that light a second chance, reflecting it back onto the retina. This boosts dim-light vision so much that cats need only one-sixth the light we do. And their pupils can expand up to 300 times, while human pupils expand just 15 times. So when you see a green or yellow flash from your cat’s eyes at night, that’s the tapetum bouncing light back at you. It’s not a glow—it’s a second chance for every photon.\",\n  \"topic_word\": \"cat-eyeshine\",\n  \"emphasis\": [\n    \"don’t actually glow in the dark\",\n    \"shiny, mirrored layer called the tapetum lucidum\",\n    \"reflecting it back onto the retina\",\n    \"one-sixth the light we do\",\n    \"pupils can expand up to 300 times\"\n  ],\n  \"scenes\": [\n    {\n      \"text\": \"Your cat’s eyes don’t actually glow in the dark—but they pull off a trick that makes them look like they do.\",\n      \"visual\": \"cat-eyeshine close-up cat eye reflecting light\"\n    },\n    {\n      \"text\": \"Behind the retina sits a shiny, mirrored layer called the tapetum lucidum.\",\n      \"visual\": \"cat-eyeshine tapetum lucidum illustration\"\n    },\n    {\n      \"text\": \"When light enters the eye, it hits the retina, but sometimes misses the mark.\",\n      \"visual\": \"cat-eyeshine light path in eye diagram\"\n    },\n    {\n      \"text\": \"The tapetum gives that light a second chance, reflecting it back onto the retina.\",\n      \"visual\": \"cat-eyeshine reflection light off tapetum\"\n    },\n    {\n      \"text\": \"This boosts dim-light vision so much that cats need only one-sixth the light we do.\",\n      \"visual\": \"cat-eyeshine cat hunting at dusk\"\n    },\n    {\n      \"text\": \"And their pupils can expand up to 300 times, while human pupils expand just 15 times.\",\n      \"visual\": \"cat-eyeshine cat pupil dilation comparison\"\n    },\n    {\n      \"text\": \"So when you see a green or yellow flash from your cat’s eyes at night, that’s the tapetum bouncing light back at you.\",\n      \"visual\": \"cat-eyeshine cat eyes glowing in dark\"\n    },\n    {\n      \"text\": \"It’s not a glow—it’s a second chance for every photon.\",\n      \"visual\": \"cat-eyeshine photon reflecting in eye\"\n    }\n  ],\n  \"hashtags\": [\n    \"#CatFacts\",\n    \"#EyeShine\",\n    \"#CatVision\",\n    \"#NightVision\"\n  ],\n  \"claims_to_verify\": [\n    \"Cats' eyes do not actually glow in the dark.\",\n    \"The tapetum lucidum is a reflective layer behind the retina.\",\n    \"The tapetum reflects unabsorbed light back to the retina.\",\n    \"Cats need only one-sixth the light humans need to see.\",\n    \"Cat pupils can expand up to 300 times; human pupils expand 15 times.\"\n  ],\n  \"used_sources\": [\n    \"Britannica: tapetum lucidum reflects light, pupil control\",\n    \"Wikipedia: tapetum lucidum sends light back, need one-sixth light\",\n    \"National Geographic: tapetum lucidum reflects unabsorbed light, causes eye shine\"\n  ]\n}",
+        "content": "",
+        "reasoning": "We need output JSON only. Need craft script. Need adhere to facts. Topic: chameleons change color. Need title, hook, narration, topic_word, emphasis, scenes, hashtags, claims_to_verify, used_sources.\n\nNeed ensure narration 95-115 words. Hook as first sentence. No forbidden starts. Need include hook exactly true. Let's plan.\n\nKey facts:\n- Chameleons don't change color to blend into background (contrary to popular belief).\n- Two layers of skin cells called iridophores.\n- Contain lattice of nanocrystals (guanine nanocrystals) that reflect light.\n- Relaxed: crystals close together, reflect short wavelengths => green/blue.\n- Excited:",
+        "reasoning_content": "We need output JSON only. Need craft script. Need adhere to facts. Topic: chameleons change color. Need title, hook, narration, topic_word, emphasis, scenes, hashtags, claims_to_verify, used_sources.\n\nNeed ensure narration 95-115 words. Hook as first sentence. No forbidden starts. Need include hook exactly true. Let's plan.\n\nKey facts:\n- Chameleons don't change color to blend into background (contrary to popular belief).\n- Two layers of skin cells called iridophores.\n- Contain lattice of nanocrystals (guanine nanocrystals) that reflect light.\n- Relaxed: crystals close together, reflect short wavelengths => green/blue.\n- Excited:",
         "role": "assistant"
       }
     }
   ],
-  "created": 1796099672,
-  "id": "devshard-191458-1762",
+  "created": 1796115151,
+  "id": "devshard-191454-12857",
   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
   "object": "chat.completion",
-  "system_fingerprint": "vllm-0.25.1-tp2-b740f7d8",
+  "system_fingerprint": "vllm-0.30.0-bcdc8c66",
   "usage": {
-    "completion_tokens": 856,
-    "prompt_tokens": 1581,
-    "total_tokens": 2437
+    "completion_tokens": 148,
+    "completion_tokens_details": {
+      "reasoning_tokens": 148
+    },
+    "prompt_tokens": 1687,
+    "prompt_tokens_details": {
+      "cached_tokens": 1536,
+      "created_cache_tokens": 0
+    },
+    "total_tokens": 1835
   }
 }
