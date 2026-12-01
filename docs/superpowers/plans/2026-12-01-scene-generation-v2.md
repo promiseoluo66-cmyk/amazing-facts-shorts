@@ -41,10 +41,18 @@
 - `generate_scene_plan(approved_script, script_sha256, api_key=None, model=None) -> (plan_or_none, safe_report)`
 
 - [x] Add offline tests first and confirm the new module is absent.
-- [ ] Implement compact schema/prompt, strict response parsing, deterministic geometry, and production validation.
-- [ ] Test malformed output, invalid enums, missing/reordered scenes, no-visual scenes, script immutability, and a mocked one-request success.
-- [ ] Run full pytest suite and compile checks.
-- [ ] Update architecture/status documentation with measured offline results only.
+- [x] Implement compact schema/prompt, strict response parsing, deterministic geometry, and production validation.
+- [x] Test malformed output, invalid enums, missing/reordered scenes, no-visual scenes, script immutability, and a mocked one-request success.
+- [x] Run full pytest suite and compile checks.
+- [x] Update architecture/status documentation with measured offline results only.
 
 ## Verification
 Run `python -m pytest -q` and `python -m compileall -q scripts/stickman`. No live API credentials are used. A later live test requires separate explicit approval.
+
+
+## Completed verification
+
+- GitHub Actions run: `46620783003` — `python -m pytest -q`: **92 passed in 0.66s**.
+- `python -m compileall -q scripts/stickman`: passed.
+- The separate Make video workflow's validation job also passed; its video job was skipped. No video was generated.
+- All scene-generation HTTP tests use mocked responses. No AI provider call or API credit was used.
