@@ -36,11 +36,11 @@ class SceneBenchmarkTests(unittest.TestCase):
         self.assertTrue(result["approved_script_binding_valid"])
         self.assertEqual(result["metrics"]["scene_count"], 7)
         self.assertEqual(call.call_count, 1)
-    def test_all_three_models_called_exactly_once(self):
+    def test_all_approved_models_called_exactly_once(self):
         with patch("scripts.stickman.scene_benchmark.evaluate_one", side_effect=[{"model":m} for m in bench.CANDIDATE_MODELS]) as call:
             result = bench.run_benchmark("key")
-        self.assertEqual(call.call_count, 3)
-        self.assertEqual(len(result["results"]), 3)
+        self.assertEqual(call.call_count, len(bench.CANDIDATE_MODELS))
+        self.assertEqual(len(result["results"]), len(bench.CANDIDATE_MODELS))
         self.assertEqual(result["request_policy"], "exactly_one_request_per_model_no_retries")
     def test_missing_key_stops_before_any_requests(self):
         with patch.dict("os.environ", {"GONKA_API_KEY": ""}), patch("scripts.stickman.scene_benchmark.evaluate_one") as call:
