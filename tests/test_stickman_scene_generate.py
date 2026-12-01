@@ -45,7 +45,7 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.digest = hashlib.sha256(self.raw).hexdigest()
 
     def test_compact_prompt_uses_only_script_scene_text_and_visual_hints(self):
-        payload = gen.build_request_payload(self.script, "MiniMaxAI/MiniMax-M2.7")
+        payload = gen.build_request_payload(self.script, gen.ALLOWED_MODELS[0])
         user = json.loads(payload["messages"][1]["content"])
         self.assertEqual(set(user), {"scenes", "decision_schema"})
         self.assertEqual(user["scenes"][0], {"i": 0, "t": self.script["scenes"][0]["text"],
