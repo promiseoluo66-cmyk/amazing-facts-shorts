@@ -138,6 +138,7 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertEqual(open_url.call_count, 1)
         self.assertEqual(validate_scene_plan(plan, self.script, self.digest)["verdict"], "pass")
         self.assertTrue(report["plan_valid"])
+        self.assertIsNone(report["failure_stage"])
         self.assertEqual(report["usage"]["completion_tokens"], 180)
         self.assertNotIn("fake-key", json.dumps(report))
         request = open_url.call_args.args[0]
