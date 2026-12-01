@@ -131,7 +131,7 @@ class SceneGenerationV2Tests(unittest.TestCase):
         )
         self.assertIsNone(plan)
         self.assertFalse(report["plan_valid"])
-        self.assertEqual(report["error"], "invalid_model_json")
+        self.assertEqual(report["error"], "invalid_model_decisions")
 
 
 if __name__ == "__main__":
