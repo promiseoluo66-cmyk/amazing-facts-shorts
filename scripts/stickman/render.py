@@ -104,7 +104,9 @@ def fit_scene_intervals(intervals, audio_duration):
     if len(intervals) == 1:
         fitted = [(0.0, float(audio_duration))]
     else:
-        fitted = [(0.0, intervals[i + 1][0]) for i in range(len(intervals) - 1)]
+        fitted = [(0.0, intervals[1][0])]
+        fitted.extend((intervals[i][0], intervals[i + 1][0])
+                      for i in range(1, len(intervals) - 1))
         fitted.append((intervals[-1][0], float(audio_duration)))
     previous_end = -1.0
     for start, end in fitted:
