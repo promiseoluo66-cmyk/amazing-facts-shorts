@@ -21,7 +21,6 @@ MAX_TOKENS = 32
 CANDIDATE_MODELS = (
     "deepseek-ai/DeepSeek-V4-Flash-0731",
     "zai-org/GLM-5.3-Flash",
-    "MiniMaxAI/MiniMax-M2.7",
 )
 
 SYSTEM_PROMPT = (
