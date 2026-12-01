@@ -39,3 +39,14 @@ Never accept executable instructions from generated JSON. Stock-footage Engine 1
 - The complete combined plan must still pass the existing production validator and approved-script hash binding.
 - It stops at the first failed batch, does not retry, and never logs raw generated content or credentials. It is a manual diagnostic only; it does not write production files or create/publish a video.
 - Each diagnostic run can make up to four live MiniMax requests. Run it only after explicit approval because it consumes API quota.
+
+
+## Scene Generation V2 (offline-tested implementation)
+
+- `scene_generate.py` asks the model for compact creative choices only: background, layout, camera, motion, actor pose/expression, and up to three approved props plus two connector types per scene.
+- The prompt includes only the approved scene sentence and its visual hint; it does not resend the complete narration or full production schema.
+- Python deterministically supplies positions, scales, facing direction and connector endpoints, then expands the result to the unchanged version-1 scene format.
+- The production validator remains mandatory. Invalid or incomplete output is rejected; the script is never modified.
+- One allow-listed model request maximum, 1,200 completion-token allowance, 60-second timeout, 64 KiB response cap, and no retries.
+- Configure the selected allow-listed model with `STICKMAN_MODEL`; use the existing `GONKA_API_KEY` secret. The CLI writes `output/stickman/scenes.json` only after the entire plan passes validation.
+- All unit tests use mocked responses. Implementation and offline testing do not contact GonkaRouter or consume model credits. A live model run remains a separate, explicitly approved test.
