@@ -27,6 +27,26 @@ class StickmanRenderTests(unittest.TestCase):
         intervals = render.scene_intervals(self.script, self.words)
         self.assertEqual(intervals, [(0.0, 0.9), (1.1, 2.0)])
 
+    def test_scene_intervals_reject_overlapping_word_times(self):
+        changed = [dict(item) for item in self.words]
+        changed[2]["start"] = 0.5
+        changed[2]["end"] = 1.0
+        with self.assertRaises(render.RenderError):
+            render.scene_intervals(self.script, changed)
+
+    def test_timeline_preserves_pauses_and_extends_last_scene_to_audio_end(self):
+        intervals = render.fit_scene_intervals([(0.0, 0.9), (1.1, 2.0)], 2.5)
+        self.assertEqual(intervals, [(0.0, 1.1), (1.1, 2.5)])
+
+    def test_timeline_rejects_audio_that_ends_before_approved_narration(self):
+        with self.assertRaises(render.RenderError):
+            render.fit_scene_intervals([(0.0, 0.9), (1.1, 2.0)], 1.8)
+
+    def test_output_profile_is_fixed_to_shorts_contract(self):
+        with self.assertRaises(render.RenderError):
+            render.validate_output_profile(720, 1280, 30)
+        render.validate_output_profile(1080, 1920, 30)
+
     def test_scene_intervals_reject_missing_or_reordered_words(self):
         with self.assertRaises(render.RenderError):
             render.scene_intervals(self.script, self.words[:2])
