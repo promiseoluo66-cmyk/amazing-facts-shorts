@@ -43,6 +43,8 @@ concurrency:
 jobs:
   validate:
     if: github.event_name == 'push'
+    permissions:
+      contents: read
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repo
