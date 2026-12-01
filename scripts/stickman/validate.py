@@ -121,7 +121,21 @@ def validate_scene_plan(plan, approved_script, source_script_sha256):
         location = "$"
         for part in first.absolute_path:
             location += "[%s]" % part if isinstance(part, int) else "." + str(part)
-        detail = "%s: %s" % (location, first.message)
+        safe_messages = {
+            "additionalProperties": "contains an unapproved field",
+            "enum": "contains a value outside the allowed choices",
+            "maxItems": "contains too many items",
+            "minItems": "contains too few items",
+            "maximum": "contains a number above the allowed limit",
+            "minimum": "contains a number below the allowed limit",
+            "pattern": "does not match the required pattern",
+            "required": "is missing a required field",
+            "type": "has an invalid data type",
+        }
+        detail = "%s: %s" % (
+            location,
+            safe_messages.get(first.validator, "violates the %s rule" % first.validator),
+        )
         if len(errors) > 1:
             detail += " (and %d more schema error(s))" % (len(errors) - 1)
         raise SceneValidationError("Scene plan failed schema validation: " + detail)
