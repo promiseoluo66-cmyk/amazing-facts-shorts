@@ -20,7 +20,7 @@ from scripts.stickman.validate import validate_scene_plan, SceneValidationError
 
 MODEL = "MiniMaxAI/MiniMax-M2.7"
 BATCH_SIZE = 2
-BATCH_MAX_TOKENS = 1800
+BATCH_MAX_TOKENS = 900
 TIMEOUT_SECONDS = 90
 
 
