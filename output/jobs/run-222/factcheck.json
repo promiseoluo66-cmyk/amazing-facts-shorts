@@ -1,0 +1,56 @@
+{
+  "ran": true,
+  "supported": 6,
+  "total": 8,
+  "flagged": 2,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "Your cat’s eyes don’t actually glow in the dark—but they pull off a trick that makes them look like they do.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "sentence": "Behind the retina sits a shiny, mirrored layer called the tapetum lucidum.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "When light enters the eye, it hits the retina, but sometimes misses the mark.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "The tapetum gives that light a second chance, reflecting it back onto the retina.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "This boosts dim-light vision so much that cats need only one-sixth the light we do.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "And their pupils can expand up to 300 times, while human pupils expand just 15 times.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "So when you see a green or yellow flash from your cat’s eyes at night, that’s the tapetum bouncing light back at you.",
+      "verdict": "partly",
+      "note": "Sources mention eyeshine but not specifically green or yellow color"
+    },
+    {
+      "n": 8,
+      "sentence": "It’s not a glow—it’s a second chance for every photon.",
+      "verdict": "partly",
+      "note": "Sources say second chance, not 'every photon'"
+    }
+  ]
+}

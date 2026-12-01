@@ -1,0 +1,664 @@
+[
+ {
+  "word": "Your",
+  "start": 0.0,
+  "end": 0.259
+ },
+ {
+  "word": "cat\u2019s",
+  "start": 0.259,
+  "end": 0.57
+ },
+ {
+  "word": "eyes",
+  "start": 0.57,
+  "end": 0.829
+ },
+ {
+  "word": "don\u2019t",
+  "start": 0.829,
+  "end": 1.141
+ },
+ {
+  "word": "actually",
+  "start": 1.141,
+  "end": 1.607
+ },
+ {
+  "word": "glow",
+  "start": 1.607,
+  "end": 1.866
+ },
+ {
+  "word": "in",
+  "start": 1.866,
+  "end": 2.022
+ },
+ {
+  "word": "the",
+  "start": 2.022,
+  "end": 2.229
+ },
+ {
+  "word": "dark\u2014but",
+  "start": 2.229,
+  "end": 2.696
+ },
+ {
+  "word": "they",
+  "start": 2.696,
+  "end": 2.955
+ },
+ {
+  "word": "pull",
+  "start": 2.955,
+  "end": 3.214
+ },
+ {
+  "word": "off",
+  "start": 3.214,
+  "end": 3.422
+ },
+ {
+  "word": "a",
+  "start": 3.422,
+  "end": 3.525
+ },
+ {
+  "word": "trick",
+  "start": 3.525,
+  "end": 3.836
+ },
+ {
+  "word": "that",
+  "start": 3.836,
+  "end": 4.096
+ },
+ {
+  "word": "makes",
+  "start": 4.096,
+  "end": 4.407
+ },
+ {
+  "word": "them",
+  "start": 4.407,
+  "end": 4.666
+ },
+ {
+  "word": "look",
+  "start": 4.666,
+  "end": 4.925
+ },
+ {
+  "word": "like",
+  "start": 4.925,
+  "end": 5.184
+ },
+ {
+  "word": "they",
+  "start": 5.184,
+  "end": 5.443
+ },
+ {
+  "word": "do.",
+  "start": 5.443,
+  "end": 5.651
+ },
+ {
+  "word": "Behind",
+  "start": 5.831,
+  "end": 6.223
+ },
+ {
+  "word": "the",
+  "start": 6.223,
+  "end": 6.447
+ },
+ {
+  "word": "retina",
+  "start": 6.447,
+  "end": 6.838
+ },
+ {
+  "word": "sits",
+  "start": 6.838,
+  "end": 7.118
+ },
+ {
+  "word": "a",
+  "start": 7.118,
+  "end": 7.23
+ },
+ {
+  "word": "shiny,",
+  "start": 7.23,
+  "end": 7.622
+ },
+ {
+  "word": "mirrored",
+  "start": 7.622,
+  "end": 8.126
+ },
+ {
+  "word": "layer",
+  "start": 8.126,
+  "end": 8.461
+ },
+ {
+  "word": "called",
+  "start": 8.461,
+  "end": 8.853
+ },
+ {
+  "word": "the",
+  "start": 8.853,
+  "end": 9.077
+ },
+ {
+  "word": "tapetum",
+  "start": 9.077,
+  "end": 9.525
+ },
+ {
+  "word": "lucidum.",
+  "start": 9.525,
+  "end": 10.028
+ },
+ {
+  "word": "When",
+  "start": 10.209,
+  "end": 10.502
+ },
+ {
+  "word": "light",
+  "start": 10.502,
+  "end": 10.853
+ },
+ {
+  "word": "enters",
+  "start": 10.853,
+  "end": 11.263
+ },
+ {
+  "word": "the",
+  "start": 11.263,
+  "end": 11.498
+ },
+ {
+  "word": "eye,",
+  "start": 11.498,
+  "end": 11.79
+ },
+ {
+  "word": "it",
+  "start": 11.79,
+  "end": 11.966
+ },
+ {
+  "word": "hits",
+  "start": 11.966,
+  "end": 12.259
+ },
+ {
+  "word": "the",
+  "start": 12.259,
+  "end": 12.493
+ },
+ {
+  "word": "retina,",
+  "start": 12.493,
+  "end": 12.962
+ },
+ {
+  "word": "but",
+  "start": 12.962,
+  "end": 13.196
+ },
+ {
+  "word": "sometimes",
+  "start": 13.196,
+  "end": 13.782
+ },
+ {
+  "word": "misses",
+  "start": 13.782,
+  "end": 14.192
+ },
+ {
+  "word": "the",
+  "start": 14.192,
+  "end": 14.427
+ },
+ {
+  "word": "mark.",
+  "start": 14.427,
+  "end": 14.778
+ },
+ {
+  "word": "The",
+  "start": 14.958,
+  "end": 15.182
+ },
+ {
+  "word": "tapetum",
+  "start": 15.182,
+  "end": 15.631
+ },
+ {
+  "word": "gives",
+  "start": 15.631,
+  "end": 15.967
+ },
+ {
+  "word": "that",
+  "start": 15.967,
+  "end": 16.247
+ },
+ {
+  "word": "light",
+  "start": 16.247,
+  "end": 16.583
+ },
+ {
+  "word": "a",
+  "start": 16.583,
+  "end": 16.695
+ },
+ {
+  "word": "second",
+  "start": 16.695,
+  "end": 17.087
+ },
+ {
+  "word": "chance,",
+  "start": 17.087,
+  "end": 17.535
+ },
+ {
+  "word": "reflecting",
+  "start": 17.535,
+  "end": 18.151
+ },
+ {
+  "word": "it",
+  "start": 18.151,
+  "end": 18.319
+ },
+ {
+  "word": "back",
+  "start": 18.319,
+  "end": 18.599
+ },
+ {
+  "word": "onto",
+  "start": 18.599,
+  "end": 18.879
+ },
+ {
+  "word": "the",
+  "start": 18.879,
+  "end": 19.103
+ },
+ {
+  "word": "retina.",
+  "start": 19.103,
+  "end": 19.551
+ },
+ {
+  "word": "This",
+  "start": 19.731,
+  "end": 20.0
+ },
+ {
+  "word": "boosts",
+  "start": 20.0,
+  "end": 20.376
+ },
+ {
+  "word": "dim-light",
+  "start": 20.376,
+  "end": 20.913
+ },
+ {
+  "word": "vision",
+  "start": 20.913,
+  "end": 21.289
+ },
+ {
+  "word": "so",
+  "start": 21.289,
+  "end": 21.45
+ },
+ {
+  "word": "much",
+  "start": 21.45,
+  "end": 21.719
+ },
+ {
+  "word": "that",
+  "start": 21.719,
+  "end": 21.987
+ },
+ {
+  "word": "cats",
+  "start": 21.987,
+  "end": 22.256
+ },
+ {
+  "word": "need",
+  "start": 22.256,
+  "end": 22.524
+ },
+ {
+  "word": "only",
+  "start": 22.524,
+  "end": 22.793
+ },
+ {
+  "word": "one-sixth",
+  "start": 22.793,
+  "end": 23.33
+ },
+ {
+  "word": "the",
+  "start": 23.33,
+  "end": 23.545
+ },
+ {
+  "word": "light",
+  "start": 23.545,
+  "end": 23.867
+ },
+ {
+  "word": "we",
+  "start": 23.867,
+  "end": 24.028
+ },
+ {
+  "word": "do.",
+  "start": 24.028,
+  "end": 24.243
+ },
+ {
+  "word": "And",
+  "start": 24.794,
+  "end": 25.074,
+  "reveal": true
+ },
+ {
+  "word": "their",
+  "start": 25.074,
+  "end": 25.494
+ },
+ {
+  "word": "pupils",
+  "start": 25.494,
+  "end": 25.984
+ },
+ {
+  "word": "can",
+  "start": 25.984,
+  "end": 26.264
+ },
+ {
+  "word": "expand",
+  "start": 26.264,
+  "end": 26.755
+ },
+ {
+  "word": "up",
+  "start": 26.755,
+  "end": 26.965
+ },
+ {
+  "word": "to",
+  "start": 26.965,
+  "end": 27.175
+ },
+ {
+  "word": "300",
+  "start": 27.175,
+  "end": 27.455
+ },
+ {
+  "word": "times,",
+  "start": 27.455,
+  "end": 27.945
+ },
+ {
+  "word": "while",
+  "start": 27.945,
+  "end": 28.365
+ },
+ {
+  "word": "human",
+  "start": 28.365,
+  "end": 28.785
+ },
+ {
+  "word": "pupils",
+  "start": 28.785,
+  "end": 29.276
+ },
+ {
+  "word": "expand",
+  "start": 29.276,
+  "end": 29.766
+ },
+ {
+  "word": "just",
+  "start": 29.766,
+  "end": 30.116
+ },
+ {
+  "word": "15",
+  "start": 30.116,
+  "end": 30.326
+ },
+ {
+  "word": "times.",
+  "start": 30.326,
+  "end": 30.816
+ },
+ {
+  "word": "So",
+  "start": 30.997,
+  "end": 31.145
+ },
+ {
+  "word": "when",
+  "start": 31.145,
+  "end": 31.392
+ },
+ {
+  "word": "you",
+  "start": 31.392,
+  "end": 31.59
+ },
+ {
+  "word": "see",
+  "start": 31.59,
+  "end": 31.788
+ },
+ {
+  "word": "a",
+  "start": 31.788,
+  "end": 31.887
+ },
+ {
+  "word": "green",
+  "start": 31.887,
+  "end": 32.184
+ },
+ {
+  "word": "or",
+  "start": 32.184,
+  "end": 32.332
+ },
+ {
+  "word": "yellow",
+  "start": 32.332,
+  "end": 32.679
+ },
+ {
+  "word": "flash",
+  "start": 32.679,
+  "end": 32.975
+ },
+ {
+  "word": "from",
+  "start": 32.975,
+  "end": 33.223
+ },
+ {
+  "word": "your",
+  "start": 33.223,
+  "end": 33.47
+ },
+ {
+  "word": "cat\u2019s",
+  "start": 33.47,
+  "end": 33.767
+ },
+ {
+  "word": "eyes",
+  "start": 33.767,
+  "end": 34.014
+ },
+ {
+  "word": "at",
+  "start": 34.014,
+  "end": 34.162
+ },
+ {
+  "word": "night,",
+  "start": 34.162,
+  "end": 34.509
+ },
+ {
+  "word": "that\u2019s",
+  "start": 34.509,
+  "end": 34.855
+ },
+ {
+  "word": "the",
+  "start": 34.855,
+  "end": 35.053
+ },
+ {
+  "word": "tapetum",
+  "start": 35.053,
+  "end": 35.449
+ },
+ {
+  "word": "bouncing",
+  "start": 35.449,
+  "end": 35.894
+ },
+ {
+  "word": "light",
+  "start": 35.894,
+  "end": 36.19
+ },
+ {
+  "word": "back",
+  "start": 36.19,
+  "end": 36.438
+ },
+ {
+  "word": "at",
+  "start": 36.438,
+  "end": 36.586
+ },
+ {
+  "word": "you.",
+  "start": 36.586,
+  "end": 36.834
+ },
+ {
+  "word": "It\u2019s",
+  "start": 37.014,
+  "end": 37.299
+ },
+ {
+  "word": "not",
+  "start": 37.299,
+  "end": 37.528
+ },
+ {
+  "word": "a",
+  "start": 37.528,
+  "end": 37.642
+ },
+ {
+  "word": "glow\u2014it\u2019s",
+  "start": 37.642,
+  "end": 38.212
+ },
+ {
+  "word": "a",
+  "start": 38.212,
+  "end": 38.327
+ },
+ {
+  "word": "second",
+  "start": 38.327,
+  "end": 38.726
+ },
+ {
+  "word": "chance",
+  "start": 38.726,
+  "end": 39.126
+ },
+ {
+  "word": "for",
+  "start": 39.126,
+  "end": 39.354
+ },
+ {
+  "word": "every",
+  "start": 39.354,
+  "end": 39.696
+ },
+ {
+  "word": "photon.",
+  "start": 39.696,
+  "end": 40.153
+ },
+ {
+  "word": "Follow",
+  "start": 40.704,
+  "end": 41.153,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 41.153,
+  "end": 41.409,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 41.409,
+  "end": 41.73,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 41.73,
+  "end": 42.114,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 42.114,
+  "end": 42.627,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 42.627,
+  "end": 43.076,
+  "cta": true
+ }
+]
