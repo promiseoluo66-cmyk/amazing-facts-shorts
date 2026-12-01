@@ -49,6 +49,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Check Python syntax
         run: python3 -m compileall -q scripts tests
+      - name: Install Stickman renderer test tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - name: Install Stickman renderer test dependencies
         run: python3 -m pip install --quiet -r requirements-stickman.txt
       - name: Run footage policy tests
