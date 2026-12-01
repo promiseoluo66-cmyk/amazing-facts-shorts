@@ -106,8 +106,8 @@ def validate_scene_plan(plan, approved_script, source_script_sha256):
         raise SceneValidationError("Approved script SHA-256 is invalid")
 
     script_texts = _script_scene_texts(approved_script)
-    schema = load_scene_schema()
     try:
+        schema = load_scene_schema()
         Draft202012Validator.check_schema(schema)
     except Exception as exc:
         raise SceneValidationError("Installed scene schema is invalid: " + type(exc).__name__) from exc
