@@ -27,6 +27,9 @@ ALLOWED_MODELS = tuple(CANDIDATE_MODELS)
 MAX_COMPLETION_TOKENS = 1200
 TIMEOUT_SECONDS = 60
 MAX_RESPONSE_BYTES_V2 = min(MAX_RESPONSE_BYTES, 64 * 1024)
+MAX_SCENE_TEXT_CHARS = 500
+MAX_VISUAL_HINT_CHARS = 350
+MAX_USER_PROMPT_BYTES = 16 * 1024
 
 _LAYOUT_PROP_POSITIONS = {
     "center": [(0.50, 0.48), (0.30, 0.48), (0.70, 0.48)],
@@ -107,6 +110,10 @@ def build_request_payload(approved_script, model):
         text, visual = scene.get("text"), scene.get("visual")
         if not isinstance(text, str) or not text.strip() or not isinstance(visual, str) or not visual.strip():
             raise SceneValidationError("Approved script scene text or visual hint is missing")
+        if len(text) > MAX_SCENE_TEXT_CHARS:
+            raise SceneValidationError("Approved script scene text exceeds the prompt limit")
+        if len(visual) > MAX_VISUAL_HINT_CHARS:
+            raise SceneValidationError("Approved script visual hint exceeds the prompt limit")
         scene_texts.append(text.strip())
         compact_scenes.append({"i": index, "t": text.strip(), "v": visual.strip()})
     if " ".join(scene_texts) != narration.strip():
@@ -122,6 +129,8 @@ def build_request_payload(approved_script, model):
         "scenes": compact_scenes,
         "decision_schema": _decision_schema(len(scenes)),
     }, ensure_ascii=False, separators=(",", ":"))
+    if len(user.encode("utf-8")) > MAX_USER_PROMPT_BYTES:
+        raise SceneValidationError("Compact scene prompt exceeds the byte limit")
     return {
         "model": model,
         "messages": [
