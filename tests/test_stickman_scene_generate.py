@@ -1,0 +1,138 @@
+"""Offline tests for compact Scene Generation V2; all model calls are mocked."""
+import hashlib
+import json
+import unittest
+from unittest.mock import patch
+
+from scripts.stickman import scene_generate as gen
+from scripts.stickman.validate import validate_scene_plan, SceneValidationError
+
+
+def approved_script():
+    scenes = [
+        {"text": "Fact sentence %d." % i, "visual": "Show a useful visual for fact %d." % i}
+        for i in range(7)
+    ]
+    return {"title": "Test", "narration": " ".join(s["text"] for s in scenes), "scenes": scenes}
+
+
+def decisions(script):
+    return {"scenes": [
+        {"i": i, "bg": "paper", "l": "center", "c": "static", "m": "none",
+         "a": True, "pose": "explaining", "face": "curious",
+         "p": ["book", "lightning"], "x": ["arrow"]}
+        for i, _ in enumerate(script["scenes"])
+    ]}
+
+
+class FakeResponse:
+    status = 200
+    def __init__(self, content):
+        self.content = content
+    def __enter__(self): return self
+    def __exit__(self, *args): return False
+    def read(self, size=-1):
+        return json.dumps({
+            "choices": [{"message": {"content": self.content}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 140, "completion_tokens": 180, "total_tokens": 320},
+        }).encode("utf-8")[:size]
+
+
+class SceneGenerationV2Tests(unittest.TestCase):
+    def setUp(self):
+        self.script = approved_script()
+        self.raw = (json.dumps(self.script, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+        self.digest = hashlib.sha256(self.raw).hexdigest()
+
+    def test_compact_prompt_uses_only_script_scene_text_and_visual_hints(self):
+        payload = gen.build_request_payload(self.script, "MiniMaxAI/MiniMax-M2.7")
+        user = json.loads(payload["messages"][1]["content"])
+        self.assertEqual(set(user), {"scenes", "decision_schema"})
+        self.assertEqual(user["scenes"][0], {"i": 0, "t": self.script["scenes"][0]["text"],
+                                             "v": self.script["scenes"][0]["visual"]})
+        self.assertNotIn("narration", user)
+        self.assertNotIn("source_script_sha256", user)
+        self.assertLess(len(payload["messages"][1]["content"]), 5000)
+        self.assertEqual(payload["max_tokens"], gen.MAX_COMPLETION_TOKENS)
+
+    def test_compact_decisions_expand_to_production_scene_schema_and_validate(self):
+        plan = gen.materialize_scene_plan(decisions(self.script), self.script, self.digest)
+        summary = validate_scene_plan(plan, self.script, self.digest)
+        self.assertEqual(summary["verdict"], "pass")
+        self.assertEqual(len(plan["scenes"]), 7)
+        self.assertEqual(plan["scenes"][0]["props"][0]["kind"], "book")
+        self.assertEqual(plan["scenes"][0]["connectors"][0]["kind"], "arrow")
+        self.assertEqual(plan["scenes"][0]["characters"][0]["pose"], "explaining")
+        self.assertEqual(plan["source_script_sha256"], self.digest)
+
+    def test_python_supplies_positions_and_optional_visual_defaults(self):
+        data = decisions(self.script)
+        data["scenes"][0].update({"l": "left_right", "a": False, "p": ["sun"] , "x": []})
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        scene = plan["scenes"][0]
+        self.assertEqual(scene["characters"], [])
+        self.assertEqual(scene["props"][0]["x"], 0.32)
+        self.assertEqual(scene["props"][0]["y"], 0.5)
+
+    def test_rejects_missing_or_reordered_scene_decisions(self):
+        data = decisions(self.script)
+        data["scenes"].pop()
+        with self.assertRaisesRegex(SceneValidationError, "exactly one decision"):
+            gen.materialize_scene_plan(data, self.script, self.digest)
+        data = decisions(self.script)
+        data["scenes"][0]["i"], data["scenes"][1]["i"] = 1, 0
+        with self.assertRaisesRegex(SceneValidationError, "indices"):
+            gen.materialize_scene_plan(data, self.script, self.digest)
+
+    def test_rejects_unknown_fields_props_and_scenes_without_visuals(self):
+        for mutate in (
+            lambda d: d["scenes"][0].update({"caption": "invented"}),
+            lambda d: d["scenes"][0].update({"p": ["not_a_prop"]}),
+            lambda d: d["scenes"][0].update({"a": False, "p": []}),
+        ):
+            data = decisions(self.script)
+            mutate(data)
+            with self.subTest(data=data["scenes"][0]):
+                with self.assertRaises(SceneValidationError):
+                    gen.materialize_scene_plan(data, self.script, self.digest)
+
+    def test_generated_plan_never_changes_approved_script(self):
+        original = json.dumps(self.script, sort_keys=True)
+        gen.materialize_scene_plan(decisions(self.script), self.script, self.digest)
+        self.assertEqual(json.dumps(self.script, sort_keys=True), original)
+
+    @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
+    def test_one_mocked_request_returns_valid_plan_and_safe_usage(self, open_url):
+        open_url.return_value = FakeResponse(json.dumps(decisions(self.script)))
+        plan, report = gen.generate_scene_plan(
+            self.script, self.digest, api_key="fake-key", model=gen.ALLOWED_MODELS[0]
+        )
+        self.assertEqual(open_url.call_count, 1)
+        self.assertEqual(validate_scene_plan(plan, self.script, self.digest)["verdict"], "pass")
+        self.assertTrue(report["plan_valid"])
+        self.assertEqual(report["usage"]["completion_tokens"], 180)
+        self.assertNotIn("fake-key", json.dumps(report))
+        request = open_url.call_args.args[0]
+        sent = json.loads(request.data)
+        self.assertEqual(sent["max_tokens"], gen.MAX_COMPLETION_TOKENS)
+        self.assertEqual(request.get_header("Authorization"), "Bearer fake-key")
+
+    @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
+    def test_invalid_model_is_rejected_before_network(self, open_url):
+        with self.assertRaises(ValueError):
+            gen.generate_scene_plan(self.script, self.digest, api_key="key", model="unknown/model")
+        open_url.assert_not_called()
+
+    @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
+    def test_malformed_model_output_is_safely_rejected(self, open_url):
+        open_url.return_value = FakeResponse('{"scenes":')
+        plan, report = gen.generate_scene_plan(
+            self.script, self.digest, api_key="key", model=gen.ALLOWED_MODELS[0]
+        )
+        self.assertIsNone(plan)
+        self.assertFalse(report["plan_valid"])
+        self.assertEqual(report["error"], "invalid_model_json")
+
+
+if __name__ == "__main__":
+    unittest.main()
