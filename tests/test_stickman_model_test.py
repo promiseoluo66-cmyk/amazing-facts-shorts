@@ -120,5 +120,29 @@ class StickmanModelTestTests(unittest.TestCase):
         test_one.assert_not_called()
 
 
+    @patch("scripts.stickman.model_test.run_comparison")
+    def test_cli_prints_only_safe_json_report(self, run):
+        run.return_value = {
+            "diagnostic": "stickman_gonka_model_comparison",
+            "request_policy": "exactly_one_request_per_model_no_retries",
+            "results": [{"model": "candidate", "accepted": True}],
+        }
+        with patch("builtins.print") as output:
+            self.assertEqual(model_test.main(), 0)
+        printed = output.call_args.args[0]
+        parsed = json.loads(printed)
+        self.assertTrue(parsed["completed"])
+        self.assertNotIn("raw_response", printed)
+
+    @patch("scripts.stickman.model_test.run_comparison")
+    def test_cli_sanitizes_missing_key_error(self, run):
+        run.side_effect = ValueError("GONKA_API_KEY is missing")
+        with patch("builtins.print") as output:
+            self.assertEqual(model_test.main(), 2)
+        parsed = json.loads(output.call_args.args[0])
+        self.assertEqual(parsed["error"], "configuration_error")
+        self.assertNotIn("GONKA_API_KEY", output.call_args.args[0])
+
+
 if __name__ == "__main__":
     unittest.main()
