@@ -175,6 +175,28 @@ class StickmanRenderTests(unittest.TestCase):
                 self.assertNotEqual(render_expression(expression), neutral)
 
 
+    def test_semantically_different_props_have_different_shapes(self):
+        from PIL import Image, ImageDraw
+
+        def render_prop(kind):
+            image = Image.new("RGB", (240, 240), "white")
+            render._draw_prop(ImageDraw.Draw(image), {
+                "kind": kind, "x": 0.5, "y": 0.5, "scale": 1.0,
+            }, 240, 240)
+            return image.tobytes()
+
+        distinct_pairs = (
+            ("gill", "leaf"),
+            ("lightning", "flame"),
+            ("flame", "ice_crystal"),
+            ("coin", "planet"),
+            ("mountain", "volcano"),
+        )
+        for first, second in distinct_pairs:
+            with self.subTest(first=first, second=second):
+                self.assertNotEqual(render_prop(first), render_prop(second))
+
+
 class StickmanRenderIntegrationTests(unittest.TestCase):
     @unittest.skipUnless(__import__("shutil").which("ffmpeg") and __import__("shutil").which("ffprobe"),
                          "FFmpeg is required for the end-to-end render test")
