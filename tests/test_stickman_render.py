@@ -93,6 +93,80 @@ class StickmanRenderTests(unittest.TestCase):
             render.camera_filter(scene, 60, 360, 640, 30)
 
 
+    def test_domain_specific_props_do_not_fall_back_to_generic_placeholder(self):
+        from PIL import Image, ImageDraw
+        domain_props = [
+            "octopus", "fish", "heart", "gill", "blood_drop", "water_drop",
+            "oxygen_bubble", "magnifier", "molecule", "cell", "brain", "clock",
+            "battery", "cloud", "gear", "book", "globe", "ship", "mountain",
+            "volcano", "atom", "dna", "microscope", "thermometer", "ruler",
+            "balance_scale", "container",
+        ]
+
+        def render_prop(kind):
+            image = Image.new("RGB", (240, 240), "white")
+            render._draw_prop(ImageDraw.Draw(image), {
+                "kind": kind, "x": 0.5, "y": 0.5, "scale": 1.0,
+            }, 240, 240)
+            return image.tobytes()
+
+        generic = render_prop("unsupported_placeholder")
+        for kind in domain_props:
+            with self.subTest(kind=kind):
+                self.assertNotEqual(
+                    render_prop(kind), generic,
+                    "%s is still rendered as the generic placeholder" % kind,
+                )
+
+    def test_supported_character_poses_have_distinct_body_geometry(self):
+        from PIL import Image, ImageDraw
+        poses = ("walking", "swimming", "crouching", "climbing")
+
+        def render_pose(pose):
+            image = Image.new("RGB", (360, 420), "white")
+            render._draw_character(ImageDraw.Draw(image), {
+                "pose": pose, "expression": "neutral", "x": 0.5, "y": 0.8,
+                "scale": 1.0, "facing": "right",
+            }, 360, 420)
+            return image.tobytes()
+
+        standing = render_pose("standing")
+        for pose in poses:
+            with self.subTest(pose=pose):
+                self.assertNotEqual(render_pose(pose), standing)
+
+    def test_facing_direction_changes_character_orientation(self):
+        from PIL import Image, ImageDraw
+
+        def render_facing(facing):
+            image = Image.new("RGB", (360, 420), "white")
+            render._draw_character(ImageDraw.Draw(image), {
+                "pose": "standing", "expression": "neutral", "x": 0.5, "y": 0.8,
+                "scale": 1.0, "facing": facing,
+            }, 360, 420)
+            return image.tobytes()
+
+        self.assertNotEqual(render_facing("left"), render_facing("right"))
+
+    def test_non_neutral_expressions_have_visible_facial_features(self):
+        from PIL import Image, ImageDraw
+        expressions = ("happy", "curious", "surprised", "confused",
+                       "worried", "sad", "excited", "thinking")
+
+        def render_expression(expression):
+            image = Image.new("RGB", (360, 420), "white")
+            render._draw_character(ImageDraw.Draw(image), {
+                "pose": "standing", "expression": expression, "x": 0.5, "y": 0.8,
+                "scale": 1.0, "facing": "right",
+            }, 360, 420)
+            return image.tobytes()
+
+        neutral = render_expression("neutral")
+        for expression in expressions:
+            with self.subTest(expression=expression):
+                self.assertNotEqual(render_expression(expression), neutral)
+
+
 class StickmanRenderIntegrationTests(unittest.TestCase):
     @unittest.skipUnless(__import__("shutil").which("ffmpeg") and __import__("shutil").which("ffprobe"),
                          "FFmpeg is required for the end-to-end render test")
