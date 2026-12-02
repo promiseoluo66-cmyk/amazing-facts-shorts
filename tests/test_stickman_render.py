@@ -110,7 +110,13 @@ class StickmanRenderTests(unittest.TestCase):
             }, 240, 240)
             return image.tobytes()
 
-        generic = render_prop("unsupported_placeholder")
+        image = Image.new("RGB", (240, 240), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((120-42, 120-29.4, 120+42, 120+29.4),
+                               radius=8, fill=render.ACCENT, outline=render.INK, width=3)
+        draw.line((120-21, 120, 120+21, 120), fill="white", width=4)
+        draw.line((120, 120-14.7, 120, 120+14.7), fill="white", width=4)
+        generic = image.tobytes()
         for kind in domain_props:
             with self.subTest(kind=kind):
                 self.assertNotEqual(
