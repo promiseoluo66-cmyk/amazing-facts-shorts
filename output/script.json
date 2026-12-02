@@ -1,0 +1,75 @@
+{
+  "title": "Why Do Soap Bubbles Pop?",
+  "hook": "That little pop is actually a burst of sound from the bubble's skin tearing apart.",
+  "narration": "That little pop is actually a burst of sound from the bubble's skin tearing apart. When a soap bubble bursts, it starts with a tiny rupture in its film. The tear spreads as the film retracts, changing forces on the air inside. Scientists found these shifting forces cause pressure changes—the pop you hear. But more: as the film retreats, soap molecules pack near the edge, altering surface tension and the sound. This acoustic technique could even reveal forces inside volcanoes or a bee's buzz. The Marangoni effect—surfactants moving from low to high surface tension—stabilizes bubbles. So next time you hear a pop, it's not just an ending—it's physics.",
+  "topic_word": "soap-bubble",
+  "emphasis": [
+    "a burst of sound",
+    "changing forces on the air inside",
+    "cause pressure changes",
+    "soap molecules pack near the edge",
+    "altering surface tension and the sound",
+    "it's not just an ending—it's physics"
+  ],
+  "scenes": [
+    {
+      "text": "That little pop is actually a burst of sound from the bubble's skin tearing apart.",
+      "visual": "soap-bubble burst slow motion close-up"
+    },
+    {
+      "text": "When a soap bubble bursts, it starts with a tiny rupture in its film.",
+      "visual": "soap-bubble rupture film surface"
+    },
+    {
+      "text": "The tear spreads as the film retracts, changing forces on the air inside.",
+      "visual": "soap-bubble film retracting speed lines"
+    },
+    {
+      "text": "Scientists found these shifting forces cause pressure changes—the pop you hear.",
+      "visual": "soap-bubble pressure wave sound graph"
+    },
+    {
+      "text": "But more: as the film retreats, soap molecules pack near the edge, altering surface tension and the sound.",
+      "visual": "soap-bubble molecules edge packing"
+    },
+    {
+      "text": "This acoustic technique could even reveal forces inside volcanoes or a bee's buzz.",
+      "visual": "soap-bubble volcano rumble bee buzz"
+    },
+    {
+      "text": "The Marangoni effect—surfactants moving from low to high surface tension—stabilizes bubbles.",
+      "visual": "soap-bubble surfactant migration Marangoni effect"
+    },
+    {
+      "text": "So next time you hear a pop, it's not just an ending—it's physics.",
+      "visual": "soap-bubble burst physics symphony"
+    }
+  ],
+  "hashtags": [
+    "#SoapBubblePop",
+    "#PhysicsOfBubbles",
+    "#SurfaceTension",
+    "#AcousticScience"
+  ],
+  "claims_to_verify": [
+    "A soap bubble's pop begins with a rupture in the film.",
+    "As the film retracts, forces on the air inside change, causing pressure changes that are heard as sound.",
+    "As the film retreats, soap molecules pack near the edge, altering surface tension and affecting the sound.",
+    "The acoustic technique could potentially reveal forces inside volcanoes or a bee's buzz.",
+    "The Marangoni effect involves surfactants moving from low to high surface tension and helps stabilize bubbles."
+  ],
+  "used_sources": [
+    "ScienceNews: sound of soap bubble pop reveals physics behind bursts (2020)",
+    "Stanford Engineering: Marangoni effect and soap bubble stabilization"
+  ],
+  "visual_terms": [
+    "soap-bubble burst slow motion close-up",
+    "soap-bubble rupture film surface",
+    "soap-bubble film retracting speed lines",
+    "soap-bubble pressure wave sound graph",
+    "soap-bubble molecules edge packing",
+    "soap-bubble volcano rumble bee buzz",
+    "soap-bubble surfactant migration Marangoni effect",
+    "soap-bubble burst physics symphony"
+  ]
+}

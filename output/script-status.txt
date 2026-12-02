@@ -1,2 +1,6 @@
-FAILED
-Model provider failed after 3 attempts: HTTP 429: The upstream model provider is rate-limiting requests right now. Please retry in a few seconds.
+SUCCESS
+Attempts: 3
+Topic: Why do soap bubbles make a pop when they burst?
+Narration words: 108
+Scenes: 8
+Source URLs supplied: 5
