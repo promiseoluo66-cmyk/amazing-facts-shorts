@@ -1,4 +1,5 @@
 """Offline tests for the real-schema scene-planning benchmark."""
+import io
 import json
 import socket
 import tempfile
@@ -65,8 +66,77 @@ class SceneBenchmarkTests(unittest.TestCase):
             side_effect=urllib.error.URLError(socket.timeout("private timeout detail")),
         ):
             result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
-        self.assertEqual(result["error"], "network_timeout")
+        self.assertEqual(result["error"], "response_headers_timeout")
+        self.assertEqual(result["failure_phase"], "response_headers")
         self.assertNotIn("private timeout detail", json.dumps(result))
+
+    def test_response_body_timeout_is_distinguished_from_header_timeout(self):
+        class SlowBody(Response):
+            def read(self, size=-1):
+                raise socket.timeout("private body timeout detail")
+
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            return_value=SlowBody(),
+        ) as call:
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertEqual(call.call_count, 1)
+        self.assertEqual(result["error"], "response_body_timeout")
+        self.assertEqual(result["failure_phase"], "response_body")
+        self.assertIsNotNone(result["response_headers_ms"])
+        self.assertIsNotNone(result["response_body_ms"])
+        self.assertNotIn("private body timeout detail", json.dumps(result))
+
+    def test_direct_header_timeout_is_reported_without_claiming_connect_phase(self):
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            side_effect=socket.timeout("private header timeout detail"),
+        ) as call:
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertEqual(call.call_count, 1)
+        self.assertEqual(result["error"], "response_headers_timeout")
+        self.assertEqual(result["failure_phase"], "response_headers")
+        self.assertIsNone(result["response_body_ms"])
+        self.assertNotIn("private header timeout detail", json.dumps(result))
+
+    def test_http_statuses_get_safe_conservative_classifications(self):
+        expected = {
+            400: "request_rejected",
+            401: "authentication_failed",
+            403: "permission_denied",
+            404: "endpoint_or_model_not_found",
+            408: "provider_request_timeout",
+            422: "request_rejected",
+            429: "rate_limited_or_quota_exceeded",
+            503: "provider_server_error",
+        }
+        for status, label in expected.items():
+            with self.subTest(status=status):
+                error = urllib.error.HTTPError(
+                    bench.API_URL, status, "private provider detail", {},
+                    io.BytesIO(b"private provider response body"),
+                )
+                with patch(
+                    "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+                    side_effect=error,
+                ) as call:
+                    result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+                self.assertEqual(call.call_count, 1)
+                self.assertEqual(result["http_status"], status)
+                self.assertEqual(result["error"], label)
+                self.assertEqual(result["failure_phase"], "response_headers")
+                self.assertNotIn("private provider", json.dumps(result))
+
+    def test_successful_response_records_header_and_body_timings(self):
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            return_value=Response(),
+        ):
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertTrue(result["passed"])
+        self.assertIsInstance(result["response_headers_ms"], int)
+        self.assertIsInstance(result["response_body_ms"], int)
+        self.assertIsNone(result["failure_phase"])
 
     def test_duplicate_keys_in_provider_response_are_rejected(self):
         class DuplicateEnvelope(Response):
