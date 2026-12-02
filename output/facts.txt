@@ -1,18 +1,42 @@
-Source: https://www.sciencenews.org/article/sound-soap-bubbles-pop-reveals-physics-behind-bursts
-and analyzed the physics behind the sound of popping bubbles, scientists report in the Feb. 28 Physical Review Letters. A bubble’s burst begins with a rupture in its soapy film (SN: 1/12/17). The rupture grows as the film retracts, altering the forces from the film pushing on the air within the bubble, physicist Adrien Bussonnière and colleagues report. The shifting forces cause pressure changes — sound — that microphones can pick up. Additionally, as the film retreats, soap molecules get [...] soap molecules get packed together near the edge of the film, changing surface tension in the area, which also alters the forces on the air and affects the sound. To study blink-and-you’ll-miss-it events like bubble bursts, scientists typically turn to high-speed video. But the new technique illustrates how acoustics can reveal the changing forces that produce certain sounds, including potentially the rumble from within a volcano or the buzzing of a bee, says Bussonnière, of Université de [...] Notebook Physics Listening to soap bubbles pop reveals the physics behind the bursts An acoustic technique identifies the shifting forces behind movements of fluids The sound of a bubble’s pop can reveal the forces that occur during the burst, via an acoustic technique that can be used alongside high-speed imagery (shown). A. Bussonnière/Institut d'Alembert, Sorbonne Université, CNRS By Emily Conover February 28, 2020 at 8:00 am - More than 2 years ago Read another version of this article at
+Source: https://www.grc.nasa.gov/www/k-12/airplane/rockth.html
+Notice that there is no free stream mass times free stream velocity term in the thrust equation because no external air is brought on board. Since the oxidizer is carried on board the rocket, rockets can generate thrust in a vacuum where there is no other source of oxygen. That's why a rocket will work in space, where there is no surrounding air, and a gas turbine or propeller will not work. Turbine engines and propellers rely on the atmosphere to provide air as the working fluid for propulsion
 
-Source: https://engineering.stanford.edu/news/pop-science-stanford-engineers-stop-soap-bubbles-swirling
-The whirling on the surface of bubbles is caused in part by the Marangoni effect. This phenomenon occurs when molecules called surfactants move from areas of low surface tension to areas of higher surface tension along the boundary between two different substances. Your body is full of natural surfactants, such as the tear film of our eyes and the fluid contained in the tiny air sacs within our lungs. In a soap bubble, the Marangoni effect helps stabilize the bubble by creating a more even [...] a more even distribution of surface tension. [...] These immobilized waves created patterns so beautiful that the researchers made a short film of their experiment, coupled with an animated explanation of the Marangoni effect. This video won a Milton Van Dyke Award from the American Physical Society, an award named for a former Stanford professor of mechanical engineering and of aeronautics and astronautics. Van Dyke was known for his promotion of scientific education and appreciation for the beauty of fluid motion. This award acknowledges
+Source: https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine
+Notice that there is no free stream mass times free stream velocity term in the thrust equation because no external air is brought on board. Since the oxidizer is carried on board the rocket, rockets can generate thrust in a vacuum where there is no other source of oxygen. That’s why a rocket will work in space, where there is no surrounding air, and a gas turbine or propeller will not work. Turbine engines and propellers rely on the atmosphere to provide air as the working fluid for propulsion
 
-Source: https://en.wikipedia.org/wiki/Bubble_(physics)
-The above explanation only holds for bubbles of one medium submerged in another medium (e.g. bubbles of gas in a soft drink); the volume of a membrane bubble (e.g. soap bubble) will not distort light very much, and one can only see a membrane bubble due to thin-film diffraction and reflection.
+Source: https://howthingsfly.si.edu/propulsion/rocket-propulsion
+Rocket. As a propeller spins, it creates a difference in air pressure between its forward and rear surfaces.  But take away the air and you take away the pressure difference that makes the propeller work.  In a vacuum it continues to spin freely but creates no thrust.  And of course, a jet engine requires outside air to burn fuel.  Without a continuous flow of air streaming in through the intake, the jet engine creates no thrust.  To produce thrust in the vacuum of space you need a rocket, [...] A rocket needs lots of propellant, which consists of fuel and the oxygen (or other oxidizer) needed to burn the fuel. Since it flies in airless space, a rocket must carry its own oxidizer, which weighs far more than the fuel.
 
-### Applications
+The rocket must initially lift not only its payload, but also the much greater weight of its propellant. The propellant needed to launch a payload into Earth orbit is usually at least 20 times more massive than the payload itself.
 
-Nucleation can be intentionally induced, for example, to create a bubblegram in a solid. [...] it changes its pressure, and leads to the emission of sound at the bubble's natural frequency. For air bubbles in water, large bubbles (negligible surface tension and thermal conductivity) undergo adiabatic pulsations, which means that no heat is transferred either from the liquid to the gas or vice versa. The natural frequency of such bubbles is determined by the equation: [...] When bubbles are disturbed (for example when a gas bubble is injected underwater), the wall oscillates. Although it is often visually masked by much larger deformations in shape, a component of the oscillation changes the bubble volume (i.e. it is pulsation) which, in the absence of an externally-imposed sound field, occurs at the bubble's natural frequency. The pulsation is the most important component of the oscillation, acoustically, because by changing the gas volume, it changes its
+## Reaching Orbit—One Stage at a Time [...] To reach Earth orbit, a rocket must accelerate to about 8 kilometers (5 miles) per second—about 25 times faster than the cruising speed of a passenger jet. To escape Earth’s gravity, it must travel even faster. To accelerate even a small payload (the object being sent into space) to such speeds takes a huge amount of energy, which rockets carry in the form of propellants.
 
-Source: https://www.smithsonianmag.com/smart-news/what-causes-sound-cracking-knuckles-scientists-have-finally-figured-it-out-180968642
-Now, new research puts scientists back where they started. In a recent study published in Scientific Reports, researchers used mathematical formulas to support the idea that the collapse of bubbles in the joints generates the cringe-inducing popping sound. [...] While the new study doesn’t totally settle the debate, it bridges the gap between the two previous conflicting theories. For the 2015 study, researchers demonstrated that bubbles remained in the fluid after cracking—evidence supporting the bubble-forming theory of cracking. But the new study suggests that the sound can be produced even when only a partial collapse of the bubbles occurs, Briggs reports. [...] Chandran Suja, now a postgraduate student at Stanford University, tells Briggs that their work suggests that pressure variations in the joints cause the size of bubbles to fluctuate, and this is what causes the sound we all know so well.
+## Most of a Rocket Is Propellant
 
-Source: https://www.smithsonianmag.com/innovation/the-science-behind-champagne-bubbles-180979272
-bubbles; some glassmakers etch shapes inside glasses to help this process along. And to avoid introducing bubble-popping surfactants, some people even go to the lengths of washing their glasses without soap, McMahon says.
+Source: https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/rockth.html
+rocket, rockets can generate thrust in a vacuum where there is no other source of oxygen. That's why a rocket will work in space, where there is no surrounding air, and a gas turbine or propeller will not work. Jets and propellers rely on the atmosphere to provide the oxygen.
+
+Source: https://en.wikipedia.org/wiki/Rocket
+A rocket (from Italian: rocchetto, lit. ''bobbin/spool'', and so named for its shape) is an elongated flying vehicle that uses a rocket engine to accelerate without using any surrounding air. A rocket engine produces thrust by reaction to exhaust expelled at high speed. Unlike jet engines, rockets are fuelled entirely by propellant which they carry, without the need for oxygen from air; consequently a rocket can fly in the vacuum of space, and indeed rocket engines operate more efficiently [...] The effective exhaust velocity v e {\\displaystyle v\_{e}} is more or less the speed the exhaust leaves the vehicle, and in the vacuum of space, the effective exhaust velocity is often equal to the actual average exhaust speed along the thrust axis. However, the effective exhaust velocity allows for various losses, and notably, is reduced when operated within an atmosphere. [...] When there is fixed thrust, this is simply:
+
+I = F t {\\displaystyle I=Ft\\;}
+
+The total impulse of a multi-stage rocket is the sum of the impulses of the individual stages.
+
+### Specific impulse
+
+Isp in vacuum of various rockets 
+
+Rocket Propellants Isp, vacuum (s)
+
+Space Shuttle  
+liquid engines LOX/LH2 453
+
+Space Shuttle  
+solid motors APCP 268
+
+Space Shuttle  
+OMS NTO/MMH 313
+
+Saturn V  
+stage 1 LOX/RP-1 304
