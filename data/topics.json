@@ -457,7 +457,15 @@
     "id": "T035",
     "topic": "How do migratory birds find their way across continents?",
     "query": "how migratory birds navigate Earth magnetic field",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-02 15:32 UTC",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365788",
+      "https://www.scientificamerican.com/article/how-migrating-birds-use-quantum-effects-to-navigate",
+      "https://en.wikipedia.org/wiki/Bird_migration",
+      "https://www.nationalgeographic.com/animals/article/birds-can-see-earths-magnetic-field",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6769297"
+    ]
   },
   {
     "id": "T036",
