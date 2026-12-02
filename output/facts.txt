@@ -1,42 +1,27 @@
-Source: https://www.grc.nasa.gov/www/k-12/airplane/rockth.html
-Notice that there is no free stream mass times free stream velocity term in the thrust equation because no external air is brought on board. Since the oxidizer is carried on board the rocket, rockets can generate thrust in a vacuum where there is no other source of oxygen. That's why a rocket will work in space, where there is no surrounding air, and a gas turbine or propeller will not work. Turbine engines and propellers rely on the atmosphere to provide air as the working fluid for propulsion
+Source: https://www.livescience.com/32349-what-causes-goose-bumps.html
+extinct around 66 million years ago, and then stuck around in humans, despite the fact that it doesn't do much for us. It's an example of a vestigial trait, a characteristic that was useful in our long-haired ancestors and never disappeared. Other examples of vestigial traits in humans include the tailbone and the appendix. [...] "For us humans, it really doesn't do anything to protect us," said Amy Paller, the chair of dermatology at Northwestern University's Feinberg School of Medicine. But based on the fact that piloerection exists across nearly all mammals, as well as many reptiles and birds, scientists believe that this trait was present in the very earliest mammal, according to the Folia Primatologica article. It was passed down to primates, who emerged just before or after the dinosaurs went extinct around 66 [...] Using an imaging technique called electron microscopy, the scientists found that these nerves were intertwined with both the arrector pili and hair stem cells. Based on these results, the researchers proposed that piloerection allows animals to grow more fur in response to cold — another potential reason why this trait was passed down across nearly all mammal species.
 
-Source: https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine
-Notice that there is no free stream mass times free stream velocity term in the thrust equation because no external air is brought on board. Since the oxidizer is carried on board the rocket, rockets can generate thrust in a vacuum where there is no other source of oxygen. That’s why a rocket will work in space, where there is no surrounding air, and a gas turbine or propeller will not work. Turbine engines and propellers rely on the atmosphere to provide air as the working fluid for propulsion
+Source: https://www.scientificamerican.com/article/why-do-humans-get-goosebu
+Goosebumps are a physiological phenomenon inherited from our animal ancestors, which was useful to them but are not of much help to us. Goosebumps are tiny elevations of the skin that resemble the skin of poultry after the feathers have been plucked. (Therefore we could as well call them "turkeybumps" or "duckbumps.") These bumps are caused by a contraction of miniature muscles that are attached to each hair. Each contracting muscle creates a shallow depression on the skin surface, which causes [...] The reason for all these responses is the subconscious release of a stress hormone called adrenaline. Adrenaline, which in humans is produced in two small beanlike glands that sit atop the kidneys, not only causes the contraction of skin muscles but also influences many other body reactions. In animals, this hormone is released when the animal is cold or facing a stressful situation, preparing the animal for flight-or-fight reaction. In humans, adrenaline is often released when we feel cold or [...] which causes the surrounding area to protrude. The contraction also causes the hair to stand up whenever the body feels cold. In animals with a thick hair coat this rising of hair expands the layer of air that serves as insulation. The thicker the hair layer, the more heat is retained. In people this reaction is useless because we do not have a hair coat, but goosebumps persist nevertheless.
 
-Source: https://howthingsfly.si.edu/propulsion/rocket-propulsion
-Rocket. As a propeller spins, it creates a difference in air pressure between its forward and rear surfaces.  But take away the air and you take away the pressure difference that makes the propeller work.  In a vacuum it continues to spin freely but creates no thrust.  And of course, a jet engine requires outside air to burn fuel.  Without a continuous flow of air streaming in through the intake, the jet engine creates no thrust.  To produce thrust in the vacuum of space you need a rocket, [...] A rocket needs lots of propellant, which consists of fuel and the oxygen (or other oxidizer) needed to burn the fuel. Since it flies in airless space, a rocket must carry its own oxidizer, which weighs far more than the fuel.
+Source: https://humanorigins.si.edu/education/fun-facts/why-do-we-get-goose-bumps
+Menu 
 
-The rocket must initially lift not only its payload, but also the much greater weight of its propellant. The propellant needed to launch a payload into Earth orbit is usually at least 20 times more massive than the payload itself.
+ FAQ
+ Support Our Work
 
-## Reaching Orbit—One Stage at a Time [...] To reach Earth orbit, a rocket must accelerate to about 8 kilometers (5 miles) per second—about 25 times faster than the cruising speed of a passenger jet. To escape Earth’s gravity, it must travel even faster. To accelerate even a small payload (the object being sent into space) to such speeds takes a huge amount of energy, which rockets carry in the form of propellants.
+Smithsonian National Museum of Natural History  # The Smithsonian Institution's Human Origins Program
 
-## Most of a Rocket Is Propellant
+# Why do we get goose bumps?
 
-Source: https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/rockth.html
-rocket, rockets can generate thrust in a vacuum where there is no other source of oxygen. That's why a rocket will work in space, where there is no surrounding air, and a gas turbine or propeller will not work. Jets and propellers rely on the atmosphere to provide the oxygen.
+```
+ 
+```
 
-Source: https://en.wikipedia.org/wiki/Rocket
-A rocket (from Italian: rocchetto, lit. ''bobbin/spool'', and so named for its shape) is an elongated flying vehicle that uses a rocket engine to accelerate without using any surrounding air. A rocket engine produces thrust by reaction to exhaust expelled at high speed. Unlike jet engines, rockets are fuelled entirely by propellant which they carry, without the need for oxygen from air; consequently a rocket can fly in the vacuum of space, and indeed rocket engines operate more efficiently [...] The effective exhaust velocity v e {\\displaystyle v\_{e}} is more or less the speed the exhaust leaves the vehicle, and in the vacuum of space, the effective exhaust velocity is often equal to the actual average exhaust speed along the thrust axis. However, the effective exhaust velocity allows for various losses, and notably, is reduced when operated within an atmosphere. [...] When there is fixed thrust, this is simply:
+The body hair of all mammals automatically stands up when cold, creating a fluffy layer of warmth. When we’re cold, the muscles around the hair follicles contract – a reflex left over from when our ancestors had long body hair. But since we don’t have much body hair, all we see are the goose bumps on our skin.
 
-I = F t {\\displaystyle I=Ft\\;}
+Source: https://www.scientificamerican.com/article/goose-bumps-extra-nipples-and-leftover-tails-remind-us-of-what-we-once-were
+Some people can use their evolutionary remnants as party tricks. Those who can wiggle their ears have voluntary control over the tiny muscles that used to orient our ears toward important sounds. It’s a talent that we might have lost as we transitioned from nocturnal lifestyles to daytime activity, around 25 million years ago. Instead, we’ve spent the past few million years following each other’s gazes and facial expressions. [...] Another leftover? Goosebumps. When we are cold, or feel a thrill or fear, tiny arrector pili muscles inside our skin lift each individual, now useless, hair all over our bodies. It’s a reminder of when we had fur coats that could be puffed out for warmth or display. [...] however, reflect what we were. They are things that we have stopped using, but that our bodies, under no real evolutionary pressure to do so, haven’t fully lost.
 
-The total impulse of a multi-stage rocket is the sum of the impulses of the individual stages.
-
-### Specific impulse
-
-Isp in vacuum of various rockets 
-
-Rocket Propellants Isp, vacuum (s)
-
-Space Shuttle  
-liquid engines LOX/LH2 453
-
-Space Shuttle  
-solid motors APCP 268
-
-Space Shuttle  
-OMS NTO/MMH 313
-
-Saturn V  
-stage 1 LOX/RP-1 304
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7540726
+effect on the tri-lineage unit: elevated impulses from sympathetic nerves trigger the contraction of APM bundles, pulling the hair erect, a phenomenon known as piloerection or goosebumps. The erected hair traps air to create a layer of insulation for thermoregulation. Besides piloerection, it is unclear whether there are other functions of this tri-lineage unit. Yet, this tri-lineage configuration is highly conserved across mammals including in humans, where piloerection has lost its role in [...] The erection of hairs, feathers, and spines plays a role in thermoregulation, courtship, and aggression, features essential for evolutionary success across the animal kingdom (Darwin, 1872). The anatomical connection between APMs and HFSCs is conserved across mammals, raising the possibility that there might be evolutionary advantages to preserving this anatomical connection beyond goosebumps. We find that cell types enabling goosebumps form a dual component niche for HFSCs: a supporting [...] sense, goosebumps may only be the first line of defense in responding to cold. When cold conditions persist, elevated sympathetic nerve activity allows HFSCs to exit quiescence and initiate hair follicle regeneration to make new hair, coupling stem cell activity and tissue production with outside environmental changes (Figure S7G).
