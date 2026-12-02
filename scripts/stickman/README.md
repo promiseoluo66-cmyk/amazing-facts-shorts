@@ -18,7 +18,7 @@ Install with `python3 -m pip install -r requirements-stickman.txt`. Validate wit
 
 - `model_test.py` performs a short API/JSON-format smoke test.
 - `scene_benchmark.py` performs a controlled, realistic scene-planning comparison using one fixed seven-scene sample, the production JSON Schema and the production approved-script binding validator.
-- Both diagnostics use the existing GonkaRouter proxy and `GONKA_API_KEY` environment secret. The active allowlist contains DeepSeek and GLM only. Each makes exactly one request per allow-listed model, sequentially, with no retries.
+- Both diagnostics call GonkaRouter directly at `https://api.gonkarouter.io/v1/chat/completions` using the `GONKA_API_KEY` environment secret. No Supabase account or proxy is required. The active allowlist contains DeepSeek and GLM only. Each makes exactly one request per allow-listed model, sequentially, with no retries.
 - The benchmark reports schema validity, approved-script binding, latency, token usage and objective visual-structure metrics. It never prints generated scene JSON or credentials, and never creates a video or contacts Telegram/YouTube.
 - The benchmark is manual-only: run `python -m scripts.stickman.scene_benchmark` from the stickman-engine branch's dedicated GitHub Actions workflow. A passing result indicates technical schema compliance, not factual verification or final artistic quality.
 
