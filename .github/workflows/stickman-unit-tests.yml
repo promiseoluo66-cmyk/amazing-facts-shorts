@@ -8,19 +8,11 @@ on:
       - scene-generation-v2
       - integrate/stickman-engine-2
     paths:
-      - "scripts/stickman/scene_generate.py"
-      - "tests/test_stickman_scene_generate.py"
-      - "scripts/stickman/render.py"
-      - "scripts/stickman/qc.py"
-      - "scripts/stickman/pipeline.py"
-      - "tests/test_stickman_render.py"
-      - "tests/test_stickman_qc.py"
-      - "tests/test_stickman_pipeline.py"
-      - "scripts/stickman/model_test.py"
-      - "scripts/stickman/scene_benchmark.py"
-      - "tests/test_stickman_model_test.py"
-      - "tests/test_stickman_scene_benchmark.py"
+      - "scripts/stickman/**"
+      - "tests/test_stickman_*.py"
+      - "data/engine_routing.json"
       - ".github/workflows/stickman-unit-tests.yml"
+      - ".github/workflows/stickman-scene-benchmark.yml"
       - "requirements-stickman.txt"
 
 permissions:
