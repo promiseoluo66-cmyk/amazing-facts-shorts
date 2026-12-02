@@ -172,34 +172,59 @@ def _draw_character(draw, character, width, height):
     head_y = y - 250 * scale
     body_top, body_bottom = head_y + r + 8 * scale, y - 82 * scale
     color = INK
+    direction = -1 if character.get("facing", "right") == "left" else 1
     draw.ellipse((x-r, head_y-r, x+r, head_y+r), outline=color, width=stroke)
     draw.line((x, body_top, x, body_bottom), fill=color, width=stroke)
     pose = character["pose"]
     arm_y = body_top + 65 * scale
     if pose in ("pointing_left", "pointing_right"):
-        direction = -1 if pose == "pointing_left" else 1
-        arms = [(x, arm_y, x + direction * 150 * scale, arm_y - 55 * scale)]
+        side = (-1 if pose == "pointing_left" else 1) * direction
+        arms = [(x, arm_y, x + side * 150 * scale, arm_y - 55 * scale)]
     elif pose in ("celebrating", "waving", "surprised"):
         arms = [(x, arm_y, x - 105 * scale, arm_y - 110 * scale),
                 (x, arm_y, x + 105 * scale, arm_y - 110 * scale)]
-    elif pose in ("thinking", "explaining", "holding"):
+    elif pose == "thinking":
         arms = [(x, arm_y, x - 95 * scale, arm_y + 85 * scale),
-                (x, arm_y, x + 95 * scale, arm_y - 70 * scale)]
+                (x, arm_y, x + 65 * scale * direction, head_y + 12 * scale)]
+    elif pose in ("explaining", "holding"):
+        arms = [(x, arm_y, x - 95 * scale, arm_y + 85 * scale),
+                (x, arm_y, x + 95 * scale * direction, arm_y - 70 * scale)]
     elif pose == "shrugging":
         arms = [(x, arm_y, x - 110 * scale, arm_y - 30 * scale),
                 (x, arm_y, x + 110 * scale, arm_y - 30 * scale)]
+    elif pose == "swimming":
+        arms = [(x, arm_y, x - 125 * scale, arm_y - 35 * scale),
+                (x, arm_y, x + 125 * scale, arm_y - 35 * scale)]
+    elif pose == "climbing":
+        arms = [(x, arm_y, x - 75 * scale, arm_y - 115 * scale),
+                (x, arm_y, x + 80 * scale, arm_y - 150 * scale)]
     else:
         arms = [(x, arm_y, x - 90 * scale, arm_y + 95 * scale),
                 (x, arm_y, x + 90 * scale, arm_y + 95 * scale)]
     for points in arms:
         draw.line(points, fill=color, width=stroke)
     hip = body_bottom
-    if pose in ("sitting", "lying"):
+    if pose == "lying":
+        legs = [(x, hip, x - 125 * scale, hip + 15 * scale),
+                (x - 125 * scale, hip + 15 * scale, x - 205 * scale, hip + 15 * scale)]
+    elif pose == "sitting":
         legs = [(x, hip, x - 95 * scale, hip + 80 * scale),
                 (x - 95 * scale, hip + 80 * scale, x + 35 * scale, hip + 80 * scale)]
     elif pose == "running":
         legs = [(x, hip, x - 110 * scale, hip + 125 * scale),
                 (x, hip, x + 110 * scale, hip + 70 * scale)]
+    elif pose == "walking":
+        legs = [(x, hip, x - 105 * scale, y - 25 * scale),
+                (x, hip, x + 100 * scale, y - 90 * scale)]
+    elif pose == "swimming":
+        legs = [(x, hip, x - 110 * scale, hip + 20 * scale),
+                (x, hip, x + 110 * scale, hip + 20 * scale)]
+    elif pose == "crouching":
+        legs = [(x, hip, x - 90 * scale, hip + 75 * scale),
+                (x - 90 * scale, hip + 75 * scale, x - 15 * scale, y - 25 * scale)]
+    elif pose == "climbing":
+        legs = [(x, hip, x - 85 * scale, hip + 75 * scale),
+                (x, hip, x + 75 * scale, hip + 125 * scale)]
     else:
         legs = [(x, hip, x - 75 * scale, y),
                 (x, hip, x + 75 * scale, y)]
@@ -209,10 +234,38 @@ def _draw_character(draw, character, width, height):
     eye_offset = 12 * scale
     for eye_x in (x - eye_offset, x + eye_offset):
         draw.ellipse((eye_x - 3*scale, eye_y - 3*scale, eye_x + 3*scale, eye_y + 3*scale), fill=color)
-    if character["expression"] in ("happy", "excited"):
-        draw.arc((x-13*scale, head_y+3*scale, x+13*scale, head_y+22*scale), 0, 180, fill=color, width=max(2, stroke//3))
-    elif character["expression"] in ("surprised", "curious"):
-        draw.ellipse((x-5*scale, head_y+8*scale, x+5*scale, head_y+19*scale), outline=color, width=max(2, stroke//3))
+    # A small nose makes the schema's facing direction visible.
+    draw.line((x + direction * 7 * scale, head_y + 7 * scale,
+               x + direction * 17 * scale, head_y + 10 * scale),
+              fill=color, width=max(2, stroke // 3))
+    expression = character["expression"]
+    mouth_box = (x-13*scale, head_y+4*scale, x+13*scale, head_y+22*scale)
+    mouth_width = max(2, stroke//3)
+    if expression in ("happy", "excited"):
+        draw.arc(mouth_box, 0, 180, fill=color, width=mouth_width)
+    elif expression in ("surprised", "curious"):
+        draw.ellipse((x-5*scale, head_y+8*scale, x+5*scale, head_y+19*scale),
+                     outline=color, width=mouth_width)
+    elif expression == "sad":
+        draw.arc(mouth_box, 180, 360, fill=color, width=mouth_width)
+    elif expression == "worried":
+        draw.arc((x-12*scale, head_y+9*scale, x+12*scale, head_y+25*scale),
+                 180, 360, fill=color, width=mouth_width)
+        draw.line((x-16*scale, head_y-9*scale, x-5*scale, head_y-13*scale),
+                  fill=color, width=mouth_width)
+        draw.line((x+5*scale, head_y-13*scale, x+16*scale, head_y-9*scale),
+                  fill=color, width=mouth_width)
+    elif expression == "confused":
+        draw.line((x-8*scale, head_y+15*scale, x+8*scale, head_y+12*scale),
+                  fill=color, width=mouth_width)
+        draw.line((x-16*scale, head_y-10*scale, x-5*scale, head_y-13*scale),
+                  fill=color, width=mouth_width)
+    elif expression == "thinking":
+        draw.ellipse((x+8*scale, head_y+12*scale, x+14*scale, head_y+18*scale),
+                     fill=color)
+    elif expression == "neutral":
+        draw.line((x-7*scale, head_y+15*scale, x+7*scale, head_y+15*scale),
+                  fill=color, width=mouth_width)
 
 
 def _draw_prop(draw, prop, width, height):
@@ -220,33 +273,178 @@ def _draw_prop(draw, prop, width, height):
     radius = 42 * prop["scale"] * width / 1080
     color = PALETTE.get(prop.get("color", "accent"), ACCENT)
     kind = prop["kind"]
-    if kind in ("sun", "star", "coin", "planet", "moon", "number_badge", "question_mark", "check_mark", "cross_mark"):
-        draw.ellipse((x-radius, y-radius, x+radius, y+radius), fill=color, outline=INK, width=3)
-        if kind == "sun":
-            for angle in range(0, 360, 45):
-                import math as _math
-                a = _math.radians(angle)
-                draw.line((x+math.cos(a)*radius*1.2, y+math.sin(a)*radius*1.2,
-                           x+math.cos(a)*radius*1.55, y+math.sin(a)*radius*1.55), fill=color, width=5)
-        elif kind == "check_mark":
-            draw.line((x-radius*.5, y, x-radius*.1, y+radius*.4, x+radius*.55, y-radius*.5), fill="white", width=7)
-        elif kind == "cross_mark":
-            draw.line((x-radius*.4, y-radius*.4, x+radius*.4, y+radius*.4), fill="white", width=7)
-            draw.line((x+radius*.4, y-radius*.4, x-radius*.4, y+radius*.4), fill="white", width=7)
+    r = radius
+    outline = INK
+    sw = max(2, round(3 * width / 1080))
+    if kind == "octopus":
+        draw.ellipse((x-r*.55, y-r*.65, x+r*.55, y+r*.45), fill=color, outline=outline, width=sw)
+        for offset in (-.8, -.4, 0, .4, .8):
+            draw.arc((x+offset*r-r*.35, y, x+offset*r+r*.35, y+r*1.5),
+                     0, 180, fill=color, width=max(3, sw*2))
+        for offset in (-.2, .2):
+            draw.ellipse((x+offset*r-r*.07, y-r*.2, x+offset*r+r*.07, y-r*.06), fill="white")
+    elif kind == "fish":
+        draw.ellipse((x-r, y-r*.55, x+r*.65, y+r*.55), fill=color, outline=outline, width=sw)
+        draw.polygon([(x+r*.55,y),(x+r*1.25,y-r*.65),(x+r*1.25,y+r*.65)], fill=color, outline=outline)
+        draw.ellipse((x-r*.55,y-r*.18,x-r*.4,y-r*.03), fill="white")
+    elif kind == "heart":
+        draw.polygon([(x,y+r),(x-r,y),(x-r*.9,y-r*.55),(x-r*.45,y-r*.75),
+                      (x,y-r*.35),(x+r*.45,y-r*.75),(x+r*.9,y-r*.55),(x+r,y)],
+                     fill=color, outline=outline)
+    elif kind in ("blood_drop", "water_drop"):
+        draw.polygon([(x,y-r),(x-r*.75,y+r*.15),(x-r*.7,y+r*.65),
+                      (x,y+r),(x+r*.7,y+r*.65),(x+r*.75,y+r*.15)],
+                     fill=color, outline=outline)
+        draw.ellipse((x-r*.35,y+r*.15,x-r*.05,y+r*.5), fill=(255,255,255))
+    elif kind == "oxygen_bubble":
+        for ox, oy, rr in ((-.45,.2,.3),(.25,-.25,.42),(.55,.45,.2)):
+            draw.ellipse((x+ox*r-rr*r,y+oy*r-rr*r,x+ox*r+rr*r,y+oy*r+rr*r),
+                         outline=color, width=max(3,sw*2))
+    elif kind == "magnifier":
+        draw.ellipse((x-r*.8,y-r*.8,x+r*.45,y+r*.45), outline=color, width=max(4,sw*3))
+        draw.line((x+r*.25,y+r*.25,x+r*1.05,y+r*1.05), fill=outline, width=max(5,sw*3))
+    elif kind in ("gill", "leaf"):
+        draw.ellipse((x-r,y-r*.45,x+r,y+r*.45), fill=color, outline=outline, width=sw)
+        draw.line((x-r*.85,y,x+r*.85,y), fill=outline, width=sw)
+        for offset in (-.5,-.2,.2,.5):
+            draw.line((x+offset*r,y,x+(offset-.2)*r,y-r*.28), fill=outline, width=sw)
+            draw.line((x+offset*r,y,x+(offset+.2)*r,y+r*.28), fill=outline, width=sw)
+    elif kind == "molecule":
+        nodes=[(-.65,.2),(-.2,-.45),(.35,-.25),(.65,.4)]
+        for i in range(len(nodes)-1):
+            draw.line((x+nodes[i][0]*r,y+nodes[i][1]*r,x+nodes[i+1][0]*r,y+nodes[i+1][1]*r),fill=outline,width=sw*2)
+        for ox,oy in nodes:
+            draw.ellipse((x+ox*r-r*.22,y+oy*r-r*.22,x+ox*r+r*.22,y+oy*r+r*.22),fill=color,outline=outline,width=sw)
+    elif kind in ("cell", "brain"):
+        draw.ellipse((x-r,y-r*.8,x+r,y+r*.8), fill=color, outline=outline, width=sw)
+        if kind == "cell":
+            draw.ellipse((x-r*.25,y-r*.2,x+r*.25,y+r*.2), fill=PALETTE["secondary"], outline=outline)
+            for ox,oy in ((-.5,-.2),(.45,.3),(-.3,.45)):
+                draw.ellipse((x+ox*r-r*.1,y+oy*r-r*.1,x+ox*r+r*.1,y+oy*r+r*.1),fill="white")
         else:
-            draw.ellipse((x-radius*.12, y-radius*.12, x+radius*.12, y+radius*.12), fill="white")
-    elif kind in ("tree", "flower", "leaf"):
-        draw.line((x, y+radius, x, y-radius*.25), fill=(92, 111, 67), width=7)
-        draw.ellipse((x-radius, y-radius, x+radius, y+radius*.3), fill=color, outline=INK, width=3)
-    elif kind in ("lightning", "flame", "ice_crystal"):
-        points = [(x, y-radius), (x-radius*.45, y+radius*.1), (x-radius*.05, y+radius*.1),
-                  (x-radius*.25, y+radius), (x+radius*.55, y-radius*.05), (x+radius*.12, y-radius*.05)]
-        draw.polygon(points, fill=color, outline=INK)
+            for ox,oy in ((-.45,-.2),(-.1,-.45),(.3,-.35),(.5,.05),(.15,.35),(-.3,.25)):
+                draw.ellipse((x+ox*r-r*.35,y+oy*r-r*.3,x+ox*r+r*.35,y+oy*r+r*.3),outline=outline,width=sw)
+    elif kind in ("clock", "number_badge", "question_mark", "check_mark", "cross_mark",
+                  "sun", "star", "coin", "planet", "moon"):
+        draw.ellipse((x-r,y-r,x+r,y+r), fill=color, outline=outline, width=sw)
+        if kind == "clock":
+            draw.line((x,y,x,y-r*.55,x+r*.45,y-r*.15), fill="white", width=sw*2)
+        elif kind == "check_mark":
+            draw.line((x-r*.5,y,x-r*.1,y+r*.4,x+r*.55,y-r*.5), fill="white", width=sw*2)
+        elif kind == "cross_mark":
+            draw.line((x-r*.4,y-r*.4,x+r*.4,y+r*.4),fill="white",width=sw*2)
+            draw.line((x+r*.4,y-r*.4,x-r*.4,y+r*.4),fill="white",width=sw*2)
+        elif kind == "question_mark":
+            draw.text((x-r*.35,y-r*.65), "?", fill="white")
+        elif kind == "sun":
+            for angle in range(0,360,45):
+                a=math.radians(angle)
+                draw.line((x+math.cos(a)*r*1.2,y+math.sin(a)*r*1.2,
+                           x+math.cos(a)*r*1.55,y+math.sin(a)*r*1.55),fill=color,width=sw*2)
+        elif kind == "star":
+            pts=[]
+            for i in range(10):
+                a=-math.pi/2+i*math.pi/5
+                rr=r if i%2==0 else r*.45
+                pts.append((x+math.cos(a)*rr,y+math.sin(a)*rr))
+            draw.polygon(pts,fill=color,outline=outline)
+        elif kind == "moon":
+            draw.ellipse((x-r*.35,y-r*.75,x+r*.9,y+r*.75),fill=PALETTE["white"])
+            draw.ellipse((x-r*.05,y-r*.9,x+r*1.05,y+r*.45),fill=BACKGROUND["night"][0])
+        else:
+            draw.ellipse((x-r*.4,y-r*.4,x+r*.4,y+r*.4),fill="white")
+    elif kind == "tree":
+        draw.rectangle((x-r*.15,y,x+r*.15,y+r),fill=(112,76,48))
+        draw.ellipse((x-r,y-r,x+r,y+r*.3),fill=color,outline=outline,width=sw)
+    elif kind == "flower":
+        for angle in range(0,360,60):
+            a=math.radians(angle)
+            px,py=x+math.cos(a)*r*.55,y+math.sin(a)*r*.55
+            draw.ellipse((px-r*.35,py-r*.35,px+r*.35,py+r*.35),fill=color,outline=outline,width=sw)
+        draw.ellipse((x-r*.25,y-r*.25,x+r*.25,y+r*.25),fill=PALETTE["warning"])
+    elif kind in ("lightning","flame","ice_crystal","volcano","mountain"):
+        if kind == "mountain":
+            points=[(x-r,y+r*.7),(x-r*.25,y-r*.8),(x+r*.1,y-r*.2),(x+r*.4,y-r*.55),(x+r,y+r*.7)]
+        elif kind == "volcano":
+            points=[(x-r,y+r*.65),(x-r*.35,y-r*.2),(x,y-r*.85),(x+r*.35,y-r*.2),(x+r,y+r*.65)]
+        else:
+            points=[(x,y-r),(x-r*.45,y+r*.1),(x-r*.05,y+r*.1),(x-r*.25,y+r),(x+r*.55,y-r*.05),(x+r*.12,y-r*.05)]
+        draw.polygon(points,fill=color,outline=outline)
+        if kind == "volcano":
+            draw.arc((x-r*.25,y-r*.9,x+r*.25,y-r*.45),180,360,fill=PALETTE["danger"],width=sw*2)
+    elif kind == "battery":
+        draw.rectangle((x-r,y-r*.55,x+r,y+r*.55),outline=outline,width=sw*2)
+        draw.rectangle((x+r,y-r*.2,x+r*1.2,y+r*.2),fill=outline)
+        draw.rectangle((x-r*.65,y-r*.3,x+r*.2,y+r*.3),fill=color)
+    elif kind == "cloud":
+        for ox,oy,rr in ((-.45,.1,.45),(0,-.25,.55),(.45,.1,.42)):
+            draw.ellipse((x+(ox-rr)*r,y+(oy-rr)*r,x+(ox+rr)*r,y+(oy+rr)*r),fill=color,outline=outline,width=sw)
+    elif kind == "gear":
+        draw.ellipse((x-r,y-r,x+r,y+r),outline=color,width=sw*4)
+        for angle in range(0,360,45):
+            a=math.radians(angle)
+            draw.line((x+math.cos(a)*r*.8,y+math.sin(a)*r*.8,
+                       x+math.cos(a)*r*1.2,y+math.sin(a)*r*1.2),fill=color,width=sw*3)
+        draw.ellipse((x-r*.25,y-r*.25,x+r*.25,y+r*.25),fill="white",outline=outline)
+    elif kind == "book":
+        draw.rounded_rectangle((x-r,y-r*.75,x+r,y+r*.75),radius=sw*2,fill=color,outline=outline,width=sw)
+        draw.line((x,y-r*.7,x,y+r*.7),fill="white",width=sw*2)
+        draw.line((x-r*.7,y-r*.35,x-r*.1,y-r*.35),fill="white",width=sw)
+        draw.line((x+r*.1,y-r*.35,x+r*.7,y-r*.35),fill="white",width=sw)
+    elif kind == "globe":
+        draw.ellipse((x-r,y-r,x+r,y+r),outline=color,width=sw*2)
+        draw.arc((x-r*.5,y-r,x+r*.5,y+r),80,280,fill=color,width=sw*2)
+        draw.arc((x-r,y-r*.4,x+r,y+r*.4),0,180,fill=color,width=sw*2)
+        draw.line((x-r,y,x+r,y),fill=color,width=sw)
+    elif kind == "ship":
+        draw.polygon([(x-r,y),(x+r,y),(x+r*.65,y+r*.6),(x-r*.7,y+r*.6)],fill=color,outline=outline)
+        draw.rectangle((x-r*.25,y-r*.55,x+r*.25,y),fill=PALETTE["white"],outline=outline)
+        draw.line((x,y-r*.9,x,y-r*.55),fill=outline,width=sw*2)
+    elif kind == "atom":
+        for angle in (0,60,120):
+            draw.ellipse((x-r,y-r*.35,x+r,y+r*.35),outline=color,width=sw*2)
+            # Rotate the next orbit by rotating its bounding-box endpoints.
+            a=math.radians(angle)
+            pts=[(x+math.cos(a)*px-math.sin(a)*py,y+math.sin(a)*px+math.cos(a)*py)
+                 for px,py in ((-r,-r*.35),(r,r*.35))]
+            draw.ellipse((min(pts[0][0],pts[1][0]),min(pts[0][1],pts[1][1]),
+                          max(pts[0][0],pts[1][0]),max(pts[0][1],pts[1][1])),outline=color,width=sw*2)
+        draw.ellipse((x-r*.12,y-r*.12,x+r*.12,y+r*.12),fill=color)
+    elif kind == "dna":
+        for i in range(7):
+            yy=y-r+i*r/3
+            xx=x+math.sin(i*math.pi/2)*r*.55
+            draw.line((xx,yy,x-math.sin(i*math.pi/2)*r*.55,yy),fill=outline,width=sw)
+        pts1=[(x+math.sin(i*.55)*r*.55,y-r+i*r/3) for i in range(13)]
+        pts2=[(x-math.sin(i*.55)*r*.55,y-r+i*r/3) for i in range(13)]
+        draw.line(pts1,fill=color,width=sw*2); draw.line(pts2,fill=color,width=sw*2)
+    elif kind == "microscope":
+        draw.line((x-r*.4,y-r*.8,x+r*.25,y-r*.15),fill=color,width=sw*4)
+        draw.arc((x-r*.2,y-r*.3,x+r*.8,y+r*.7),180,300,fill=outline,width=sw*3)
+        draw.line((x-r*.55,y+r*.65,x+r*.6,y+r*.65),fill=outline,width=sw*3)
+        draw.line((x-r*.1,y+r*.25,x-r*.1,y+r*.65),fill=outline,width=sw*3)
+    elif kind == "thermometer":
+        draw.rounded_rectangle((x-r*.2,y-r,x+r*.2,y+r*.45),radius=sw*2,outline=outline,width=sw*2)
+        draw.ellipse((x-r*.35,y+r*.25,x+r*.35,y+r*.95),fill=color,outline=outline,width=sw)
+        draw.line((x,y-r*.65,x,y+r*.55),fill=color,width=sw*3)
+    elif kind == "ruler":
+        draw.rectangle((x-r,y-r*.35,x+r,y+r*.35),fill=color,outline=outline,width=sw)
+        for i in range(7):
+            xx=x-r+i*r/3
+            draw.line((xx,y-r*.35,xx,y-r*.05),fill=outline,width=sw)
+    elif kind == "balance_scale":
+        draw.line((x,y-r,x,y+r*.7),fill=outline,width=sw*3)
+        draw.line((x-r*.85,y-r*.35,x+r*.85,y-r*.35),fill=color,width=sw*3)
+        for side in (-1,1):
+            sx=x+side*r*.65
+            draw.line((sx,y-r*.35,sx,y+r*.35),fill=outline,width=sw)
+            draw.arc((sx-r*.45,y+r*.1,sx+r*.45,y+r*.65),0,180,fill=color,width=sw*2)
+        draw.line((x-r*.5,y+r*.7,x+r*.5,y+r*.7),fill=outline,width=sw*3)
+    elif kind == "container":
+        draw.rounded_rectangle((x-r*.7,y-r*.65,x+r*.7,y+r*.8),radius=sw*2,outline=color,width=sw*3)
+        draw.line((x-r*.55,y+r*.25,x+r*.55,y+r*.25),fill=color,width=sw*2)
     else:
-        draw.rounded_rectangle((x-radius, y-radius*.7, x+radius, y+radius*.7),
-                               radius=max(5, int(radius*.2)), fill=color, outline=INK, width=3)
-        draw.line((x-radius*.5, y, x+radius*.5, y), fill="white", width=4)
-        draw.line((x, y-radius*.35, x, y+radius*.35), fill="white", width=4)
+        raise RenderError("Unsupported prop kind: %s" % kind)
 
 
 def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
