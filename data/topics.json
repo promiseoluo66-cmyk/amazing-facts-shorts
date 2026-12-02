@@ -428,7 +428,15 @@
     "id": "T033",
     "topic": "How do rockets push forward in empty space?",
     "query": "how rocket works in vacuum space",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-02 12:13 UTC",
+    "sources": [
+      "https://www.grc.nasa.gov/www/k-12/airplane/rockth.html",
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine",
+      "https://howthingsfly.si.edu/propulsion/rocket-propulsion",
+      "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/rockth.html",
+      "https://en.wikipedia.org/wiki/Rocket"
+    ]
   },
   {
     "id": "T034",
