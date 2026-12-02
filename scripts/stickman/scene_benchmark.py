@@ -4,16 +4,22 @@ Makes exactly one request per allow-listed model. Uses a fixed synthetic script,
 validates generated plans with the production validator, and never writes videos
 or stores raw model output.
 """
+import argparse
 import hashlib
 import json
 import os
+import socket
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 from scripts.stickman.model_test import API_URL, CANDIDATE_MODELS, REQUEST_TIMEOUT_SECONDS, MAX_RESPONSE_BYTES
-from scripts.stickman.validate import validate_scene_plan, SceneValidationError
+from scripts.stickman.validate import (
+    _load_json_bytes,
+    validate_scene_plan,
+    SceneValidationError,
+)
 
 __test__ = False
 MAX_TOKENS = 2600
@@ -86,11 +92,18 @@ def _score(plan):
     }
 
 def evaluate_one(model, api_key):
+    """Make one request and return a sanitized result for the approved model."""
     if model not in CANDIDATE_MODELS:
         raise ValueError("Model is not approved")
+    if not isinstance(api_key, str) or not api_key.strip():
+        raise ValueError("GONKA_API_KEY is missing")
+
     script_raw = _script_bytes()
     script_hash = hashlib.sha256(script_raw).hexdigest()
-    schema = json.loads(Path("scripts/stickman/scene.schema.json").read_text(encoding="utf-8"))
+    schema = _load_json_bytes(
+        Path("scripts/stickman/scene.schema.json").read_bytes(),
+        "scene schema",
+    )
     system = (
         "You are a visual scene planner. Return ONLY one JSON object matching the supplied JSON Schema. "
         "Do not add narration, captions, text, facts, keys, or commentary. Create exactly 7 scenes, "
@@ -102,64 +115,106 @@ def evaluate_one(model, api_key):
         "schema": schema,
         "approved_script": SCRIPT,
         "source_script_sha256": script_hash,
-        "required_output": {"schema_version": 1, "source_script_sha256": script_hash, "scenes": "exactly seven schema-valid scene objects"}
+        "required_output": {
+            "schema_version": 1,
+            "source_script_sha256": script_hash,
+            "scenes": "exactly seven schema-valid scene objects",
+        },
     }, ensure_ascii=False, separators=(",", ":"))
     body = json.dumps({
         "model": model,
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
         "temperature": 0,
-        "max_tokens": MAX_TOKENS
+        "max_tokens": MAX_TOKENS,
     }, separators=(",", ":")).encode("utf-8")
     request = urllib.request.Request(API_URL, data=body, headers={
         "Authorization": "Bearer " + api_key.strip(),
         "Content-Type": "application/json",
-        "Accept": "application/json"
+        "Accept": "application/json",
     }, method="POST")
+
     started = time.monotonic()
-    status, error, usage, schema_valid, script_binding_valid = None, None, None, False, False
+    status, error, usage = None, None, None
+    schema_valid = False
+    script_binding_valid = False
     metrics = None
+
     try:
-        with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+        with urllib.request.urlopen(
+            request, timeout=REQUEST_TIMEOUT_SECONDS
+        ) as response:
             status = int(response.status)
             raw = response.read(MAX_RESPONSE_BYTES + 1)
+
         if len(raw) > MAX_RESPONSE_BYTES:
             error = "response_too_large"
         else:
-            envelope = json.loads(raw.decode("utf-8"))
-            usage = _usage(envelope) if isinstance(envelope, dict) else None
-            content = _extract_content(envelope) if isinstance(envelope, dict) else None
-            if content is None:
-                error = "missing_model_content"
+            try:
+                envelope = _load_json_bytes(raw, "provider response")
+            except SceneValidationError:
+                error = "invalid_response_json"
             else:
-                try:
-                    plan = json.loads(content)
-                    if not isinstance(plan, dict):
-                        raise ValueError("not_object")
-                    # The production validator checks schema, order, scene count and script hash.
-                    validate_scene_plan(plan, SCRIPT, script_hash)
-                    schema_valid = True
-                    script_binding_valid = plan.get("source_script_sha256") == script_hash
-                    metrics = _score(plan)
-                except (json.JSONDecodeError, ValueError, SceneValidationError):
-                    error = "scene_plan_validation_failed"
+                if not isinstance(envelope, dict):
+                    error = "invalid_response_envelope"
+                else:
+                    usage = _usage(envelope)
+                    content = _extract_content(envelope)
+                    if content is None:
+                        error = "missing_model_content"
+                    else:
+                        try:
+                            plan_raw = content.encode("utf-8")
+                            plan = _load_json_bytes(plan_raw, "generated scene plan")
+                            validate_scene_plan(plan, SCRIPT, script_hash)
+                            schema_valid = True
+                            script_binding_valid = (
+                                plan.get("source_script_sha256") == script_hash
+                            )
+                            metrics = _score(plan)
+                        except (UnicodeEncodeError, SceneValidationError, ValueError):
+                            error = "scene_plan_validation_failed"
     except urllib.error.HTTPError as exc:
         status, error = int(exc.code), "http_error"
     except urllib.error.URLError as exc:
-        error = "network_error"
-    except TimeoutError:
+        reason = getattr(exc, "reason", None)
+        error = (
+            "network_timeout"
+            if isinstance(reason, (TimeoutError, socket.timeout))
+            else "network_error"
+        )
+    except (TimeoutError, socket.timeout):
         error = "network_timeout"
-    except (UnicodeDecodeError, json.JSONDecodeError):
-        error = "invalid_response_json"
     except Exception as exc:
+        # Exception type only: never include potentially sensitive exception text.
         error = "benchmark_error_" + type(exc).__name__
+
+    elapsed_ms = round((time.monotonic() - started) * 1000)
+    http_accepted = status is not None and 200 <= status < 300
+    passed = (
+        http_accepted
+        and schema_valid
+        and script_binding_valid
+        and metrics is not None
+        and error is None
+    )
     return {
-        "model": model, "http_status": status, "accepted": status is not None and 200 <= status < 300,
-        "latency_ms": round((time.monotonic() - started) * 1000),
-        "schema_valid": schema_valid, "approved_script_binding_valid": script_binding_valid,
-        "metrics": metrics, "usage": usage, "error": error
+        "model": model,
+        "http_status": status,
+        "accepted": http_accepted,
+        "passed": passed,
+        "latency_ms": elapsed_ms,
+        "schema_valid": schema_valid,
+        "approved_script_binding_valid": script_binding_valid,
+        "metrics": metrics,
+        "usage": usage,
+        "error": error,
     }
 
 def run_benchmark(api_key=None):
+    """Run one scene-planning request per approved model, with no retries."""
     key = api_key if api_key is not None else os.environ.get("GONKA_API_KEY", "")
     if not isinstance(key, str) or not key.strip():
         raise ValueError("GONKA_API_KEY is missing")
@@ -167,18 +222,73 @@ def run_benchmark(api_key=None):
         "diagnostic": "stickman_scene_planning_benchmark",
         "request_policy": "exactly_one_request_per_model_no_retries",
         "benchmark_script": "fixed_octopus_breathing_7_scene_v1",
-        "results": [evaluate_one(model, key) for model in CANDIDATE_MODELS]
+        "expected_models": list(CANDIDATE_MODELS),
+        "results": [evaluate_one(model, key) for model in CANDIDATE_MODELS],
     }
 
-def main():
+
+def _all_candidates_passed(report):
+    """Require one successful, validated result for each approved model in order."""
+    results = report.get("results")
+    if not isinstance(results, list) or len(results) != len(CANDIDATE_MODELS):
+        return False
+    if [item.get("model") if isinstance(item, dict) else None for item in results] != list(CANDIDATE_MODELS):
+        return False
+    return all(item.get("passed") is True for item in results)
+
+
+def _write_report(report_path, report):
+    """Persist only the sanitized JSON report; never persist raw model output."""
+    target = Path(report_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = target.with_name(target.name + ".tmp")
+    temporary.write_text(
+        json.dumps(report, sort_keys=True, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+    temporary.replace(target)
+
+
+def main(argv=None):
+    """CLI entry point used by the manual-only GitHub Actions workflow."""
+    parser = argparse.ArgumentParser(description="Run the Stickman scene-planning benchmark.")
+    parser.add_argument(
+        "--report-path",
+        default="benchmark-report.json",
+        help="Path for the sanitized JSON report (default: benchmark-report.json).",
+    )
+    args = parser.parse_args(argv)
+
     try:
         report = run_benchmark()
+        report["completed"] = True
+        report["all_candidates_passed"] = _all_candidates_passed(report)
     except ValueError:
-        print(json.dumps({"diagnostic": "stickman_scene_planning_benchmark", "completed": False, "error": "configuration_error"}, sort_keys=True))
+        # Keep diagnostics free of environment values, credentials and exception text.
+        report = {
+            "diagnostic": "stickman_scene_planning_benchmark",
+            "request_policy": "exactly_one_request_per_model_no_retries",
+            "expected_models": list(CANDIDATE_MODELS),
+            "results": [],
+            "completed": False,
+            "all_candidates_passed": False,
+            "error": "configuration_error",
+        }
+
+    try:
+        _write_report(args.report_path, report)
+    except OSError:
+        print(json.dumps({
+            "diagnostic": "stickman_scene_planning_benchmark",
+            "completed": report.get("completed", False),
+            "all_candidates_passed": False,
+            "error": "report_write_failed",
+        }, sort_keys=True))
         return 2
-    report["completed"] = True
+
     print(json.dumps(report, sort_keys=True))
-    return 0
+    return 0 if report["all_candidates_passed"] else 1
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
