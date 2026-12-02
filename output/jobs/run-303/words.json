@@ -1,0 +1,589 @@
+[
+ {
+  "word": "Your",
+  "start": 0.0,
+  "end": 0.312
+ },
+ {
+  "word": "goosebumps",
+  "start": 0.312,
+  "end": 0.997
+ },
+ {
+  "word": "are",
+  "start": 0.997,
+  "end": 1.246
+ },
+ {
+  "word": "a",
+  "start": 1.246,
+  "end": 1.371
+ },
+ {
+  "word": "leftover",
+  "start": 1.371,
+  "end": 1.932
+ },
+ {
+  "word": "reflex",
+  "start": 1.932,
+  "end": 2.368
+ },
+ {
+  "word": "from",
+  "start": 2.368,
+  "end": 2.68
+ },
+ {
+  "word": "a",
+  "start": 2.68,
+  "end": 2.804
+ },
+ {
+  "word": "furry",
+  "start": 2.804,
+  "end": 3.178
+ },
+ {
+  "word": "ancestor.",
+  "start": 3.178,
+  "end": 3.802
+ },
+ {
+  "word": "Tiny",
+  "start": 3.982,
+  "end": 4.247
+ },
+ {
+  "word": "muscles",
+  "start": 4.247,
+  "end": 4.671
+ },
+ {
+  "word": "attached",
+  "start": 4.671,
+  "end": 5.148
+ },
+ {
+  "word": "to",
+  "start": 5.148,
+  "end": 5.307
+ },
+ {
+  "word": "each",
+  "start": 5.307,
+  "end": 5.573
+ },
+ {
+  "word": "hair",
+  "start": 5.573,
+  "end": 5.838
+ },
+ {
+  "word": "contract,",
+  "start": 5.838,
+  "end": 6.368
+ },
+ {
+  "word": "and",
+  "start": 6.368,
+  "end": 6.58
+ },
+ {
+  "word": "the",
+  "start": 6.58,
+  "end": 6.792
+ },
+ {
+  "word": "skin",
+  "start": 6.792,
+  "end": 7.057
+ },
+ {
+  "word": "around",
+  "start": 7.057,
+  "end": 7.428
+ },
+ {
+  "word": "them",
+  "start": 7.428,
+  "end": 7.694
+ },
+ {
+  "word": "bunches",
+  "start": 7.694,
+  "end": 8.118
+ },
+ {
+  "word": "up.",
+  "start": 8.118,
+  "end": 8.33
+ },
+ {
+  "word": "The",
+  "start": 8.51,
+  "end": 8.732
+ },
+ {
+  "word": "trigger",
+  "start": 8.732,
+  "end": 9.177
+ },
+ {
+  "word": "is",
+  "start": 9.177,
+  "end": 9.343
+ },
+ {
+  "word": "a",
+  "start": 9.343,
+  "end": 9.454
+ },
+ {
+  "word": "stress",
+  "start": 9.454,
+  "end": 9.843
+ },
+ {
+  "word": "hormone",
+  "start": 9.843,
+  "end": 10.287
+ },
+ {
+  "word": "called",
+  "start": 10.287,
+  "end": 10.676
+ },
+ {
+  "word": "adrenaline,",
+  "start": 10.676,
+  "end": 11.342
+ },
+ {
+  "word": "made",
+  "start": 11.342,
+  "end": 11.62
+ },
+ {
+  "word": "by",
+  "start": 11.62,
+  "end": 11.787
+ },
+ {
+  "word": "two",
+  "start": 11.787,
+  "end": 12.009
+ },
+ {
+  "word": "beanlike",
+  "start": 12.009,
+  "end": 12.508
+ },
+ {
+  "word": "glands",
+  "start": 12.508,
+  "end": 12.897
+ },
+ {
+  "word": "on",
+  "start": 12.897,
+  "end": 13.064
+ },
+ {
+  "word": "top",
+  "start": 13.064,
+  "end": 13.286
+ },
+ {
+  "word": "of",
+  "start": 13.286,
+  "end": 13.453
+ },
+ {
+  "word": "your",
+  "start": 13.453,
+  "end": 13.73
+ },
+ {
+  "word": "kidneys.",
+  "start": 13.73,
+  "end": 14.23
+ },
+ {
+  "word": "In",
+  "start": 14.41,
+  "end": 14.605
+ },
+ {
+  "word": "animals",
+  "start": 14.605,
+  "end": 15.124
+ },
+ {
+  "word": "with",
+  "start": 15.124,
+  "end": 15.448
+ },
+ {
+  "word": "thick",
+  "start": 15.448,
+  "end": 15.837
+ },
+ {
+  "word": "fur,",
+  "start": 15.837,
+  "end": 16.161
+ },
+ {
+  "word": "the",
+  "start": 16.161,
+  "end": 16.42
+ },
+ {
+  "word": "lifted",
+  "start": 16.42,
+  "end": 16.874
+ },
+ {
+  "word": "hairs",
+  "start": 16.874,
+  "end": 17.263
+ },
+ {
+  "word": "trap",
+  "start": 17.263,
+  "end": 17.588
+ },
+ {
+  "word": "air",
+  "start": 17.588,
+  "end": 17.847
+ },
+ {
+  "word": "and",
+  "start": 17.847,
+  "end": 18.106
+ },
+ {
+  "word": "hold",
+  "start": 18.106,
+  "end": 18.43
+ },
+ {
+  "word": "in",
+  "start": 18.43,
+  "end": 18.625
+ },
+ {
+  "word": "heat.",
+  "start": 18.625,
+  "end": 19.014
+ },
+ {
+  "word": "We",
+  "start": 19.194,
+  "end": 19.382
+ },
+ {
+  "word": "lost",
+  "start": 19.382,
+  "end": 19.694
+ },
+ {
+  "word": "most",
+  "start": 19.694,
+  "end": 20.006
+ },
+ {
+  "word": "of",
+  "start": 20.006,
+  "end": 20.193
+ },
+ {
+  "word": "our",
+  "start": 20.193,
+  "end": 20.443
+ },
+ {
+  "word": "body",
+  "start": 20.443,
+  "end": 20.755
+ },
+ {
+  "word": "hair,",
+  "start": 20.755,
+  "end": 21.129
+ },
+ {
+  "word": "so",
+  "start": 21.129,
+  "end": 21.316
+ },
+ {
+  "word": "it",
+  "start": 21.316,
+  "end": 21.504
+ },
+ {
+  "word": "doesn't",
+  "start": 21.504,
+  "end": 22.003
+ },
+ {
+  "word": "protect",
+  "start": 22.003,
+  "end": 22.502
+ },
+ {
+  "word": "us.",
+  "start": 22.502,
+  "end": 22.752
+ },
+ {
+  "word": "This",
+  "start": 23.303,
+  "end": 23.609,
+  "reveal": true
+ },
+ {
+  "word": "trait",
+  "start": 23.609,
+  "end": 23.976
+ },
+ {
+  "word": "goes",
+  "start": 23.976,
+  "end": 24.283
+ },
+ {
+  "word": "back",
+  "start": 24.283,
+  "end": 24.589
+ },
+ {
+  "word": "to",
+  "start": 24.589,
+  "end": 24.773
+ },
+ {
+  "word": "the",
+  "start": 24.773,
+  "end": 25.018
+ },
+ {
+  "word": "earliest",
+  "start": 25.018,
+  "end": 25.569
+ },
+ {
+  "word": "mammals",
+  "start": 25.569,
+  "end": 26.059
+ },
+ {
+  "word": "and",
+  "start": 26.059,
+  "end": 26.304
+ },
+ {
+  "word": "stuck",
+  "start": 26.304,
+  "end": 26.672
+ },
+ {
+  "word": "around",
+  "start": 26.672,
+  "end": 27.101
+ },
+ {
+  "word": "for",
+  "start": 27.101,
+  "end": 27.346
+ },
+ {
+  "word": "over",
+  "start": 27.346,
+  "end": 27.652
+ },
+ {
+  "word": "66",
+  "start": 27.652,
+  "end": 27.836
+ },
+ {
+  "word": "million",
+  "start": 27.836,
+  "end": 28.326
+ },
+ {
+  "word": "years.",
+  "start": 28.326,
+  "end": 28.755
+ },
+ {
+  "word": "It",
+  "start": 28.935,
+  "end": 29.125
+ },
+ {
+  "word": "reached",
+  "start": 29.125,
+  "end": 29.629
+ },
+ {
+  "word": "primates",
+  "start": 29.629,
+  "end": 30.197
+ },
+ {
+  "word": "around",
+  "start": 30.197,
+  "end": 30.639
+ },
+ {
+  "word": "when",
+  "start": 30.639,
+  "end": 30.955
+ },
+ {
+  "word": "dinosaurs",
+  "start": 30.955,
+  "end": 31.586
+ },
+ {
+  "word": "went",
+  "start": 31.586,
+  "end": 31.901
+ },
+ {
+  "word": "extinct.",
+  "start": 31.901,
+  "end": 32.469
+ },
+ {
+  "word": "Goosebumps",
+  "start": 32.65,
+  "end": 33.36
+ },
+ {
+  "word": "are",
+  "start": 33.36,
+  "end": 33.618
+ },
+ {
+  "word": "vestigial,",
+  "start": 33.618,
+  "end": 34.328
+ },
+ {
+  "word": "like",
+  "start": 34.328,
+  "end": 34.651
+ },
+ {
+  "word": "the",
+  "start": 34.651,
+  "end": 34.909
+ },
+ {
+  "word": "tailbone",
+  "start": 34.909,
+  "end": 35.49
+ },
+ {
+  "word": "and",
+  "start": 35.49,
+  "end": 35.748
+ },
+ {
+  "word": "appendix.",
+  "start": 35.748,
+  "end": 36.393
+ },
+ {
+  "word": "Prolonged",
+  "start": 36.573,
+  "end": 37.161
+ },
+ {
+  "word": "cold",
+  "start": 37.161,
+  "end": 37.455
+ },
+ {
+  "word": "may",
+  "start": 37.455,
+  "end": 37.69
+ },
+ {
+  "word": "push",
+  "start": 37.69,
+  "end": 37.984
+ },
+ {
+  "word": "stem",
+  "start": 37.984,
+  "end": 38.278
+ },
+ {
+  "word": "cells",
+  "start": 38.278,
+  "end": 38.631
+ },
+ {
+  "word": "to",
+  "start": 38.631,
+  "end": 38.807
+ },
+ {
+  "word": "grow",
+  "start": 38.807,
+  "end": 39.101
+ },
+ {
+  "word": "new",
+  "start": 39.101,
+  "end": 39.336
+ },
+ {
+  "word": "hair.",
+  "start": 39.336,
+  "end": 39.689
+ },
+ {
+  "word": "Follow",
+  "start": 40.24,
+  "end": 40.678,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 40.678,
+  "end": 40.928,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 40.928,
+  "end": 41.24,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 41.24,
+  "end": 41.616,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 41.616,
+  "end": 42.116,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 42.116,
+  "end": 42.553,
+  "cta": true
+ }
+]

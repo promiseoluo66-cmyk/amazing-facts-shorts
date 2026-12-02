@@ -1,0 +1,6 @@
+SUCCESS
+Attempts: 3
+Topic: Why do we get goosebumps?
+Narration words: 110
+Scenes: 9
+Source URLs supplied: 5

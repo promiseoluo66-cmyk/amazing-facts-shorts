@@ -1,0 +1,101 @@
+[
+  {
+    "scene": 0,
+    "term": "goosebumps skin close up",
+    "found": false,
+    "sentence": "Your goosebumps are a leftover reflex from a furry ancestor.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps skin close up"
+    ]
+  },
+  {
+    "scene": 1,
+    "term": "goosebumps arm hair muscle",
+    "found": false,
+    "sentence": "Tiny muscles attached to each hair contract, and the skin around them bunches up.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps arm hair muscle"
+    ]
+  },
+  {
+    "scene": 2,
+    "term": "goosebumps adrenal glands kidneys",
+    "found": false,
+    "sentence": "The trigger is a stress hormone called adrenaline, made by two beanlike glands on top of your kidneys.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps adrenal glands kidneys"
+    ]
+  },
+  {
+    "scene": 3,
+    "term": "goosebumps animal fur insulation",
+    "found": false,
+    "sentence": "In animals with thick fur, the lifted hairs trap air and hold in heat.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps animal fur insulation"
+    ]
+  },
+  {
+    "scene": 4,
+    "term": "goosebumps human skin no fur",
+    "found": false,
+    "sentence": "We lost most of our body hair, so it doesn't protect us.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps human skin no fur"
+    ]
+  },
+  {
+    "scene": 5,
+    "term": "goosebumps mammal evolution",
+    "found": false,
+    "sentence": "This trait goes back to the earliest mammals and stuck around for over 66 million years.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps mammal evolution"
+    ]
+  },
+  {
+    "scene": 6,
+    "term": "goosebumps primates dinosaurs",
+    "found": false,
+    "sentence": "It reached primates around when dinosaurs went extinct.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps primates dinosaurs"
+    ]
+  },
+  {
+    "scene": 7,
+    "term": "goosebumps vestigial tailbone appendix",
+    "found": false,
+    "sentence": "Goosebumps are vestigial, like the tailbone and appendix.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps vestigial tailbone appendix"
+    ]
+  },
+  {
+    "scene": 8,
+    "term": "goosebumps hair follicle stem cells",
+    "found": false,
+    "sentence": "Prolonged cold may push stem cells to grow new hair.",
+    "judge_reason": "no candidate clips were found",
+    "judge_status": "empty",
+    "searches_tried": [
+      "goosebumps hair follicle stem cells"
+    ]
+  }
+]

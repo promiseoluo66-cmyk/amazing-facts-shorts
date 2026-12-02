@@ -1,0 +1,62 @@
+{
+  "ran": true,
+  "supported": 9,
+  "total": 9,
+  "flagged": 0,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "Your goosebumps are a leftover reflex from a furry ancestor.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "sentence": "Tiny muscles attached to each hair contract, and the skin around them bunches up.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "sentence": "The trigger is a stress hormone called adrenaline, made by two beanlike glands on top of your kidneys.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "In animals with thick fur, the lifted hairs trap air and hold in heat.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "sentence": "We lost most of our body hair, so it doesn't protect us.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "This trait goes back to the earliest mammals and stuck around for over 66 million years.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "sentence": "It reached primates around when dinosaurs went extinct.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "sentence": "Goosebumps are vestigial, like the tailbone and appendix.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "sentence": "Prolonged cold may push stem cells to grow new hair.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}

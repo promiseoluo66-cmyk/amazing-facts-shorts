@@ -1,0 +1,87 @@
+{
+  "title": "Why Do We Get Goosebumps?",
+  "hook": "Your goosebumps are a leftover reflex from a furry ancestor.",
+  "narration": "Your goosebumps are a leftover reflex from a furry ancestor. Tiny muscles attached to each hair contract, and the skin around them bunches up. The trigger is a stress hormone called adrenaline, made by two beanlike glands on top of your kidneys. In animals with thick fur, the lifted hairs trap air and hold in heat. We lost most of our body hair, so it doesn't protect us. This trait goes back to the earliest mammals and stuck around for over 66 million years. It reached primates around when dinosaurs went extinct. Goosebumps are vestigial, like the tailbone and appendix. Prolonged cold may push stem cells to grow new hair.",
+  "topic_word": "goosebumps",
+  "emphasis": [
+    "leftover reflex from a furry ancestor",
+    "stress hormone called adrenaline",
+    "doesn't protect us",
+    "earliest mammals",
+    "66 million years",
+    "tailbone and appendix"
+  ],
+  "scenes": [
+    {
+      "text": "Your goosebumps are a leftover reflex from a furry ancestor.",
+      "visual": "goosebumps skin close up"
+    },
+    {
+      "text": "Tiny muscles attached to each hair contract, and the skin around them bunches up.",
+      "visual": "goosebumps arm hair muscle"
+    },
+    {
+      "text": "The trigger is a stress hormone called adrenaline, made by two beanlike glands on top of your kidneys.",
+      "visual": "goosebumps adrenal glands kidneys"
+    },
+    {
+      "text": "In animals with thick fur, the lifted hairs trap air and hold in heat.",
+      "visual": "goosebumps animal fur insulation"
+    },
+    {
+      "text": "We lost most of our body hair, so it doesn't protect us.",
+      "visual": "goosebumps human skin no fur"
+    },
+    {
+      "text": "This trait goes back to the earliest mammals and stuck around for over 66 million years.",
+      "visual": "goosebumps mammal evolution"
+    },
+    {
+      "text": "It reached primates around when dinosaurs went extinct.",
+      "visual": "goosebumps primates dinosaurs"
+    },
+    {
+      "text": "Goosebumps are vestigial, like the tailbone and appendix.",
+      "visual": "goosebumps vestigial tailbone appendix"
+    },
+    {
+      "text": "Prolonged cold may push stem cells to grow new hair.",
+      "visual": "goosebumps hair follicle stem cells"
+    }
+  ],
+  "hashtags": [
+    "#goosebumps",
+    "#evolution",
+    "#humanbody",
+    "#sciencefacts"
+  ],
+  "claims_to_verify": [
+    "Goosebumps are a vestigial reflex inherited from long-haired ancestors.",
+    "Tiny muscles attached to hairs contract to create goosebumps.",
+    "Adrenaline triggers goosebumps.",
+    "In animals with thick fur, goosebumps trap insulating air and hold in heat.",
+    "In humans, goosebumps do not protect us.",
+    "The goosebump reflex goes back to the earliest mammals.",
+    "Goosebumps reached primates around the time dinosaurs went extinct.",
+    "Goosebumps are vestigial, like the tailbone and appendix.",
+    "Prolonged cold can trigger stem cells to make new hair."
+  ],
+  "used_sources": [
+    "Live Science: Goosebumps are a vestigial trait from long-haired ancestors; other examples include the tailbone and appendix.",
+    "Scientific American: Goosebumps are caused by tiny muscles attached to hairs, triggered by adrenaline; they help furry animals trap heat but are useless for humans.",
+    "Smithsonian Human Origins: Goosebumps are a reflex left over from when ancestors had long body hair.",
+    "Scientific American: Goosebumps are an evolutionary leftover, like muscles for ear wiggling.",
+    "PMC/National Institutes of Health: Cold triggers nerves to contract the muscles; persistent cold can signal hair follicle stem cells to make new hair."
+  ],
+  "visual_terms": [
+    "goosebumps skin close up",
+    "goosebumps arm hair muscle",
+    "goosebumps adrenal glands kidneys",
+    "goosebumps animal fur insulation",
+    "goosebumps human skin no fur",
+    "goosebumps mammal evolution",
+    "goosebumps primates dinosaurs",
+    "goosebumps vestigial tailbone appendix",
+    "goosebumps hair follicle stem cells"
+  ]
+}
