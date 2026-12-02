@@ -60,11 +60,11 @@ The renderer should use Python with Pillow drawing primitives and supersampling 
 
 ## 5. GonkaRouter model evaluation
 
-The repository's current DeepSeek calls use the existing Supabase proxy endpoint:
+The Stickman diagnostic clients call GonkaRouter directly at:
 
-`https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions`
+`https://api.gonkarouter.io/v1/chat/completions`
 
-Reuse the existing `GONKA_API_KEY` GitHub Actions secret. Never print, store in artifacts, or commit the key.
+No Supabase account or proxy is required. Reuse the existing `GONKA_API_KEY` GitHub Actions secret. Never print, store in artifacts, or commit the key.
 
 The model evaluation is a manual-only diagnostic and will make exactly one controlled test request per candidate model:
 - DeepSeek: `deepseek-ai/DeepSeek-V4-Flash-0731` (already used in the current repository).
