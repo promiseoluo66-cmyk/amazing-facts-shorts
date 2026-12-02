@@ -43,12 +43,20 @@ concurrency:
 jobs:
   validate:
     if: github.event_name == 'push'
+    permissions:
+      contents: read
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
       - name: Check Python syntax
         run: python3 -m compileall -q scripts tests
+      - name: Install Stickman renderer test dependencies
+        run: python3 -m pip install --quiet -r requirements-stickman.txt
+      - name: Install FFmpeg and fonts for real renderer integration test
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - name: Run footage policy tests
         run: python3 -m unittest discover -s tests -v
 

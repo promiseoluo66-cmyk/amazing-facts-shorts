@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "mode": "fixed",
+  "default_engine": "stock_footage",
+  "available_engines": [
+    "stock_footage",
+    "json_animation"
+  ],
+  "alternate_order": [
+    "stock_footage",
+    "json_animation"
+  ],
+  "state_path": "data/engine_routing_state.json",
+  "description": "Both video engines share the same topic discovery and research queue. Fixed mode keeps production on stock footage by default. JSON animation must be explicitly selected. Alternate mode, when deliberately enabled, alternates successive used topics between the configured engines."
+}
