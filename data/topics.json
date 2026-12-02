@@ -414,7 +414,15 @@
     "id": "T032",
     "topic": "Why do soap bubbles make a pop when they burst?",
     "query": "why soap bubbles pop sound",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-02 05:18 UTC",
+    "sources": [
+      "https://www.sciencenews.org/article/sound-soap-bubbles-pop-reveals-physics-behind-bursts",
+      "https://engineering.stanford.edu/news/pop-science-stanford-engineers-stop-soap-bubbles-swirling",
+      "https://en.wikipedia.org/wiki/Bubble_(physics)",
+      "https://www.smithsonianmag.com/smart-news/what-causes-sound-cracking-knuckles-scientists-have-finally-figured-it-out-180968642",
+      "https://www.smithsonianmag.com/innovation/the-science-behind-champagne-bubbles-180979272"
+    ]
   },
   {
     "id": "T033",
