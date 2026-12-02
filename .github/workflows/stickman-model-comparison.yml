@@ -26,4 +26,12 @@ jobs:
       - name: Run exactly one realistic benchmark request per model
         env:
           GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
-        run: python -m scripts.stickman.scene_benchmark
+        run: python -m scripts.stickman.scene_benchmark --report-path benchmark-report.json
+      - name: Upload sanitized benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-scene-benchmark-report
+          path: benchmark-report.json
+          if-no-files-found: warn
+          retention-days: 7
