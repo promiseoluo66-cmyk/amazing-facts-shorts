@@ -33,6 +33,13 @@ def provider_payload(content='{"ok":true}', usage=None):
 
 
 class StickmanModelTestTests(unittest.TestCase):
+    def test_api_url_uses_direct_gonkarouter_endpoint_without_supabase(self):
+        self.assertEqual(
+            model_test.API_URL,
+            "https://api.gonkarouter.io/v1/chat/completions",
+        )
+        self.assertNotIn("supabase", model_test.API_URL.lower())
+
     def test_candidate_allow_list_contains_only_remaining_models(self):
         self.assertEqual(len(model_test.CANDIDATE_MODELS), 2)
         self.assertIn("deepseek-ai/DeepSeek-V4-Flash-0731", model_test.CANDIDATE_MODELS)
