@@ -303,12 +303,17 @@ def _draw_prop(draw, prop, width, height):
     elif kind == "magnifier":
         draw.ellipse((x-r*.8,y-r*.8,x+r*.45,y+r*.45), outline=color, width=max(4,sw*3))
         draw.line((x+r*.25,y+r*.25,x+r*1.05,y+r*1.05), fill=outline, width=max(5,sw*3))
-    elif kind in ("gill", "leaf"):
+    elif kind == "leaf":
         draw.ellipse((x-r,y-r*.45,x+r,y+r*.45), fill=color, outline=outline, width=sw)
         draw.line((x-r*.85,y,x+r*.85,y), fill=outline, width=sw)
         for offset in (-.5,-.2,.2,.5):
             draw.line((x+offset*r,y,x+(offset-.2)*r,y-r*.28), fill=outline, width=sw)
             draw.line((x+offset*r,y,x+(offset+.2)*r,y+r*.28), fill=outline, width=sw)
+    elif kind == "gill":
+        for offset in (-.55,-.15,.25,.65):
+            draw.arc((x-r*.65,y+offset*r-r*.35,x+r*.35,y+offset*r+r*.35),
+                     260, 100, fill=color, width=max(3,sw*2))
+        draw.line((x-r*.65,y-r*.65,x-r*.65,y+r*.65),fill=outline,width=sw)
     elif kind == "molecule":
         nodes=[(-.65,.2),(-.2,-.45),(.35,-.25),(.65,.4)]
         for i in range(len(nodes)-1):
@@ -351,6 +356,12 @@ def _draw_prop(draw, prop, width, height):
         elif kind == "moon":
             draw.ellipse((x-r*.35,y-r*.75,x+r*.9,y+r*.75),fill=PALETTE["white"])
             draw.ellipse((x-r*.05,y-r*.9,x+r*1.05,y+r*.45),fill=BACKGROUND["night"][0])
+        elif kind == "planet":
+            draw.ellipse((x-r*1.35,y-r*.2,x+r*1.35,y+r*.2),outline="white",width=sw*2)
+            draw.ellipse((x-r*.4,y-r*.4,x+r*.4,y+r*.4),fill="white")
+        elif kind == "coin":
+            draw.ellipse((x-r*.65,y-r*.65,x+r*.65,y+r*.65),outline="white",width=sw*2)
+            draw.line((x,y-r*.4,x,y+r*.4),fill="white",width=sw*2)
         else:
             draw.ellipse((x-r*.4,y-r*.4,x+r*.4,y+r*.4),fill="white")
     elif kind == "tree":
@@ -365,13 +376,30 @@ def _draw_prop(draw, prop, width, height):
     elif kind in ("lightning","flame","ice_crystal","volcano","mountain"):
         if kind == "mountain":
             points=[(x-r,y+r*.7),(x-r*.25,y-r*.8),(x+r*.1,y-r*.2),(x+r*.4,y-r*.55),(x+r,y+r*.7)]
+            draw.polygon(points,fill=color,outline=outline)
+            draw.polygon([(x-r*.4,y+r*.1),(x-r*.25,y-r*.8),(x-r*.05,y+r*.1)],fill="white")
         elif kind == "volcano":
             points=[(x-r,y+r*.65),(x-r*.35,y-r*.2),(x,y-r*.85),(x+r*.35,y-r*.2),(x+r,y+r*.65)]
-        else:
-            points=[(x,y-r),(x-r*.45,y+r*.1),(x-r*.05,y+r*.1),(x-r*.25,y+r),(x+r*.55,y-r*.05),(x+r*.12,y-r*.05)]
-        draw.polygon(points,fill=color,outline=outline)
-        if kind == "volcano":
+            draw.polygon(points,fill=color,outline=outline)
             draw.arc((x-r*.25,y-r*.9,x+r*.25,y-r*.45),180,360,fill=PALETTE["danger"],width=sw*2)
+            draw.line((x,y-r*.5,x+r*.18,y+r*.35),fill=PALETTE["danger"],width=sw*2)
+        elif kind == "lightning":
+            draw.polygon([(x+r*.15,y-r),(x-r*.55,y+r*.05),(x-r*.08,y+r*.05),
+                          (x-r*.25,y+r),(x+r*.6,y-r*.15),(x+r*.12,y-r*.15)],
+                         fill=color,outline=outline)
+        elif kind == "flame":
+            draw.polygon([(x,y-r),(x-r*.45,y-r*.15),(x-r*.35,y+r*.55),
+                          (x,y+r),(x+r*.5,y+r*.45),(x+r*.4,y-r*.1)],
+                         fill=color,outline=outline)
+            draw.polygon([(x,y-r*.25),(x-r*.18,y+r*.25),(x,y+r*.65),
+                          (x+r*.2,y+r*.2)],fill=PALETTE["warning"])
+        else:
+            for angle in range(0,360,60):
+                a=math.radians(angle)
+                draw.line((x,y,x+math.cos(a)*r,y+math.sin(a)*r),
+                          fill=color,width=sw*3)
+            draw.polygon([(x,y-r*.25),(x+r*.2,y),(x,y+r*.25),(x-r*.2,y)],
+                         fill=PALETTE["white"],outline=color)
     elif kind == "battery":
         draw.rectangle((x-r,y-r*.55,x+r,y+r*.55),outline=outline,width=sw*2)
         draw.rectangle((x+r,y-r*.2,x+r*1.2,y+r*.2),fill=outline)
