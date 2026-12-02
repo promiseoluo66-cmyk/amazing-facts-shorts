@@ -1,0 +1,600 @@
+[
+ {
+  "word": "A",
+  "start": 0.0,
+  "end": 0.111
+ },
+ {
+  "word": "rocket",
+  "start": 0.111,
+  "end": 0.499
+ },
+ {
+  "word": "does",
+  "start": 0.499,
+  "end": 0.777
+ },
+ {
+  "word": "not",
+  "start": 0.777,
+  "end": 0.999
+ },
+ {
+  "word": "push",
+  "start": 0.999,
+  "end": 1.276
+ },
+ {
+  "word": "against",
+  "start": 1.276,
+  "end": 1.72
+ },
+ {
+  "word": "the",
+  "start": 1.72,
+  "end": 1.942
+ },
+ {
+  "word": "ground",
+  "start": 1.942,
+  "end": 2.331
+ },
+ {
+  "word": "or",
+  "start": 2.331,
+  "end": 2.497
+ },
+ {
+  "word": "air\u2014it",
+  "start": 2.497,
+  "end": 2.886
+ },
+ {
+  "word": "pushes",
+  "start": 2.886,
+  "end": 3.274
+ },
+ {
+  "word": "against",
+  "start": 3.274,
+  "end": 3.718
+ },
+ {
+  "word": "its",
+  "start": 3.718,
+  "end": 3.94
+ },
+ {
+  "word": "own",
+  "start": 3.94,
+  "end": 4.162
+ },
+ {
+  "word": "exhaust.",
+  "start": 4.162,
+  "end": 4.661
+ },
+ {
+  "word": "Rockets",
+  "start": 4.841,
+  "end": 5.322
+ },
+ {
+  "word": "work",
+  "start": 5.322,
+  "end": 5.623
+ },
+ {
+  "word": "in",
+  "start": 5.623,
+  "end": 5.803
+ },
+ {
+  "word": "space",
+  "start": 5.803,
+  "end": 6.163
+ },
+ {
+  "word": "because",
+  "start": 6.163,
+  "end": 6.644
+ },
+ {
+  "word": "they",
+  "start": 6.644,
+  "end": 6.945
+ },
+ {
+  "word": "carry",
+  "start": 6.945,
+  "end": 7.305
+ },
+ {
+  "word": "their",
+  "start": 7.305,
+  "end": 7.666
+ },
+ {
+  "word": "own",
+  "start": 7.666,
+  "end": 7.906
+ },
+ {
+  "word": "oxygen.",
+  "start": 7.906,
+  "end": 8.387
+ },
+ {
+  "word": "A",
+  "start": 8.567,
+  "end": 8.707
+ },
+ {
+  "word": "jet",
+  "start": 8.707,
+  "end": 8.987
+ },
+ {
+  "word": "engine",
+  "start": 8.987,
+  "end": 9.476
+ },
+ {
+  "word": "needs",
+  "start": 9.476,
+  "end": 9.896
+ },
+ {
+  "word": "outside",
+  "start": 9.896,
+  "end": 10.455
+ },
+ {
+  "word": "air,",
+  "start": 10.455,
+  "end": 10.805
+ },
+ {
+  "word": "so",
+  "start": 10.805,
+  "end": 11.015
+ },
+ {
+  "word": "a",
+  "start": 11.015,
+  "end": 11.154
+ },
+ {
+  "word": "vacuum",
+  "start": 11.154,
+  "end": 11.644
+ },
+ {
+  "word": "kills",
+  "start": 11.644,
+  "end": 12.064
+ },
+ {
+  "word": "its",
+  "start": 12.064,
+  "end": 12.343
+ },
+ {
+  "word": "thrust.",
+  "start": 12.343,
+  "end": 12.903
+ },
+ {
+  "word": "A",
+  "start": 13.083,
+  "end": 13.207
+ },
+ {
+  "word": "rocket",
+  "start": 13.207,
+  "end": 13.642
+ },
+ {
+  "word": "carries",
+  "start": 13.642,
+  "end": 14.139
+ },
+ {
+  "word": "fuel",
+  "start": 14.139,
+  "end": 14.45
+ },
+ {
+  "word": "and",
+  "start": 14.45,
+  "end": 14.698
+ },
+ {
+  "word": "oxidizer,",
+  "start": 14.698,
+  "end": 15.32
+ },
+ {
+  "word": "and",
+  "start": 15.32,
+  "end": 15.568
+ },
+ {
+  "word": "the",
+  "start": 15.568,
+  "end": 15.817
+ },
+ {
+  "word": "oxidizer",
+  "start": 15.817,
+  "end": 16.376
+ },
+ {
+  "word": "weighs",
+  "start": 16.376,
+  "end": 16.811
+ },
+ {
+  "word": "far",
+  "start": 16.811,
+  "end": 17.059
+ },
+ {
+  "word": "more",
+  "start": 17.059,
+  "end": 17.37
+ },
+ {
+  "word": "than",
+  "start": 17.37,
+  "end": 17.681
+ },
+ {
+  "word": "the",
+  "start": 17.681,
+  "end": 17.929
+ },
+ {
+  "word": "fuel.",
+  "start": 17.929,
+  "end": 18.302
+ },
+ {
+  "word": "To",
+  "start": 18.853,
+  "end": 19.032,
+  "reveal": true
+ },
+ {
+  "word": "reach",
+  "start": 19.032,
+  "end": 19.39
+ },
+ {
+  "word": "Earth",
+  "start": 19.39,
+  "end": 19.749
+ },
+ {
+  "word": "orbit,",
+  "start": 19.749,
+  "end": 20.167
+ },
+ {
+  "word": "propellant",
+  "start": 20.167,
+  "end": 20.824
+ },
+ {
+  "word": "is",
+  "start": 20.824,
+  "end": 21.004
+ },
+ {
+  "word": "usually",
+  "start": 21.004,
+  "end": 21.482
+ },
+ {
+  "word": "at",
+  "start": 21.482,
+  "end": 21.661
+ },
+ {
+  "word": "least",
+  "start": 21.661,
+  "end": 22.019
+ },
+ {
+  "word": "20",
+  "start": 22.019,
+  "end": 22.199
+ },
+ {
+  "word": "times",
+  "start": 22.199,
+  "end": 22.557
+ },
+ {
+  "word": "more",
+  "start": 22.557,
+  "end": 22.856
+ },
+ {
+  "word": "massive",
+  "start": 22.856,
+  "end": 23.334
+ },
+ {
+  "word": "than",
+  "start": 23.334,
+  "end": 23.632
+ },
+ {
+  "word": "the",
+  "start": 23.632,
+  "end": 23.871
+ },
+ {
+  "word": "payload.",
+  "start": 23.871,
+  "end": 24.409
+ },
+ {
+  "word": "The",
+  "start": 24.96,
+  "end": 25.221,
+  "reveal": true
+ },
+ {
+  "word": "rocket",
+  "start": 25.221,
+  "end": 25.679
+ },
+ {
+  "word": "must",
+  "start": 25.679,
+  "end": 26.006
+ },
+ {
+  "word": "hit",
+  "start": 26.006,
+  "end": 26.267
+ },
+ {
+  "word": "about",
+  "start": 26.267,
+  "end": 26.66
+ },
+ {
+  "word": "8",
+  "start": 26.66,
+  "end": 26.791
+ },
+ {
+  "word": "kilometers",
+  "start": 26.791,
+  "end": 27.51
+ },
+ {
+  "word": "per",
+  "start": 27.51,
+  "end": 27.771
+ },
+ {
+  "word": "second\u201425",
+  "start": 27.771,
+  "end": 28.425
+ },
+ {
+  "word": "times",
+  "start": 28.425,
+  "end": 28.817
+ },
+ {
+  "word": "faster",
+  "start": 28.817,
+  "end": 29.275
+ },
+ {
+  "word": "than",
+  "start": 29.275,
+  "end": 29.602
+ },
+ {
+  "word": "a",
+  "start": 29.602,
+  "end": 29.733
+ },
+ {
+  "word": "passenger",
+  "start": 29.733,
+  "end": 30.387
+ },
+ {
+  "word": "jet.",
+  "start": 30.387,
+  "end": 30.714
+ },
+ {
+  "word": "That",
+  "start": 30.894,
+  "end": 31.196
+ },
+ {
+  "word": "is",
+  "start": 31.196,
+  "end": 31.378
+ },
+ {
+  "word": "why",
+  "start": 31.378,
+  "end": 31.62
+ },
+ {
+  "word": "most",
+  "start": 31.62,
+  "end": 31.922
+ },
+ {
+  "word": "of",
+  "start": 31.922,
+  "end": 32.104
+ },
+ {
+  "word": "a",
+  "start": 32.104,
+  "end": 32.225
+ },
+ {
+  "word": "rocket",
+  "start": 32.225,
+  "end": 32.648
+ },
+ {
+  "word": "is",
+  "start": 32.648,
+  "end": 32.83
+ },
+ {
+  "word": "propellant.",
+  "start": 32.83,
+  "end": 33.556
+ },
+ {
+  "word": "Exhaust",
+  "start": 33.736,
+  "end": 34.208
+ },
+ {
+  "word": "shoots",
+  "start": 34.208,
+  "end": 34.621
+ },
+ {
+  "word": "out",
+  "start": 34.621,
+  "end": 34.857
+ },
+ {
+  "word": "at",
+  "start": 34.857,
+  "end": 35.034
+ },
+ {
+  "word": "high",
+  "start": 35.034,
+  "end": 35.329
+ },
+ {
+  "word": "speed,",
+  "start": 35.329,
+  "end": 35.742
+ },
+ {
+  "word": "and",
+  "start": 35.742,
+  "end": 35.978
+ },
+ {
+  "word": "the",
+  "start": 35.978,
+  "end": 36.215
+ },
+ {
+  "word": "reaction",
+  "start": 36.215,
+  "end": 36.746
+ },
+ {
+  "word": "pushes",
+  "start": 36.746,
+  "end": 37.159
+ },
+ {
+  "word": "the",
+  "start": 37.159,
+  "end": 37.395
+ },
+ {
+  "word": "rocket",
+  "start": 37.395,
+  "end": 37.808
+ },
+ {
+  "word": "forward.",
+  "start": 37.808,
+  "end": 38.339
+ },
+ {
+  "word": "Rocket",
+  "start": 38.519,
+  "end": 38.972
+ },
+ {
+  "word": "engines",
+  "start": 38.972,
+  "end": 39.49
+ },
+ {
+  "word": "are",
+  "start": 39.49,
+  "end": 39.749
+ },
+ {
+  "word": "more",
+  "start": 39.749,
+  "end": 40.073
+ },
+ {
+  "word": "efficient",
+  "start": 40.073,
+  "end": 40.72
+ },
+ {
+  "word": "in",
+  "start": 40.72,
+  "end": 40.914
+ },
+ {
+  "word": "space.",
+  "start": 40.914,
+  "end": 41.367
+ },
+ {
+  "word": "Follow",
+  "start": 41.918,
+  "end": 42.364,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 42.364,
+  "end": 42.619,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 42.619,
+  "end": 42.938,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 42.938,
+  "end": 43.321,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 43.321,
+  "end": 43.831,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 43.831,
+  "end": 44.277,
+  "cta": true
+ }
+]
