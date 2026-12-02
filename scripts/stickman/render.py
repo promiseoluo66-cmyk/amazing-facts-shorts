@@ -178,9 +178,12 @@ def _draw_character(draw, character, width, height):
     pose = character["pose"]
     arm_y = body_top + 65 * scale
     if pose in ("pointing_left", "pointing_right"):
-        side = (-1 if pose == "pointing_left" else 1) * direction
+        side = -1 if pose == "pointing_left" else 1
         arms = [(x, arm_y, x + side * 150 * scale, arm_y - 55 * scale)]
-    elif pose in ("celebrating", "waving", "surprised"):
+    elif pose == "waving":
+        arms = [(x, arm_y, x - 90 * scale, arm_y + 95 * scale),
+                (x, arm_y, x + 105 * scale, arm_y - 120 * scale)]
+    elif pose in ("celebrating", "surprised"):
         arms = [(x, arm_y, x - 105 * scale, arm_y - 110 * scale),
                 (x, arm_y, x + 105 * scale, arm_y - 110 * scale)]
     elif pose == "thinking":
