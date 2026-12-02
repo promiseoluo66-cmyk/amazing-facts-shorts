@@ -43,15 +43,13 @@ Main implementation: `scripts/stickman/pipeline.py`, `scripts/stickman/qc.py`, `
 - No production workflow dispatch, Telegram delivery, YouTube upload, or merge to `main`.
 - A technical pass does not replace owner review of the rendered video.
 
-
 ## Verification results
 
-- GitHub Actions run [#46724611366](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/46724611366): **105 tests passed**.
-- The run installed FFmpeg and executed the real MP4 render → quality-gate integration test; it was not skipped.
+- GitHub Actions run [#46724611366](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/46724611366): 105 tests passed.
+- That run installed FFmpeg and executed the real MP4 render → quality-gate integration test; it was not skipped.
 - `python -m compileall -q scripts/stickman` passed.
 - The Make video push-validation run [#46724611415](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/46724611415) passed; its separate video job was skipped as required for a push event.
 - No AI/API request, model credit, production dispatch, Telegram delivery or YouTube upload occurred.
-
 
 ## Stage 5 — Final regression and release-readiness review
 
@@ -63,8 +61,8 @@ Main implementation: `scripts/stickman/pipeline.py`, `scripts/stickman/qc.py`, `
 - [x] Compare branch history with `main` and the original `stickman-engine` branch; both are divergent, so no merge or rebase is performed.
 - [x] Fix a narration integrity gap: reject extra Piper word timings beyond the exact approved script.
 - [x] Add a regression test for trailing unapproved Piper words.
-- [x] Run the complete offline test suite on the Stage 5 code revision: **106 tests passed**; one real-media test was skipped because FFmpeg was not installed in that validation job (run #46726450447).
+- [x] Run the complete offline test suite on the Stage 5 code revision: **106 tests passed** (run #46726450447; the real-media test was skipped there because FFmpeg was absent).
 - [x] Python syntax/compile validation passed on the Stage 5 code revision (run #46727112660, step `Check Python syntax`).
-- [ ] Confirm the real FFmpeg integration test passes again on the final Stage 5 code revision; the follow-up job is installing FFmpeg and fonts (run #46727112660).
+- [x] Fresh final-code FFmpeg integration verified in [run #46727112660](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/46727112660): FFmpeg/fonts installed; `test_real_mp4_render_passes_stickman_quality_gate` ran and passed; **106 tests passed, zero skipped**.
 
-Stage 5 remains offline-only. No model request, credit spend, production routing change, merge, Telegram delivery or YouTube upload is permitted as part of this review.
+Stage 5 remains offline-only. No model request, credit spend, production routing change, merge, Telegram delivery or YouTube upload occurred as part of this review.
