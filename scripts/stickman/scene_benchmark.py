@@ -243,7 +243,7 @@ def _write_report(report_path, report):
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_name(target.name + ".tmp")
     temporary.write_text(
-        json.dumps(report, sort_keys=True, indent=2) + "\\n",
+        json.dumps(report, sort_keys=True, indent=2) + "\n",
         encoding="utf-8",
     )
     temporary.replace(target)
