@@ -442,7 +442,15 @@
     "id": "T034",
     "topic": "Why do we get goosebumps?",
     "query": "why humans get goosebumps evolution",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-02 15:23 UTC",
+    "sources": [
+      "https://www.livescience.com/32349-what-causes-goose-bumps.html",
+      "https://www.scientificamerican.com/article/why-do-humans-get-goosebu",
+      "https://humanorigins.si.edu/education/fun-facts/why-do-we-get-goose-bumps",
+      "https://www.scientificamerican.com/article/goose-bumps-extra-nipples-and-leftover-tails-remind-us-of-what-we-once-were",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540726"
+    ]
   },
   {
     "id": "T035",
