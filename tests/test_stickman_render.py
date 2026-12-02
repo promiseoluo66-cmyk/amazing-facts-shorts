@@ -95,13 +95,11 @@ class StickmanRenderTests(unittest.TestCase):
 
     def test_domain_specific_props_do_not_fall_back_to_generic_placeholder(self):
         from PIL import Image, ImageDraw
-        domain_props = [
-            "octopus", "fish", "heart", "gill", "blood_drop", "water_drop",
-            "oxygen_bubble", "magnifier", "molecule", "cell", "brain", "clock",
-            "battery", "cloud", "gear", "book", "globe", "ship", "mountain",
-            "volcano", "atom", "dna", "microscope", "thermometer", "ruler",
-            "balance_scale", "container",
-        ]
+        import json
+        from pathlib import Path
+        schema_path = Path(__file__).parents[1] / "scripts" / "stickman" / "scene.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        domain_props = schema["$defs"]["prop"]["properties"]["kind"]["enum"]
 
         def render_prop(kind):
             image = Image.new("RGB", (240, 240), "white")
@@ -123,6 +121,8 @@ class StickmanRenderTests(unittest.TestCase):
                     render_prop(kind), generic,
                     "%s is still rendered as the generic placeholder" % kind,
                 )
+        with self.assertRaises(render.RenderError):
+            render_prop("not_a_schema_prop")
 
     def test_supported_character_poses_have_distinct_body_geometry(self):
         from PIL import Image, ImageDraw
