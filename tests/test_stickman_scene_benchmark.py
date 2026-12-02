@@ -1,6 +1,9 @@
 """Offline tests for the real-schema scene-planning benchmark."""
 import json
+import socket
+import tempfile
 import unittest
+import urllib.error
 from unittest.mock import patch
 from scripts.stickman import scene_benchmark as bench
 
@@ -55,5 +58,101 @@ class SceneBenchmarkTests(unittest.TestCase):
         self.assertFalse(result["schema_valid"])
         self.assertIsNone(result["metrics"])
         self.assertEqual(result["error"], "scene_plan_validation_failed")
+
+    def test_wrapped_socket_timeout_is_classified_as_timeout(self):
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            side_effect=urllib.error.URLError(socket.timeout("private timeout detail")),
+        ):
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertEqual(result["error"], "network_timeout")
+        self.assertNotIn("private timeout detail", json.dumps(result))
+
+    def test_duplicate_keys_in_provider_response_are_rejected(self):
+        class DuplicateEnvelope(Response):
+            def read(self, size=-1):
+                return b'{"choices":[],"choices":[]}'
+
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            return_value=DuplicateEnvelope(),
+        ):
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertEqual(result["error"], "invalid_response_json")
+        self.assertFalse(result["passed"])
+
+    def test_nonstandard_json_number_in_scene_plan_is_rejected(self):
+        class NonstandardPlan(Response):
+            def read(self, size=-1):
+                payload = {"choices": [{"message": {"content": '{"schema_version":1,"source_script_sha256":"bad","scenes":[],"extra":NaN}'}}]}
+                return json.dumps(payload).encode("utf-8")
+
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            return_value=NonstandardPlan(),
+        ):
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertEqual(result["error"], "scene_plan_validation_failed")
+        self.assertFalse(result["schema_valid"])
+        self.assertIsNone(result["metrics"])
+
+    def test_cli_returns_nonzero_and_saves_report_when_a_candidate_fails(self):
+        results = [
+            {
+                "model": bench.CANDIDATE_MODELS[0],
+                "accepted": True,
+                "passed": True,
+                "schema_valid": True,
+                "approved_script_binding_valid": True,
+            },
+            {
+                "model": bench.CANDIDATE_MODELS[1],
+                "accepted": True,
+                "passed": False,
+                "schema_valid": False,
+                "approved_script_binding_valid": False,
+                "error": "scene_plan_validation_failed",
+            },
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = directory + "/benchmark-report.json"
+            with patch("scripts.stickman.scene_benchmark.run_benchmark", return_value={
+                "diagnostic": "stickman_scene_planning_benchmark",
+                "expected_models": list(bench.CANDIDATE_MODELS),
+                "results": results,
+            }):
+                with patch("builtins.print"):
+                    code = bench.main(["--report-path", report_path])
+            with open(report_path, encoding="utf-8") as handle:
+                saved = json.load(handle)
+        self.assertEqual(code, 1)
+        self.assertTrue(saved["completed"])
+        self.assertFalse(saved["all_candidates_passed"])
+        self.assertEqual(len(saved["results"]), 2)
+
+    def test_cli_returns_zero_only_when_both_candidates_pass(self):
+        passing_results = [
+            {
+                "model": model,
+                "accepted": True,
+                "passed": True,
+                "schema_valid": True,
+                "approved_script_binding_valid": True,
+            }
+            for model in bench.CANDIDATE_MODELS
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = directory + "/benchmark-report.json"
+            with patch("scripts.stickman.scene_benchmark.run_benchmark", return_value={
+                "diagnostic": "stickman_scene_planning_benchmark",
+                "expected_models": list(bench.CANDIDATE_MODELS),
+                "results": passing_results,
+            }):
+                with patch("builtins.print"):
+                    code = bench.main(["--report-path", report_path])
+            with open(report_path, encoding="utf-8") as handle:
+                saved = json.load(handle)
+        self.assertEqual(code, 0)
+        self.assertTrue(saved["all_candidates_passed"])
 
 if __name__ == "__main__": unittest.main()
