@@ -1,0 +1,80 @@
+{
+  "ran": true,
+  "supported": 3,
+  "total": 12,
+  "flagged": 8,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "A bird’s eye can literally see Earth’s magnetic field lines.",
+      "verdict": "partly",
+      "note": "Sources say 'appear to be able to see', not literally confirmed"
+    },
+    {
+      "n": 2,
+      "sentence": "Migratory birds fly thousands of miles with pinpoint accuracy.",
+      "verdict": "partly",
+      "note": "Sources say remarkable accuracy, not pinpoint"
+    },
+    {
+      "n": 3,
+      "sentence": "How?",
+      "verdict": "no_claim",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "sentence": "They use a map-and-compass system built into their bodies.",
+      "verdict": "partly",
+      "note": "Sources describe map-and-compass concept, not 'built into bodies'"
+    },
+    {
+      "n": 5,
+      "sentence": "The compass part uses stars, the sun, and Earth’s magnetic field.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "sentence": "Recent studies show that tiny chemical reactions in a bird’s eye create quantum effects.",
+      "verdict": "partly",
+      "note": "Source says evidence suggests, not 'show' or 'create'"
+    },
+    {
+      "n": 7,
+      "sentence": "These radical pairs act like a living compass needle.",
+      "verdict": "unsupported",
+      "note": "Source says bird compass does not behave like a compass needle"
+    },
+    {
+      "n": 8,
+      "sentence": "The brain processes this visual magnetic info in a region called Cluster N.",
+      "verdict": "partly",
+      "note": "Sources mention eye-Cluster N connection, not explicit processing"
+    },
+    {
+      "n": 9,
+      "sentence": "Birds also sense magnetic intensity through nerves in their beak, which helps them judge their latitude.",
+      "verdict": "partly",
+      "note": "Sources say trigeminal nerve, not specifically beak or latitude"
+    },
+    {
+      "n": 10,
+      "sentence": "So when a young bird flies south for the first time, it already knows which way to go.",
+      "verdict": "partly",
+      "note": "Source says correct direction on first migration, not specifically south"
+    },
+    {
+      "n": 11,
+      "sentence": "It just doesn't know how far.",
+      "verdict": "supported",
+      "note": ""
+    },
+    {
+      "n": 12,
+      "sentence": "Experience and landmarks finish the job.",
+      "verdict": "supported",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,648 @@
+[
+ {
+  "word": "A",
+  "start": 0.0,
+  "end": 0.12
+ },
+ {
+  "word": "bird\u2019s",
+  "start": 0.12,
+  "end": 0.54
+ },
+ {
+  "word": "eye",
+  "start": 0.54,
+  "end": 0.78
+ },
+ {
+  "word": "can",
+  "start": 0.78,
+  "end": 1.02
+ },
+ {
+  "word": "literally",
+  "start": 1.02,
+  "end": 1.62
+ },
+ {
+  "word": "see",
+  "start": 1.62,
+  "end": 1.861
+ },
+ {
+  "word": "Earth\u2019s",
+  "start": 1.861,
+  "end": 2.341
+ },
+ {
+  "word": "magnetic",
+  "start": 2.341,
+  "end": 2.881
+ },
+ {
+  "word": "field",
+  "start": 2.881,
+  "end": 3.241
+ },
+ {
+  "word": "lines.",
+  "start": 3.241,
+  "end": 3.661
+ },
+ {
+  "word": "Migratory",
+  "start": 3.841,
+  "end": 4.504
+ },
+ {
+  "word": "birds",
+  "start": 4.504,
+  "end": 4.901
+ },
+ {
+  "word": "fly",
+  "start": 4.901,
+  "end": 5.166
+ },
+ {
+  "word": "thousands",
+  "start": 5.166,
+  "end": 5.828
+ },
+ {
+  "word": "of",
+  "start": 5.828,
+  "end": 6.027
+ },
+ {
+  "word": "miles",
+  "start": 6.027,
+  "end": 6.424
+ },
+ {
+  "word": "with",
+  "start": 6.424,
+  "end": 6.755
+ },
+ {
+  "word": "pinpoint",
+  "start": 6.755,
+  "end": 7.351
+ },
+ {
+  "word": "accuracy.",
+  "start": 7.351,
+  "end": 8.014
+ },
+ {
+  "word": "How?",
+  "start": 8.194,
+  "end": 8.984
+ },
+ {
+  "word": "They",
+  "start": 9.164,
+  "end": 9.447
+ },
+ {
+  "word": "use",
+  "start": 9.447,
+  "end": 9.673
+ },
+ {
+  "word": "a",
+  "start": 9.673,
+  "end": 9.786
+ },
+ {
+  "word": "map-and-compass",
+  "start": 9.786,
+  "end": 10.691
+ },
+ {
+  "word": "system",
+  "start": 10.691,
+  "end": 11.087
+ },
+ {
+  "word": "built",
+  "start": 11.087,
+  "end": 11.426
+ },
+ {
+  "word": "into",
+  "start": 11.426,
+  "end": 11.709
+ },
+ {
+  "word": "their",
+  "start": 11.709,
+  "end": 12.048
+ },
+ {
+  "word": "bodies.",
+  "start": 12.048,
+  "end": 12.5
+ },
+ {
+  "word": "The",
+  "start": 12.68,
+  "end": 12.953
+ },
+ {
+  "word": "compass",
+  "start": 12.953,
+  "end": 13.498
+ },
+ {
+  "word": "part",
+  "start": 13.498,
+  "end": 13.839
+ },
+ {
+  "word": "uses",
+  "start": 13.839,
+  "end": 14.18
+ },
+ {
+  "word": "stars,",
+  "start": 14.18,
+  "end": 14.657
+ },
+ {
+  "word": "the",
+  "start": 14.657,
+  "end": 14.929
+ },
+ {
+  "word": "sun,",
+  "start": 14.929,
+  "end": 15.27
+ },
+ {
+  "word": "and",
+  "start": 15.27,
+  "end": 15.543
+ },
+ {
+  "word": "Earth\u2019s",
+  "start": 15.543,
+  "end": 16.088
+ },
+ {
+  "word": "magnetic",
+  "start": 16.088,
+  "end": 16.701
+ },
+ {
+  "word": "field.",
+  "start": 16.701,
+  "end": 17.178
+ },
+ {
+  "word": "Recent",
+  "start": 17.358,
+  "end": 17.746
+ },
+ {
+  "word": "studies",
+  "start": 17.746,
+  "end": 18.189
+ },
+ {
+  "word": "show",
+  "start": 18.189,
+  "end": 18.466
+ },
+ {
+  "word": "that",
+  "start": 18.466,
+  "end": 18.743
+ },
+ {
+  "word": "tiny",
+  "start": 18.743,
+  "end": 19.019
+ },
+ {
+  "word": "chemical",
+  "start": 19.019,
+  "end": 19.518
+ },
+ {
+  "word": "reactions",
+  "start": 19.518,
+  "end": 20.072
+ },
+ {
+  "word": "in",
+  "start": 20.072,
+  "end": 20.238
+ },
+ {
+  "word": "a",
+  "start": 20.238,
+  "end": 20.348
+ },
+ {
+  "word": "bird\u2019s",
+  "start": 20.348,
+  "end": 20.736
+ },
+ {
+  "word": "eye",
+  "start": 20.736,
+  "end": 20.957
+ },
+ {
+  "word": "create",
+  "start": 20.957,
+  "end": 21.345
+ },
+ {
+  "word": "quantum",
+  "start": 21.345,
+  "end": 21.788
+ },
+ {
+  "word": "effects.",
+  "start": 21.788,
+  "end": 22.286
+ },
+ {
+  "word": "These",
+  "start": 22.467,
+  "end": 22.833
+ },
+ {
+  "word": "radical",
+  "start": 22.833,
+  "end": 23.322
+ },
+ {
+  "word": "pairs",
+  "start": 23.322,
+  "end": 23.689
+ },
+ {
+  "word": "act",
+  "start": 23.689,
+  "end": 23.934
+ },
+ {
+  "word": "like",
+  "start": 23.934,
+  "end": 24.239
+ },
+ {
+  "word": "a",
+  "start": 24.239,
+  "end": 24.361
+ },
+ {
+  "word": "living",
+  "start": 24.361,
+  "end": 24.789
+ },
+ {
+  "word": "compass",
+  "start": 24.789,
+  "end": 25.278
+ },
+ {
+  "word": "needle.",
+  "start": 25.278,
+  "end": 25.767
+ },
+ {
+  "word": "The",
+  "start": 25.947,
+  "end": 26.195
+ },
+ {
+  "word": "brain",
+  "start": 26.195,
+  "end": 26.567
+ },
+ {
+  "word": "processes",
+  "start": 26.567,
+  "end": 27.186
+ },
+ {
+  "word": "this",
+  "start": 27.186,
+  "end": 27.496
+ },
+ {
+  "word": "visual",
+  "start": 27.496,
+  "end": 27.929
+ },
+ {
+  "word": "magnetic",
+  "start": 27.929,
+  "end": 28.487
+ },
+ {
+  "word": "info",
+  "start": 28.487,
+  "end": 28.797
+ },
+ {
+  "word": "in",
+  "start": 28.797,
+  "end": 28.982
+ },
+ {
+  "word": "a",
+  "start": 28.982,
+  "end": 29.106
+ },
+ {
+  "word": "region",
+  "start": 29.106,
+  "end": 29.54
+ },
+ {
+  "word": "called",
+  "start": 29.54,
+  "end": 29.973
+ },
+ {
+  "word": "Cluster",
+  "start": 29.973,
+  "end": 30.469
+ },
+ {
+  "word": "N.",
+  "start": 30.469,
+  "end": 30.655
+ },
+ {
+  "word": "Birds",
+  "start": 30.835,
+  "end": 31.149
+ },
+ {
+  "word": "also",
+  "start": 31.149,
+  "end": 31.411
+ },
+ {
+  "word": "sense",
+  "start": 31.411,
+  "end": 31.725
+ },
+ {
+  "word": "magnetic",
+  "start": 31.725,
+  "end": 32.196
+ },
+ {
+  "word": "intensity",
+  "start": 32.196,
+  "end": 32.72
+ },
+ {
+  "word": "through",
+  "start": 32.72,
+  "end": 33.138
+ },
+ {
+  "word": "nerves",
+  "start": 33.138,
+  "end": 33.505
+ },
+ {
+  "word": "in",
+  "start": 33.505,
+  "end": 33.662
+ },
+ {
+  "word": "their",
+  "start": 33.662,
+  "end": 33.976
+ },
+ {
+  "word": "beak,",
+  "start": 33.976,
+  "end": 34.29
+ },
+ {
+  "word": "which",
+  "start": 34.29,
+  "end": 34.604
+ },
+ {
+  "word": "helps",
+  "start": 34.604,
+  "end": 34.919
+ },
+ {
+  "word": "them",
+  "start": 34.919,
+  "end": 35.18
+ },
+ {
+  "word": "judge",
+  "start": 35.18,
+  "end": 35.495
+ },
+ {
+  "word": "their",
+  "start": 35.495,
+  "end": 35.809
+ },
+ {
+  "word": "latitude.",
+  "start": 35.809,
+  "end": 36.332
+ },
+ {
+  "word": "So",
+  "start": 36.512,
+  "end": 36.675
+ },
+ {
+  "word": "when",
+  "start": 36.675,
+  "end": 36.945
+ },
+ {
+  "word": "a",
+  "start": 36.945,
+  "end": 37.053
+ },
+ {
+  "word": "young",
+  "start": 37.053,
+  "end": 37.378
+ },
+ {
+  "word": "bird",
+  "start": 37.378,
+  "end": 37.649
+ },
+ {
+  "word": "flies",
+  "start": 37.649,
+  "end": 37.973
+ },
+ {
+  "word": "south",
+  "start": 37.973,
+  "end": 38.298
+ },
+ {
+  "word": "for",
+  "start": 38.298,
+  "end": 38.514
+ },
+ {
+  "word": "the",
+  "start": 38.514,
+  "end": 38.731
+ },
+ {
+  "word": "first",
+  "start": 38.731,
+  "end": 39.055
+ },
+ {
+  "word": "time,",
+  "start": 39.055,
+  "end": 39.38
+ },
+ {
+  "word": "it",
+  "start": 39.38,
+  "end": 39.542
+ },
+ {
+  "word": "already",
+  "start": 39.542,
+  "end": 39.975
+ },
+ {
+  "word": "knows",
+  "start": 39.975,
+  "end": 40.3
+ },
+ {
+  "word": "which",
+  "start": 40.3,
+  "end": 40.624
+ },
+ {
+  "word": "way",
+  "start": 40.624,
+  "end": 40.841
+ },
+ {
+  "word": "to",
+  "start": 40.841,
+  "end": 41.003
+ },
+ {
+  "word": "go.",
+  "start": 41.003,
+  "end": 41.22
+ },
+ {
+  "word": "It",
+  "start": 41.4,
+  "end": 41.597
+ },
+ {
+  "word": "just",
+  "start": 41.597,
+  "end": 41.927
+ },
+ {
+  "word": "doesn't",
+  "start": 41.927,
+  "end": 42.453
+ },
+ {
+  "word": "know",
+  "start": 42.453,
+  "end": 42.783
+ },
+ {
+  "word": "how",
+  "start": 42.783,
+  "end": 43.046
+ },
+ {
+  "word": "far.",
+  "start": 43.046,
+  "end": 43.376
+ },
+ {
+  "word": "Experience",
+  "start": 43.556,
+  "end": 44.36
+ },
+ {
+  "word": "and",
+  "start": 44.36,
+  "end": 44.653
+ },
+ {
+  "word": "landmarks",
+  "start": 44.653,
+  "end": 45.384
+ },
+ {
+  "word": "finish",
+  "start": 45.384,
+  "end": 45.896
+ },
+ {
+  "word": "the",
+  "start": 45.896,
+  "end": 46.189
+ },
+ {
+  "word": "job.",
+  "start": 46.189,
+  "end": 46.554
+ },
+ {
+  "word": "Follow",
+  "start": 47.105,
+  "end": 47.553,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 47.553,
+  "end": 47.81,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 47.81,
+  "end": 48.13,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 48.13,
+  "end": 48.515,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 48.515,
+  "end": 49.027,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 49.027,
+  "end": 49.476,
+  "cta": true
+ }
+]
