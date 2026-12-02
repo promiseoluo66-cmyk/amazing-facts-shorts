@@ -1,0 +1,4 @@
+{
+  "ran": false,
+  "reason": "Could not read the fact-check answer (JSONDecodeError)"
+}

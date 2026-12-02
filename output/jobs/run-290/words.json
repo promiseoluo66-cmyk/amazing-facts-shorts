@@ -1,0 +1,578 @@
+[
+ {
+  "word": "That",
+  "start": 0.0,
+  "end": 0.261
+ },
+ {
+  "word": "little",
+  "start": 0.261,
+  "end": 0.627
+ },
+ {
+  "word": "pop",
+  "start": 0.627,
+  "end": 0.836
+ },
+ {
+  "word": "is",
+  "start": 0.836,
+  "end": 0.992
+ },
+ {
+  "word": "actually",
+  "start": 0.992,
+  "end": 1.462
+ },
+ {
+  "word": "a",
+  "start": 1.462,
+  "end": 1.567
+ },
+ {
+  "word": "burst",
+  "start": 1.567,
+  "end": 1.88
+ },
+ {
+  "word": "of",
+  "start": 1.88,
+  "end": 2.037
+ },
+ {
+  "word": "sound",
+  "start": 2.037,
+  "end": 2.35
+ },
+ {
+  "word": "from",
+  "start": 2.35,
+  "end": 2.611
+ },
+ {
+  "word": "the",
+  "start": 2.611,
+  "end": 2.82
+ },
+ {
+  "word": "bubble's",
+  "start": 2.82,
+  "end": 3.29
+ },
+ {
+  "word": "skin",
+  "start": 3.29,
+  "end": 3.551
+ },
+ {
+  "word": "tearing",
+  "start": 3.551,
+  "end": 3.969
+ },
+ {
+  "word": "apart.",
+  "start": 3.969,
+  "end": 4.335
+ },
+ {
+  "word": "When",
+  "start": 4.515,
+  "end": 4.808
+ },
+ {
+  "word": "a",
+  "start": 4.808,
+  "end": 4.925
+ },
+ {
+  "word": "soap",
+  "start": 4.925,
+  "end": 5.218
+ },
+ {
+  "word": "bubble",
+  "start": 5.218,
+  "end": 5.628
+ },
+ {
+  "word": "bursts,",
+  "start": 5.628,
+  "end": 6.097
+ },
+ {
+  "word": "it",
+  "start": 6.097,
+  "end": 6.273
+ },
+ {
+  "word": "starts",
+  "start": 6.273,
+  "end": 6.683
+ },
+ {
+  "word": "with",
+  "start": 6.683,
+  "end": 6.976
+ },
+ {
+  "word": "a",
+  "start": 6.976,
+  "end": 7.094
+ },
+ {
+  "word": "tiny",
+  "start": 7.094,
+  "end": 7.387
+ },
+ {
+  "word": "rupture",
+  "start": 7.387,
+  "end": 7.855
+ },
+ {
+  "word": "in",
+  "start": 7.855,
+  "end": 8.031
+ },
+ {
+  "word": "its",
+  "start": 8.031,
+  "end": 8.266
+ },
+ {
+  "word": "film.",
+  "start": 8.266,
+  "end": 8.617
+ },
+ {
+  "word": "The",
+  "start": 8.797,
+  "end": 9.037
+ },
+ {
+  "word": "tear",
+  "start": 9.037,
+  "end": 9.337
+ },
+ {
+  "word": "spreads",
+  "start": 9.337,
+  "end": 9.817
+ },
+ {
+  "word": "as",
+  "start": 9.817,
+  "end": 9.997
+ },
+ {
+  "word": "the",
+  "start": 9.997,
+  "end": 10.237
+ },
+ {
+  "word": "film",
+  "start": 10.237,
+  "end": 10.537
+ },
+ {
+  "word": "retracts,",
+  "start": 10.537,
+  "end": 11.137
+ },
+ {
+  "word": "changing",
+  "start": 11.137,
+  "end": 11.677
+ },
+ {
+  "word": "forces",
+  "start": 11.677,
+  "end": 12.097
+ },
+ {
+  "word": "on",
+  "start": 12.097,
+  "end": 12.277
+ },
+ {
+  "word": "the",
+  "start": 12.277,
+  "end": 12.517
+ },
+ {
+  "word": "air",
+  "start": 12.517,
+  "end": 12.757
+ },
+ {
+  "word": "inside.",
+  "start": 12.757,
+  "end": 13.237
+ },
+ {
+  "word": "Scientists",
+  "start": 13.417,
+  "end": 13.983
+ },
+ {
+  "word": "found",
+  "start": 13.983,
+  "end": 14.291
+ },
+ {
+  "word": "these",
+  "start": 14.291,
+  "end": 14.6
+ },
+ {
+  "word": "shifting",
+  "start": 14.6,
+  "end": 15.063
+ },
+ {
+  "word": "forces",
+  "start": 15.063,
+  "end": 15.423
+ },
+ {
+  "word": "cause",
+  "start": 15.423,
+  "end": 15.731
+ },
+ {
+  "word": "pressure",
+  "start": 15.731,
+  "end": 16.194
+ },
+ {
+  "word": "changes\u2014the",
+  "start": 16.194,
+  "end": 16.811
+ },
+ {
+  "word": "pop",
+  "start": 16.811,
+  "end": 17.017
+ },
+ {
+  "word": "you",
+  "start": 17.017,
+  "end": 17.222
+ },
+ {
+  "word": "hear.",
+  "start": 17.222,
+  "end": 17.531
+ },
+ {
+  "word": "But",
+  "start": 17.711,
+  "end": 17.968
+ },
+ {
+  "word": "more:",
+  "start": 17.968,
+  "end": 18.352
+ },
+ {
+  "word": "as",
+  "start": 18.352,
+  "end": 18.544
+ },
+ {
+  "word": "the",
+  "start": 18.544,
+  "end": 18.801
+ },
+ {
+  "word": "film",
+  "start": 18.801,
+  "end": 19.121
+ },
+ {
+  "word": "retreats,",
+  "start": 19.121,
+  "end": 19.762
+ },
+ {
+  "word": "soap",
+  "start": 19.762,
+  "end": 20.082
+ },
+ {
+  "word": "molecules",
+  "start": 20.082,
+  "end": 20.723
+ },
+ {
+  "word": "pack",
+  "start": 20.723,
+  "end": 21.043
+ },
+ {
+  "word": "near",
+  "start": 21.043,
+  "end": 21.364
+ },
+ {
+  "word": "the",
+  "start": 21.364,
+  "end": 21.62
+ },
+ {
+  "word": "edge,",
+  "start": 21.62,
+  "end": 22.005
+ },
+ {
+  "word": "altering",
+  "start": 22.005,
+  "end": 22.581
+ },
+ {
+  "word": "surface",
+  "start": 22.581,
+  "end": 23.094
+ },
+ {
+  "word": "tension",
+  "start": 23.094,
+  "end": 23.607
+ },
+ {
+  "word": "and",
+  "start": 23.607,
+  "end": 23.863
+ },
+ {
+  "word": "the",
+  "start": 23.863,
+  "end": 24.119
+ },
+ {
+  "word": "sound.",
+  "start": 24.119,
+  "end": 24.568
+ },
+ {
+  "word": "This",
+  "start": 24.748,
+  "end": 25.05
+ },
+ {
+  "word": "acoustic",
+  "start": 25.05,
+  "end": 25.593
+ },
+ {
+  "word": "technique",
+  "start": 25.593,
+  "end": 26.196
+ },
+ {
+  "word": "could",
+  "start": 26.196,
+  "end": 26.558
+ },
+ {
+  "word": "even",
+  "start": 26.558,
+  "end": 26.86
+ },
+ {
+  "word": "reveal",
+  "start": 26.86,
+  "end": 27.283
+ },
+ {
+  "word": "forces",
+  "start": 27.283,
+  "end": 27.705
+ },
+ {
+  "word": "inside",
+  "start": 27.705,
+  "end": 28.127
+ },
+ {
+  "word": "volcanoes",
+  "start": 28.127,
+  "end": 28.731
+ },
+ {
+  "word": "or",
+  "start": 28.731,
+  "end": 28.912
+ },
+ {
+  "word": "a",
+  "start": 28.912,
+  "end": 29.033
+ },
+ {
+  "word": "bee's",
+  "start": 29.033,
+  "end": 29.395
+ },
+ {
+  "word": "buzz.",
+  "start": 29.395,
+  "end": 29.757
+ },
+ {
+  "word": "The",
+  "start": 29.937,
+  "end": 30.169
+ },
+ {
+  "word": "Marangoni",
+  "start": 30.169,
+  "end": 30.751
+ },
+ {
+  "word": "effect\u2014surfactants",
+  "start": 30.751,
+  "end": 31.855
+ },
+ {
+  "word": "moving",
+  "start": 31.855,
+  "end": 32.261
+ },
+ {
+  "word": "from",
+  "start": 32.261,
+  "end": 32.552
+ },
+ {
+  "word": "low",
+  "start": 32.552,
+  "end": 32.784
+ },
+ {
+  "word": "to",
+  "start": 32.784,
+  "end": 32.959
+ },
+ {
+  "word": "high",
+  "start": 32.959,
+  "end": 33.249
+ },
+ {
+  "word": "surface",
+  "start": 33.249,
+  "end": 33.714
+ },
+ {
+  "word": "tension\u2014stabilizes",
+  "start": 33.714,
+  "end": 34.818
+ },
+ {
+  "word": "bubbles.",
+  "start": 34.818,
+  "end": 35.341
+ },
+ {
+  "word": "So",
+  "start": 35.521,
+  "end": 35.702
+ },
+ {
+  "word": "next",
+  "start": 35.702,
+  "end": 36.003
+ },
+ {
+  "word": "time",
+  "start": 36.003,
+  "end": 36.304
+ },
+ {
+  "word": "you",
+  "start": 36.304,
+  "end": 36.544
+ },
+ {
+  "word": "hear",
+  "start": 36.544,
+  "end": 36.845
+ },
+ {
+  "word": "a",
+  "start": 36.845,
+  "end": 36.966
+ },
+ {
+  "word": "pop,",
+  "start": 36.966,
+  "end": 37.267
+ },
+ {
+  "word": "it's",
+  "start": 37.267,
+  "end": 37.568
+ },
+ {
+  "word": "not",
+  "start": 37.568,
+  "end": 37.808
+ },
+ {
+  "word": "just",
+  "start": 37.808,
+  "end": 38.109
+ },
+ {
+  "word": "an",
+  "start": 38.109,
+  "end": 38.29
+ },
+ {
+  "word": "ending\u2014it's",
+  "start": 38.29,
+  "end": 39.012
+ },
+ {
+  "word": "physics.",
+  "start": 39.012,
+  "end": 39.554
+ },
+ {
+  "word": "Follow",
+  "start": 40.104,
+  "end": 40.553,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 40.553,
+  "end": 40.809,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 40.809,
+  "end": 41.13,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 41.13,
+  "end": 41.514,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 41.514,
+  "end": 42.027,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 42.027,
+  "end": 42.475,
+  "cta": true
+ }
+]
