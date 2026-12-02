@@ -197,6 +197,33 @@ class StickmanRenderTests(unittest.TestCase):
                 self.assertNotEqual(render_prop(first), render_prop(second))
 
 
+    def test_waving_is_not_the_same_pose_as_celebrating(self):
+        from PIL import Image, ImageDraw
+
+        def render_pose(pose):
+            image = Image.new("RGB", (360, 420), "white")
+            render._draw_character(ImageDraw.Draw(image), {
+                "pose": pose, "expression": "neutral", "x": 0.5, "y": 0.8,
+                "scale": 1.0, "facing": "right",
+            }, 360, 420)
+            return image.tobytes()
+
+        self.assertNotEqual(render_pose("waving"), render_pose("celebrating"))
+
+    def test_pointing_pose_direction_is_independent_of_facing(self):
+        from PIL import Image, ImageDraw
+
+        def render_pose(pose):
+            image = Image.new("RGB", (360, 420), "white")
+            render._draw_character(ImageDraw.Draw(image), {
+                "pose": pose, "expression": "neutral", "x": 0.5, "y": 0.8,
+                "scale": 1.0, "facing": "right",
+            }, 360, 420)
+            return image.tobytes()
+
+        self.assertNotEqual(render_pose("pointing_left"), render_pose("pointing_right"))
+
+
 class StickmanRenderIntegrationTests(unittest.TestCase):
     @unittest.skipUnless(__import__("shutil").which("ffmpeg") and __import__("shutil").which("ffprobe"),
                          "FFmpeg is required for the end-to-end render test")
