@@ -2,6 +2,16 @@ name: Stickman unit tests
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "scripts/stickman/**"
+      - "tests/test_stickman_*.py"
+      - "data/engine_routing.json"
+      - ".github/workflows/stickman-unit-tests.yml"
+      - ".github/workflows/stickman-scene-benchmark.yml"
+      - "requirements-stickman.txt"
   push:
     branches:
       - stickman-engine
