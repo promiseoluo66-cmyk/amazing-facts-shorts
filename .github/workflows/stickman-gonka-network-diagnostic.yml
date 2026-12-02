@@ -1,0 +1,86 @@
+name: Stickman Gonka runner network diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stickman-gonka-network-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  network-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check DNS, TLS, and unauthenticated HTTP reachability
+        shell: bash
+        run: |
+          python - <<'PY'
+          import socket
+          import ssl
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+
+          HOST = "api.gonkarouter.io"
+          URL = f"https://{HOST}/"
+          PORT = 443
+
+          def elapsed(start):
+              return round((time.monotonic() - start) * 1000)
+
+          print(f"Target host: {HOST}")
+          print("Credentials: none")
+          print("Inference requests: none")
+
+          try:
+              started = time.monotonic()
+              addresses = socket.getaddrinfo(HOST, PORT, type=socket.SOCK_STREAM)
+              unique_ips = sorted({item[4][0] for item in addresses})
+              print(f"DNS: PASS ({elapsed(started)} ms; {len(unique_ips)} address(es))")
+          except Exception as exc:
+              print(f"DNS: FAIL ({type(exc).__name__})")
+              sys.exit(1)
+
+          try:
+              started = time.monotonic()
+              context = ssl.create_default_context()
+              with socket.create_connection((HOST, PORT), timeout=10) as raw:
+                  with context.wrap_socket(raw, server_hostname=HOST) as secured:
+                      print(
+                          "TLS: PASS "
+                          f"({elapsed(started)} ms; "
+                          f"{secured.version()}; certificate verified)"
+                      )
+          except Exception as exc:
+              print(f"TLS: FAIL ({type(exc).__name__})")
+              sys.exit(1)
+
+          try:
+              started = time.monotonic()
+              request = urllib.request.Request(
+                  URL,
+                  headers={"User-Agent": "stickman-runner-network-diagnostic/1.0"},
+                  method="GET",
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=10) as response:
+                      status = response.status
+              except urllib.error.HTTPError as exc:
+                  # A 4xx/5xx response still proves DNS, TLS and HTTP reached the host.
+                  status = exc.code
+              print(
+                  f"HTTP: REACHED ({elapsed(started)} ms; status {status})"
+              )
+              if status == 404:
+                  print("Note: root path is not a health endpoint; HTTP 404 is expected to be informative.")
+          except Exception as exc:
+              print(f"HTTP: FAIL ({type(exc).__name__})")
+              sys.exit(1)
+
+          print("RESULT: DNS and TLS succeeded; host returned an HTTP response.")
+          PY
