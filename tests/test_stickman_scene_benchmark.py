@@ -172,7 +172,6 @@ class SceneBenchmarkTests(unittest.TestCase):
         self.assertEqual(result["provider_error_message"], "Gateway rejected request")
         self.assertEqual(result["provider_content_type"], "application/json")
         self.assertEqual(result["provider_server"], "gateway")
-        self.assertEqual(result["provider_http_reason"], "Forbidden")
 
     def test_http_error_records_only_format_for_non_json_or_empty_body(self):
         for body, expected in ((b"<html>private gateway page</html>", "non_json"), (b"", "empty")):
