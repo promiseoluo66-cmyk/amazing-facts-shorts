@@ -127,6 +127,54 @@ class SceneBenchmarkTests(unittest.TestCase):
                 self.assertEqual(result["failure_phase"], "response_headers")
                 self.assertNotIn("private provider", json.dumps(result))
 
+    def test_http_error_captures_request_id_and_safe_provider_fields(self):
+        body = json.dumps({
+            "error": {
+                "code": "invalid_api_key",
+                "type": "authentication_error",
+                "message": "Key secret-key was rejected",
+            }
+        }).encode("utf-8")
+        error = urllib.error.HTTPError(
+            bench.API_URL, 403, "Forbidden",
+            {"X-Request-Id": "req_abc-123"}, io.BytesIO(body),
+        )
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            side_effect=error,
+        ):
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret-key")
+        self.assertEqual(result["request_id"], "req_abc-123")
+        self.assertEqual(result["provider_error_code"], "invalid_api_key")
+        self.assertEqual(result["provider_error_type"], "authentication_error")
+        self.assertIn("[REDACTED]", result["provider_error_message"])
+        self.assertNotIn("secret-key", json.dumps(result))
+
+    def test_http_error_does_not_expose_unstructured_or_oversized_body(self):
+        body = b'{"message":"raw private detail"}'
+        error = urllib.error.HTTPError(
+            bench.API_URL, 403, "Forbidden",
+            {"X-Request-Id": "bad id with spaces"}, io.BytesIO(body),
+        )
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            side_effect=error,
+        ):
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertIsNone(result["request_id"])
+        self.assertNotIn("raw private detail", json.dumps(result))
+        oversized = urllib.error.HTTPError(
+            bench.API_URL, 403, "Forbidden", {"X-Request-Id": "req-safe"},
+            io.BytesIO(b"x" * (bench.MAX_HTTP_ERROR_BODY_BYTES + 1)),
+        )
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            side_effect=oversized,
+        ):
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertEqual(result["request_id"], "req-safe")
+        self.assertNotIn("provider_error_message", result)
+
     def test_successful_response_records_header_and_body_timings(self):
         with patch(
             "scripts.stickman.scene_benchmark.urllib.request.urlopen",
