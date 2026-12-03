@@ -116,6 +116,76 @@ def _http_error_label(status):
     return "http_error"
 
 
+MAX_HTTP_ERROR_BODY_BYTES = 4096
+MAX_PROVIDER_ERROR_FIELD_CHARS = 240
+
+
+def _safe_provider_text(value, api_key):
+    """Return a short provider diagnostic with credential-like values redacted."""
+    if not isinstance(value, (str, int, float)) or isinstance(value, bool):
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    key = api_key.strip() if isinstance(api_key, str) else ""
+    if key:
+        text = text.replace(key, "[REDACTED]")
+    import re
+    text = re.sub(
+        r"(?i)(authorization\\s*[:=]\\s*bearer\\s+)[^\\s,;]+",
+        r"\\1[REDACTED]", text,
+    )
+    text = re.sub(
+        r"(?i)(bearer\\s+)[A-Za-z0-9._~+/=-]{8,}",
+        r"\\1[REDACTED]", text,
+    )
+    text = re.sub(
+        r"(?i)((?:api[_ -]?key|access[_ -]?token|secret)\\s*[:=]\\s*)[^\\s,;]+",
+        r"\\1[REDACTED]", text,
+    )
+    return text[:MAX_PROVIDER_ERROR_FIELD_CHARS]
+
+
+def _request_id(headers):
+    """Extract a bounded, printable request ID without logging arbitrary headers."""
+    if headers is None:
+        return None
+    value = headers.get("X-Request-Id") or headers.get("x-request-id")
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    import re
+    if not value or len(value) > 128 or not re.fullmatch(r"[A-Za-z0-9._:-]+", value):
+        return None
+    return value
+
+
+def _provider_error_details(raw, api_key):
+    """Parse only documented error fields from a bounded provider error body."""
+    if not isinstance(raw, bytes) or not raw or len(raw) > MAX_HTTP_ERROR_BODY_BYTES:
+        return {}
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    error_obj = payload.get("error")
+    if not isinstance(error_obj, dict):
+        return {}
+    fields = (
+        ("code", "provider_error_code"),
+        ("type", "provider_error_type"),
+        ("message", "provider_error_message"),
+    )
+    details = {}
+    for source, target in fields:
+        value = _safe_provider_text(error_obj.get(source), api_key)
+        if value is not None:
+            details[target] = value
+    return details
+
+
 def evaluate_one(model, api_key):
     """Make one request and return a sanitized, phase-aware result."""
     if model not in CANDIDATE_MODELS:
@@ -184,6 +254,13 @@ def evaluate_one(model, api_key):
     except urllib.error.HTTPError as exc:
         response_headers_ms = round((time.monotonic() - headers_started) * 1000)
         status = int(exc.code)
+        request_id = _request_id(exc.headers)
+        try:
+            error_body = exc.read(MAX_HTTP_ERROR_BODY_BYTES + 1)
+        except Exception:
+            error_body = b""
+        if len(error_body) <= MAX_HTTP_ERROR_BODY_BYTES:
+            provider_error = _provider_error_details(error_body, api_key)
         error = _http_error_label(status)
         failure_phase = "response_headers"
     except urllib.error.URLError as exc:
@@ -284,6 +361,8 @@ def evaluate_one(model, api_key):
         "metrics": metrics,
         "usage": usage,
         "error": error,
+        "request_id": request_id,
+        **provider_error,
     }
 
 def run_benchmark(api_key=None):
