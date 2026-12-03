@@ -499,7 +499,15 @@
     "id": "T038",
     "topic": "Why do onions make people cry?",
     "query": "why onions make you cry chemical",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-03 20:02 UTC",
+    "sources": [
+      "https://www.britannica.com/story/why-do-onions-make-you-cry",
+      "https://www.smithsonianmag.com/smart-news/researchers-finally-figure-out-onion-enzyme-makes-you-cry-180964325",
+      "https://www.smithsonianmag.com/smart-news/whats-the-best-way-to-cut-onions-without-crying-new-research-suggests-that-thin-sharp-blades-are-key-to-minimizing-tears-180986650",
+      "https://www.sciencenews.org/article/knife-tricks-stop-onion-cutting-crying",
+      "https://en.wikipedia.org/wiki/Onion"
+    ]
   },
   {
     "id": "T039",
