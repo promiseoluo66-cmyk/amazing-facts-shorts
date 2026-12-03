@@ -191,8 +191,14 @@ def _provider_error_details(raw, api_key):
         source = {"message": error_obj}
         fmt = "json_error_string"
     else:
-        source = payload
-        fmt = "json_top_level"
+        # A generic top-level "message" is often an HTML/gateway wrapper and
+        # may contain untrusted request data. Only trust a structured error.
+        structured = any(
+            isinstance(payload.get(name), (str, int))
+            for name in ("code", "type", "detail", "error_description")
+        )
+        source = payload if structured else {}
+        fmt = "json_top_level" if structured else "json_unstructured"
 
     fields = (
         ("code", "provider_error_code"),
@@ -270,7 +276,6 @@ def evaluate_one(model, api_key):
     provider_error = {}
     provider_content_type = None
     provider_server = None
-    provider_http_reason = None
 
     # urllib's urlopen includes DNS, connection, TLS and waiting for response
     # headers. It cannot reliably separate those sub-phases, so report them
@@ -291,7 +296,6 @@ def evaluate_one(model, api_key):
         provider_server = _safe_provider_text(
             _header_value(exc.headers, ("Server",)), api_key
         )
-        provider_http_reason = _safe_provider_text(exc.reason, api_key)
         try:
             error_body = exc.read(MAX_HTTP_ERROR_BODY_BYTES + 1)
             provider_error = _provider_error_details(error_body, api_key)
@@ -400,7 +404,6 @@ def evaluate_one(model, api_key):
         "request_id": request_id,
         "provider_content_type": provider_content_type,
         "provider_server": provider_server,
-        "provider_http_reason": provider_http_reason,
         **provider_error,
     }
 
