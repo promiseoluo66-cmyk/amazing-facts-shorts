@@ -146,14 +146,24 @@ def _safe_provider_text(value, api_key):
     return text[:MAX_PROVIDER_ERROR_FIELD_CHARS]
 
 
-def _request_id(headers):
-    """Extract a bounded, printable request ID without logging arbitrary headers."""
+def _header_value(headers, names):
+    """Read one allow-listed response header, regardless of header casing."""
     if headers is None:
         return None
-    value = headers.get("X-Request-Id") or headers.get("x-request-id")
+    for name in names:
+        value = headers.get(name)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
+
+
+def _request_id(headers):
+    """Extract a bounded, printable request/correlation ID without logging arbitrary headers."""
+    value = _header_value(headers, (
+        "X-Request-Id", "Request-Id", "X-Correlation-Id", "CF-Ray",
+    ))
     if not isinstance(value, str):
         return None
-    value = value.strip()
     import re
     if not value or len(value) > 128 or not re.fullmatch(r"[A-Za-z0-9._:-]+", value):
         return None
@@ -161,26 +171,41 @@ def _request_id(headers):
 
 
 def _provider_error_details(raw, api_key):
-    """Parse only documented error fields from a bounded provider error body."""
-    if not isinstance(raw, bytes) or not raw or len(raw) > MAX_HTTP_ERROR_BODY_BYTES:
-        return {}
+    """Parse bounded common gateway error shapes; never retain raw response bodies."""
+    if not isinstance(raw, bytes) or len(raw) > MAX_HTTP_ERROR_BODY_BYTES:
+        return {"provider_error_format": "oversized_or_unavailable"}
+    if not raw:
+        return {"provider_error_format": "empty"}
     try:
         payload = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
-        return {}
+        return {"provider_error_format": "non_json"}
     if not isinstance(payload, dict):
-        return {}
+        return {"provider_error_format": "json_non_object"}
+
     error_obj = payload.get("error")
-    if not isinstance(error_obj, dict):
-        return {}
+    if isinstance(error_obj, dict):
+        source = error_obj
+        fmt = "json_error_object"
+    elif isinstance(error_obj, str):
+        source = {"message": error_obj}
+        fmt = "json_error_string"
+    else:
+        source = payload
+        fmt = "json_top_level"
+
     fields = (
         ("code", "provider_error_code"),
         ("type", "provider_error_type"),
         ("message", "provider_error_message"),
+        ("detail", "provider_error_message"),
+        ("error_description", "provider_error_message"),
     )
-    details = {}
-    for source, target in fields:
-        value = _safe_provider_text(error_obj.get(source), api_key)
+    details = {"provider_error_format": fmt}
+    for source_name, target in fields:
+        if target in details:
+            continue
+        value = _safe_provider_text(source.get(source_name), api_key)
         if value is not None:
             details[target] = value
     return details
@@ -243,6 +268,9 @@ def evaluate_one(model, api_key):
     raw = None
     request_id = None
     provider_error = {}
+    provider_content_type = None
+    provider_server = None
+    provider_http_reason = None
 
     # urllib's urlopen includes DNS, connection, TLS and waiting for response
     # headers. It cannot reliably separate those sub-phases, so report them
@@ -257,12 +285,18 @@ def evaluate_one(model, api_key):
         response_headers_ms = round((time.monotonic() - headers_started) * 1000)
         status = int(exc.code)
         request_id = _request_id(exc.headers)
+        provider_content_type = _safe_provider_text(
+            _header_value(exc.headers, ("Content-Type",)), api_key
+        )
+        provider_server = _safe_provider_text(
+            _header_value(exc.headers, ("Server",)), api_key
+        )
+        provider_http_reason = _safe_provider_text(exc.reason, api_key)
         try:
             error_body = exc.read(MAX_HTTP_ERROR_BODY_BYTES + 1)
-        except Exception:
-            error_body = b""
-        if len(error_body) <= MAX_HTTP_ERROR_BODY_BYTES:
             provider_error = _provider_error_details(error_body, api_key)
+        except Exception:
+            provider_error = {"provider_error_format": "unreadable"}
         error = _http_error_label(status)
         failure_phase = "response_headers"
     except urllib.error.URLError as exc:
@@ -364,6 +398,9 @@ def evaluate_one(model, api_key):
         "usage": usage,
         "error": error,
         "request_id": request_id,
+        "provider_content_type": provider_content_type,
+        "provider_server": provider_server,
+        "provider_http_reason": provider_http_reason,
         **provider_error,
     }
 
