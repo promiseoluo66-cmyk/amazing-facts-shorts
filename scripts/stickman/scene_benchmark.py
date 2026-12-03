@@ -241,6 +241,8 @@ def evaluate_one(model, api_key):
     metrics = None
     response = None
     raw = None
+    request_id = None
+    provider_error = {}
 
     # urllib's urlopen includes DNS, connection, TLS and waiting for response
     # headers. It cannot reliably separate those sub-phases, so report them
