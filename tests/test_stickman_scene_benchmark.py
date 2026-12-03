@@ -40,6 +40,9 @@ class SceneBenchmarkTests(unittest.TestCase):
         self.assertTrue(result["approved_script_binding_valid"])
         self.assertEqual(result["metrics"]["scene_count"], 7)
         self.assertEqual(call.call_count, 1)
+        request = call.call_args.args[0]
+        self.assertEqual(request.get_header("User-agent"), "AmazingFactsStickmanEngine/1.0")
+        self.assertNotEqual(request.get_header("User-agent"), "Python-urllib")
     def test_all_approved_models_called_exactly_once(self):
         with patch("scripts.stickman.scene_benchmark.evaluate_one", side_effect=[{"model":m} for m in bench.CANDIDATE_MODELS]) as call:
             result = bench.run_benchmark("key")
