@@ -485,7 +485,15 @@
     "id": "T037",
     "topic": "How does a microwave oven cook food from the inside?",
     "query": "how microwave oven heats food water molecules",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-03 16:16 UTC",
+    "sources": [
+      "https://www.britannica.com/technology/How-Does-a-Microwave-Oven-Work",
+      "https://en.wikipedia.org/wiki/Microwave_oven",
+      "http://en.wikipedia.org/wiki/Microwave_oven",
+      "https://www.britannica.com/technology/microwave-oven",
+      "https://www.scientificamerican.com/article/how-does-a-microwave-oven"
+    ]
   },
   {
     "id": "T038",
