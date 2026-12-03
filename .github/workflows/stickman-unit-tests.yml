@@ -1,4 +1,5 @@
 name: Stickman unit tests
+# Runs the complete offline test suite for Stickman changes.
 
 on:
   workflow_dispatch:
