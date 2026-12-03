@@ -76,7 +76,7 @@ jobs:
               "commit": os.environ["STICKMAN_SOURCE_SHA"],
           }
           report_path.write_text(
-              json.dumps(report, sort_keys=True) + "\\n",
+              json.dumps(report, sort_keys=True) + "\n",
               encoding="utf-8",
           )
           PY
