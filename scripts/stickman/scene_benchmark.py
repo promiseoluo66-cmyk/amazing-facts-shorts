@@ -260,6 +260,8 @@ def evaluate_one(model, api_key):
         "Authorization": "Bearer " + api_key.strip(),
         "Content-Type": "application/json",
         "Accept": "application/json",
+        # Identify this application honestly; do not impersonate a browser.
+        "User-Agent": "AmazingFactsStickmanEngine/1.0",
     }, method="POST")
 
     started = time.monotonic()
