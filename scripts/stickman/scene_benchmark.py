@@ -132,16 +132,16 @@ def _safe_provider_text(value, api_key):
         text = text.replace(key, "[REDACTED]")
     import re
     text = re.sub(
-        r"(?i)(authorization\\s*[:=]\\s*bearer\\s+)[^\\s,;]+",
-        r"\\1[REDACTED]", text,
+        r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,;]+",
+        r"\1[REDACTED]", text,
     )
     text = re.sub(
-        r"(?i)(bearer\\s+)[A-Za-z0-9._~+/=-]{8,}",
-        r"\\1[REDACTED]", text,
+        r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]{8,}",
+        r"\1[REDACTED]", text,
     )
     text = re.sub(
-        r"(?i)((?:api[_ -]?key|access[_ -]?token|secret)\\s*[:=]\\s*)[^\\s,;]+",
-        r"\\1[REDACTED]", text,
+        r"(?i)((?:api[_ -]?key|access[_ -]?token|secret)\s*[:=]\s*)[^\s,;]+",
+        r"\1[REDACTED]", text,
     )
     return text[:MAX_PROVIDER_ERROR_FIELD_CHARS]
 
