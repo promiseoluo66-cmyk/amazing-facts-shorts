@@ -273,4 +273,19 @@ class SceneBenchmarkTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(saved["all_candidates_passed"])
 
+
+    def test_provider_error_redacts_bearer_and_named_credentials(self):
+        details = bench._provider_error_details(
+            json.dumps({"error": {"message":
+                "Authorization: Bearer bearer-secret-123 api_key=another-secret access_token=third-secret"
+            }}).encode("utf-8"),
+            "unused-key",
+        )
+        message = details["provider_error_message"]
+        self.assertNotIn("bearer-secret-123", message)
+        self.assertNotIn("another-secret", message)
+        self.assertNotIn("third-secret", message)
+        self.assertEqual(message.count("[REDACTED]"), 3)
+
+
 if __name__ == "__main__": unittest.main()
