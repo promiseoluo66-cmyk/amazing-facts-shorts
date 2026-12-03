@@ -150,6 +150,43 @@ class SceneBenchmarkTests(unittest.TestCase):
         self.assertIn("[REDACTED]", result["provider_error_message"])
         self.assertNotIn("secret-key", json.dumps(result))
 
+    def test_http_error_supports_gateway_headers_and_top_level_json(self):
+        body = json.dumps({
+            "message": "Gateway rejected request",
+            "detail": "model access is not enabled",
+            "code": "model_access_denied",
+        }).encode("utf-8")
+        error = urllib.error.HTTPError(
+            bench.API_URL, 403, "Forbidden",
+            {"CF-Ray": "ray-123abc", "Content-Type": "application/json", "Server": "gateway"},
+            io.BytesIO(body),
+        )
+        with patch(
+            "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+            side_effect=error,
+        ):
+            result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+        self.assertEqual(result["request_id"], "ray-123abc")
+        self.assertEqual(result["provider_error_format"], "json_top_level")
+        self.assertEqual(result["provider_error_code"], "model_access_denied")
+        self.assertEqual(result["provider_error_message"], "Gateway rejected request")
+        self.assertEqual(result["provider_content_type"], "application/json")
+        self.assertEqual(result["provider_server"], "gateway")
+        self.assertEqual(result["provider_http_reason"], "Forbidden")
+
+    def test_http_error_records_only_format_for_non_json_or_empty_body(self):
+        for body, expected in ((b"<html>private gateway page</html>", "non_json"), (b"", "empty")):
+            error = urllib.error.HTTPError(
+                bench.API_URL, 403, "Forbidden", {"Request-Id": "req-456"}, io.BytesIO(body)
+            )
+            with self.subTest(expected=expected), patch(
+                "scripts.stickman.scene_benchmark.urllib.request.urlopen",
+                side_effect=error,
+            ):
+                result = bench.evaluate_one(bench.CANDIDATE_MODELS[0], "secret")
+            self.assertEqual(result["provider_error_format"], expected)
+            self.assertNotIn("private gateway page", json.dumps(result))
+
     def test_http_error_does_not_expose_unstructured_or_oversized_body(self):
         body = b'{"message":"raw private detail"}'
         error = urllib.error.HTTPError(
