@@ -471,7 +471,15 @@
     "id": "T036",
     "topic": "Why do stars twinkle like diamonds?",
     "query": "why stars twinkle atmosphere",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-03 09:42 UTC",
+    "sources": [
+      "https://www.britannica.com/science/scintillation-astronomy",
+      "https://www.scientificamerican.com/article/what-makes-stars-twinkle",
+      "https://www.britannica.com/science/Why-Do-Stars-Twinkle",
+      "https://en.wikipedia.org/wiki/Twinkling",
+      "https://science.nasa.gov/image-article/apod-2000-july-25-why-stars-twinkle"
+    ]
   },
   {
     "id": "T037",
