@@ -16,15 +16,28 @@ jobs:
     timeout-minutes: 3
     steps:
       - name: Check DNS, TLS, and unauthenticated HTTP reachability
+        env:
+          GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
         shell: bash
         run: |
           python - <<'PY'
+          import os
           import socket
           import ssl
           import sys
           import time
           import urllib.error
           import urllib.request
+
+          # Inspect only whether the configured secret resembles the key format
+          # shown in GonkaRouter's official integration guide. Never print it.
+          api_key = os.environ.get("GONKA_API_KEY", "")
+          if not api_key:
+              print("GONKA_API_KEY: MISSING")
+          elif api_key.startswith("sk-"):
+              print("GONKA_API_KEY: PRESENT; documented sk- prefix detected")
+          else:
+              print("GONKA_API_KEY: PRESENT; unexpected prefix (value withheld)")
 
           HOST = "api.gonkarouter.io"
           URL = f"https://{HOST}/"
