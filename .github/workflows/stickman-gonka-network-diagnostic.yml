@@ -47,7 +47,7 @@ jobs:
               return round((time.monotonic() - start) * 1000)
 
           print(f"Target host: {HOST}")
-          print("Credentials: none")
+          print("Credentials sent in HTTP probe: none")
           print("Inference requests: none")
 
           try:
