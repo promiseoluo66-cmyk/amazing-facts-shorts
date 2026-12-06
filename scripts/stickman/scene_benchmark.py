@@ -117,6 +117,22 @@ def _safe_retry_after(value):
     return seconds if seconds is not None and seconds <= 86400 else None
 
 
+def _safe_decision_diagnostic(value):
+    """Keep only bounded structural diagnostics; never retain model output."""
+    if not isinstance(value, dict):
+        return None
+    allowed = {}
+    for key in ("stage", "reason", "path", "rule"):
+        item = value.get(key)
+        if isinstance(item, str) and len(item) <= 80:
+            allowed[key] = item
+    for key in ("line", "column"):
+        item = value.get(key)
+        if type(item) is int and 1 <= item <= 100000:
+            allowed[key] = item
+    return allowed or None
+
+
 def evaluate_one(model, api_key, approved_script=None, script_sha256=None):
     """Run the production V2 generator once and return an allow-listed report."""
     if model not in CANDIDATE_MODELS:
@@ -186,6 +202,9 @@ def evaluate_one(model, api_key, approved_script=None, script_sha256=None):
         "metrics": metrics,
         "usage": _safe_usage(generation.get("usage")),
         "error": error,
+        "decision_diagnostic": _safe_decision_diagnostic(
+            generation.get("decision_diagnostic")
+        ),
         "http_error_category": (
             generation.get("http_error_category")
             if generation.get("http_error_category") in {
