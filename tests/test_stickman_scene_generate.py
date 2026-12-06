@@ -62,6 +62,7 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertNotIn("source_script_sha256", user)
         self.assertLess(len(payload["messages"][1]["content"]), 5000)
         self.assertEqual(payload["max_tokens"], gen.MAX_COMPLETION_TOKENS)
+        self.assertEqual(payload["response_format"], {"type": "json_object"})
 
     def test_invalid_script_narration_is_rejected_before_network_request(self):
         broken = json.loads(json.dumps(self.script))
