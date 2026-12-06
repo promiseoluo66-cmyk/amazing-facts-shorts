@@ -2,6 +2,6 @@ Token length: 46 characters (a normal token is about 46)
 This token belongs to the bot: @AmazingFactsDeliveryBot (name: Amazing Facts Automation)
 Webhook set: no
 Messages waiting for this bot: 1
-Chat found: id 8056941502, type private, name RETIRED 🥀
+Chat found: id [redacted], type private, name [private chat name redacted]
 TELEGRAM_CHAT_ID secret: not set
 Hello message: sent
