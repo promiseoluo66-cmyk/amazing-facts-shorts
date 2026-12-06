@@ -63,6 +63,7 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertLess(len(payload["messages"][1]["content"]), 5000)
         self.assertEqual(payload["max_tokens"], gen.MAX_COMPLETION_TOKENS)
         self.assertEqual(payload["response_format"], {"type": "json_object"})
+        self.assertIn("max(0, prop_count - 1)", payload["messages"][0]["content"])
 
     def test_invalid_script_narration_is_rejected_before_network_request(self):
         broken = json.loads(json.dumps(self.script))
@@ -117,12 +118,22 @@ class SceneGenerationV2Tests(unittest.TestCase):
                 with self.assertRaises(SceneValidationError):
                     gen.materialize_scene_plan(data, self.script, self.digest)
 
-    def test_rejects_more_connectors_than_available_prop_links(self):
+    def test_excess_connectors_are_safely_dropped_to_available_prop_links(self):
         data = decisions(self.script)
         data["scenes"][0]["p"] = ["book", "lightning"]
         data["scenes"][0]["x"] = ["arrow", "dotted_arrow"]
-        with self.assertRaisesRegex(SceneValidationError, "Connector count"):
-            gen.materialize_scene_plan(data, self.script, self.digest)
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        self.assertEqual(
+            [item["kind"] for item in plan["scenes"][0]["connectors"]],
+            ["arrow"],
+        )
+
+        # A scene with zero props has no valid connector endpoints.
+        data = decisions(self.script)
+        data["scenes"][0]["p"] = []
+        data["scenes"][0]["x"] = ["arrow"]
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        self.assertEqual(plan["scenes"][0]["connectors"], [])
 
     @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
     def test_invalid_script_hash_is_rejected_before_network(self, open_url):

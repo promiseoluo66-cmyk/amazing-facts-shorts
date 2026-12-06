@@ -127,7 +127,10 @@ def build_request_payload(approved_script, model):
         "Repeat that scene-object structure exactly once for every input scene, in the same "
         "order, using each scene's real index. Choose a fitting background, layout, camera, "
         "motion, optional actor pose/expression, up to 3 listed props and up to 2 connector "
-        "types. Use the script sentence and visual hint to make distinct, meaningful choices. "
+        "types. Connectors may only link adjacent props: choose no more than max(0, prop_count - 1) "
+        "connectors. If there are zero or one props, the connector list must be empty. "
+        "Use connectors only when a clear visual relationship exists. Use the script sentence "
+        "and visual hint to make distinct, meaningful choices. "
         "Never add facts, narration, captions, labels, markdown, or extra keys. Preserve every index. "
         "The entire response must be JSON."
     )
@@ -210,10 +213,13 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
             {"kind": kind, "x": point[0], "y": point[1], "scale": 0.9}
             for kind, point in zip(choice["p"], positions)
         ]
-        if len(choice["x"]) > max(0, len(choice["p"]) - 1):
-            raise SceneValidationError("Connector count exceeds available prop links")
+        # Connectors are optional decoration. Keep only links that can be
+        # attached to adjacent props; never let an invalid model count block
+        # an otherwise usable scene or create geometry without endpoints.
+        available_links = max(0, len(choice["p"]) - 1)
+        connector_kinds = choice["x"][:available_links]
         connectors = []
-        for connector_index, kind in enumerate(choice["x"]):
+        for connector_index, kind in enumerate(connector_kinds):
             start, end = positions[connector_index], positions[connector_index + 1]
             connectors.append({
                 "kind": kind,
