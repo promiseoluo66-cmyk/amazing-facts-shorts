@@ -14,8 +14,8 @@ import urllib.error
 import urllib.request
 
 VIDEO = "output/video/final.mp4"
-GONKA_URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
-GONKA_MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
+WEKOYA_URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
+WEKOYA_MODEL = "deepseek-v4.1-flash"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 reasons, notes = [], []
 
@@ -88,7 +88,7 @@ def technical():
 
 # ---------- 2. text check: sentence vs clip tags (DeepSeek) ----------
 def tag_check(script, entries):
-    key = os.environ.get("GONKA_API_KEY", "")
+    key = os.environ.get("WEKOYA_API_KEY", "")
     scenes = script.get("scenes") or []
     if not key or not scenes or len(scenes) != len(entries):
         notes.append("Clip-tag check skipped")
@@ -103,7 +103,7 @@ def tag_check(script, entries):
               "storm video). Output only a JSON array of {\"n\": number, \"verdict\": one of the three, \"note\": under 10 words}. "
               "Keep your private reasoning short." % script.get("topic_word", script.get("title", "")))
     for attempt in range(3):
-        code, resp = http_json(GONKA_URL, {"model": GONKA_MODEL, "max_tokens": 6000, "messages": [
+        code, resp = http_json(WEKOYA_URL, {"model": WEKOYA_MODEL, "max_tokens": 6000, "messages": [
             {"role": "system", "content": system}, {"role": "user", "content": "\n".join(lines)}]},
             {"Authorization": "Bearer " + key})
         if code == 200:
