@@ -131,7 +131,7 @@ jobs:
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/voice.py
 
-      - name: Strict Groq visual footage selection, render and quality check
+      - name: Select engine, render and quality check
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         id: gate
         run: bash scripts/run_video_engine.sh
