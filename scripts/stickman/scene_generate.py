@@ -120,11 +120,16 @@ def build_request_payload(approved_script, model):
     if " ".join(scene_texts) != narration.strip():
         raise SceneValidationError("Approved script scene text does not match narration")
     system = (
-        "Plan visuals for a vertical stickman explainer. Return only compact JSON matching "
-        "decision_schema. For every scene choose a fitting background, layout, camera, "
+        "Return only one valid JSON object matching the decision_schema in the user message. "
+        'Example for one scene: {"scenes":[{"i":0,"bg":"paper","l":"center",'
+        '"c":"static","m":"none","a":true,"pose":"explaining","face":"curious",'
+        '"p":["book"],"x":[]}]} . '
+        "Repeat that scene-object structure exactly once for every input scene, in the same "
+        "order, using each scene's real index. Choose a fitting background, layout, camera, "
         "motion, optional actor pose/expression, up to 3 listed props and up to 2 connector "
         "types. Use the script sentence and visual hint to make distinct, meaningful choices. "
-        "Never add facts, narration, captions, labels, or extra keys. Preserve every index."
+        "Never add facts, narration, captions, labels, markdown, or extra keys. Preserve every index. "
+        "The entire response must be JSON."
     )
     user = json.dumps({
         "scenes": compact_scenes,
@@ -139,6 +144,7 @@ def build_request_payload(approved_script, model):
             {"role": "user", "content": user},
         ],
         "temperature": 0,
+        "response_format": {"type": "json_object"},
         "max_tokens": MAX_COMPLETION_TOKENS,
     }
 
