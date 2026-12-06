@@ -37,7 +37,7 @@ Main implementation: `scripts/stickman/pipeline.py`, `scripts/stickman/qc.py`, `
 
 ## Explicit exclusions
 
-- No live GonkaRouter/DeepSeek/GLM request.
+- No live Wekoya/DeepSeek/Inkling request.
 - No MiniMax reintroduction.
 - No production engine routing changes; Stock-footage Engine 1 remains the default.
 - No production workflow dispatch, Telegram delivery, YouTube upload, or merge to `main`.
