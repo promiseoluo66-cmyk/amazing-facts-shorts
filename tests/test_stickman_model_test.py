@@ -1,4 +1,4 @@
-"""Offline tests for the one-shot GonkaRouter diagnostic client."""
+"""Offline tests for the one-shot Wekoya Bridge diagnostic client."""
 import io
 import json
 import unittest
@@ -35,8 +35,8 @@ def provider_payload(content='{"ok":true}', usage=None):
 class StickmanModelTestTests(unittest.TestCase):
     def test_candidate_allow_list_contains_only_remaining_models(self):
         self.assertEqual(len(model_test.CANDIDATE_MODELS), 2)
-        self.assertIn("deepseek-ai/DeepSeek-V4-Flash-0731", model_test.CANDIDATE_MODELS)
-        self.assertIn("zai-org/GLM-5.3-Flash", model_test.CANDIDATE_MODELS)
+        self.assertIn("deepseek-v4.1-flash", model_test.CANDIDATE_MODELS)
+        self.assertIn("inkling-2-mini", model_test.CANDIDATE_MODELS)
 
     def test_retired_minimax_model_is_rejected_before_network_call(self):
         with patch("scripts.stickman.model_test.urllib.request.urlopen") as call:
@@ -79,7 +79,7 @@ class StickmanModelTestTests(unittest.TestCase):
         result = model_test.test_model(model_test.CANDIDATE_MODELS[0], "key")
         self.assertTrue(result["accepted"])
         self.assertFalse(result["response_valid"])
-        self.assertEqual(result["error"], "unexpected_model_output")
+        self.assertEqual(result["error"], "invalid_model_json")
 
     @patch("scripts.stickman.model_test.urllib.request.urlopen")
     def test_http_error_records_status_without_provider_body(self, open_url):
@@ -118,7 +118,7 @@ class StickmanModelTestTests(unittest.TestCase):
 
     @patch("scripts.stickman.model_test.test_model")
     def test_comparison_stops_before_requests_when_key_missing(self, test_one):
-        with patch.dict("os.environ", {"GONKA_API_KEY": ""}):
+        with patch.dict("os.environ", {"WEKOYA_API_KEY": ""}):
             with self.assertRaises(ValueError):
                 model_test.run_comparison()
         test_one.assert_not_called()
@@ -127,7 +127,7 @@ class StickmanModelTestTests(unittest.TestCase):
     @patch("scripts.stickman.model_test.run_comparison")
     def test_cli_prints_only_safe_json_report(self, run):
         run.return_value = {
-            "diagnostic": "stickman_gonka_model_comparison",
+            "diagnostic": "stickman_wekoya_model_comparison",
             "request_policy": "exactly_one_request_per_model_no_retries",
             "results": [{"model": "candidate", "accepted": True}],
         }
@@ -140,12 +140,12 @@ class StickmanModelTestTests(unittest.TestCase):
 
     @patch("scripts.stickman.model_test.run_comparison")
     def test_cli_sanitizes_missing_key_error(self, run):
-        run.side_effect = ValueError("GONKA_API_KEY is missing")
+        run.side_effect = ValueError("WEKOYA_API_KEY is missing")
         with patch("builtins.print") as output:
             self.assertEqual(model_test.main(), 2)
         parsed = json.loads(output.call_args.args[0])
         self.assertEqual(parsed["error"], "configuration_error")
-        self.assertNotIn("GONKA_API_KEY", output.call_args.args[0])
+        self.assertNotIn("WEKOYA_API_KEY", output.call_args.args[0])
 
 
 if __name__ == "__main__":
