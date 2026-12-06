@@ -60,8 +60,10 @@ jobs:
       - name: Run footage policy tests
         run: python3 -m unittest discover -s tests -v
 
+  # Script generator explicitly dispatches this workflow after saving its successful output.
+  # Keep workflow_run only for the script-failure notification job below, not for video production.
   video:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
