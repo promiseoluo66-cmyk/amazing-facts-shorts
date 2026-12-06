@@ -13,6 +13,8 @@ case "${ENGINE}" in
     bash scripts/make_gate.sh
     ;;
   json_animation)
+    # Enforce the same source-backed factual gate before either renderer runs.
+    python3 scripts/factcheck_gate.py
     python3 scripts/stickman/scene_generate.py --script output/script.json --output output/stickman/scenes.json
     python3 -m scripts.stickman.pipeline \
       --script output/script.json \
