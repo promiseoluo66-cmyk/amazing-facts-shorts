@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 
 BOT = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-CHAT = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or "8056941502"
+CHAT = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 GH_TOKEN = os.environ.get("GH_TOKEN", "").strip()
 REPO = os.environ.get("GITHUB_REPOSITORY", "promiseoluo66-cmyk/amazing-facts-shorts")
 ACTION = os.environ.get("BOT_ACTION", "help").strip().lower()
@@ -35,6 +35,8 @@ def telegram(method, payload):
     return result.get("result", {})
 
 def send(message, markup=None):
+    if not CHAT:
+        raise RuntimeError("TELEGRAM_CHAT_ID is not configured")
     payload = {"chat_id": CHAT, "text": message[:3900], "disable_web_page_preview": True}
     if markup:
         payload["reply_markup"] = markup
