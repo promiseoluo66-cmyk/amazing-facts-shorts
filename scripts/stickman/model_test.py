@@ -1,4 +1,4 @@
-"""Safe, one-shot GonkaRouter client for Stickman model evaluation.
+"""Safe, one-shot Wekoya Bridge client for Stickman model evaluation.
 
 This module never retries a request and never logs or returns credentials or raw
 provider response bodies. Live model comparisons are deliberately separate from
@@ -13,14 +13,14 @@ import urllib.request
 # Prevent pytest from collecting the production client module itself.
 __test__ = False
 
-API_URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
+API_URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
 REQUEST_TIMEOUT_SECONDS = 60
 MAX_RESPONSE_BYTES = 128 * 1024
 MAX_TOKENS = 32
 
 CANDIDATE_MODELS = (
-    "deepseek-ai/DeepSeek-V4-Flash-0731",
-    "zai-org/GLM-5.3-Flash",
+    "deepseek-v4.1-flash",
+    "inkling-2-mini",
 )
 
 SYSTEM_PROMPT = (
@@ -67,16 +67,44 @@ def _message_content(payload):
     return None
 
 
-def test_model(model, api_key):
-    """Make exactly one POST request for one allow-listed model.
+def _timeout_reason(exc):
+    """Return whether an urllib error wraps a socket/operation timeout."""
+    reason = getattr(exc, "reason", None)
+    import socket
+    return isinstance(reason, (TimeoutError, socket.timeout))
 
-    A returned result contains diagnostics only; provider error bodies and
-    generated content are intentionally discarded.
+
+def _http_error_label(status):
+    """Map HTTP status to a conservative, non-sensitive diagnostic label."""
+    if status == 401:
+        return "authentication_failed"
+    if status == 403:
+        return "permission_denied"
+    if status == 404:
+        return "endpoint_or_model_not_found"
+    if status == 408:
+        return "provider_request_timeout"
+    if status in (400, 422):
+        return "request_rejected"
+    if status == 429:
+        return "rate_limited_or_quota_exceeded"
+    if 500 <= status <= 599:
+        return "provider_server_error"
+    return "http_error"
+
+
+def test_model(model, api_key):
+    """Make exactly one POST request and return sanitized phase-aware diagnostics.
+
+    DNS, TCP, TLS and waiting for response headers are reported together because
+    urllib's urlopen does not expose reliable timings for those individual phases.
     """
+    import socket
+
     if model not in CANDIDATE_MODELS:
         raise ValueError("Model is not in the approved candidate list")
     if not isinstance(api_key, str) or not api_key.strip():
-        raise ValueError("GONKA_API_KEY is missing")
+        raise ValueError("WEKOYA_API_KEY is missing")
 
     body = json.dumps({
         "model": model,
@@ -104,72 +132,125 @@ def test_model(model, api_key):
     usage = None
     response_valid = False
     error = None
+    failure_phase = None
+    response_headers_ms = None
+    response_body_ms = None
+    response = None
+    raw = None
 
+    headers_started = time.monotonic()
     try:
-        with urllib.request.urlopen(
+        response = urllib.request.urlopen(
             request, timeout=REQUEST_TIMEOUT_SECONDS
-        ) as response:
-            status = int(response.status)
-            raw = response.read(MAX_RESPONSE_BYTES + 1)
+        )
+        response_headers_ms = round((time.monotonic() - headers_started) * 1000)
+    except urllib.error.HTTPError as exc:
+        response_headers_ms = round((time.monotonic() - headers_started) * 1000)
+        status = int(exc.code)
+        error = _http_error_label(status)
+        failure_phase = "response_headers"
+    except urllib.error.URLError as exc:
+        response_headers_ms = round((time.monotonic() - headers_started) * 1000)
+        error = "response_headers_timeout" if _timeout_reason(exc) else "network_error"
+        failure_phase = "response_headers"
+    except (TimeoutError, socket.timeout):
+        response_headers_ms = round((time.monotonic() - headers_started) * 1000)
+        error = "response_headers_timeout"
+        failure_phase = "response_headers"
+    except Exception as exc:
+        response_headers_ms = round((time.monotonic() - headers_started) * 1000)
+        error = "client_error_" + type(exc).__name__
+        failure_phase = "response_headers"
+
+    if response is not None:
+        try:
+            with response:
+                status = int(response.status)
+                body_started = time.monotonic()
+                try:
+                    raw = response.read(MAX_RESPONSE_BYTES + 1)
+                    response_body_ms = round((time.monotonic() - body_started) * 1000)
+                except (TimeoutError, socket.timeout):
+                    response_body_ms = round((time.monotonic() - body_started) * 1000)
+                    error = "response_body_timeout"
+                    failure_phase = "response_body"
+                except urllib.error.URLError as exc:
+                    response_body_ms = round((time.monotonic() - body_started) * 1000)
+                    error = (
+                        "response_body_timeout"
+                        if _timeout_reason(exc) else "response_body_network_error"
+                    )
+                    failure_phase = "response_body"
+                except Exception as exc:
+                    response_body_ms = round((time.monotonic() - body_started) * 1000)
+                    error = "response_body_error_" + type(exc).__name__
+                    failure_phase = "response_body"
+        except Exception as exc:
+            if error is None:
+                error = "response_close_error_" + type(exc).__name__
+                failure_phase = "response_body"
+
+    if raw is not None and error is None:
         if len(raw) > MAX_RESPONSE_BYTES:
             error = "response_too_large"
+            failure_phase = "response_validation"
         else:
             try:
                 envelope = json.loads(raw.decode("utf-8"))
-                if isinstance(envelope, dict):
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                error = "invalid_response_json"
+                failure_phase = "response_validation"
+            else:
+                if not isinstance(envelope, dict):
+                    error = "invalid_response_envelope"
+                    failure_phase = "response_validation"
+                else:
                     usage = _usage_summary(envelope)
                     content = _message_content(envelope)
-                    if content is not None:
+                    if content is None:
+                        error = "missing_model_content"
+                        failure_phase = "response_validation"
+                    else:
                         try:
                             result = json.loads(content)
+                        except (json.JSONDecodeError, TypeError):
+                            error = "invalid_model_json"
+                            failure_phase = "response_validation"
+                        else:
                             response_valid = (
                                 isinstance(result, dict) and result.get("ok") is True
                             )
-                        except (json.JSONDecodeError, TypeError):
-                            response_valid = False
-                else:
-                    error = "invalid_response_envelope"
-            except (UnicodeDecodeError, json.JSONDecodeError):
-                error = "invalid_response_json"
-    except urllib.error.HTTPError as exc:
-        status = int(exc.code)
-        error = "http_error"
-    except urllib.error.URLError as exc:
-        reason = getattr(exc, "reason", None)
-        error = "network_timeout" if isinstance(reason, TimeoutError) else "network_error"
-    except TimeoutError:
-        error = "network_timeout"
-    except Exception as exc:
-        # Exception type only: never include potentially sensitive exception text.
-        error = "client_error_" + type(exc).__name__
+                            if not response_valid:
+                                error = "unexpected_model_output"
+                                failure_phase = "response_validation"
 
     elapsed_ms = round((time.monotonic() - started) * 1000)
     accepted = status is not None and 200 <= status < 300
-    if accepted and not response_valid and error is None:
-        error = "unexpected_model_output"
 
     return {
         "model": model,
         "accepted": accepted,
         "http_status": status,
         "latency_ms": elapsed_ms,
+        "response_headers_ms": response_headers_ms,
+        "response_body_ms": response_body_ms,
+        "failure_phase": failure_phase,
         "response_valid": response_valid,
         "usage": usage,
         "error": error,
     }
 
-
 def run_comparison(api_key=None):
     """Run one request for each candidate, sequentially, with no retries."""
-    key = api_key if api_key is not None else os.environ.get("GONKA_API_KEY", "")
+    key = api_key if api_key is not None else os.environ.get("WEKOYA_API_KEY", "")
     if not isinstance(key, str) or not key.strip():
-        raise ValueError("GONKA_API_KEY is missing")
+        raise ValueError("WEKOYA_API_KEY is missing")
 
     results = []
     for model in CANDIDATE_MODELS:
         results.append(test_model(model, key))
     return {
-        "diagnostic": "stickman_gonka_model_comparison",
+        "diagnostic": "stickman_wekoya_model_comparison",
         "request_policy": "exactly_one_request_per_model_no_retries",
         "results": results,
     }
@@ -181,7 +262,7 @@ def main():
     except ValueError:
         # Keep the diagnostic output free of environment values and secrets.
         print(json.dumps({
-            "diagnostic": "stickman_gonka_model_comparison",
+            "diagnostic": "stickman_wekoya_model_comparison",
             "completed": False,
             "error": "configuration_error",
         }, sort_keys=True))
