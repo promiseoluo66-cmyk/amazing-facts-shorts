@@ -527,7 +527,15 @@
     "id": "T040",
     "topic": "Why do oil slicks show rainbows?",
     "query": "why oil slick rainbow colors thin film",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-06 21:38 UTC",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9253405",
+      "https://www.scientificamerican.com/article/why-do-beautiful-bands-of",
+      "https://www.science.org/content/article/scientists-luck-upon-new-way-make-rainbow",
+      "https://www.scientificamerican.com/article/ocean-oil-slick-map-reveals-enough-greasy-patches-to-cover-france-mdash-twice",
+      "https://www.britannica.com/science/thin-film-interference"
+    ]
   },
   {
     "id": "T041",
