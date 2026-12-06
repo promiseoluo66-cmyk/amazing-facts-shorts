@@ -1,4 +1,4 @@
-"""Compare every sentence of the script with the source text (output/facts.txt) using DeepSeek.
+"""Compare every sentence of the script with the source text (output/facts.txt) using Wekoya DeepSeek.
 Writes output/factcheck.json. Never stops the pipeline: if the check cannot run, it says so in the file."""
 import json
 import os
@@ -6,9 +6,9 @@ import re
 import subprocess
 import time
 
-URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
-MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
-key = os.environ.get("GONKA_API_KEY", "")
+URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
+MODEL = "deepseek-v4.1-flash"
+key = os.environ.get("WEKOYA_API_KEY", "")
 
 
 def save(obj):
@@ -38,7 +38,7 @@ def main():
         save({"ran": False, "reason": "No source text was given for this video, so nothing could be checked. Treat every claim as unverified."})
         return
     if not key:
-        save({"ran": False, "reason": "GONKA_API_KEY missing, fact-check skipped"})
+        save({"ran": False, "reason": "WEKOYA_API_KEY missing, fact-check skipped"})
         return
     numbered = "\n".join("%d. %s" % (i + 1, s) for i, s in enumerate(sents))
     system = ("You are a strict fact-checker. You get SOURCE TEXT and numbered SENTENCES from a video script. "
@@ -58,7 +58,7 @@ def main():
     code = "none"
     for attempt in range(5):
         r = subprocess.run(["curl", "-sS", "-m", "180", "-o", "fc-resp.json", "-w", "%{http_code}", "-X", "POST", URL,
-                            "-H", "Authorization: Bearer " + key, "-H", "Content-Type: application/json",
+                            "-H", "Authorization: Bearer " + key, "-H", "Content-Type: application/json", "-H", "Accept: application/json",
                             "-d", "@fc-body.json"], capture_output=True, text=True)
         code = r.stdout.strip()
         if code == "200":

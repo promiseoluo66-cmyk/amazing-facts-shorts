@@ -24,6 +24,14 @@ class MakeVideoWorkflowSafetyTests(unittest.TestCase):
             self.text,
         )
 
+    def test_video_production_has_only_the_explicit_dispatch_trigger(self):
+        self.assertIn("  workflow_run:\n    workflows: [\"Script generator\"]\n    types: [completed]", self.text)
+        self.assertIn("  video:\n    if: github.event_name == 'workflow_dispatch'", self.text)
+        self.assertNotIn("github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run'", self.text)
+
+    def test_script_failure_notification_remains_workflow_run_based(self):
+        self.assertIn("  script-failed:\n    if: github.event_name == 'workflow_run'", self.text)
+
     def test_topics_file_is_staged_only_when_present(self):
         self.assertIn(
             "          if [ -f data/topics.json ]; then\n"
