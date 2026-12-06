@@ -254,6 +254,42 @@ class SceneBenchmarkTests(unittest.TestCase):
             )
         self.assertFalse(result["passed"])
 
+    def test_safe_decision_diagnostic_is_included_without_raw_model_output(self):
+        diagnostic = {
+            "stage": "compact_schema",
+            "reason": "schema_violation",
+            "path": "$.scenes[2].bg",
+            "rule": "enum",
+            "line": 2,
+            "column": 4,
+            "raw": "must never be copied",
+        }
+        report = _generation_report(
+            bench.CANDIDATE_MODELS[0],
+            None,
+            decision_diagnostic=diagnostic,
+        )
+        with patch(
+            "scripts.stickman.scene_benchmark.generate_scene_plan",
+            return_value=(None, report),
+        ):
+            result = bench.evaluate_one(
+                bench.CANDIDATE_MODELS[0], "test-secret"
+            )
+        self.assertEqual(
+            result["decision_diagnostic"],
+            {
+                "stage": "compact_schema",
+                "reason": "schema_violation",
+                "path": "$.scenes[2].bg",
+                "rule": "enum",
+                "line": 2,
+                "column": 4,
+            },
+        )
+        self.assertNotIn("must never be copied", json.dumps(result))
+        self.assertNotIn("test-secret", json.dumps(result))
+
     def test_http_403_is_not_misreported_as_model_substitution(self):
         report = _generation_report(
             bench.CANDIDATE_MODELS[0],
