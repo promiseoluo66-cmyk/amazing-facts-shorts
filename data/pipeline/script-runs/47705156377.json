@@ -1,0 +1,7 @@
+{
+  "run_id": "47705156377",
+  "status": "failed",
+  "generation_step_outcome": "failure",
+  "recorded_at": "2026-12-06T21:38:46.592366+00:00",
+  "detail": "FAILED\nModel provider failed after 1 attempts: HTTP 401: {\"error\":\"Invalid API key\"}"
+}
