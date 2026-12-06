@@ -58,17 +58,17 @@ It must not rewrite, summarise, extend or replace approved narration or factual 
 
 The renderer should use Python with Pillow drawing primitives and supersampling for smooth vector-like graphics. FFmpeg will assemble the timed frames/scenes, attach the existing narration, and encode the MP4. Avoid adding a large graphics stack unless a tested requirement justifies it.
 
-## 5. GonkaRouter model evaluation
+## 5. Wekoya Bridge model evaluation
 
-The repository's current DeepSeek calls use the existing Supabase proxy endpoint:
+The repository's current DeepSeek and Stickman model calls use the OpenAI-compatible Wekoya Bridge endpoint:
 
-`https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions`
+`https://wekoya-api.wekoya.tech/v1/chat/completions`
 
-Reuse the existing `GONKA_API_KEY` GitHub Actions secret. Never print, store in artifacts, or commit the key.
+Use the `WEKOYA_API_KEY` GitHub Actions secret. Never print, store in artifacts, or commit the key.
 
 The model evaluation is a manual-only diagnostic and will make exactly one controlled test request per candidate model:
-- DeepSeek: `deepseek-ai/DeepSeek-V4-Flash-0731` (already used in the current repository).
-- GLM: `zai-org/GLM-5.3-Flash` (candidate ID supplied for the existing account; verify acceptance before selection).
+- DeepSeek: `deepseek-v4.1-flash`.
+- Inkling: `inkling-2-mini` (the second currently allow-listed Wekoya candidate).
 
 
 The diagnostic will record model acceptance, HTTP outcome, latency, response validity and token-usage metadata when supplied. It will redact credentials and avoid saving raw sensitive response data. No model will be declared the winner before measured results are reviewed. Do not add Groq to Engine 2.
@@ -113,7 +113,7 @@ The current renderer keeps its graphics primitives in `render.py`; separate char
 
 - Task 2.1: strict visual scene JSON Schema and schema tests implemented.
 - Task 2.2: fail-closed runtime validation, approved-script hash binding and order checks implemented.
-- Task 2.3: secure one-shot GonkaRouter client implemented for the two remaining model candidates (DeepSeek and GLM). It uses the existing `GONKA_API_KEY` secret through environment injection, never retries, limits response size, and emits only safe diagnostics. Offline tests run without credentials or network access.
+- Task 2.3: secure one-shot Wekoya client implemented for the two allow-listed candidates (DeepSeek and Inkling). It uses `WEKOYA_API_KEY` through environment injection, never retries, limits response size, and emits only safe diagnostics. Offline tests run without credentials or network access.
 - Task 2.4: manual live comparison is not yet run. It requires a separately approved dispatch because it makes two external API requests. No candidate is selected until those measured results exist.
 
 
@@ -123,7 +123,7 @@ The original full-scene model output was too verbose and frequently truncated or
 
 The V2 generator sends each approved scene's text and visual hint rather than duplicating the full narration, and it does not ask the model to reproduce the production schema or source hash. Python attaches the SHA-256 of the exact approved script file, expands the decisions, and runs the unchanged production validator before writing the scene plan.
 
-Safety limits: one request, no retries, 1,200 maximum completion tokens, 60-second socket-operation timeout, 64 KiB response cap, 16 KiB compact prompt cap, 500-character per-scene narration limit and 350-character visual-hint limit. Safe diagnostics record whether a failure occurs before response headers, while reading the body, or while parsing the response. A timeout before headers does not identify whether the Supabase proxy or upstream model is responsible. Offline tests mock the HTTP response and never call the AI provider. A live model test remains separately gated by explicit owner approval.
+Safety limits: one request, no retries, 1,200 maximum completion tokens, 60-second socket-operation timeout, 64 KiB response cap, 16 KiB compact prompt cap, 500-character per-scene narration limit and 350-character visual-hint limit. Safe diagnostics record whether a failure occurs before response headers, while reading the body, or while parsing the response. A timeout before headers does not identify whether the Wekoya Bridge or upstream model is responsible. Offline tests mock the HTTP response and never call the AI provider. A live model test remains separately gated by explicit owner approval.
 
 Implementation branch: `scene-generation-v2`. The branch is isolated from `stickman-engine`; no merge or production routing change is performed by this task.
 

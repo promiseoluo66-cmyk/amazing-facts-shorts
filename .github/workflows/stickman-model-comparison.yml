@@ -1,4 +1,4 @@
-name: Stickman live model comparison
+name: Stickman Wekoya live model comparison
 
 on:
   workflow_dispatch:
@@ -25,5 +25,5 @@ jobs:
 
       - name: Run exactly one diagnostic request per model
         env:
-          GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
+          WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
         run: python -m scripts.stickman.model_test

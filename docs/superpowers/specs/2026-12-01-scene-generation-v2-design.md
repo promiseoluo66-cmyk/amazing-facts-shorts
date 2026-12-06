@@ -24,7 +24,7 @@ Python validates those decisions, assigns all coordinates/scales/facing and conn
 - Rendering video, changing Engine 1, changing production routing, Telegram delivery or publishing.
 
 ## Safety and limits
-Use the existing allow-listed models and GonkaRouter endpoint. Maximum completion allowance is 1,200 tokens per request; timeout is 60 seconds; response body is capped at 64 KiB. The API key is read only from the environment. Raw model output and credentials are never included in reports. One request only; no retries.
+Use the approved Wekoya Bridge endpoint and allow-listed Wekoya models. Maximum completion allowance is 1,200 tokens per request; timeout is 60 seconds; response body is capped at 64 KiB. The `WEKOYA_API_KEY` is read only from the environment. Raw model output and credentials are never included in reports. One request only; no retries.
 
 ## Alternatives considered
 1. Full schema generation: rejected because previous runs showed high token use, truncation and invalid JSON.

@@ -18,13 +18,13 @@ Three fact Shorts a day, made automatically, delivered to Promise on Telegram. H
 ## 2. How it runs (GitHub Actions, repo promiseoluo66-cmyk/amazing-facts-shorts, private, branch main)
 
 - `daily.yml`: 08:30, 14:30, 19:30 UTC, or when `data/run-now.txt` changes (a way to start a run without the Actions page). Runs `scripts/pick_topic.py`: takes the next Ready topic from `data/topics.json`, researches it with Tavily (reputable sites first), starts `script-generator.yml`. Input `drops` counts topics dropped in a row.
-- `script-generator.yml`: DeepSeek via GonkaRouter writes the script JSON from the sources (title, hook, narration, scenes, topic_word, emphasis, claims_to_verify, used_sources).
+- `script-generator.yml`: DeepSeek via the Wekoya Bridge writes the script JSON from the sources (title, hook, narration, scenes, topic_word, emphasis, claims_to_verify, used_sources).
 - `make-video.yml`: starts after a successful script run. Fact-check (`factcheck.py`), voice (`voice.py`, Piper `en_US-joe-medium`), footage and render and quality gate (`make_gate.sh` -> `footage.py`, `render.py`, `video_check.py`), then `telegram_send.py`. Files are saved under `output/jobs/<job id>/`.
 - `analytics.yml`: daily 06:00 UTC, or when `data/run-analytics.txt` changes. Read-only YouTube numbers into `data/analytics/`.
 - Old test workflows (deepseek-test, footage, voiceover, Stage A to F) can be deleted.
-- DeepSeek via GonkaRouter: needs max_tokens 8000, retries on any error (429, 503, even 400), parse only the first complete JSON.
+- DeepSeek via Wekoya Bridge: uses the OpenAI-compatible chat-completions endpoint, `deepseek-v4.1-flash`, an 8000-token response budget and bounded retries for transient failures.
 
-Secrets that exist in the repo: GONKA_API_KEY, PIXABAY_API_KEY, TELEGRAM_BOT_TOKEN, GEMINI_API_KEY, TAVILY_API_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN. Telegram chat ID 8056941502 is written into the workflows as a fallback (not a secret). Bot: @AmazingFactsDeliveryBot.
+Workflow secrets include WEKOYA_API_KEY, PIXABAY_API_KEY, TELEGRAM_BOT_TOKEN, GEMINI_API_KEY, TAVILY_API_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_REFRESH_TOKEN. Telegram chat ID 8056941502 is written into the workflows as a fallback (not a secret). Bot: @AmazingFactsDeliveryBot.
 
 ## 3. Built on 17 November (NOT yet verified by a real run)
 

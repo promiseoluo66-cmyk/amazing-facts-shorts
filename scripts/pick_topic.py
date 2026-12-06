@@ -3,7 +3,7 @@ Runs on a schedule (see .github/workflows/daily.yml). Keeps data/topics.json up 
 - never picks the same topic twice
 - when fewer than MIN_READY topics are Ready, asks DeepSeek for new ones
 Writes output/pick-context.json (topic id, topic, drops in a row) so later steps know which topic a video belongs to.
-Needs GONKA_API_KEY, TAVILY_API_KEY and GH_TOKEN."""
+Needs WEKOYA_API_KEY, TAVILY_API_KEY and GH_TOKEN."""
 import json
 import os
 import subprocess
@@ -16,8 +16,8 @@ TOPICS = "data/topics.json"
 MIN_READY = 4
 NEW_PER_REFILL = 12
 DROPS = int(os.environ.get("DROPS") or 0)
-GONKA_URL = "https://hskyauefqcgbvgvxkluj.supabase.co/functions/v1/gonka/chat/completions"
-MODEL = "deepseek-ai/DeepSeek-V4-Flash-0731"
+WEKOYA_URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
+MODEL = "deepseek-v4.1-flash"
 GOOD_DOMAINS = [
     "nasa.gov", "noaa.gov", "nih.gov", "cdc.gov", "usgs.gov", "esa.int", "who.int", "si.edu", "smithsonianmag.com",
     "nature.com", "science.org", "scientificamerican.com", "nationalgeographic.com", "britannica.com", "bbc.com",
@@ -65,7 +65,7 @@ def parse_array(content):
 
 
 def post_json(url, payload, headers, timeout=180):
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=dict(headers, **{"Content-Type": "application/json"}))
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=dict(headers, **{"Content-Type": "application/json", "Accept": "application/json"}))
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, json.load(r)
@@ -79,9 +79,9 @@ def post_json(url, payload, headers, timeout=180):
 
 
 def ask_deepseek(system, user):
-    key = os.environ.get("GONKA_API_KEY", "")
+    key = os.environ.get("WEKOYA_API_KEY", "")
     for attempt in range(5):
-        code, resp = post_json(GONKA_URL, {"model": MODEL, "max_tokens": 8000, "messages": [
+        code, resp = post_json(WEKOYA_URL, {"model": MODEL, "max_tokens": 8000, "messages": [
             {"role": "system", "content": system}, {"role": "user", "content": user}]},
             {"Authorization": "Bearer " + key})
         if code == 200:
