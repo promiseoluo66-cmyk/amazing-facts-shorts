@@ -1,7 +1,7 @@
 name: Script generator
 
 # Step 3: topic (and optional source facts from Tavily) in, Short script JSON out (output/script.json)
-# Retries on any error from GonkaRouter (it sometimes answers 503 or even 400 for a while and then recovers),
+# Retries transient Wekoya Bridge errors with bounded backoff;
 # and asks for a rewrite if the narration is outside 85-125 words.
 # The script has "scenes": each scene is a piece of the narration plus the footage to show while it is spoken.
 # The source facts are saved to output/facts.txt so the video workflow can fact-check the script against them.
@@ -53,7 +53,7 @@ jobs:
         id: generate
         if: steps.pause.outputs.paused != 'true'
         env:
-          GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
+          WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
           TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
           FACTS: ${{ github.event.inputs.facts || '' }}
         run: python3 scripts/generate_script.py

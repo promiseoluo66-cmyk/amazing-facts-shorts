@@ -25,5 +25,5 @@ jobs:
         run: python -m pip install -r requirements-stickman.txt
       - name: Run exactly one realistic benchmark request per model
         env:
-          GONKA_API_KEY: ${{ secrets.GONKA_API_KEY }}
+          WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
         run: python -m scripts.stickman.scene_benchmark

@@ -28,8 +28,8 @@ The validator reads but never modifies the approved script.
 - The production validator remains mandatory. Invalid or incomplete output is rejected; the script is never modified.
 - One request maximum, 1,200 completion-token allowance, 60-second socket-operation timeout, 64 KiB response cap, 16 KiB prompt cap, per-scene text/hint limits and no retries.
 - Diagnostics distinguish failure before response headers, while reading the response body, and while parsing the response. A timeout before headers cannot identify whether the proxy or upstream model is responsible.
-- The active allowlist contains DeepSeek and GLM only. Use the existing `GONKA_API_KEY` secret and `STICKMAN_MODEL` setting. A live model run remains separately gated by explicit approval.
-- Offline tests use mocked responses and do not contact GonkaRouter or consume model credits.
+- The active allowlist contains the approved Wekoya models. Use the `WEKOYA_API_KEY` secret and `STICKMAN_MODEL` setting. A live model run remains separately gated by explicit approval.
+- Offline tests use mocked responses and do not contact Wekoya or consume model credits.
 
 ## Graphics and rendering — Stage 3
 
@@ -63,7 +63,7 @@ The pipeline does not call an AI model, Telegram or YouTube. A passing technical
 
 - `model_test.py` performs a short API/JSON-format smoke test.
 - `scene_benchmark.py` performs a controlled seven-scene comparison using the production schema and approved-script binding validator.
-- Diagnostics use the existing GonkaRouter proxy and `GONKA_API_KEY`, make one request per allow-listed model with no retries, and report safe diagnostics only.
+- Diagnostics use the Wekoya Bridge and `WEKOYA_API_KEY`, make one request per allow-listed model with no retries, and report safe diagnostics only.
 - Model diagnostics are manual-only and are separate from rendering. Do not dispatch them without explicit approval.
 
 ## Isolation and production safety
