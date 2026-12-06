@@ -1,2 +1,9 @@
-Picked T038: Why do onions make people cry? (5 sources from reputable sites)
+Only 3 topics Ready, asking for more
+DeepSeek answered 401, retrying
+DeepSeek answered 401, retrying
+DeepSeek answered 401, retrying
+DeepSeek answered 401, retrying
+DeepSeek answered 401, retrying
+Could not get new topics from DeepSeek
+Picked T039: Why do sunflowers track the sun during the day? (5 sources from reputable sites)
 Script generator started

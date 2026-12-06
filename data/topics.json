@@ -513,7 +513,15 @@
     "id": "T039",
     "topic": "Why do sunflowers track the sun during the day?",
     "query": "why sunflowers face the sun heliotropism",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-06 18:58 UTC",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10617704",
+      "https://en.wikipedia.org/wiki/Common_sunflower",
+      "https://www.britannica.com/topic/Do-sunflowers-really-follow-the-Sun",
+      "https://en.wikipedia.org/wiki/Heliotropism",
+      "https://pubmed.ncbi.nlm.nih.gov/27493185"
+    ]
   },
   {
     "id": "T040",
