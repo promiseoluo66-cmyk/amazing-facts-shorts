@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Check out public source
+      - name: Check out project source
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,7 +41,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: public-stickman-wekoya-v2-comparison
+          name: stickman-wekoya-v2-comparison
           path: benchmark-report.json
           if-no-files-found: warn
           retention-days: 7
