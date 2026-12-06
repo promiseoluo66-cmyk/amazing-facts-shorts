@@ -80,6 +80,7 @@ class GroqVisionTests(unittest.TestCase):
 
     def test_rate_limit_retries_once_then_fails_closed(self):
         client = self.make_groq()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
         with tempfile.NamedTemporaryFile(suffix=".jpg") as image_file:
             image_file.write(b"image")
             image_file.flush()
@@ -88,9 +89,100 @@ class GroqVisionTests(unittest.TestCase):
                 result = client.judge("Topic", "Sentence", "visual", [{"image": image_file.name, "tags": ""}])
         self.assertIsNone(result)
         self.assertEqual(request.call_count, 2)
-        sleeper.assert_called_once_with(clip_judge.RATE_LIMIT_WAIT_SECONDS)
+        sleeper.assert_called_once_with(float(clip_judge.RATE_LIMIT_WAIT_SECONDS))
         self.assertIn("rate limit persisted", client.note)
         self.assertEqual(client.calls, 2)
+
+    def test_rate_limit_wait_uses_longer_provider_header_plus_safety_margin(self):
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+            "status": 429,
+            "headers": {
+                "retry-after": "19",
+                "x-ratelimit-reset-tokens": "53.489s",
+            },
+        })
+        self.assertEqual(clip_judge.rate_limit_wait_seconds(), 55.5)
+
+    def test_rate_limit_wait_refuses_to_retry_before_long_provider_reset(self):
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+            "headers": {"x-ratelimit-reset-tokens": "5m45.6s"},
+        })
+        self.assertIsNone(clip_judge.rate_limit_wait_seconds())
+
+    def test_rate_limit_wait_uses_daily_reset_only_when_daily_requests_are_exhausted(self):
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+            "headers": {
+                "retry-after": "2",
+                "x-ratelimit-reset-tokens": "3s",
+                "x-ratelimit-reset-requests": "5m45.6s",
+                "x-ratelimit-remaining-requests": "0",
+            },
+        })
+        self.assertIsNone(clip_judge.rate_limit_wait_seconds())
+
+        clip_judge.LAST_HTTP_DIAGNOSTICS["headers"]["x-ratelimit-remaining-requests"] = "17"
+        self.assertEqual(clip_judge.rate_limit_wait_seconds(), 5.0)
+
+    def test_rate_limit_wait_ignores_daily_reset_when_header_says_requests_remain(self):
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+            "headers": {
+                "retry-after": "2",
+                "x-ratelimit-reset-requests": "5m45.6s",
+                "x-ratelimit-remaining-requests": "12",
+            },
+        })
+        self.assertEqual(clip_judge.rate_limit_wait_seconds(), 4.0)
+
+    def test_long_daily_reset_stops_without_second_request(self):
+        client = self.make_groq()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+        clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+            "headers": {
+                "x-ratelimit-reset-requests": "5m45.6s",
+                "x-ratelimit-remaining-requests": "0",
+            },
+        })
+        with patch.object(clip_judge, "http_json", return_value=(429, {"error": {"message": "rate limited"}})) as request, \
+             patch.object(clip_judge.time, "sleep") as sleeper:
+            result = client._chat([{"role": "user", "content": "test"}])
+        self.assertIsNone(result)
+        request.assert_called_once()
+        sleeper.assert_not_called()
+        self.assertIn("safe in-job wait", client.note)
+
+    def test_rate_limit_retry_uses_provider_headers_before_retrying(self):
+        client = self.make_groq()
+        response = {"choices": [{"message": {"content": '{"best": 1, "reason": "matches"}'}}]}
+        calls = 0
+
+        def rate_limited_then_success(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                clip_judge.LAST_HTTP_DIAGNOSTICS.clear()
+                clip_judge.LAST_HTTP_DIAGNOSTICS.update({
+                    "status": 429,
+                    "headers": {
+                        "retry-after": "19",
+                        "x-ratelimit-reset-tokens": "53.489s",
+                    },
+                })
+                return 429, {"error": {"message": "rate limited"}}
+            return 200, response
+
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as image_file:
+            image_file.write(b"image")
+            image_file.flush()
+            with patch.object(clip_judge, "http_json", side_effect=rate_limited_then_success) as request, \
+                 patch.object(clip_judge.time, "sleep") as sleeper:
+                result = client.judge("Topic", "Sentence", "visual", [{"image": image_file.name, "tags": ""}])
+        self.assertEqual(result["best"], 1)
+        self.assertEqual(request.call_count, 2)
+        sleeper.assert_called_once_with(55.5)
 
     def test_retries_temporary_503_once_then_succeeds(self):
         client = self.make_groq()

@@ -18,6 +18,8 @@ GROQ_MODELS = "https://api.groq.com/openai/v1/models"
 MODEL_ID = "qwen/qwen3.8-27b"
 MAX_GROQ_CALLS = 24
 RATE_LIMIT_WAIT_SECONDS = 45
+MAX_RATE_LIMIT_WAIT_SECONDS = 180
+RATE_LIMIT_SAFETY_SECONDS = 2
 TRANSIENT_WAIT_SECONDS = 20
 
 
@@ -78,6 +80,50 @@ def http_json(url, payload=None, headers=None, timeout=120):
             "exception_message": str(e)[:300],
         })
         return 0, {"error": {"message": "%s: %s" % (type(e).__name__, str(e)[:300])}}
+
+
+def _duration_seconds(value):
+    """Parse Groq duration headers such as '19', '7.66s', or '5m45.6s'."""
+    if value is None:
+        return None
+    raw = str(value).strip().lower()
+    if not raw:
+        return None
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        pass
+    match = re.fullmatch(r"(?:(\d+(?:\.\d+)?)m)?\s*(?:(\d+(?:\.\d+)?)s)?", raw)
+    if not match or not any(match.groups()):
+        return None
+    minutes = float(match.group(1) or 0)
+    seconds = float(match.group(2) or 0)
+    return minutes * 60 + seconds
+
+
+def rate_limit_wait_seconds():
+    """Return a safe in-job retry delay, or None when the provider reset is too distant."""
+    headers = LAST_HTTP_DIAGNOSTICS.get("headers", {})
+    retry_after = _duration_seconds(headers.get("retry-after"))
+    token_reset = _duration_seconds(headers.get("x-ratelimit-reset-tokens"))
+    request_reset = _duration_seconds(headers.get("x-ratelimit-reset-requests"))
+
+    supplied = [value for value in (retry_after, token_reset) if value is not None]
+    # Groq reports the daily request reset on every response. Only treat it as
+    # the active limit when the remaining daily request count is explicitly zero.
+    remaining_requests = headers.get("x-ratelimit-remaining-requests")
+    if remaining_requests is not None and str(remaining_requests).strip() == "0" and request_reset is not None:
+        supplied.append(request_reset)
+
+    if not supplied:
+        return float(RATE_LIMIT_WAIT_SECONDS)
+
+    # Never cap a provider reset and retry early. If the required wait is too
+    # long for a sensible Actions job, fail closed and let a later run retry.
+    wait = max(supplied) + RATE_LIMIT_SAFETY_SECONDS
+    if wait > MAX_RATE_LIMIT_WAIT_SECONDS:
+        return None
+    return round(max(1.0, wait), 1)
 
 
 def http_diagnostic_summary(code, response):
@@ -199,8 +245,13 @@ class GroqJudge:
                 last_error = str(error)
             last_error = last_error[:180]
             if code == 429 and attempt == 0:
-                print("Groq rate limit (HTTP 429); waiting %ss before one retry" % RATE_LIMIT_WAIT_SECONDS)
-                time.sleep(RATE_LIMIT_WAIT_SECONDS)
+                wait_seconds = rate_limit_wait_seconds()
+                if wait_seconds is None:
+                    last_error = "provider reset exceeds the safe in-job wait; stopping without an early retry"
+                    print("Groq rate limit (HTTP 429); " + last_error)
+                    break
+                print("Groq rate limit (HTTP 429); waiting %.1fs using provider reset headers before one retry" % wait_seconds)
+                time.sleep(wait_seconds)
                 continue
             if code in (0, 408, 500, 502, 503, 504) and attempt == 0:
                 print("Groq returned HTTP %s; retrying once in %ss" % (code, TRANSIENT_WAIT_SECONDS))
@@ -210,7 +261,10 @@ class GroqJudge:
         self.failures += 1
         suffix = (": " + last_error) if last_error else ""
         if last_code == 429:
-            self.note = "Groq rate limit persisted after one retry (HTTP 429)" + suffix
+            if "safe in-job wait" in last_error:
+                self.note = "Groq rate limit reset is too distant for a safe in-job retry (HTTP 429)" + suffix
+            else:
+                self.note = "Groq rate limit persisted after one retry (HTTP 429)" + suffix
         else:
             self.note = "Groq did not complete the request (HTTP %s)%s" % (last_code, suffix)
         return None
