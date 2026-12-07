@@ -94,13 +94,22 @@ def _decision_schema(scene_count):
 
 
 
-def _normalize_decisions(decisions, scene_count):
-    """Safely normalize model-only visual choices before strict schema validation.
+# The renderer draws complete limbs and facial features from pose/expression.
+# These optional anatomy descriptions are intentionally ignored, not interpreted.
+UNSUPPORTED_ANATOMY_KEYS = frozenset({
+    "arm", "arms", "hand", "hands", "finger", "fingers",
+    "leg", "legs", "foot", "feet", "limb", "limbs",
+    "body", "head", "eye", "eyes", "mouth", "hand_pose", "leg_pose",
+})
+MODEL_DECISION_KEYS = frozenset({"i", "bg", "l", "c", "m", "a", "pose", "face", "p", "x"})
 
-    Scene indexes remain strict. Unknown optional enum values use a neutral
-    deterministic default; invalid prop/connector entries are discarded.
-    Extra model keys (including unsupported limb detail) are ignored because
-    the production renderer owns geometry and does not accept those fields.
+
+def _normalize_decisions(decisions, scene_count):
+    """Normalize optional visual choices while keeping the model contract strict.
+
+    Known anatomy-only extras are discarded because local geometry owns them.
+    Unknown extra keys are preserved so the schema rejects them. Scene indexes
+    and overall structure are never guessed or repaired.
     """
     if not isinstance(decisions, dict) or not isinstance(decisions.get("scenes"), list):
         return decisions
@@ -125,16 +134,20 @@ def _normalize_decisions(decisions, scene_count):
             normalized.append(item)
             continue
         clean = {"i": item.get("i")}
+        for key, value in item.items():
+            if key not in MODEL_DECISION_KEYS and key not in UNSUPPORTED_ANATOMY_KEYS:
+                clean[key] = value
         for key, allowed in enum_values.items():
             if key in ("p", "x"):
                 raw = item.get(key, [])
                 if not isinstance(raw, list):
                     raw = []
                 clean[key] = []
+                limit = 3 if key == "p" else 2
                 for value in raw:
                     if isinstance(value, str) and value in allowed and value not in clean[key]:
                         clean[key].append(value)
-                    if len(clean[key]) >= (3 if key == "p" else 2):
+                    if len(clean[key]) >= limit:
                         break
             else:
                 value = item.get(key)
@@ -145,7 +158,11 @@ def _normalize_decisions(decisions, scene_count):
         if not clean["a"] and not clean["p"]:
             clean["a"] = True
         normalized.append(clean)
-    return {"scenes": normalized}
+    result = {"scenes": normalized}
+    for key, value in decisions.items():
+        if key != "scenes":
+            result[key] = value
+    return result
 
 def build_request_payload(approved_script, model):
     """Create a compact, bounded model request; no narration-wide duplicate."""

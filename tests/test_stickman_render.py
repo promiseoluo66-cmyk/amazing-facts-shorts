@@ -224,6 +224,82 @@ class StickmanRenderTests(unittest.TestCase):
         self.assertNotEqual(render_pose("pointing_left"), render_pose("pointing_right"))
 
 
+    def test_every_schema_pose_expression_and_facing_value_renders(self):
+        import json
+        from pathlib import Path
+        from PIL import Image, ImageDraw
+        schema_path = Path(__file__).parents[1] / "scripts" / "stickman" / "scene.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        character = schema["$defs"]["character"]["properties"]
+        for pose in character["pose"]["enum"]:
+            with self.subTest(pose=pose):
+                image = Image.new("RGB", (360, 640), "white")
+                render._draw_character(ImageDraw.Draw(image), {
+                    "pose": pose, "expression": "neutral", "x": 0.5, "y": 0.8,
+                    "scale": 0.9, "facing": "right",
+                }, 360, 640)
+                self.assertEqual(image.size, (360, 640))
+        for expression in character["expression"]["enum"]:
+            with self.subTest(expression=expression):
+                image = Image.new("RGB", (360, 640), "white")
+                render._draw_character(ImageDraw.Draw(image), {
+                    "pose": "standing", "expression": expression, "x": 0.5, "y": 0.8,
+                    "scale": 0.9, "facing": "left",
+                }, 360, 640)
+                self.assertEqual(image.size, (360, 640))
+        for facing in character["facing"]["enum"]:
+            with self.subTest(facing=facing):
+                image = Image.new("RGB", (360, 640), "white")
+                render._draw_character(ImageDraw.Draw(image), {
+                    "pose": "standing", "expression": "neutral", "x": 0.5, "y": 0.8,
+                    "scale": 0.9, "facing": facing,
+                }, 360, 640)
+                self.assertEqual(image.size, (360, 640))
+
+    def test_every_background_camera_and_motion_preset_renders(self):
+        import json
+        from pathlib import Path
+        schema_path = Path(__file__).parents[1] / "scripts" / "stickman" / "scene.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        scene_schema = schema["$defs"]["scene"]["properties"]
+        base = {
+            "background": "paper", "layout": "center", "camera": "static",
+            "motion": "none", "characters": [], "props": [], "connectors": [],
+        }
+        for background in scene_schema["background"]["enum"]:
+            with self.subTest(background=background):
+                scene = dict(base, background=background)
+                image = render.render_scene_image(scene, self.script["scenes"][0], 360, 640)
+                self.assertEqual(image.size, (360, 640))
+        for camera in scene_schema["camera"]["enum"]:
+            for motion in scene_schema["motion"]["enum"]:
+                with self.subTest(camera=camera, motion=motion):
+                    scene = dict(base, camera=camera, motion=motion)
+                    self.assertIn("zoompan", render.camera_filter(scene, 30, 360, 640, 30))
+
+    def test_every_connector_kind_and_palette_color_renders(self):
+        import json
+        from pathlib import Path
+        schema_path = Path(__file__).parents[1] / "scripts" / "stickman" / "scene.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        connector = schema["$defs"]["connector"]["properties"]
+        scene = {
+            "background": "paper", "layout": "center", "camera": "static",
+            "motion": "none", "characters": [], "props": [{
+                "kind": "book", "x": 0.35, "y": 0.4, "scale": 0.9,
+            }], "connectors": [],
+        }
+        for kind in connector["kind"]["enum"]:
+            for color in connector["color"]["enum"]:
+                with self.subTest(kind=kind, color=color):
+                    item = {"kind": kind, "from_x": 0.2, "from_y": 0.2,
+                            "to_x": 0.8, "to_y": 0.8, "color": color}
+                    image = render.render_scene_image(
+                        dict(scene, connectors=[item]), self.script["scenes"][0], 360, 640
+                    )
+                    self.assertEqual(image.size, (360, 640))
+
+
 class StickmanRenderIntegrationTests(unittest.TestCase):
     @unittest.skipUnless(__import__("shutil").which("ffmpeg") and __import__("shutil").which("ffprobe"),
                          "FFmpeg is required for the end-to-end render test")

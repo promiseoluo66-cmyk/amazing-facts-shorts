@@ -107,7 +107,8 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertEqual(plan["scenes"][1]["camera"], "static")
         self.assertEqual(plan["scenes"][1]["motion"], "none")
         self.assertEqual([p["kind"] for p in plan["scenes"][1]["props"]], ["octopus"])
-        self.assertEqual([c["kind"] for c in plan["scenes"][1]["connectors"]], ["arrow"])
+        # One valid prop remains, so there is no legal connector endpoint pair.
+        self.assertEqual(plan["scenes"][1]["connectors"], [])
 
     def test_invalid_or_missing_enum_values_never_break_optional_visual_choices(self):
         data = decisions(self.script)
@@ -140,17 +141,96 @@ class SceneGenerationV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(SceneValidationError, "indices"):
             gen.materialize_scene_plan(data, self.script, self.digest)
 
-    def test_rejects_unknown_fields_props_and_scenes_without_visuals(self):
-        for mutate in (
-            lambda d: d["scenes"][0].update({"caption": "invented"}),
-            lambda d: d["scenes"][0].update({"p": ["not_a_prop"]}),
-            lambda d: d["scenes"][0].update({"a": False, "p": []}),
-        ):
-            data = decisions(self.script)
-            mutate(data)
-            with self.subTest(data=data["scenes"][0]):
-                with self.assertRaises(SceneValidationError):
-                    gen.materialize_scene_plan(data, self.script, self.digest)
+    def test_unrecognized_model_fields_are_rejected(self):
+        data = decisions(self.script)
+        data["scenes"][0]["caption"] = "invented"
+        with self.assertRaises(SceneValidationError):
+            gen.materialize_scene_plan(data, self.script, self.digest)
+        data = decisions(self.script)
+        data["unexpected_root_field"] = "not allowed"
+        with self.assertRaises(SceneValidationError):
+            gen.materialize_scene_plan(data, self.script, self.digest)
+
+    def test_invalid_optional_props_are_dropped_without_breaking_the_actor(self):
+        data = decisions(self.script)
+        data["scenes"][0]["p"] = ["not_a_prop", None]
+        data["scenes"][0]["x"] = ["arrow"]
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        self.assertEqual(plan["scenes"][0]["props"], [])
+        self.assertEqual(len(plan["scenes"][0]["characters"]), 1)
+        self.assertEqual(plan["scenes"][0]["connectors"], [])
+
+    def test_empty_optional_scene_choices_keep_a_visible_subject(self):
+        data = decisions(self.script)
+        data["scenes"][0]["a"] = False
+        data["scenes"][0]["p"] = []
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        self.assertEqual(len(plan["scenes"][0]["characters"]), 1)
+        self.assertEqual(plan["scenes"][0]["props"], [])
+
+
+    def test_every_production_enum_value_is_supported_by_scene_expansion(self):
+        schema = gen.load_scene_schema()["$defs"]
+        scalar_fields = (
+            ("bg", schema["scene"]["properties"]["background"]["enum"]),
+            ("l", schema["scene"]["properties"]["layout"]["enum"]),
+            ("c", schema["scene"]["properties"]["camera"]["enum"]),
+            ("m", schema["scene"]["properties"]["motion"]["enum"]),
+            ("pose", schema["character"]["properties"]["pose"]["enum"]),
+            ("face", schema["character"]["properties"]["expression"]["enum"]),
+        )
+        for field, allowed in scalar_fields:
+            for value in allowed:
+                with self.subTest(field=field, value=value):
+                    data = decisions(self.script)
+                    data["scenes"][0][field] = value
+                    plan = gen.materialize_scene_plan(data, self.script, self.digest)
+                    self.assertEqual(
+                        validate_scene_plan(plan, self.script, self.digest)["verdict"], "pass"
+                    )
+
+        prop_values = schema["prop"]["properties"]["kind"]["enum"]
+        for value in prop_values:
+            with self.subTest(field="p", value=value):
+                data = decisions(self.script)
+                other = "star" if value != "star" else "book"
+                data["scenes"][0]["p"] = [value, other]
+                plan = gen.materialize_scene_plan(data, self.script, self.digest)
+                self.assertEqual(
+                    validate_scene_plan(plan, self.script, self.digest)["verdict"], "pass"
+                )
+
+        connector_values = schema["connector"]["properties"]["kind"]["enum"]
+        for value in connector_values:
+            with self.subTest(field="x", value=value):
+                data = decisions(self.script)
+                data["scenes"][0]["p"] = ["book", "star"]
+                data["scenes"][0]["x"] = [value]
+                plan = gen.materialize_scene_plan(data, self.script, self.digest)
+                self.assertEqual(plan["scenes"][0]["connectors"][0]["kind"], value)
+
+    def test_every_layout_and_prop_count_generates_bounded_geometry(self):
+        schema = gen.load_scene_schema()["$defs"]
+        layouts = schema["scene"]["properties"]["layout"]["enum"]
+        choices = ("book", "star", "lightning")
+        for layout in layouts:
+            for count in range(4):
+                with self.subTest(layout=layout, prop_count=count):
+                    data = decisions(self.script)
+                    data["scenes"][0]["l"] = layout
+                    data["scenes"][0]["p"] = list(choices[:count])
+                    data["scenes"][0]["x"] = ["arrow", "dotted_arrow"]
+                    plan = gen.materialize_scene_plan(data, self.script, self.digest)
+                    scene = plan["scenes"][0]
+                    for item in scene["props"]:
+                        self.assertTrue(0 <= item["x"] <= 1)
+                        self.assertTrue(0 <= item["y"] <= 1)
+                    for item in scene["characters"]:
+                        self.assertTrue(0 <= item["x"] <= 1)
+                        self.assertTrue(0 <= item["y"] <= 1)
+                    self.assertLessEqual(
+                        len(scene["connectors"]), max(0, len(scene["props"]) - 1)
+                    )
 
     def test_excess_connectors_are_safely_dropped_to_available_prop_links(self):
         data = decisions(self.script)
