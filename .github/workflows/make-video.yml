@@ -18,13 +18,13 @@ on:
     types: [completed]
   pull_request:
     paths:
-      - '.github/workflows/make-video.yml'
+      - '.github/workflows/**'
       - 'scripts/**'
       - 'tests/**'
       - 'requirements-stickman.txt'
   push:
     paths:
-      - '.github/workflows/make-video.yml'
+      - '.github/workflows/**'
       - 'scripts/**'
       - 'tests/**'
       - 'requirements-stickman.txt'
