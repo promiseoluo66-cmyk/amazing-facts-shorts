@@ -87,7 +87,6 @@ jobs:
         env:
           WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
           TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
-          FACTS: ${{ env.FACTS }}
         run: python3 scripts/generate_script.py
 
       - name: Record this exact script run result
