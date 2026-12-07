@@ -1,9 +1,18 @@
 import unittest
 
-from scripts.factcheck import diagnostic_record, redact, safe_error_detail, safe_response_headers
+from scripts.factcheck import diagnostic_record, redact, request_attempt_limit, safe_error_detail, safe_response_headers
 
 
 class FactcheckDiagnosticTests(unittest.TestCase):
+    def test_diagnostic_attempt_limit_can_be_one_and_is_bounded(self):
+        from unittest.mock import patch
+        with patch.dict("os.environ", {"FACTCHECK_MAX_ATTEMPTS": "1"}):
+            self.assertEqual(request_attempt_limit(), 1)
+        with patch.dict("os.environ", {"FACTCHECK_MAX_ATTEMPTS": "99"}):
+            self.assertEqual(request_attempt_limit(), 5)
+        with patch.dict("os.environ", {"FACTCHECK_MAX_ATTEMPTS": "invalid"}):
+            self.assertEqual(request_attempt_limit(), 5)
+
     def test_extracts_provider_json_error_without_full_body(self):
         detail = safe_error_detail('{"error":{"type":"invalid_request_error","code":"model_not_found","message":"Unknown model"}}')
         self.assertIn("model_not_found", detail)
