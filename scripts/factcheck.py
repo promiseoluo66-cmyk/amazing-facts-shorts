@@ -69,7 +69,8 @@ def safe_response_headers(raw_headers):
 
 def diagnostic_record(status, body, raw_headers, stderr, curl_error=None, request_duration_ms=None):
     record = {
-        "http_status": status or None,\n        "request_duration_ms": request_duration_ms,
+        "http_status": status or None,
+        "request_duration_ms": request_duration_ms,
         "endpoint_host": urlparse(URL).hostname,
         "model": MODEL,
         "request_metadata": {
