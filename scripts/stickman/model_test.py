@@ -20,7 +20,6 @@ MAX_TOKENS = 32
 
 CANDIDATE_MODELS = (
     "deepseek-v4.1-flash",
-    "inkling-2-mini",
 )
 
 SYSTEM_PROMPT = (

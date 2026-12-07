@@ -9,7 +9,6 @@ on:
         type: choice
         options:
           - deepseek-v4.1-flash
-          - inkling-2-mini
         default: deepseek-v4.1-flash
 
 permissions:
