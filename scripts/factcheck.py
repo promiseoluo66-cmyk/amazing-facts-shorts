@@ -7,7 +7,8 @@ must still treat any failed or incomplete check as unverified.
 import json
 import os
 import re
-import subprocess
+import urllib.error
+import urllib.request
 import time
 from urllib.parse import urlparse
 
@@ -149,7 +150,7 @@ def safe_response_headers(raw_headers):
     return result
 
 
-def diagnostic_record(status, body, raw_headers, stderr, curl_error=None,
+def diagnostic_record(status, body, raw_headers, transport_detail=None,
                       request_duration_ms=None, request_payload=None):
     payload = request_payload or {
         "model": MODEL, "max_tokens": 8000,
@@ -164,10 +165,8 @@ def diagnostic_record(status, body, raw_headers, stderr, curl_error=None,
         "response_headers": safe_response_headers(raw_headers),
         "provider_error": safe_error_detail(body),
     }
-    if curl_error:
-        record["transport_error"] = redact(curl_error)
-    elif stderr.strip():
-        record["curl_stderr"] = redact(stderr.strip())
+    if transport_detail:
+        record["transport_error"] = redact(transport_detail)
     return record
 
 
@@ -221,35 +220,45 @@ def main():
     user = "SOURCE TEXT:\n%s\n\nSENTENCES:\n%s" % (facts[:12000], numbered)
     payload = {"model": MODEL, "max_tokens": 8000, "messages": [
         {"role": "system", "content": system}, {"role": "user", "content": user}]}
-    with open("fc-body.json", "w") as handle:
-        json.dump(payload, handle)
-    status, body, headers, stderr, transport_error = "", "", "", "", None
+    request_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    status, body, headers, transport_error = "", "", "", None
     started = time.monotonic()
     max_attempts = request_attempt_limit()
     for attempt in range(max_attempts):
+        request = urllib.request.Request(
+            URL,
+            data=request_bytes,
+            headers={
+                "Authorization": "Bearer " + key,
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+            },
+            method="POST",
+        )
         try:
-            result = subprocess.run(
-                ["curl", "-sS", "-m", "180", "-D", "fc-headers.txt", "-o", "fc-resp.json",
-                 "-w", "%{http_code}", "-X", "POST", URL,
-                 "-H", "Authorization: Bearer " + key, "-H", "Content-Type: application/json",
-                 "-H", "Accept: application/json", "-d", "@fc-body.json"],
-                capture_output=True, text=True, check=False)
-            status, stderr = result.stdout.strip(), result.stderr
-            body = open("fc-resp.json").read() if os.path.exists("fc-resp.json") else ""
-            headers = open("fc-headers.txt").read() if os.path.exists("fc-headers.txt") else ""
+            with urllib.request.urlopen(request, timeout=180) as response:
+                status = str(response.status)
+                body = response.read().decode("utf-8", errors="replace")
+                headers = str(response.headers)
             if status == "200":
                 break
-            if not status:
-                transport_error = "curl exited with code %s" % result.returncode
+        except urllib.error.HTTPError as exc:
+            status = str(exc.code)
+            body = exc.read().decode("utf-8", errors="replace")
+            headers = str(exc.headers)
+            if exc.code not in (408, 409, 425, 429, 500, 502, 503, 504):
                 break
+        except (urllib.error.URLError, TimeoutError) as exc:
+            transport_error = "Network error: " + type(exc).__name__
+            break
         except Exception as exc:
-            transport_error = "Request execution failed: %s" % type(exc).__name__
+            transport_error = "Request execution failed: " + type(exc).__name__
             break
         if attempt < max_attempts - 1:
             time.sleep(20)
     provider_error = response_contains_error(body)
     if status != "200" or provider_error:
-        diagnostic = diagnostic_record(status, body, headers, stderr, transport_error,
+        diagnostic = diagnostic_record(status, body, headers, transport_error,
                                       int((time.monotonic() - started) * 1000), payload)
         save({"ran": False, "reason": "Fact-check request failed; claims remain unverified",
               "diagnostics": diagnostic})
