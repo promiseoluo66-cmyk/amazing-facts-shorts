@@ -1,73 +1,80 @@
 {
-  "title": "Woodpecker's Brain-Protection Secrets",
-  "hook": "A woodpecker's head hits a tree at 6 meters per second, and its brain survives.",
-  "narration": "A woodpecker's head hits a tree at 6 meters per second, and its brain survives. At each peck, it endures a deceleration over 1,000 times gravity. The brain fits snugly in the skull, with little sub-dural space, so it can't bump around. Its brain is longer top-to-bottom than front-to-back, spreading force over more area. It also sits at an angle toward the back of the head, like a half orange with the flat side facing front, creating more surface area to absorb blows. Plate-like spongy bone at different points distributes the incoming force. And a 2011 study suggested the hyoid apparatus, a bone-and-muscle structure wrapping around the skull, also helps keep the brain safe.",
-  "topic_word": "woodpecker",
+  "title": "Octopus Hearts Stop When They Swim?",
+  "hook": "An octopus has three hearts, but one stops beating when it swims.",
+  "narration": "An octopus has three hearts, but one stops beating when it swims. Two branchial hearts pump blood through the gills to pick up oxygen. The third, the systemic heart, then pushes that oxygen-rich blood to the organs and muscles. But when the octopus swims, the systemic heart stops beating. That's why they prefer crawling—swimming exhausts them. Their blood uses a copper-based protein called hemocyanin, which makes it blue. Hemocyanin carries oxygen well in cold, low-oxygen water, but it's less effective at binding oxygen at room temperature. So the three-heart system helps compensate, ensuring oxygen delivery even with less efficient binding.",
+  "topic_word": "octopus",
   "emphasis": [
-    "6 meters per second",
-    "over 1,000 times gravity",
-    "fits snugly",
-    "longer top-to-bottom",
-    "like a half orange",
-    "spongy bone"
+    "one stops beating when it swims",
+    "Two branchial hearts",
+    "the systemic heart",
+    "swimming exhausts them",
+    "copper-based protein called hemocyanin"
   ],
   "scenes": [
     {
-      "text": "A woodpecker's head hits a tree at 6 meters per second, and its brain survives.",
-      "visual": "woodpecker pecking close-up slow motion"
+      "text": "An octopus has three hearts, but one stops beating when it swims.",
+      "visual": "octopus swimming underwater"
     },
     {
-      "text": "At each peck, it endures a deceleration over 1,000 times gravity.",
-      "visual": "woodpecker impact force animation"
+      "text": "Two branchial hearts pump blood through the gills to pick up oxygen.",
+      "visual": "octopus gills close up"
     },
     {
-      "text": "The brain fits snugly in the skull, with little sub-dural space, so it can't bump around.",
-      "visual": "woodpecker skull brain snug fit cross-section"
+      "text": "The third, the systemic heart, then pushes that oxygen-rich blood to the organs and muscles.",
+      "visual": "octopus systemic heart diagram"
     },
     {
-      "text": "Its brain is longer top-to-bottom than front-to-back, spreading force over more area.",
-      "visual": "woodpecker brain shape orientation diagram"
+      "text": "But when the octopus swims, the systemic heart stops beating.",
+      "visual": "octopus swimming slow motion"
     },
     {
-      "text": "It also sits at an angle toward the back of the head, like a half orange with the flat side facing front, creating more surface area to absorb blows.",
-      "visual": "woodpecker brain half orange analogy"
+      "text": "That's why they prefer crawling—swimming exhausts them.",
+      "visual": "octopus crawling on sand"
     },
     {
-      "text": "Plate-like spongy bone at different points distributes the incoming force.",
-      "visual": "woodpecker skull spongy bone structure"
+      "text": "Their blood uses a copper-based protein called hemocyanin, which makes it blue.",
+      "visual": "octopus blue blood"
     },
     {
-      "text": "And a 2011 study suggested the hyoid apparatus, a bone-and-muscle structure wrapping around the skull, also helps keep the brain safe.",
-      "visual": "woodpecker hyoid apparatus around skull"
+      "text": "Hemocyanin carries oxygen well in cold, low-oxygen water, but it's less effective at binding oxygen at room temperature.",
+      "visual": "octopus deep sea cold water"
+    },
+    {
+      "text": "So the three-heart system helps compensate, ensuring oxygen delivery even with less efficient binding.",
+      "visual": "octopus three hearts anatomy"
     }
   ],
   "hashtags": [
-    "#woodpecker",
-    "#brainprotection",
-    "#biomechanics",
-    "#naturefacts"
+    "#octopus",
+    "#marinelife",
+    "#animalfacts",
+    "#ocean"
   ],
   "claims_to_verify": [
-    "A woodpecker's head hits a tree at 6 meters per second.",
-    "At each peck, it endures a deceleration over 1,000 times gravity.",
-    "The brain fits snugly in the skull, with little sub-dural space, so it can't bump around.",
-    "Its brain is longer top-to-bottom than front-to-back, spreading force over more area.",
-    "It also sits at an angle toward the back of the head, like a half orange with the flat side facing front.",
-    "Plate-like spongy bone at different points distributes the incoming force.",
-    "A 2011 study suggested the hyoid apparatus, a bone-and-muscle structure wrapping around the skull, also helps keep the brain safe."
+    "Octopuses have three hearts.",
+    "The systemic heart stops beating when the octopus swims.",
+    "Two branchial hearts pump blood through the gills.",
+    "The systemic heart pumps oxygenated blood to the body.",
+    "Octopus blood uses hemocyanin, a copper-based protein.",
+    "Hemocyanin makes octopus blood blue.",
+    "Hemocyanin is less effective at binding oxygen at room temperature.",
+    "Hemocyanin carries oxygen well in cold, low-oxygen water."
   ],
   "used_sources": [
-    "BBC: Heads move at 6 m/s; deceleration >1000 g; little sub-dural space; brain longer top-to-bottom; spongy plate-like bone distributes force; combination of features protects brain.",
-    "National Geographic: Brain fits snugly; oriented at an angle toward back, like half orange; spongy bone distributes force; 2011 study suggested hyoid apparatus helps.",
-    "MIT thesis: Three keys: small size, short impact duration, brain orientation increasing contact area."
+    "Smithsonian Magazine: Octopuses have three hearts; two move blood past gills, third circulates oxygen-rich blood; systemic heart stops when swimming; blood uses copper-containing hemocyanin, making it blue.",
+    "Britannica: Octopus has three hearts: two branchial hearts pump blood through gills, and one systemic heart pumps oxygenated blood to the body.",
+    "New Scientist: Octopuses have three hearts partly because of blue blood; two peripheral hearts pump blood through gills, central heart circulates oxygenated blood; hemocyanin is less efficient at binding oxygen than hemoglobin.",
+    "Live Science: Hemocyanins are less effective at binding oxygen at room temperature but carry more oxygen in low-oxygen, low-temperature environments; branchial hearts help pump blood through gills; systemic heart pressurizes blood.",
+    "PMC article: Octopuses have three hearts: two branchial and one systemic; branchial hearts help oxygenate blood in gills and are connected to systemic heart."
   ],
   "visual_terms": [
-    "woodpecker pecking close-up slow motion",
-    "woodpecker impact force animation",
-    "woodpecker skull brain snug fit cross-section",
-    "woodpecker brain shape orientation diagram",
-    "woodpecker brain half orange analogy",
-    "woodpecker skull spongy bone structure",
-    "woodpecker hyoid apparatus around skull"
+    "octopus swimming underwater",
+    "octopus gills close up",
+    "octopus systemic heart diagram",
+    "octopus swimming slow motion",
+    "octopus crawling on sand",
+    "octopus blue blood",
+    "octopus deep sea cold water",
+    "octopus three hearts anatomy"
   ]
 }

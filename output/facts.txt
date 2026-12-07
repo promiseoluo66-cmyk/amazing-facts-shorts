@@ -1,77 +1,22 @@
-Source: https://www.bbc.com/news/science-environment-15458633
-Lastly, plate-like bones with a "spongy" structure at different points in the skull helped distribute the incoming force, thereby protecting the brain.
+Source: https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828
+## 2. Octopuses have three hearts.
 
-The team stresses that it is the combination of the three, rather than any one feature, that keeps woodpeckers pecking without injury.
+Two of the hearts work exclusively to move blood past the animal’s gills, where it releases carbon dioxide and gains oxygen. Then, the third heart circulates that oxygen-rich blood to the organs and muscles, giving them energy. But the latter heart actually stops beating when the octopus swims, explaining the species’ penchant for crawling rather than swimming, which exhausts them.
 
-- - Published18 December 2010 [...] For years, scientists have examined the anatomy of woodpeckers' skulls to find out how they pull off their powerful pecking without causing themselves harm.
+ a sand-colored octopus crawling along sand/ [...] To survive in the deep ocean, octopuses’ blood is powered by a copper-containing protein called hemocyanin, instead of the more common, iron-based hemoglobin in human blood. Whereas our iron-rich blood is red when it meets oxygen, the copper in octopus blood makes it appear blue. Hemocyanin, a bigger protein, transports oxygen more efficiently in the extreme environments inhabited by octopuses: At the bottom of the ocean, water temperatures are very low, and there isn’t much oxygen around. [...] much oxygen around. Unfortunately, octopuses’ blood also causes them to be extremely sensitive to changes in acidity. If the surrounding water’s pH dips too low, the animals can’t circulate enough oxygen to survive. Accordingly, researchers worry about what will happen to octopuses as climate change increases the ocean’s acidity.
 
-The birds have little "sub-dural space" between their brains and their skulls, so the brain does not have room to bump around as it does in humans. Also, their brains are longer top-to-bottom than front-to-back, meaning the force against the skull is spread over a larger brain area. [...] Slow-motion footage, X-ray images and computer simulations have shed light on how woodpeckers avoid injuries to their brains as they peck.
+Source: https://www.britannica.com/science/How-Many-Hearts-Does-an-Octopus-Have
+An octopus has three hearts, facilitating efficient nutrient and oxygen delivery throughout its eight-armed body. It has two branchial hearts, which are specifically tasked with pumping blood through the gills, where the blood is supplied with oxygen. These complement the main systemic heart, which pumps oxygenated blood to the rest of the octopus’s body.
 
-Their heads move some 6m/s (20ft/s), at each peck enduring a deceleration more than 1,000 times that of gravity.
+Source: https://www.newscientist.com/article/2274138-many-hearts-octopus
+octopus
 
-But researchers reporting in Plos One, external say that unequal upper and lower beak lengths and spongy, plate-like bone structure protect the birds' brains.
+Octopuses have three hearts, which is partly a consequence of having blue blood. Their two peripheral hearts pump blood through the gills, where it picks up oxygen. A central heart then circulates the oxygenated blood to the rest of the body to provide energy for organs and muscles. [...] Our red blood gets its colour from an iron-based protein called haemoglobin, which is carried in red blood cells. Cephalopods use a copper-based protein called haemocyanin, which is much larger and circulates in the blood plasma. Haemocyanin is less efficient at binding with oxygen than is haemoglobin. However, octopuses compensate for this by having three hearts – two “branchial” hearts, which receive deoxygenated blood from around  the body and pump it through the gills, and one “systemic” [...] Octopuses are cephalopods, which literally means “head foot”, describing their truncated anatomy. Like the three other members of the group – squids, cuttlefish and nautiluses – they have blue blood, because it uses a copper-rich protein to transport oxygen. This helps explain why they need three hearts.
 
-The findings could help design more effective head protection for humans.
+Source: https://www.livescience.com/how-many-hearts-does-an-octopus-have
+Hemocyanins are less effective than hemoglobin at binding to oxygen at room temperature. One might then naively think this might be a reason why the octopus needs three hearts. However, hemocyanins carry more oxygen than hemoglobin in low-oxygen environments and at low temperatures, which make them more useful at sea, Onthank said. [...] Octopus gills help draw in vital oxygen from the water, and the branchial hearts help pump oxygen-poor blood through the gills. However, the oxygen-rich blood that emerges from the gills comes out at low pressure, "which is not good for sending blood to the body," Onthank said. So octopuses "have another heart after the gills to pressurize the blood again so that it can be sent to the body efficiently," he explained. [...] So why does an octopus need three hearts? "The same reason that humans and other mammals need four chambers in their hearts — solving the problem of low blood pressure," Onthank explained.
 
-Source: https://www.nationalgeographic.com/animals/article/woodpeckers-brains-injuries-birds
-Acorn woodpecker in Costa Rica
+Feed your curiosity with an exclusive mystery every week, solved with science and delivered direct to your inbox before it's seen anywhere else.
 
-The force applied during pecking is "distributed around the skull to the sturdy bone at the base and the back,” keeping the pressure off the brain, says Richard Prum, evolutionary ornithologist at Yale University, via email. (Related: "Woodpeckers Are Pros at Protecting Their Brains.") [...] Woodpecker brains also fit snugly in those skulls, preventing the organ from banging around. The orientation of the brain is also important, MIT's Gibson says: It sits at an angle toward the back of its head, like a half orange with the flat side facing the front. That creates more surface area to absorb those exacting blows.
-
-A 2011 study suggested that the hyoid apparatus, a bone-and-muscle structure that wraps around a woodpecker's skull, also keeps the brain safe.
-
-Source: https://www.scientificamerican.com/article/head-banging-woodpeckers-could-give-themselves-a-concussion-every-day-heres-how-they-avoid-it
-Woodpeckers spend all day hammering their head on tree trunks, using their beak to make holes and digging insects out of those holes for a meal. The birds’ distinctive drumming and drilling had led researchers to hypothesize that the bone between woodpeckers’ beak and braincase must absorb shocks to protect their brain from concussions. But a new study suggests that their head and beak act like a stiff hammer for optimal pecking performance rather than a shock-absorbing system to cushion the [...] A team of researchers at the University of South Carolina and the University of Tulsa have now revealed these snapping shrimps’ secret to coping with the constant onslaught. They are equipped with a transparent, gogglelike structure, known as an “orbital hood,” which covers their eyes and protects their brain from the pressure waves. The researchers reported their findings on July 5 in Current Biology. [...] But Tobiansky notes that among football players, the brain injury chronic traumatic encephalopathy (CTE) is most commonly found in offensive linemen who receive repeated, subconcussive shocks. So even subconcussive events can have a detrimental effect on the brain, and woodpeckers may have some yet-to-be-determined physiological mechanisms that protect their brain from these repeated subconcussive insults. The work of Tobiansky and his colleagues suggests that steroid hormones such as androgens
-
-Source: https://pubmed.ncbi.nlm.nih.gov/35839762
-selection. In vivo quantification of impact decelerations during pecking in three woodpecker species and biomechanical models now show that their cranial skeleton is used as a stiff hammer to enhance pecking performance, and not as a shock-absorbing system to protect the brain. Numerical simulations of the effect of braincase size and shape on intracranial pressure indicate that the woodpeckers' brains are still safe below the threshold of concussions known for primate brains. These results [...] ## Keywords
-
-biomechanics, brain protection, cranial kinesis, impact, kinematics, pecking, shock absorption
-
-## MeSH Terms
-
-- Animals
-- Biomechanical Phenomena
-- Birds
-- Brain
-- Head
-- Skull [...] The skull of a woodpecker is hypothesized to serve as a shock absorber that minimizes the harmful deceleration of its brain upon impact into trees1-11 and has inspired the engineering of shock-absorbing materials12-15 and tools, such as helmets.16 However, this hypothesis remains paradoxical since any absorption or dissipation of the head's kinetic energy by the skull would likely impair the bird's hammering performance4 and is therefore unlikely to have evolved by natural selection. In vivo
-
-Source: https://dspace.mit.edu/entities/publication/ae8f79e0-3175-4987-a566-2ceca576bbbb
-orientation of the brain within the skull, which increases the area of contact between the brain and the skull. [...] Woodpeckers are capable of repeated pecking on a tree at remarkably high decelerations (on the order of 10 000 m s−2 or 1000 g). In this paper, I re-examine previous studies of pecking and scaling effects in brain injury. I find that there are three keys to woodpeckers' ability to withstand high decelerations: their small size, which reduces the stress on the brain for a given acceleration; the short duration of the impact, which increases the tolerable acceleration; and the orientation of the [...] # Woodpecker pecking: how woodpeckers avoid brain injury
-
-Name
-
-Gibson-2006-Woodpecker pecking.pdf
-
-Size
-
-246.55 KB
-
-Format
-
-Adobe PDF
-
-Checksum(MD5)
-
-ed8d92924fe87ffdcd7436218c333c7c
-
-Author(s)
-
-Gibson, Lorna
-
-Date Issued
-
-June 2006
-
-Journal
-
-Journal of Zoology
-
-Publisher
-
-Wiley Blackwell (Blackwell Publishing)
-
-Citation
-
-Gibson, L. J. “Woodpecker Pecking: How Woodpeckers Avoid Brain Injury.” Journal of Zoology 270.3 (2006): 462–465. Web. 20 Apr. 2012. © 2006 The Zoological Society of London
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6899024
+O. insularis is a unique model in which to study heart development. Octopuses, squids and cuttlefishes possess three hearts: two branchial hearts and one systemic heart. The branchial hearts help oxygenate blood in the gills and are connected to the systemic heart, which pumps blood to the whole body. We detected the first sign of a heartbeat at developmental stage XV, when we registered consistent heartbeats in two lateral regions on the posterior side of the embryo inside the mantle (Fig. 3 [...] We were able to follow the formation of the three hearts of O. insularis. Based on our observations, we suggest that function of the branchial hearts may be initiated before that of the systemic heart. Branchial hearts start to beat around stage XV; however, we did not detect regular heartbeats of the systemic heart until stage XVIII; therefore, the branchial hearts may be the source of the cardiac rhythm for the systemic heart. Accordingly, it has been suggested that in O. vulgaris adults, [...] Fig. 3. · Heart development in O. insularis embryos. (A,B) Around developmental stage XV, we detected the initial heartbeats from O. insularis embryos. Octopuses develop two branchial hearts and one systemic heart. (A) The embryo was rotated (see inset) to obtain a dorso-lateral view to analyze one of the branchial hearts (white circle). (B) A magnified view shows concentric cells forming a branchial heart (white circle). (C,E,G,I) Ventral side views of a stage XVIII O. insularis embryo. Boxed
