@@ -1,8 +1,8 @@
 {
-  "id": "0830f37a-97e2-4683-932f-422b903c8f4d",
+  "id": "fd60ee06-a1be-49d0-857b-ae6e6d216b0e",
   "object": "chat.completion",
   "wekoya": {
-    "cost": 0.76,
+    "cost": 0.78,
     "currency": "NGN",
     "cache_write_tokens": 0,
     "routing": {
@@ -10,24 +10,24 @@
     },
     "usage_status": "reported"
   },
-  "created": 1796603515,
+  "created": 1796604687,
   "model": "deepseek-v4.1-flash",
   "choices": [
     {
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "{\"title\": \"Why Octopuses Have Three Hearts\", \"hook\": \"An octopus has three hearts, and one of them quits when it swims.\", \"narration\": \"An octopus has three hearts, and one of them quits when it swims. Two of those hearts do one job: they push blood past the gills, where it dumps carbon dioxide and picks up oxygen. The third heart takes that oxygen-rich blood and sends it to the organs and muscles for energy. But that third heart stops beating when the octopus swims. That's why octopuses tend to crawl instead of swimming, since swimming exhausts them. Their blood runs on hemocyanin, a copper-containing protein, instead of the iron-based hemoglobin in human blood. Iron makes our blood red around oxygen. Copper makes octopus blood look blue.\", \"topic_word\": \"octopus\", \"emphasis\": [\"one of them quits when it swims\", \"stops beating when the octopus swims\", \"crawl instead of swimming\", \"copper-containing protein\", \"look blue\"], \"scenes\": [{\"text\": \"An octopus has three hearts, and one of them quits when it swims.\", \"visual\": \"octopus crawling sand close-up\"}, {\"text\": \"Two of those hearts do one job: they push blood past the gills, where it dumps carbon dioxide and picks up oxygen.\", \"visual\": \"octopus gills close-up underwater\"}, {\"text\": \"The third heart takes that oxygen-rich blood and sends it to the organs and muscles for energy.\", \"visual\": \"octopus heart anatomy diagram\"}, {\"text\": \"But that third heart stops beating when the octopus swims.\", \"visual\": \"octopus swimming open water slow motion\"}, {\"text\": \"That's why octopuses tend to crawl instead of swimming, since swimming exhausts them.\", \"visual\": \"octopus crawling over rocks close-up\"}, {\"text\": \"Their blood runs on hemocyanin, a copper-containing protein, instead of the iron-based hemoglobin in human blood.\", \"visual\": \"octopus blood blue macro detail\"}, {\"text\": \"Iron makes our blood red around oxygen.\", \"visual\": \"octopus human blood comparison vial\"}, {\"text\": \"Copper makes octopus blood look blue.\", \"visual\": \"octopus blue blood close-up\"}], \"hashtags\": [\"#octopus\", \"#animalfacts\", \"#marinelife\", \"#threehearts\"], \"claims_to_verify\": [\"Octopuses have three hearts.\", \"Two octopus hearts work exclusively to move blood past the gills, where it releases carbon dioxide and gains oxygen.\", \"The third octopus heart circulates oxygen-rich blood to the organs and muscles for energy.\", \"The third heart stops beating when the octopus swims, which explains why octopuses tend to crawl rather than swim and why swimming exhausts them.\", \"Octopus blood is powered by a copper-containing protein called hemocyanin instead of iron-based hemoglobin.\", \"Human iron-rich blood is red when it meets oxygen, while copper makes octopus blood appear blue.\"], \"used_sources\": [\"Smithsonian Magazine: octopuses have three hearts; two move blood past the gills to release carbon dioxide and gain oxygen; the third sends oxygen-rich blood to organs and muscles, and it stops beating when the octopus swims, so crawling is preferred over exhausting swimming.\", \"Smithsonian Magazine: octopus blood uses the copper-containing protein hemocyanin rather than iron-based hemoglobin; human iron-rich blood is red around oxygen, and copper makes octopus blood look blue.\"]}"
+        "content": "{\n  \"title\": \"Woodpecker's Brain-Protection Secrets\",\n  \"hook\": \"A woodpecker's head hits a tree at 6 meters per second, and its brain survives.\",\n  \"narration\": \"A woodpecker's head hits a tree at 6 meters per second, and its brain survives. At each peck, it endures a deceleration over 1,000 times gravity. The brain fits snugly in the skull, with little sub-dural space, so it can't bump around. Its brain is longer top-to-bottom than front-to-back, spreading force over more area. It also sits at an angle toward the back of the head, like a half orange with the flat side facing front, creating more surface area to absorb blows. Plate-like spongy bone at different points distributes the incoming force. And a 2011 study suggested the hyoid apparatus, a bone-and-muscle structure wrapping around the skull, also helps keep the brain safe.\",\n  \"topic_word\": \"woodpecker\",\n  \"emphasis\": [\n    \"6 meters per second\",\n    \"over 1,000 times gravity\",\n    \"fits snugly\",\n    \"longer top-to-bottom\",\n    \"like a half orange\",\n    \"spongy bone\"\n  ],\n  \"scenes\": [\n    {\n      \"text\": \"A woodpecker's head hits a tree at 6 meters per second, and its brain survives.\",\n      \"visual\": \"woodpecker pecking close-up slow motion\"\n    },\n    {\n      \"text\": \"At each peck, it endures a deceleration over 1,000 times gravity.\",\n      \"visual\": \"woodpecker impact force animation\"\n    },\n    {\n      \"text\": \"The brain fits snugly in the skull, with little sub-dural space, so it can't bump around.\",\n      \"visual\": \"woodpecker skull brain snug fit cross-section\"\n    },\n    {\n      \"text\": \"Its brain is longer top-to-bottom than front-to-back, spreading force over more area.\",\n      \"visual\": \"woodpecker brain shape orientation diagram\"\n    },\n    {\n      \"text\": \"It also sits at an angle toward the back of the head, like a half orange with the flat side facing front, creating more surface area to absorb blows.\",\n      \"visual\": \"woodpecker brain half orange analogy\"\n    },\n    {\n      \"text\": \"Plate-like spongy bone at different points distributes the incoming force.\",\n      \"visual\": \"woodpecker skull spongy bone structure\"\n    },\n    {\n      \"text\": \"And a 2011 study suggested the hyoid apparatus, a bone-and-muscle structure wrapping around the skull, also helps keep the brain safe.\",\n      \"visual\": \"woodpecker hyoid apparatus around skull\"\n    }\n  ],\n  \"hashtags\": [\n    \"#woodpecker\",\n    \"#brainprotection\",\n    \"#biomechanics\",\n    \"#naturefacts\"\n  ],\n  \"claims_to_verify\": [\n    \"A woodpecker's head hits a tree at 6 meters per second.\",\n    \"At each peck, it endures a deceleration over 1,000 times gravity.\",\n    \"The brain fits snugly in the skull, with little sub-dural space, so it can't bump around.\",\n    \"Its brain is longer top-to-bottom than front-to-back, spreading force over more area.\",\n    \"It also sits at an angle toward the back of the head, like a half orange with the flat side facing front.\",\n    \"Plate-like spongy bone at different points distributes the incoming force.\",\n    \"A 2011 study suggested the hyoid apparatus, a bone-and-muscle structure wrapping around the skull, also helps keep the brain safe.\"\n  ],\n  \"used_sources\": [\n    \"BBC: Heads move at 6 m/s; deceleration >1000 g; little sub-dural space; brain longer top-to-bottom; spongy plate-like bone distributes force; combination of features protects brain.\",\n    \"National Geographic: Brain fits snugly; oriented at an angle toward back, like half orange; spongy bone distributes force; 2011 study suggested hyoid apparatus helps.\",\n    \"MIT thesis: Three keys: small size, short impact duration, brain orientation increasing contact area.\"\n  ]\n}"
       },
       "finish_reason": "stop"
     }
   ],
   "usage": {
-    "prompt_tokens": 1903,
-    "completion_tokens": 748,
-    "total_tokens": 2651,
+    "prompt_tokens": 1885,
+    "completion_tokens": 910,
+    "total_tokens": 2795,
     "prompt_tokens_details": {
-      "cached_tokens": 0,
+      "cached_tokens": 384,
       "cache_write_tokens": 0
     },
     "completion_tokens_details": {
