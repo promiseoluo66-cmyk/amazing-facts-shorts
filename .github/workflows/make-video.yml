@@ -87,6 +87,16 @@ jobs:
         if: steps.upstream.outputs.ready == 'true'
         run: python3 scripts/check_pause.py
 
+      - name: Validate Telegram delivery configuration before paid work
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
+        env:
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::error::TELEGRAM_CHAT_ID secret is missing. Configure it before starting a Wekoya-backed video run."
+            exit 1
+          fi
+
       - name: Clear generated files from earlier jobs
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
