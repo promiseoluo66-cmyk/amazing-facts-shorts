@@ -1,19 +1,97 @@
-"""Compare every sentence of the script with the source text (output/facts.txt) using Wekoya DeepSeek.
-Writes output/factcheck.json. Never stops the pipeline: if the check cannot run, it says so in the file."""
+"""Compare script sentences with source text using Wekoya DeepSeek.
+
+Failure diagnostics retain provider error details after redaction. The caller must
+still treat any failed or incomplete check as unverified.
+"""
 import json
 import os
 import re
 import subprocess
 import time
+from urllib.parse import urlparse
 
 URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
 MODEL = "deepseek-v4.1-flash"
 key = os.environ.get("WEKOYA_API_KEY", "")
+MAX_ERROR_CHARS = 1200
+SECRET_PATTERNS = [
+    (re.compile(r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,;]+"), r"\1[REDACTED]"),
+    (re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]+"), r"\1[REDACTED]"),
+    (re.compile(r"(?i)(\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|secret|password)\b\s*[:=]\s*)['\"]?[^\s,'\"}]+"), r"\1[REDACTED]"),
+    (re.compile(r"(?i)(sk-[A-Za-z0-9_-]{8,})"), "[REDACTED]"),
+]
+
+
+def redact(value):
+    """Remove common credential formats before diagnostics are persisted."""
+    text = str(value)
+    for pattern, replacement in SECRET_PATTERNS:
+        text = pattern.sub(replacement, text)
+    return text[:MAX_ERROR_CHARS]
+
+
+def safe_error_detail(body):
+    """Extract only provider error fields; never persist an arbitrary JSON body."""
+    if not body:
+        return "No response body returned"
+    try:
+        payload = json.loads(body)
+    except (TypeError, ValueError):
+        return redact(body.strip()) or "Empty response body"
+    if not isinstance(payload, dict):
+        return redact(body.strip())
+    error = payload.get("error", payload)
+    if isinstance(error, dict):
+        parts = []
+        for name in ("type", "code", "message", "param", "detail"):
+            value = error.get(name)
+            if value is not None and not isinstance(value, (dict, list)):
+                parts.append("%s=%s" % (name, redact(value)))
+        return "; ".join(parts)[:MAX_ERROR_CHARS] or "JSON error response contained no standard error fields"
+    if isinstance(error, (str, int, float)):
+        return redact(error)
+    return "JSON error response contained an unrecognised error format"
+
+
+def safe_response_headers(raw_headers):
+    """Return an allowlist only; cookies and arbitrary headers are never retained."""
+    allowed = {"content-type", "x-request-id", "request-id", "x-trace-id", "traceparent"}
+    result = {}
+    for line in raw_headers.splitlines():
+        if ":" not in line:
+            continue
+        name, value = line.split(":", 1)
+        key_name = name.strip().lower()
+        if key_name in allowed:
+            result[key_name] = redact(value.strip())
+    return result
+
+
+def diagnostic_record(status, body, raw_headers, stderr, curl_error=None, request_duration_ms=None):
+    record = {
+        "http_status": status or None,
+        "request_duration_ms": request_duration_ms,
+        "endpoint_host": urlparse(URL).hostname,
+        "model": MODEL,
+        "request_metadata": {
+            "payload_fields": ["model", "max_tokens", "messages"],
+            "max_tokens": 8000,
+            "message_roles": ["system", "user"],
+        },
+        "response_headers": safe_response_headers(raw_headers),
+        "provider_error": safe_error_detail(body),
+    }
+    if curl_error:
+        record["transport_error"] = redact(curl_error)
+    elif stderr.strip():
+        record["curl_stderr"] = redact(stderr.strip())
+    return record
 
 
 def save(obj):
-    json.dump(obj, open("output/factcheck.json", "w"), indent=2, ensure_ascii=False)
-    print(json.dumps(obj, indent=2, ensure_ascii=False)[:1500])
+    with open("output/factcheck.json", "w") as handle:
+        json.dump(obj, handle, indent=2, ensure_ascii=False)
+    print(json.dumps(obj, indent=2, ensure_ascii=False)[:2500])
 
 
 def sentences_of(text):
@@ -22,13 +100,16 @@ def sentences_of(text):
 
 def parse_items(content):
     start = content.find("[")
-    obj, _ = json.JSONDecoder().raw_decode(content[start:])   # first complete array only
+    if start < 0:
+        raise ValueError("No JSON array found")
+    obj, _ = json.JSONDecoder().raw_decode(content[start:])
     return obj
 
 
 def main():
     try:
-        script = json.load(open("output/script.json"))
+        with open("output/script.json") as handle:
+            script = json.load(handle)
     except Exception:
         save({"ran": False, "reason": "No script found"})
         return
@@ -43,45 +124,56 @@ def main():
     numbered = "\n".join("%d. %s" % (i + 1, s) for i, s in enumerate(sents))
     system = ("You are a strict fact-checker. You get SOURCE TEXT and numbered SENTENCES from a video script. "
               "For each sentence decide whether the source text supports it. Judge only against the source text, "
-              "not your own knowledge. Verdicts: \"supported\" (the sources clearly say it, with the same strength), "
-              "\"partly\" (the sources say something weaker, narrower or different, for example 'reduces' vs 'prevents', "
-              "or a number or date that differs), \"unsupported\" (the sources do not say it), \"no_claim\" (a sentence with "
-              "no factual claim, such as a transition or a joke). Be strict about wording: if a sentence says more, or says "
-              "it in a looser or more dramatic way, than the sources do (for example calling something 'the real' thing, or "
-              "using 'always', 'never', 'only' or 'proves'), mark it \"partly\" even when the related facts are true, and say "
-              "in the note what the sources actually say. Output only a JSON array, one object per sentence, in "
-              "order: {\"n\": number, \"verdict\": one of the four, \"note\": under 15 words saying what is off, or empty "
-              "when supported}. Keep your private reasoning short.")
+              "not your own knowledge. Verdicts: supported, partly, unsupported, no_claim. Be strict about wording. "
+              "Output only a JSON array in order: {\"n\": number, \"verdict\": one of the four, \"note\": under 15 words}.")
     user = "SOURCE TEXT:\n%s\n\nSENTENCES:\n%s" % (facts[:12000], numbered)
-    open("fc-body.json", "w").write(json.dumps({"model": MODEL, "max_tokens": 8000, "messages": [
-        {"role": "system", "content": system}, {"role": "user", "content": user}]}))
-    code = "none"
+    payload = {"model": MODEL, "max_tokens": 8000, "messages": [
+        {"role": "system", "content": system}, {"role": "user", "content": user}]}
+    with open("fc-body.json", "w") as handle:
+        json.dump(payload, handle)
+    status, body, headers, stderr, transport_error = "", "", "", "", None
+    started = time.monotonic()
     for attempt in range(5):
-        r = subprocess.run(["curl", "-sS", "-m", "180", "-o", "fc-resp.json", "-w", "%{http_code}", "-X", "POST", URL,
-                            "-H", "Authorization: Bearer " + key, "-H", "Content-Type: application/json", "-H", "Accept: application/json",
-                            "-d", "@fc-body.json"], capture_output=True, text=True)
-        code = r.stdout.strip()
-        if code == "200":
+        try:
+            result = subprocess.run(
+                ["curl", "-sS", "-m", "180", "-D", "fc-headers.txt", "-o", "fc-resp.json",
+                 "-w", "%{http_code}", "-X", "POST", URL,
+                 "-H", "Authorization: Bearer " + key, "-H", "Content-Type: application/json",
+                 "-H", "Accept: application/json", "-d", "@fc-body.json"],
+                capture_output=True, text=True, check=False)
+            status, stderr = result.stdout.strip(), result.stderr
+            body = open("fc-resp.json").read() if os.path.exists("fc-resp.json") else ""
+            headers = open("fc-headers.txt").read() if os.path.exists("fc-headers.txt") else ""
+            if status == "200":
+                break
+            if not status:
+                transport_error = "curl exited with code %s" % result.returncode
+                break
+        except Exception as exc:
+            transport_error = "Request execution failed: %s" % type(exc).__name__
             break
-        time.sleep(20)
-    if code != "200":
-        save({"ran": False, "reason": "Fact-check service answered HTTP %s, skipped" % code})
+        if attempt < 4:
+            time.sleep(20)
+    if status != "200":
+        diagnostic = diagnostic_record(status, body, headers, stderr, transport_error, int((time.monotonic() - started) * 1000))
+        save({"ran": False, "reason": "Fact-check request failed; claims remain unverified", "diagnostics": diagnostic})
         return
     try:
-        content = json.load(open("fc-resp.json"))["choices"][0]["message"]["content"]
+        content = json.loads(body)["choices"][0]["message"]["content"]
         items = parse_items(content)
         by_n = {int(i["n"]): i for i in items}
         out = []
-        for n, s in enumerate(sents, 1):
-            it = by_n.get(n, {})
-            out.append({"n": n, "sentence": s, "verdict": it.get("verdict", "unchecked"), "note": it.get("note", "")})
-        flagged = [o for o in out if o["verdict"] not in ("supported", "no_claim")]
-        ok = sum(1 for o in out if o["verdict"] == "supported")
+        for n, sentence in enumerate(sents, 1):
+            item = by_n.get(n, {})
+            out.append({"n": n, "sentence": sentence, "verdict": item.get("verdict", "unchecked"), "note": item.get("note", "")})
+        flagged = [item for item in out if item["verdict"] not in ("supported", "no_claim")]
+        ok = sum(1 for item in out if item["verdict"] == "supported")
         save({"ran": True, "supported": ok, "total": len(out), "flagged": len(flagged), "items": out})
         if flagged:
             print("FACT-CHECK REVIEW REQUIRED: %d sentence(s) are not fully supported." % len(flagged))
-    except Exception as e:
-        save({"ran": False, "reason": "Could not read the fact-check answer (%s)" % type(e).__name__})
+    except Exception as exc:
+        save({"ran": False, "reason": "Could not read the fact-check answer (%s)" % type(exc).__name__})
 
 
-main()
+if __name__ == "__main__":
+    main()
