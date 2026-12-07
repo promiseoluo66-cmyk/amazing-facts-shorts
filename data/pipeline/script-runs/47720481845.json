@@ -1,0 +1,7 @@
+{
+  "run_id": "47720481845",
+  "status": "failed",
+  "generation_step_outcome": "failure",
+  "recorded_at": "2026-12-07T00:09:26.024225+00:00",
+  "detail": "FAILED\nSource facts are missing or shorter than 300 characters"
+}

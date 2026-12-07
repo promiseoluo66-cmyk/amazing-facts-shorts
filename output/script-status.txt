@@ -1,2 +1,2 @@
 FAILED
-Model provider failed after 1 attempts: HTTP 401: {"error":"Invalid API key"}
+Source facts are missing or shorter than 300 characters
