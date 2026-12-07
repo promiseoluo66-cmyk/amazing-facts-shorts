@@ -1,9 +1,7 @@
 name: Make video
 
-# Fact-check, voice, Pixabay tag-filtered footage, render, quality check and Telegram delivery in one run,
-# so everything matches the same script. Starts when the Script generator finishes a run that was started from Make,
-# the daily picker or by hand, or by hand here. If that script run failed, a failure notice goes to Telegram instead.
-# If the footage check finds no fitting clips for a topic, the topic is dropped and the next one is started.
+# Production uses Stickman Engine V2. The legacy Pixabay footage renderer is paused:
+# this workflow never requests stock footage or runs the old footage gate.
 on:
   workflow_dispatch:
     inputs:
@@ -23,6 +21,7 @@ on:
       - '.github/workflows/make-video.yml'
       - 'scripts/**'
       - 'tests/**'
+      - 'requirements-stickman.txt'
 
 permissions:
   contents: write
@@ -43,28 +42,24 @@ jobs:
         uses: actions/checkout@v4
       - name: Check Python syntax
         run: python3 -m compileall -q scripts tests
-      - name: Install Stickman renderer test dependencies
+      - name: Install Stickman renderer dependencies
         run: python3 -m pip install --quiet -r requirements-stickman.txt
       - name: Install FFmpeg and fonts for real renderer integration test
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-      - name: Run footage policy tests
+      - name: Run offline regression tests
         run: python3 -m unittest discover -s tests -v
 
-  # Script generator explicitly dispatches this workflow after saving its successful output.
-  # Keep workflow_run only for the script-failure notification job below, not for video production.
   video:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       VOICE: ${{ github.event.inputs.voice || 'en_US-joe-medium' }}
-      JOB_ID: ${{ github.event.inputs.job_id || (github.event_name == 'workflow_run' && format('S{0}', github.event.workflow_run.run_number)) || format('run-{0}', github.run_number) }}
-      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      JOB_ID: ${{ github.event.inputs.job_id || format('run-{0}', github.run_number) }}
       WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
       STICKMAN_MODEL: deepseek-v4.1-flash
-      GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       EVENT_NAME: ${{ github.event_name }}
@@ -89,8 +84,8 @@ jobs:
       - name: Clear generated files from earlier jobs
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
-          rm -f output/factcheck.json output/quality.json output/quality-retried.txt
-          rm -f output/footage/footage.json output/footage/footage-status.txt output/footage/drop.json
+          rm -f output/factcheck.json output/quality.json
+          rm -f output/stickman/scenes.json
           rm -f output/video/final.mp4 output/video/credits.txt output/video/render-status.txt
           rm -f output/voice/narration.mp3 output/voice/words.json output/voice/voice-status.txt
 
@@ -99,6 +94,10 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Stickman dependencies
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
+        run: python3 -m pip install --quiet -r requirements-stickman.txt
 
       - name: Install Piper
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
@@ -110,18 +109,22 @@ jobs:
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/factcheck.py
 
-      - name: Voiceover
+      - name: Generate narration
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/voice.py
 
-      - name: Strict tag-matched footage selection, render and quality check
+      - name: Generate Stickman visual scenes with Wekoya
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
-        id: gate
-        run: bash scripts/make_gate.sh
+        run: python3 -m scripts.stickman.scene_generate --model "$STICKMAN_MODEL"
+
+      - name: Render Stickman video and run quality gate
+        id: stickman
+        if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
+        run: python3 -m scripts.stickman.pipeline
 
       - name: Create and persist pending owner-approval record
         id: approval
-        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
+        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
           set -e
           python3 scripts/approval_prepare.py
@@ -134,15 +137,15 @@ jobs:
 
       - name: Keep the exact video artifact for three days
         id: artifact
-        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true'
+        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: pending-video-${{ env.JOB_ID }}
           path: |
             output/video/final.mp4
-            output/video/credits.txt
             output/script.json
             output/quality.json
+            output/stickman/scenes.json
           if-no-files-found: error
           retention-days: 3
           compression-level: 0
@@ -161,15 +164,16 @@ jobs:
         if: always() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
           mkdir -p "output/jobs/$JOB_ID"
-          cp output/script.json output/script-status.txt output/facts.txt output/factcheck.json output/quality.json output/quality-retried.txt output/footage/footage.json output/footage/footage-status.txt output/footage/drop.json output/pick-context.json \
-             output/video/credits.txt output/video/render-status.txt output/voice/words.json "output/jobs/$JOB_ID/" 2>/dev/null || true
+          cp output/script.json output/script-status.txt output/facts.txt output/factcheck.json output/quality.json \
+             output/stickman/scenes.json output/video/render-status.txt output/voice/words.json \
+             "output/jobs/$JOB_ID/" 2>/dev/null || true
 
-      - name: Send to Telegram
-        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped != 'true' && steps.artifact.outcome == 'success'
+      - name: Send video to Telegram for owner review
+        if: success() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.artifact.outcome == 'success'
         run: python3 scripts/telegram_send.py send
 
       # YouTube upload is intentionally disabled here.
-      # A separate Telegram approval action must explicitly authorize the private upload.
+      # The separate Telegram approval action must explicitly authorize the private upload.
 
       - name: Tell Telegram if the job failed
         if: failure() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
@@ -177,35 +181,18 @@ jobs:
 
       - name: Save result to repo
         if: always() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
-        env:
-          DROPPED: ${{ steps.gate.outputs.dropped }}
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          mkdir -p output/jobs output/footage output/video data/youtube
-          git add -A -- output/jobs output/footage data/youtube
-          if [ -f data/topics.json ]; then
-            git add -A -- data/topics.json
-          fi
+          mkdir -p output/jobs data/youtube
+          git add -A -- output/jobs data/youtube
           if [ -f output/video/final.mp4 ]; then
             git add -A -- output/video/final.mp4
-          fi
-          if compgen -G 'output/video/*.txt' > /dev/null; then
-            git add -A -- output/video/*.txt
-          fi
-          # keep the MP4 in the repo only when it could not be delivered to Telegram (never for a dropped topic)
-          if [ "${DROPPED:-}" != "true" ] && [ ! -f "output/jobs/$JOB_ID/delivered" ] && [ -f output/video/final.mp4 ]; then
-            cp output/video/final.mp4 "output/jobs/$JOB_ID/final.mp4"
-            git add "output/jobs/$JOB_ID/final.mp4" output/video/final.mp4
           fi
           git commit -m "Job $JOB_ID result" || echo "nothing to commit"
           git checkout -- . || true
           git pull --rebase origin main || true
           git push
-
-      - name: Start the next topic if this one was dropped
-        if: always() && steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true' && steps.gate.outputs.dropped == 'true' && github.event_name != 'push'
-        run: python3 scripts/drop_topic.py next
 
   script-failed:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'failure'
