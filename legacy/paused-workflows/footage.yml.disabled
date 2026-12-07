@@ -1,0 +1,119 @@
+# PAUSED legacy workflow source. Stored outside .github/workflows so GitHub Actions cannot dispatch it.
+name: Footage finder
+
+# PAUSED: legacy Pixabay footage engine. Do not re-enable without explicit owner approval.
+# The production pipeline now uses Stickman Engine V2.
+on: []
+
+permissions:
+  contents: write
+
+jobs:
+  footage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Find clips
+        run: |
+          mkdir -p output/footage work
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.parse
+
+          key = os.environ.get("PIXABAY_API_KEY", "")
+          log = []
+          if not key:
+              open("output/footage/footage-status.txt", "w").write("SECRET MISSING: PIXABAY_API_KEY\n")
+              raise SystemExit(0)
+
+          script = json.load(open("output/script.json"))
+          terms = script["visual_terms"]
+
+          def search(q):
+              url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+                  {"key": key, "q": q, "per_page": 20, "safesearch": "true"})
+              r = subprocess.run(["curl", "-sS", "-m", "60", "-w", "\n%{http_code}", url],
+                                 capture_output=True, text=True)
+              body, _, code = r.stdout.rpartition("\n")
+              if code != "200":
+                  log.append("search '%s' -> HTTP %s %s" % (q, code, body[:150]))
+                  return []
+              return json.loads(body).get("hits", [])
+
+          def best_file(hit):
+              for size in ("large", "medium", "small"):
+                  f = hit["videos"].get(size) or {}
+                  if f.get("url"):
+                      return size, f
+              return None, None
+
+          used = set()
+          chosen = []
+          for term in terms:
+              # try the full phrase, then the first two words, then the last word
+              words = term.split()
+              queries = [term]
+              if len(words) > 2:
+                  queries.append(" ".join(words[:2]))
+              queries.append(words[-1])
+              pick = None
+              used_query = None
+              for q in queries:
+                  best_score = -1
+                  for hit in search(q):
+                      if hit["id"] in used:
+                          continue
+                      size, f = best_file(hit)
+                      if not f or not (4 <= hit.get("duration", 0) <= 40):
+                          continue
+                      portrait = f["height"] > f["width"]
+                      score = (3 if portrait else 0) + (2 if f["width"] >= 1280 or f["height"] >= 1280 else 0) \
+                              + min(hit.get("views", 0) / 100000.0, 1)
+                      if score > best_score:
+                          best_score, pick, pick_file, pick_size = score, hit, f, size
+                  if pick:
+                      used_query = q
+                      break
+              if not pick:
+                  log.append("NO CLIP for: %s" % term)
+                  chosen.append({"term": term, "found": False})
+                  continue
+              used.add(pick["id"])
+              chosen.append({
+                  "term": term, "found": True, "query_used": used_query,
+                  "id": pick["id"], "page_url": pick["pageURL"], "creator": pick.get("user"),
+                  "duration": pick["duration"], "size_label": pick_size,
+                  "width": pick_file["width"], "height": pick_file["height"],
+                  "bytes": pick_file.get("size"), "url": pick_file["url"],
+                })
+              log.append("%s -> clip %s (%s, %dx%d, %ss) via '%s'" % (
+                  term, pick["id"], pick_size, pick_file["width"], pick_file["height"], pick["duration"], used_query))
+
+          json.dump(chosen, open("output/footage/footage.json", "w"), indent=2)
+          found = sum(1 for c in chosen if c["found"])
+          log.insert(0, "Clips found: %d of %d" % (found, len(terms)))
+
+          # prove a download works: fetch the first clip, report size and type, do not keep it
+          first = next((c for c in chosen if c["found"]), None)
+          if first:
+              r = subprocess.run(["curl", "-sS", "-L", "-m", "120", "-o", "work/test.mp4", "-w", "%{http_code}", first["url"]],
+                                 capture_output=True, text=True)
+              size = os.path.getsize("work/test.mp4") if os.path.exists("work/test.mp4") else 0
+              log.append("Test download of clip %s: HTTP %s, %d bytes" % (first["id"], r.stdout.strip(), size))
+
+          open("output/footage/footage-status.txt", "w").write("\n".join(log) + "\n")
+          print("\n".join(log))
+          PY
+
+      - name: Save result to repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add output/footage
+          git commit -m "Footage result" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push
