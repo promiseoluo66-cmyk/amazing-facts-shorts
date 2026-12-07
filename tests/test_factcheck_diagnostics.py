@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.factcheck import (
-    diagnostic_record, redact, request_attempt_limit, request_shape_metadata,
+    diagnostic_record, get_api_key, redact, request_attempt_limit, request_shape_metadata,
     safe_error_detail, safe_response_headers, safe_execution_error,
 )
 
@@ -41,8 +41,7 @@ class FactcheckDiagnosticTests(unittest.TestCase):
     def test_factcheck_api_key_is_trimmed_like_script_generator(self):
         from unittest.mock import patch
         with patch.dict("os.environ", {"WEKOYA_API_KEY": "  test-key\\n"}):
-            import scripts.factcheck as factcheck
-            self.assertEqual(factcheck.os.environ.get("WEKOYA_API_KEY", "").strip(), "test-key")
+            self.assertEqual(get_api_key(), "test-key")
 
     def test_execution_error_explains_header_failure_without_leaking_key(self):
         secret = "private-test-key"
