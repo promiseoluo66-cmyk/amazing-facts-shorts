@@ -110,10 +110,8 @@ if not chat:
     done()
 
 if mode == "fail":
-    # Report only this run's fresh failure details; never label the Groq path as Gemini.
-    footage_detail = read("output/footage/footage-status.txt")
-    detail = (footage_detail
-              or read("output/video/render-status.txt")
+    # Report this run's current Stickman/fact-check failure details only.
+    detail = (read("output/video/render-status.txt")
               or read("output/factcheck-status.txt")
               or read("output/script-status.txt")
               or read("output/pick-status.txt"))
@@ -123,15 +121,10 @@ if mode == "fail":
         quality_report = {}
     diagnostic = quality_report.get("diagnostic") or {}
     if diagnostic:
-        detail = (detail + "\\n\\nRenderer diagnostic:\\n" +
+        detail = (detail + "\n\nRenderer diagnostic:\n" +
                   json.dumps(diagnostic, ensure_ascii=False, indent=2)) if detail else (
-                  "Renderer diagnostic:\\n" + json.dumps(diagnostic, ensure_ascii=False, indent=2))
+                  "Renderer diagnostic:\n" + json.dumps(diagnostic, ensure_ascii=False, indent=2))
     message = "Video job %s failed." % job
-    if footage_detail:
-        if "Groq vision preflight failed" in footage_detail:
-            message += "\n\nFailed stage: Groq vision model access preflight"
-        else:
-            message += "\n\nFailed stage: Pixabay footage selection / Groq vision clip check"
     if detail:
         message += "\n\nFailure detail:\n" + detail[:2500]
     if run_url:
