@@ -4,7 +4,7 @@
 
 The production pipeline runs in **GitHub Actions**. Make.com does not orchestrate video production and does not upload to YouTube. Its intended role is only the instant Telegram callback/command listener for the existing bot @AmazingFactsDeliveryBot.
 
-The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects Pixabay footage using strict subject-tag matching, renders Shorts and performs finished-video quality checks. The former external visual-judging service has been removed. Clips must still match the scene's required subject words in Pixabay's tags, pass duration and resolution filters, and avoid known misleading-content tags. If no matching footage is found, the topic is dropped rather than silently substituting unrelated footage. A completed video is sent to Telegram for owner approval.
+The GitHub Actions pipeline discovers topics, researches claims, generates scripts, fact-checks them, and creates narration. Production video rendering now uses **Stickman Engine V2**: Wekoya Router (`deepseek-v4.1-flash`) creates a bounded visual-scene plan, then the local Pillow/FFmpeg renderer creates the vertical MP4 and runs the technical quality gate. The old Pixabay stock-footage renderer is paused and is not called by the production workflow. A completed video is sent to Telegram for owner review; YouTube upload remains behind the separate explicit approval workflow.
 
 ## Daily schedule and one-week supervised test
 
