@@ -45,14 +45,18 @@ class MakeVideoWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("output/video/final.mp4", self.text)
 
 
-    def test_legacy_pixabay_footage_workflow_is_paused(self):
-        active_workflow = ROOT / ".github" / "workflows" / "footage.yml"
-        preserved_source = ROOT / "legacy" / "paused-workflows" / "footage.yml.disabled"
-        self.assertFalse(active_workflow.exists())
-        self.assertTrue(preserved_source.is_file())
-        footage = preserved_source.read_text(encoding="utf-8")
+    def test_legacy_pixabay_workflows_are_paused_and_preserved(self):
+        workflows = ROOT / ".github" / "workflows"
+        legacy = ROOT / "legacy" / "paused-workflows"
+        self.assertFalse((workflows / "footage.yml").exists())
+        self.assertFalse((workflows / "test-gemini-pixabay-live.yml").exists())
+
+        footage = (legacy / "footage.yml.disabled").read_text(encoding="utf-8")
+        smoke_test = (legacy / "test-gemini-pixabay-live.yml.disabled").read_text(encoding="utf-8")
         self.assertIn("PAUSED legacy workflow source", footage)
         self.assertIn("PIXABAY_API_KEY", footage)
+        self.assertIn("PAUSED legacy Pixabay smoke-test workflow", smoke_test)
+        self.assertIn("PIXABAY_API_KEY", smoke_test)
 
 
 if __name__ == "__main__":
