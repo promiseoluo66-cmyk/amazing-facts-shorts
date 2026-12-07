@@ -1,0 +1,36 @@
+# PAUSED legacy Pixabay smoke-test workflow. Stored outside .github/workflows so it cannot be dispatched.
+name: Live Gemini-Pixabay smoke test
+
+# Manual only. This workflow tests external API access without starting production.
+# It cannot render videos, send Telegram messages, create approvals, or upload to YouTube.
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "Pixabay sample search phrase"
+        required: false
+        default: "honey bee collecting nectar"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PIXABAY_QUERY: ${{ github.event.inputs.query || 'honey bee collecting nectar' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check required secrets exist (never print values)
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "FAIL: GEMINI_API_KEY is missing"; exit 1; }
+          test -n "$PIXABAY_API_KEY" || { echo "FAIL: PIXABAY_API_KEY is missing"; exit 1; }
+          echo "Both required API secrets are present."
+
+      - name: Run isolated live API smoke test
+        run: python3 scripts/smoke_gemini_pixabay.py
