@@ -1,2 +1,6 @@
-FAILED
-Source facts are missing or shorter than 300 characters
+SUCCESS
+Attempts: 1
+Topic: Why octopuses have three hearts
+Narration words: 104
+Scenes: 8
+Source URLs supplied: 5

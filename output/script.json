@@ -1,0 +1,75 @@
+{
+  "title": "Why Octopuses Have Three Hearts",
+  "hook": "An octopus has three hearts, and one of them quits when it swims.",
+  "narration": "An octopus has three hearts, and one of them quits when it swims. Two of those hearts do one job: they push blood past the gills, where it dumps carbon dioxide and picks up oxygen. The third heart takes that oxygen-rich blood and sends it to the organs and muscles for energy. But that third heart stops beating when the octopus swims. That's why octopuses tend to crawl instead of swimming, since swimming exhausts them. Their blood runs on hemocyanin, a copper-containing protein, instead of the iron-based hemoglobin in human blood. Iron makes our blood red around oxygen. Copper makes octopus blood look blue.",
+  "topic_word": "octopus",
+  "emphasis": [
+    "one of them quits when it swims",
+    "stops beating when the octopus swims",
+    "crawl instead of swimming",
+    "copper-containing protein",
+    "look blue"
+  ],
+  "scenes": [
+    {
+      "text": "An octopus has three hearts, and one of them quits when it swims.",
+      "visual": "octopus crawling sand close-up"
+    },
+    {
+      "text": "Two of those hearts do one job: they push blood past the gills, where it dumps carbon dioxide and picks up oxygen.",
+      "visual": "octopus gills close-up underwater"
+    },
+    {
+      "text": "The third heart takes that oxygen-rich blood and sends it to the organs and muscles for energy.",
+      "visual": "octopus heart anatomy diagram"
+    },
+    {
+      "text": "But that third heart stops beating when the octopus swims.",
+      "visual": "octopus swimming open water slow motion"
+    },
+    {
+      "text": "That's why octopuses tend to crawl instead of swimming, since swimming exhausts them.",
+      "visual": "octopus crawling over rocks close-up"
+    },
+    {
+      "text": "Their blood runs on hemocyanin, a copper-containing protein, instead of the iron-based hemoglobin in human blood.",
+      "visual": "octopus blood blue macro detail"
+    },
+    {
+      "text": "Iron makes our blood red around oxygen.",
+      "visual": "octopus human blood comparison vial"
+    },
+    {
+      "text": "Copper makes octopus blood look blue.",
+      "visual": "octopus blue blood close-up"
+    }
+  ],
+  "hashtags": [
+    "#octopus",
+    "#animalfacts",
+    "#marinelife",
+    "#threehearts"
+  ],
+  "claims_to_verify": [
+    "Octopuses have three hearts.",
+    "Two octopus hearts work exclusively to move blood past the gills, where it releases carbon dioxide and gains oxygen.",
+    "The third octopus heart circulates oxygen-rich blood to the organs and muscles for energy.",
+    "The third heart stops beating when the octopus swims, which explains why octopuses tend to crawl rather than swim and why swimming exhausts them.",
+    "Octopus blood is powered by a copper-containing protein called hemocyanin instead of iron-based hemoglobin.",
+    "Human iron-rich blood is red when it meets oxygen, while copper makes octopus blood appear blue."
+  ],
+  "used_sources": [
+    "Smithsonian Magazine: octopuses have three hearts; two move blood past the gills to release carbon dioxide and gain oxygen; the third sends oxygen-rich blood to organs and muscles, and it stops beating when the octopus swims, so crawling is preferred over exhausting swimming.",
+    "Smithsonian Magazine: octopus blood uses the copper-containing protein hemocyanin rather than iron-based hemoglobin; human iron-rich blood is red around oxygen, and copper makes octopus blood look blue."
+  ],
+  "visual_terms": [
+    "octopus crawling sand close-up",
+    "octopus gills close-up underwater",
+    "octopus heart anatomy diagram",
+    "octopus swimming open water slow motion",
+    "octopus crawling over rocks close-up",
+    "octopus blood blue macro detail",
+    "octopus human blood comparison vial",
+    "octopus blue blood close-up"
+  ]
+}
