@@ -23,10 +23,10 @@ class FactcheckDiagnosticTests(unittest.TestCase):
 
     def test_response_headers_are_allowlisted(self):
         headers = safe_response_headers(
-            "Content-Type: application/json\\r\\n"
-            "X-Request-Id: req-123\\r\\n"
-            "Set-Cookie: session=private\\r\\n"
-            "Authorization: Bearer hidden\\r\\n"
+            "Content-Type: application/json\r\n"
+            "X-Request-Id: req-123\r\n"
+            "Set-Cookie: session=private\r\n"
+            "Authorization: Bearer hidden\r\n"
         )
         self.assertEqual(headers.get("content-type"), "application/json")
         self.assertEqual(headers.get("x-request-id"), "req-123")
