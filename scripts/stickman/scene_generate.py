@@ -141,6 +141,9 @@ def _normalize_decisions(decisions, scene_count):
                 clean[key] = value if isinstance(value, str) and value in allowed else defaults[key]
         actor = item.get("a", True)
         clean["a"] = actor if isinstance(actor, bool) else True
+        # Never let an optional "hide actor" choice create an empty scene.
+        if not clean["a"] and not clean["p"]:
+            clean["a"] = True
         normalized.append(clean)
     return {"scenes": normalized}
 
