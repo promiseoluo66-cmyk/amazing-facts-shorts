@@ -16,6 +16,12 @@ on:
   workflow_run:
     workflows: ["Script generator"]
     types: [completed]
+  pull_request:
+    paths:
+      - '.github/workflows/make-video.yml'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'requirements-stickman.txt'
   push:
     paths:
       - '.github/workflows/make-video.yml'
@@ -33,7 +39,7 @@ concurrency:
 
 jobs:
   validate:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     permissions:
       contents: read
     runs-on: ubuntu-24.04
