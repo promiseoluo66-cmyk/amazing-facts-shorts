@@ -6,7 +6,7 @@ Status: Stickman Engine V2 scene planning, deterministic rendering, and offline 
 
 Use Stickman Engine V2 as the production video renderer. The old stock-footage/Pixabay path is retained as legacy code but paused; the active production workflow does not call it.
 
-Both engines share the existing topic queue, source research, approved script, fact-check gate, and Piper narration. Engine 2 turns visual scene instructions into clean 2D stickman explainer scenes rather than searching for stock clips.
+Stickman Engine V2 shares the existing topic queue, source research, approved script, fact-check gate, and Piper narration. It turns visual scene instructions into clean 2D stickman explainer scenes rather than searching for stock clips.
 
 Initial output target:
 - 1080 × 1920 vertical video
@@ -29,20 +29,11 @@ The current repository provides these reusable stages:
 
 Important integration constraint: `scripts/render.py` is a top-level executable script, not a safe importable renderer. It expects stock-footage files. Engine 2 must have its own renderer and quality checker and must not call the stock footage gate.
 
-## 3. Routing design
+## 3. Production routing
 
-Use one shared topic queue and one routing decision per selected topic. Do not create a second topic feed.
+The active production workflow is fixed to Stickman Engine V2 (json_animation). It calls the existing Wekoya scene planner and then the deterministic Pillow/FFmpeg renderer. The legacy stock-footage/Pixabay path remains in the repository only for reference and rollback; it is not an automatic fallback.
 
-Configuration will live in `data/engine_routing.json` and support:
-- `fixed`: select the configured engine for each topic.
-- `alternate`: alternate between the two engines for successive used topics.
-- `default_engine`: is set to `json_animation` for the Stickman production cutover.
-
-Valid engine names:
-- `stock_footage` (paused legacy path)
-- `json_animation`
-
-The selected engine must travel with the topic's existing pick context and script/video workflow inputs. Missing or invalid routing data must fall back safely to the stock engine, never silently switch production to Engine 2. Engine 2 remains opt-in until the owner changes the routing setting.
+A missing or invalid scene plan, model failure, renderer failure, or quality-gate failure stops the video job. The workflow must never silently switch to stock footage. The data/engine_routing.json file records this selected engine, while .github/workflows/make-video.yml is the executable production route.
 
 ## 4. Engine 2 data flow
 
@@ -66,12 +57,10 @@ The repository's current DeepSeek and Stickman model calls use the OpenAI-compat
 
 Use the `WEKOYA_API_KEY` GitHub Actions secret. Never print, store in artifacts, or commit the key.
 
-The model evaluation is a manual-only diagnostic and will make exactly one controlled test request per candidate model:
-- DeepSeek: `deepseek-v4.1-flash`.
-- Inkling: `inkling-2-mini` (the second currently allow-listed Wekoya candidate).
+The production scene planner uses `deepseek-v4.1-flash` through Wekoya Router. The live comparison has already selected this model; the production planner makes one request with no retries.
 
 
-The diagnostic will record model acceptance, HTTP outcome, latency, response validity and token-usage metadata when supplied. It will redact credentials and avoid saving raw sensitive response data. No model will be declared the winner before measured results are reviewed. Do not add Groq to Engine 2.
+Diagnostics record model acceptance, HTTP outcome, latency, response validity and token-usage metadata when supplied. Credentials and raw provider response bodies are not saved. Do not reintroduce Groq or Gonka.
 
 ## 6. Output contract
 
@@ -125,7 +114,7 @@ The V2 generator sends each approved scene's text and visual hint rather than du
 
 Safety limits: one request, no retries, 1,200 maximum completion tokens, 60-second socket-operation timeout, 64 KiB response cap, 16 KiB compact prompt cap, 500-character per-scene narration limit and 350-character visual-hint limit. Safe diagnostics record whether a failure occurs before response headers, while reading the body, or while parsing the response. A timeout before headers does not identify whether the Wekoya Bridge or upstream model is responsible. Offline tests mock the HTTP response and never call the AI provider. A live model test remains separately gated by explicit owner approval.
 
-Implementation branch: `scene-generation-v2`. The branch is isolated from `stickman-engine`; no merge or production routing change is performed by this task.
+Engine implementation was integrated into `main`; the production workflow cutover is maintained in `integrate/stickman-production-default` until merged.
 
 
 Latest offline verification: **105 tests passed**, including the real FFmpeg MP4 render → quality-gate integration test; `python -m compileall -q scripts/stickman` passed. See [GitHub Actions run #46724611366](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/46724611366). The model API was not called; live testing remains separately gated.
