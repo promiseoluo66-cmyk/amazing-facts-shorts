@@ -67,9 +67,9 @@ def safe_response_headers(raw_headers):
     return result
 
 
-def diagnostic_record(status, body, raw_headers, stderr, curl_error=None):
+def diagnostic_record(status, body, raw_headers, stderr, curl_error=None, request_duration_ms=None):
     record = {
-        "http_status": status or None,
+        "http_status": status or None,\n        "request_duration_ms": request_duration_ms,
         "endpoint_host": urlparse(URL).hostname,
         "model": MODEL,
         "request_metadata": {
@@ -153,7 +153,7 @@ def main():
         if attempt < 4:
             time.sleep(20)
     if status != "200":
-        diagnostic = diagnostic_record(status, body, headers, stderr, transport_error)
+        diagnostic = diagnostic_record(status, body, headers, stderr, transport_error, int((time.monotonic() - started) * 1000))
         save({"ran": False, "reason": "Fact-check request failed; claims remain unverified", "diagnostics": diagnostic})
         return
     try:
