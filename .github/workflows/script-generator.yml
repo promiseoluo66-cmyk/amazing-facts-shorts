@@ -16,6 +16,11 @@ on:
         description: 'Source facts (from Tavily)'
         required: false
         default: ''
+      continue_to_video:
+        description: 'After script creation, start rendering (includes external media calls and Telegram notification)'
+        required: false
+        type: boolean
+        default: false
       visual_check:
         description: 'Clip judging mode for the next video'
         required: false
@@ -76,7 +81,7 @@ jobs:
           git push
 
       - name: Start Make video after successful script generation
-        if: success() && steps.generate.outcome == 'success' && steps.pause.outputs.paused != 'true'
+        if: success() && steps.generate.outcome == 'success' && steps.pause.outputs.paused != 'true' && github.event.inputs.continue_to_video == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           VISUAL_CHECK: ${{ github.event.inputs.visual_check || 'checked' }}
