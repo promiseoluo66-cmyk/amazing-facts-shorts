@@ -67,7 +67,7 @@ class FactcheckDiagnosticTests(unittest.TestCase):
 
     def test_request_shape_metadata_detects_null_path(self):
         metadata = request_shape_metadata({"model": "x", "messages": [{"role": "user", "content": None}]})
-        self.assertIn("messages[0].content", metadata["null_fields"])
+        self.assertIn("$.messages[0].content", metadata["null_fields"])
 
     def test_diagnostic_record_includes_detailed_safe_request_metadata(self):
         payload = {"model": "deepseek-v4.1-flash", "max_tokens": 8000,
