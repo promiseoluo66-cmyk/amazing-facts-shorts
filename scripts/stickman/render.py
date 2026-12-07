@@ -39,7 +39,7 @@ PALETTE = {
     "warning": (238, 174, 55), "success": (57, 151, 103),
     "danger": (204, 72, 72), "white": (255, 255, 255), "black": (20, 24, 30),
 }
-TOKEN = re.compile(r"[a-z0-9]+(?:['’][a-z0-9]+)?", re.I)
+TOKEN = re.compile(r"[a-z0-9]+(?:['’][a-z0-9]+|[-‐‑‒–—][a-z0-9]+)*", re.I)
 
 
 class RenderError(ValueError):

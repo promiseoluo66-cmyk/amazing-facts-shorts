@@ -21,6 +21,20 @@ class StickmanPipelineTests(unittest.TestCase):
         render_video.assert_called_once()
         qc.assert_called_once_with("final.mp4", "script.json", "scenes.json", "quality.json")
 
+    def test_piper_compound_words_match_script_tokens(self):
+        script = {"scenes": [{"text": "They prefer crawling—swimming and oxygen-rich water."}]}
+        words = [
+            {"word": "They", "start": 0.0, "end": 0.2},
+            {"word": "prefer", "start": 0.2, "end": 0.5},
+            {"word": "crawling—swimming", "start": 0.5, "end": 1.0},
+            {"word": "and", "start": 1.0, "end": 1.2},
+            {"word": "oxygen-rich", "start": 1.2, "end": 1.8},
+            {"word": "water.", "start": 1.8, "end": 2.2},
+        ]
+        self.assertEqual(render._tokens("crawling—swimming"), ["crawling—swimming"])
+        self.assertEqual(render._tokens("oxygen-rich"), ["oxygen-rich"])
+        self.assertEqual(len(render.scene_intervals(script, words)), 1)
+
     def test_ffmpeg_failure_diagnostic_is_bounded_and_stage_specific(self):
         from subprocess import CompletedProcess
         result = CompletedProcess(["ffmpeg"], 1, stdout="ok", stderr="filter failed")
