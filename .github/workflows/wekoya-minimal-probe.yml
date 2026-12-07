@@ -54,7 +54,7 @@ jobs:
           fi
 
           echo "HTTP status: $status"
-          python3 - <<'PY'
+          python3 - "$status" <<'PY'
           import json
           import sys
           try:
@@ -82,4 +82,3 @@ jobs:
           if not isinstance(answer, str) or not answer.strip():
               sys.exit(1)
           PY
-          "$status"
