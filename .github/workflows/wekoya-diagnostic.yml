@@ -51,18 +51,18 @@ jobs:
           import json, os
           path = "output/factcheck.json"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-              summary.write("## Wekoya diagnostic result\\n")
+              summary.write("## Wekoya diagnostic result\n")
               if not os.path.isfile(path):
-                  summary.write("No diagnostic report was produced. Check the preceding step.\\n")
+                  summary.write("No diagnostic report was produced. Check the preceding step.\n")
               else:
                   data = json.load(open(path))
-                  summary.write("- Fact-check completed: **%s**\\n" % data.get("ran", False))
-                  summary.write("- Result: %s\\n" % data.get("reason", "A response was received."))
+                  summary.write("- Fact-check completed: **%s**\n" % data.get("ran", False))
+                  summary.write("- Result: %s\n" % data.get("reason", "A response was received."))
                   diag = data.get("diagnostics", {})
                   if diag:
-                      summary.write("- HTTP status: %s\\n" % diag.get("http_status", "unknown"))
-                      summary.write("- Provider error: %s\\n" % diag.get("provider_error", "not supplied"))
-                      summary.write("- Model: %s\\n" % diag.get("model", "unknown"))
+                      summary.write("- HTTP status: %s\n" % diag.get("http_status", "unknown"))
+                      summary.write("- Provider error: %s\n" % diag.get("provider_error", "not supplied"))
+                      summary.write("- Model: %s\n" % diag.get("model", "unknown"))
           PY
 
       - name: Save sanitized diagnostic report
