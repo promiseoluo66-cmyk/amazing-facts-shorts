@@ -45,6 +45,20 @@ TOKEN = re.compile(r"[a-z0-9]+(?:['’][a-z0-9]+)?", re.I)
 class RenderError(ValueError):
     """Raised when renderer inputs or media tools are invalid."""
 
+    def __init__(self, message, diagnostic=None):
+        super().__init__(message)
+        self.diagnostic = diagnostic or {}
+
+
+def _process_failure(stage, result):
+    """Return bounded, useful FFmpeg/FFprobe diagnostics without environment data."""
+    return {
+        "stage": stage,
+        "returncode": result.returncode,
+        "stderr": (result.stderr or "")[-4000:],
+        "stdout": (result.stdout or "")[-1000:],
+    }
+
 
 def _tokens(value):
     return [item.lower().replace("’", "'") for item in TOKEN.findall(value)]
@@ -586,9 +600,11 @@ def render_video(script_path="output/script.json", scene_plan_path="output/stick
     try:
         audio_duration = float(probe.stdout.strip())
     except (ValueError, AttributeError):
-        raise RenderError("Narration audio duration could not be read")
+        raise RenderError("Narration audio duration could not be read",
+                          _process_failure("probe_audio", probe))
     if probe.returncode or not math.isfinite(audio_duration) or not 15 <= audio_duration <= MAX_DURATION:
-        raise RenderError("Narration duration is outside the Shorts limit")
+        raise RenderError("Narration duration is outside the Shorts limit",
+                          _process_failure("probe_audio", probe))
     intervals = fit_scene_intervals(intervals, audio_duration)
     if intervals[-1][1] - intervals[0][0] > MAX_DURATION:
         raise RenderError("Rendered scene timeline exceeds the Shorts limit")
@@ -614,22 +630,25 @@ def render_video(script_path="output/script.json", scene_plan_path="output/stick
                 str(segment_path),
             ])
             if result.returncode or not segment_path.is_file() or segment_path.stat().st_size == 0:
-                raise RenderError("FFmpeg failed while rendering scene %d" % index)
+                raise RenderError("FFmpeg failed while rendering scene %d" % index,
+                                  _process_failure("render_scene_%d" % index, result))
             segments.append(segment_path)
         concat_file = temp_path / "concat.txt"
         concat_file.write_text("".join("file '%s'\n" % p.as_posix() for p in segments), encoding="utf-8")
         silent_video = temp_path / "silent.mp4"
         joined = _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat",
                        "-safe", "0", "-i", str(concat_file), "-c", "copy", str(silent_video)])
-        if joined.returncode:
-            raise RenderError("FFmpeg could not join rendered scenes")
+        if joined.returncode or not silent_video.is_file() or silent_video.stat().st_size == 0:
+            raise RenderError("FFmpeg could not join rendered scenes",
+                              _process_failure("concat_scenes", joined))
         muxed = _run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                       "-i", str(silent_video), "-i", str(audio_path),
                       "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
                       "-c:a", "aac", "-b:a", "128k", "-shortest",
                       "-movflags", "+faststart", str(output_tmp)])
         if muxed.returncode or not output_tmp.is_file() or output_tmp.stat().st_size == 0:
-            raise RenderError("FFmpeg could not attach the approved narration")
+            raise RenderError("FFmpeg could not attach the approved narration",
+                              _process_failure("mux_narration", muxed))
         os.replace(output_tmp, output)
     return {"verdict": "rendered", "width": width, "height": height,
             "fps": fps, "scene_count": len(plan["scenes"]),
@@ -650,7 +669,10 @@ def main(argv=None):
         print("STICKMAN_RENDER_PASS")
         return 0
     except (RenderError, SceneValidationError, OSError, ValueError) as exc:
-        print(json.dumps({"verdict": "fail", "error": type(exc).__name__}), file=sys.stderr)
+        print(json.dumps({"verdict": "fail", "error": type(exc).__name__,
+                          "message": str(exc),
+                          "diagnostic": getattr(exc, "diagnostic", {})},
+                         ensure_ascii=False), file=sys.stderr)
         return 1
 
 

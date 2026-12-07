@@ -21,11 +21,21 @@ class StickmanPipelineTests(unittest.TestCase):
         render_video.assert_called_once()
         qc.assert_called_once_with("final.mp4", "script.json", "scenes.json", "quality.json")
 
+    def test_ffmpeg_failure_diagnostic_is_bounded_and_stage_specific(self):
+        from subprocess import CompletedProcess
+        result = CompletedProcess(["ffmpeg"], 1, stdout="ok", stderr="filter failed")
+        diagnostic = render._process_failure("render_scene_3", result)
+        self.assertEqual(diagnostic["stage"], "render_scene_3")
+        self.assertEqual(diagnostic["returncode"], 1)
+        self.assertEqual(diagnostic["stderr"], "filter failed")
+
     def test_render_failure_writes_fail_report_and_skips_quality_gate(self):
         with tempfile.TemporaryDirectory() as folder:
             report = Path(folder) / "quality.json"
             with patch.object(pipeline, "validate_scene_files", return_value={"verdict": "pass"}), \
-                 patch.object(pipeline, "render_video", side_effect=render.RenderError("private detail")), \
+                 patch.object(pipeline, "render_video", side_effect=render.RenderError(
+                     "FFmpeg failed while rendering scene 2",
+                     {"stage": "render_scene_2", "returncode": 1, "stderr": "Invalid filter graph"})), \
                  patch.object(pipeline, "run_quality_gate") as qc:
                 result = pipeline.run_pipeline("script.json", "scenes.json", "words.json",
                                                "voice.mp3", "final.mp4", str(report))
@@ -34,7 +44,9 @@ class StickmanPipelineTests(unittest.TestCase):
         self.assertEqual(result["verdict"], "fail")
         self.assertIn("render_failed:RenderError", result["reasons"])
         self.assertEqual(saved["verdict"], "fail")
-        self.assertNotIn("private detail", saved_text)
+        self.assertEqual(saved["diagnostic"]["stage"], "render")
+        self.assertEqual(saved["diagnostic"]["error"], "FFmpeg failed while rendering scene 2")
+        self.assertEqual(saved["diagnostic"]["details"]["stderr"], "Invalid filter graph")
         qc.assert_not_called()
 
 

@@ -6,6 +6,7 @@ Piper audio. It never calls an AI model, Telegram, or YouTube.
 import argparse
 import json
 import sys
+import traceback
 from pathlib import Path
 
 from scripts.stickman.qc import run_quality_gate
@@ -13,9 +14,11 @@ from scripts.stickman.render import RenderError, render_video
 from scripts.stickman.validate import SceneValidationError, validate_scene_files
 
 
-def _write_failure(path, reason):
+def _write_failure(path, reason, stage, error=None, diagnostic=None):
     report = {"verdict": "fail", "engine": "stickman_v2",
-              "technical": {}, "scene_validation": None, "reasons": [reason]}
+              "technical": {}, "scene_validation": None, "reasons": [reason],
+              "diagnostic": {"stage": stage, "error": error or reason,
+                             "details": diagnostic or {}}}
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(destination.suffix + ".tmp")
@@ -31,8 +34,10 @@ def run_pipeline(script_path="output/script.json",
                  video_path="output/video/final.mp4",
                  quality_path="output/quality.json"):
     """Validate -> render -> inspect. A failure always writes verdict=fail."""
+    stage = "scene_validation"
     try:
         validate_scene_files(scene_plan_path, script_path)
+        stage = "render"
         render_video(
             script_path=script_path,
             scene_plan_path=scene_plan_path,
@@ -40,16 +45,21 @@ def run_pipeline(script_path="output/script.json",
             audio_path=audio_path,
             output_path=video_path,
         )
+        stage = "quality_gate"
         return run_quality_gate(video_path, script_path, scene_plan_path, quality_path)
     except SceneValidationError as exc:
-        return _write_failure(quality_path, "scene_validation_failed:" + type(exc).__name__)
+        return _write_failure(quality_path, "scene_validation_failed:" + type(exc).__name__,
+                              "scene_validation", str(exc))
     except RenderError as exc:
-        return _write_failure(quality_path, "render_failed:" + type(exc).__name__)
+        return _write_failure(quality_path, "render_failed:" + type(exc).__name__,
+                              stage, str(exc), getattr(exc, "diagnostic", {}))
     except (OSError, ValueError) as exc:
-        return _write_failure(quality_path, "pipeline_failed:" + type(exc).__name__)
+        return _write_failure(quality_path, "pipeline_failed:" + type(exc).__name__,
+                              stage, str(exc))
     except Exception as exc:
-        # Unexpected faults are still recorded as a failure, without leaking details.
-        return _write_failure(quality_path, "pipeline_failed:" + type(exc).__name__)
+        # Keep unexpected failure context in the run artifact, not in console logs.
+        return _write_failure(quality_path, "pipeline_failed:" + type(exc).__name__,
+                              stage, str(exc), {"traceback": traceback.format_exc()[-6000:]})
 
 
 def main(argv=None):

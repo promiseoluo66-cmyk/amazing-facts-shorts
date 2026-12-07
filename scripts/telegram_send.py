@@ -1,6 +1,6 @@
 """Send the finished video and the check-list to Telegram, or report a failed job.
 Usage: python3 scripts/telegram_send.py send|fail
-Needs TELEGRAM_BOT_TOKEN. TELEGRAM_CHAT_ID is optional: if missing, it is read from the bot's latest message.
+Needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. The chat ID is explicit so this sender never polls getUpdates or conflicts with a configured webhook.
 The video is sent as a playable video with two buttons (APPROVE and REJECT) attached to the same message.
 If the video cannot be sent, a failure message says so (nothing is dropped silently)."""
 import json
@@ -106,32 +106,25 @@ if not token:
     log.append("TELEGRAM_BOT_TOKEN secret is missing, nothing sent")
     done()
 if not chat:
-    res = api("getUpdates", {"limit": 50})
-    for u in reversed(res.get("result", [])):
-        m = u.get("message") or u.get("channel_post") or {}
-        if m.get("chat", {}).get("id"):
-            chat = str(m["chat"]["id"])
-            break
-    if not chat:
-        log.append("No chat found. Open your bot in Telegram, send it any message, then run again. (%s)" %
-                   res.get("description", "no messages yet"))
-        done()
-    log.append("Chat found from the bot's latest message")
+    log.append("TELEGRAM_CHAT_ID secret is missing; set it in GitHub repository Settings > Secrets and variables > Actions. No Telegram API request was made.")
+    done()
 
 if mode == "fail":
-    # Report only this run's fresh failure details; never label the Groq path as Gemini.
-    footage_detail = read("output/footage/footage-status.txt")
-    detail = (footage_detail
+    # Report this run's current Stickman/fact-check failure details only.
+    detail = (read("output/video/render-status.txt")
               or read("output/factcheck-status.txt")
-              or read("output/video/render-status.txt")
               or read("output/script-status.txt")
               or read("output/pick-status.txt"))
+    try:
+        quality_report = json.load(open("output/quality.json", encoding="utf-8"))
+    except Exception:
+        quality_report = {}
+    diagnostic = quality_report.get("diagnostic") or {}
+    if diagnostic:
+        detail = (detail + "\n\nRenderer diagnostic:\n" +
+                  json.dumps(diagnostic, ensure_ascii=False, indent=2)) if detail else (
+                  "Renderer diagnostic:\n" + json.dumps(diagnostic, ensure_ascii=False, indent=2))
     message = "Video job %s failed." % job
-    if footage_detail:
-        if "Groq vision preflight failed" in footage_detail:
-            message += "\n\nFailed stage: Groq vision model access preflight"
-        else:
-            message += "\n\nFailed stage: Pixabay footage selection / Groq vision clip check"
     if detail:
         message += "\n\nFailure detail:\n" + detail[:2500]
     if run_url:
