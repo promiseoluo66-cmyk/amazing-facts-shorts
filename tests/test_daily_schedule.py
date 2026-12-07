@@ -14,6 +14,15 @@ class DailyScheduleTests(unittest.TestCase):
         )
         self.assertIn("09:00, 15:00 and 20:00", workflow)
         self.assertIn("WAT", workflow)
+        self.assertIn("Video generation remains separately gated", workflow)
+        self.assertNotIn("visual_check", workflow)
+        self.assertNotIn("PIXABAY_API_KEY", workflow)
+
+    def test_topic_research_is_written_for_stickman_explainers(self):
+        picker = Path("scripts/pick_topic.py").read_text(encoding="utf-8")
+        self.assertIn("stickman scenes, props and diagrams", picker)
+        self.assertNotIn("real stock footage", picker)
+        self.assertNotIn("VIDEO_VISUAL_CHECK", picker)
 
 
 if __name__ == "__main__":
