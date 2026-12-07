@@ -7,8 +7,10 @@ on:
     paths:
       - "scripts/research_facts.py"
       - "scripts/generate_script.py"
+      - "scripts/factcheck.py"
       - "tests/test_research_facts.py"
       - "tests/test_generate_script.py"
+      - "tests/test_factcheck_diagnostics.py"
       - ".github/workflows/script-generator.yml"
       - ".github/workflows/script-generator-tests.yml"
   push:
@@ -17,8 +19,10 @@ on:
     paths:
       - "scripts/research_facts.py"
       - "scripts/generate_script.py"
+      - "scripts/factcheck.py"
       - "tests/test_research_facts.py"
       - "tests/test_generate_script.py"
+      - "tests/test_factcheck_diagnostics.py"
       - ".github/workflows/script-generator.yml"
       - ".github/workflows/script-generator-tests.yml"
 
@@ -42,7 +46,7 @@ jobs:
           python-version: "3.12"
       - name: Install test dependency
         run: python -m pip install "pytest>=8,<9"
-      - name: Run script generation and fact research tests
-        run: python -m pytest -q tests/test_research_facts.py tests/test_generate_script.py
+      - name: Run script generation, research and fact-check diagnostics tests
+        run: python -m pytest -q tests/test_research_facts.py tests/test_generate_script.py tests/test_factcheck_diagnostics.py
       - name: Compile changed Python modules
-        run: python -m py_compile scripts/research_facts.py scripts/generate_script.py
+        run: python -m py_compile scripts/research_facts.py scripts/generate_script.py scripts/factcheck.py
