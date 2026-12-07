@@ -1,7 +1,8 @@
 """Compare script sentences with source text using Wekoya DeepSeek.
 
-Failure diagnostics retain provider error details after redaction. The caller must
-still treat any failed or incomplete check as unverified.
+Failure diagnostics retain structured provider error details after redaction and
+describe the request shape without logging prompts or source facts. The caller
+must still treat any failed or incomplete check as unverified.
 """
 import json
 import os
@@ -13,6 +14,7 @@ from urllib.parse import urlparse
 URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
 MODEL = "deepseek-v4.1-flash"
 
+
 def request_attempt_limit():
     """Allow diagnostic runs to make one request while preserving normal retry behavior."""
     try:
@@ -23,11 +25,12 @@ def request_attempt_limit():
 
 
 key = os.environ.get("WEKOYA_API_KEY", "")
-MAX_ERROR_CHARS = 1200
+MAX_ERROR_CHARS = 5000
 SECRET_PATTERNS = [
     (re.compile(r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,;]+"), r"\1[REDACTED]"),
     (re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]+"), r"\1[REDACTED]"),
     (re.compile(r"(?i)(\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|secret|password)\b\s*[:=]\s*)['\"]?[^\s,'\"}]+"), r"\1[REDACTED]"),
+    (re.compile(r"(?i)(wk_(?:live|test)_[A-Za-z0-9_-]+)"), "[REDACTED]"),
     (re.compile(r"(?i)(sk-[A-Za-z0-9_-]{8,})"), "[REDACTED]"),
 ]
 
@@ -40,27 +43,96 @@ def redact(value):
     return text[:MAX_ERROR_CHARS]
 
 
+def _safe_error_value(value, depth=0):
+    """Keep nested provider validation data while dropping credential-like fields."""
+    if depth > 6:
+        return "[nested detail omitted]"
+    if isinstance(value, dict):
+        result = {}
+        for name, item in list(value.items())[:60]:
+            key_name = str(name)
+            if re.search(r"(?i)(api.?key|authorization|token|secret|password|cookie)", key_name):
+                result[key_name] = "[REDACTED]"
+            else:
+                result[key_name] = _safe_error_value(item, depth + 1)
+        return result
+    if isinstance(value, list):
+        return [_safe_error_value(item, depth + 1) for item in value[:60]]
+    if isinstance(value, str):
+        return redact(value)[:2000]
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    return redact(value)
+
+
 def safe_error_detail(body):
-    """Extract only provider error fields; never persist an arbitrary JSON body."""
+    """Return detailed structured error data, safely redacted and bounded."""
     if not body:
         return "No response body returned"
     try:
         payload = json.loads(body)
     except (TypeError, ValueError):
         return redact(body.strip()) or "Empty response body"
-    if not isinstance(payload, dict):
-        return redact(body.strip())
-    error = payload.get("error", payload)
-    if isinstance(error, dict):
-        parts = []
-        for name in ("type", "code", "message", "param", "detail"):
-            value = error.get(name)
-            if value is not None and not isinstance(value, (dict, list)):
-                parts.append("%s=%s" % (name, redact(value)))
-        return "; ".join(parts)[:MAX_ERROR_CHARS] or "JSON error response contained no standard error fields"
-    if isinstance(error, (str, int, float)):
-        return redact(error)
-    return "JSON error response contained an unrecognised error format"
+    if isinstance(payload, dict):
+        error = payload.get("error", payload)
+    else:
+        error = payload
+    safe = _safe_error_value(error)
+    try:
+        detail = json.dumps(safe, ensure_ascii=False, sort_keys=True)
+    except (TypeError, ValueError):
+        detail = redact(safe)
+    return detail[:MAX_ERROR_CHARS] or "Provider returned an empty error object"
+
+
+def request_shape_metadata(payload):
+    """Describe the JSON request structure, never its prompt or source content."""
+    null_fields = []
+
+    def find_nulls(value, path="$", depth=0):
+        if depth > 8:
+            return
+        if value is None:
+            null_fields.append(path)
+        elif isinstance(value, dict):
+            for name, child in value.items():
+                find_nulls(child, "%s.%s" % (path, name), depth + 1)
+        elif isinstance(value, list):
+            for index, child in enumerate(value[:100]):
+                find_nulls(child, "%s[%d]" % (path, index), depth + 1)
+
+    find_nulls(payload)
+    messages = payload.get("messages") if isinstance(payload, dict) else None
+    message_info = []
+    if isinstance(messages, list):
+        for index, message in enumerate(messages[:30]):
+            if not isinstance(message, dict):
+                message_info.append({"index": index, "message_type": type(message).__name__})
+                continue
+            content = message.get("content")
+            info = {
+                "index": index,
+                "role": message.get("role"),
+                "role_type": type(message.get("role")).__name__,
+                "content_type": type(content).__name__,
+                "content_is_null": content is None,
+            }
+            if isinstance(content, str):
+                info["content_length"] = len(content)
+                info["content_is_empty"] = not content.strip()
+            elif isinstance(content, list):
+                info["content_item_types"] = [type(part).__name__ for part in content[:20]]
+            message_info.append(info)
+    return {
+        "payload_fields": list(payload.keys()) if isinstance(payload, dict) else [],
+        "payload_field_types": {name: type(value).__name__ for name, value in payload.items()}
+                               if isinstance(payload, dict) else {},
+        "model": payload.get("model") if isinstance(payload, dict) else None,
+        "max_tokens": payload.get("max_tokens") if isinstance(payload, dict) else None,
+        "messages_count": len(messages) if isinstance(messages, list) else None,
+        "messages": message_info,
+        "null_fields": null_fields,
+    }
 
 
 def safe_response_headers(raw_headers):
@@ -77,17 +149,18 @@ def safe_response_headers(raw_headers):
     return result
 
 
-def diagnostic_record(status, body, raw_headers, stderr, curl_error=None, request_duration_ms=None):
+def diagnostic_record(status, body, raw_headers, stderr, curl_error=None,
+                      request_duration_ms=None, request_payload=None):
+    payload = request_payload or {
+        "model": MODEL, "max_tokens": 8000,
+        "messages": [{"role": "system", "content": ""}, {"role": "user", "content": ""}],
+    }
     record = {
         "http_status": status or None,
         "request_duration_ms": request_duration_ms,
         "endpoint_host": urlparse(URL).hostname,
         "model": MODEL,
-        "request_metadata": {
-            "payload_fields": ["model", "max_tokens", "messages"],
-            "max_tokens": 8000,
-            "message_roles": ["system", "user"],
-        },
+        "request_metadata": request_shape_metadata(payload),
         "response_headers": safe_response_headers(raw_headers),
         "provider_error": safe_error_detail(body),
     }
@@ -98,10 +171,19 @@ def diagnostic_record(status, body, raw_headers, stderr, curl_error=None, reques
     return record
 
 
+def response_contains_error(body):
+    """Bridge may encode an error object in a successful HTTP status."""
+    try:
+        payload = json.loads(body)
+    except (TypeError, ValueError):
+        return False
+    return isinstance(payload, dict) and isinstance(payload.get("error"), (dict, str))
+
+
 def save(obj):
     with open("output/factcheck.json", "w") as handle:
         json.dump(obj, handle, indent=2, ensure_ascii=False)
-    print(json.dumps(obj, indent=2, ensure_ascii=False)[:2500])
+    print(json.dumps(obj, indent=2, ensure_ascii=False)[:8000])
 
 
 def sentences_of(text):
@@ -165,9 +247,12 @@ def main():
             break
         if attempt < max_attempts - 1:
             time.sleep(20)
-    if status != "200":
-        diagnostic = diagnostic_record(status, body, headers, stderr, transport_error, int((time.monotonic() - started) * 1000))
-        save({"ran": False, "reason": "Fact-check request failed; claims remain unverified", "diagnostics": diagnostic})
+    provider_error = response_contains_error(body)
+    if status != "200" or provider_error:
+        diagnostic = diagnostic_record(status, body, headers, stderr, transport_error,
+                                      int((time.monotonic() - started) * 1000), payload)
+        save({"ran": False, "reason": "Fact-check request failed; claims remain unverified",
+              "diagnostics": diagnostic})
         return
     try:
         content = json.loads(body)["choices"][0]["message"]["content"]
