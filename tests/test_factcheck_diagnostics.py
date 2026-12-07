@@ -45,11 +45,11 @@ class FactcheckDiagnosticTests(unittest.TestCase):
 
     def test_execution_error_explains_header_failure_without_leaking_key(self):
         secret = "private-test-key"
-        detail = safe_execution_error(ValueError("Invalid header value b'Bearer private-test-key\\n'"), secret)
+        detail = safe_execution_error(ValueError("Invalid header value b'Bearer private-test-key\n'"), secret)
         self.assertIn("ValueError", detail)
         self.assertIn("Invalid header value", detail)
         self.assertNotIn(secret, detail)
-        self.assertNotIn("\\n", detail)
+        self.assertNotIn("\n", detail)
 
     def test_response_headers_are_allowlisted(self):
         headers = safe_response_headers(
