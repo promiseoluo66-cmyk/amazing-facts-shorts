@@ -132,6 +132,7 @@ def main():
     with open("fc-body.json", "w") as handle:
         json.dump(payload, handle)
     status, body, headers, stderr, transport_error = "", "", "", "", None
+    started = time.monotonic()
     for attempt in range(5):
         try:
             result = subprocess.run(
