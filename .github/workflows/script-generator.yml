@@ -19,14 +19,6 @@ on:
         required: false
         type: boolean
         default: false
-      visual_check:
-        description: 'Clip judging mode for the next video'
-        required: false
-        type: choice
-        options:
-          - checked
-          - skip_for_one_trial
-        default: checked
 
 permissions:
   contents: write
@@ -109,5 +101,4 @@ jobs:
         if: success() && steps.generate.outcome == 'success' && steps.pause.outputs.paused != 'true' && github.event.inputs.continue_to_video == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          VISUAL_CHECK: ${{ github.event.inputs.visual_check || 'checked' }}
-        run: gh workflow run make-video.yml --ref main -f visual_check="$VISUAL_CHECK"
+        run: gh workflow run make-video.yml --ref main

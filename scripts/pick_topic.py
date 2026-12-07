@@ -2,7 +2,7 @@
 Runs on a schedule (see .github/workflows/daily.yml). Keeps data/topics.json up to date:
 - never picks the same topic twice
 - when fewer than MIN_READY topics are Ready, asks DeepSeek for new ones
-Writes output/pick-context.json (topic id, topic, drops in a row) so later steps know which topic a video belongs to.
+Writes output/pick-context.json with the selected topic ID and title.
 Needs WEKOYA_API_KEY, TAVILY_API_KEY and GH_TOKEN."""
 import json
 import os
@@ -15,7 +15,6 @@ import urllib.request
 TOPICS = "data/topics.json"
 MIN_READY = 4
 NEW_PER_REFILL = 12
-DROPS = int(os.environ.get("DROPS") or 0)
 WEKOYA_URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
 MODEL = "deepseek-v4.1-flash"
 GOOD_DOMAINS = [
@@ -97,8 +96,7 @@ def refill(items):
               "from science, nature, space, the human body, animals, weather, food, history and technology. Each topic must be "
               "specific, checkable on reputable sites (NASA, NOAA, NIH, Smithsonian, universities, science magazines), safe for "
               "all ages, and not a myth that needs debunking unless the topic is the debunking. Spread them over different areas. "
-              "Prefer topics about things a camera can film (animals, weather, space, plants, machines, places), because the video "
-              "is built from real stock footage. "
+              "Prefer topics with clear visual concepts that can be explained using simple stickman scenes, props and diagrams. "
               "Output only a JSON array of %d objects: {\"topic\": a short title phrased as a surprising fact or why/how question, "
               "\"query\": a search query of 4 to 9 words that would find reliable sources about it}. Keep your private "
               "reasoning short." % NEW_PER_REFILL)
@@ -153,12 +151,9 @@ def main():
         facts = "\n\n".join("Source: %s\n%s" % (r["url"], r["content"].strip()) for r in results)[:9000]
         say("Picked %s: %s (%d sources from %s)" % (t["id"], t["topic"], len(results), label))
         os.makedirs("output", exist_ok=True)
-        json.dump({"id": t["id"], "topic": t["topic"], "drops": DROPS}, open("output/pick-context.json", "w"))
+        json.dump({"id": t["id"], "topic": t["topic"]}, open("output/pick-context.json", "w"))
         command = ["gh", "workflow", "run", "script-generator.yml", "--ref", "main",
                    "-f", "topic=" + t["topic"], "-f", "facts=" + facts]
-        visual_check = os.environ.get("VIDEO_VISUAL_CHECK", "checked").strip()
-        if visual_check == "skip_for_one_trial":
-            command.extend(["-f", "visual_check=skip_for_one_trial"])
         r = subprocess.run(command, capture_output=True, text=True)
         if r.returncode != 0:
             say("Could not start the script generator: %s" % r.stderr.strip()[-300:])
