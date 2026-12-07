@@ -25,7 +25,7 @@ def request_attempt_limit():
     return min(5, max(1, requested))
 
 
-key = os.environ.get("WEKOYA_API_KEY", "")
+key = os.environ.get("WEKOYA_API_KEY", "").strip()
 MAX_ERROR_CHARS = 5000
 SECRET_PATTERNS = [
     (re.compile(r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,;]+"), r"\1[REDACTED]"),
@@ -64,6 +64,21 @@ def _safe_error_value(value, depth=0):
     if value is None or isinstance(value, (bool, int, float)):
         return value
     return redact(value)
+
+
+def safe_execution_error(exc, api_key=""):
+    """Explain local request failures without ever persisting the configured key."""
+    detail = str(exc)
+    if api_key:
+        detail = detail.replace(api_key, "[REDACTED]")
+    # Also hide the trimmed form if the environment value had surrounding whitespace.
+    trimmed_key = api_key.strip() if api_key else ""
+    if trimmed_key:
+        detail = detail.replace(trimmed_key, "[REDACTED]")
+    detail = redact(detail)
+    # Collapse control characters so exception text cannot forge diagnostic lines.
+    detail = re.sub(r"[\\r\\n\\t]+", " ", detail).strip()
+    return "Request execution failed: %s: %s" % (type(exc).__name__, detail[:500])
 
 
 def safe_error_detail(body):
@@ -252,7 +267,7 @@ def main():
             transport_error = "Network error: " + type(exc).__name__
             break
         except Exception as exc:
-            transport_error = "Request execution failed: " + type(exc).__name__
+            transport_error = safe_execution_error(exc, key)
             break
         if attempt < max_attempts - 1:
             time.sleep(20)
