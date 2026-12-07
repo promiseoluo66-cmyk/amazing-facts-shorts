@@ -25,7 +25,13 @@ def request_attempt_limit():
     return min(5, max(1, requested))
 
 
-key = os.environ.get("WEKOYA_API_KEY", "").strip()
+def get_api_key(environ=None):
+    """Read the configured key without accidental surrounding whitespace."""
+    source = os.environ if environ is None else environ
+    return source.get("WEKOYA_API_KEY", "").strip()
+
+
+key = get_api_key()
 MAX_ERROR_CHARS = 5000
 SECRET_PATTERNS = [
     (re.compile(r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,;]+"), r"\1[REDACTED]"),
