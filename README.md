@@ -15,6 +15,8 @@ The daily workflow is scheduled three times every day for Nigeria time (WAT, UTC
 
 GitHub-hosted jobs can start late and video production time varies, so these are target delivery windows rather than guaranteed arrival times.
 
+The scheduled daily workflow currently researches topics and creates scripts. It does not automatically start video rendering: the Script generator's `continue_to_video` option remains off by default. When explicitly enabled, the Stickman production workflow runs and sends the finished video to Telegram for owner review.
+
 For the first seven days, every completed video remains in Telegram approval mode. No automatic YouTube publishing is enabled during this test. At the end of the seven days, review the actual runs, fact-check/quality results, Telegram delivery and upload outcomes before deciding whether to enable automatic publishing. The approval gate must not be removed just because seven days have passed. Any upload failure must leave the already-delivered Telegram video available for manual posting and send a clear failure notice.
 
 ## Upload safety
