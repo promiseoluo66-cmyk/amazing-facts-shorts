@@ -17,9 +17,9 @@ The accepted values are not free-form text. They are exact enumerations copied f
 
 ## What the model must not construct
 
-The model does not construct body geometry. Python positions every actor and prop and supplies their scale, facing, connector endpoints, and colors. The renderer creates the head, body, eyes, mouth, arms, hands, fingers, legs, and feet from the approved pose and expression.
+The model does not construct body geometry. Python positions every actor and prop and supplies their scale, facing, connector endpoints, and colors. The renderer creates the head, body, eyes, nose, mouth, arm segments, and leg segments from the approved pose and expression. In this V2 renderer, hands, fingers, and feet are not separate visual primitives. They are not generated as independent model fields.
 
-Known optional anatomy-only fields such as `hands`, `arms`, `legs`, `feet`, `head`, `eyes`, and `mouth` are discarded before validation because they are not part of the model contract. They do not control or alter the rendered skeleton. Any other unexpected field remains an error.
+Known optional anatomy-only fields such as `hands`, `arms`, `legs`, `feet`, `head`, `eyes`, and `mouth` are discarded before validation because they are not part of the model contract. The validated pose still determines the rendered arm and leg segments, and the expression determines the face. Unsupported separate hand/foot descriptions do not control or alter the rendered stick figure. Any other unexpected field remains an error. Adding dedicated hand or foot artwork in a later version must update the production schema, renderer, and exhaustive render tests together.
 
 ## Recovery and fail-closed rules
 

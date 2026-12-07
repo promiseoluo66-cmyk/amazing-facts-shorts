@@ -277,6 +277,22 @@ class StickmanRenderTests(unittest.TestCase):
                     scene = dict(base, camera=camera, motion=motion)
                     self.assertIn("zoompan", render.camera_filter(scene, 30, 360, 640, 30))
 
+
+    def test_every_supported_prop_color_renders(self):
+        import json
+        from pathlib import Path
+        from PIL import Image, ImageDraw
+        schema_path = Path(__file__).parents[1] / "scripts" / "stickman" / "scene.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        colors = schema["$defs"]["prop"]["properties"]["color"]["enum"]
+        for color in colors:
+            with self.subTest(color=color):
+                image = Image.new("RGB", (240, 240), "white")
+                render._draw_prop(ImageDraw.Draw(image), {
+                    "kind": "book", "x": 0.5, "y": 0.5, "scale": 1.0, "color": color,
+                }, 240, 240)
+                self.assertEqual(image.size, (240, 240))
+
     def test_every_connector_kind_and_palette_color_renders(self):
         import json
         from pathlib import Path
