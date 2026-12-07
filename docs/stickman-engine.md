@@ -1,10 +1,10 @@
 # Stickman Explainer Engine — Draft Architecture
 
-Status: Stage 2 scene planning, Stage 3 deterministic graphics/rendering, and Stage 4 offline quality integration are implemented on the isolated `scene-generation-v2` branch. Live model integration and production routing remain separate future tasks. No production routing or publishing is enabled.
+Status: Stickman Engine V2 scene planning, deterministic rendering, and offline quality integration are implemented. The production workflow is wired to use Wekoya scene generation and the Stickman renderer on `integrate/stickman-production-default`. The Pixabay path is paused in this proposed cutover. PR review/merge and one owner-approved end-to-end render are still required before calling production verified.
 
 ## 1. Purpose
 
-Add a second video renderer to Amazing Facts Explained. The existing stock-footage renderer remains Engine 1. The new JSON-to-video stickman renderer is Engine 2.
+Use Stickman Engine V2 as the production video renderer. The old stock-footage/Pixabay path is retained as legacy code but paused; the active production workflow does not call it.
 
 Both engines share the existing topic queue, source research, approved script, fact-check gate, and Piper narration. Engine 2 turns visual scene instructions into clean 2D stickman explainer scenes rather than searching for stock clips.
 
@@ -24,7 +24,7 @@ The current repository provides these reusable stages:
 2. `.github/workflows/script-generator.yml` runs `scripts/generate_script.py`, which writes `output/script.json` and `output/facts.txt`.
 3. `scripts/factcheck.py` and `scripts/factcheck_gate.py` check the supplied sources and require scene text to match the narration exactly.
 4. `scripts/voice.py` creates `output/voice/narration.mp3` and `output/voice/words.json`. The word file contains approximate word start/end timings and separately flags the spoken CTA.
-5. The current stock pipeline uses `scripts/make_gate.sh`, `scripts/footage.py`, `scripts/render.py`, and `scripts/video_check.py`.
+5. The production workflow runs `scripts/stickman/scene_generate.py` after fact-checking and narration, then `scripts/stickman/pipeline.py` to validate the scene plan, render the MP4, and run the quality gate. The old `scripts/make_gate.sh` / `scripts/footage.py` path is not invoked.
 6. `scripts/approval_prepare.py` expects the final MP4, script JSON, and a passing quality JSON. The separate Telegram approval workflow checks out `main` and uploads privately only after owner approval.
 
 Important integration constraint: `scripts/render.py` is a top-level executable script, not a safe importable renderer. It expects stock-footage files. Engine 2 must have its own renderer and quality checker and must not call the stock footage gate.
@@ -36,10 +36,10 @@ Use one shared topic queue and one routing decision per selected topic. Do not c
 Configuration will live in `data/engine_routing.json` and support:
 - `fixed`: select the configured engine for each topic.
 - `alternate`: alternate between the two engines for successive used topics.
-- `default_engine`: remains `stock_footage` unless the owner explicitly changes it.
+- `default_engine`: is set to `json_animation` for the Stickman production cutover.
 
 Valid engine names:
-- `stock_footage`
+- `stock_footage` (paused legacy path)
 - `json_animation`
 
 The selected engine must travel with the topic's existing pick context and script/video workflow inputs. Missing or invalid routing data must fall back safely to the stock engine, never silently switch production to Engine 2. Engine 2 remains opt-in until the owner changes the routing setting.
@@ -91,8 +91,8 @@ Engine 2 must not mark a video as passing merely because rendering completed. Au
 - Model comparison is manual-dispatch only and must not create a production video.
 - Engine 2 must not send Telegram delivery messages or trigger YouTube uploads during branch testing.
 - Use a shared video-production concurrency group for workflows that write to the common `output/` paths.
-- Do not weaken Engine 1's strict footage matching, fact-checking, quality gate or current defaults.
-- Do not modify Groq configuration or the Groq retry pull request as part of this work.
+- Do not invoke the paused Pixabay footage workflow or silently fall back to stock footage.
+- Do not reintroduce Groq or Gonka.
 - Draft branch tests must stop before the live approval workflow. The current approval workflow checks out `main`; reuse the existing private-upload approval path only after the new engine is reviewed and merged into `main`.
 - No merge, production dispatch, public-repository change, billing activation, message sending or publishing is authorised by this design document.
 
@@ -149,6 +149,6 @@ Implemented on `scene-generation-v2`:
 - `qc.py` checks duration, dimensions, frame rate, H.264/AAC streams and black-frame segments. Missing media/tools or failed checks produce a fail verdict.
 - The integration test generates temporary approved script/scene/audio fixtures, renders a real MP4 with FFmpeg, then verifies it through the quality gate.
 - The dedicated offline workflow runs the full suite and Python compile check. The Make video push-validation job also runs the repository tests; its actual video job is skipped for push events.
-- These checks do not call the AI provider, deliver to Telegram, publish to YouTube or change production engine routing.
+- Offline checks do not call the AI provider, deliver to Telegram, or publish to YouTube. The production workflow calls Wekoya only when the owner explicitly continues from script generation into video production.
 
 A passing technical report is not a substitute for owner review of the rendered video.
