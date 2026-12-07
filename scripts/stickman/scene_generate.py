@@ -93,6 +93,57 @@ def _decision_schema(scene_count):
     }
 
 
+
+def _normalize_decisions(decisions, scene_count):
+    """Safely normalize model-only visual choices before strict schema validation.
+
+    Scene indexes remain strict. Unknown optional enum values use a neutral
+    deterministic default; invalid prop/connector entries are discarded.
+    Extra model keys (including unsupported limb detail) are ignored because
+    the production renderer owns geometry and does not accept those fields.
+    """
+    if not isinstance(decisions, dict) or not isinstance(decisions.get("scenes"), list):
+        return decisions
+    source = load_scene_schema()["$defs"]
+    enum_values = {
+        "bg": source["scene"]["properties"]["background"]["enum"],
+        "l": source["scene"]["properties"]["layout"]["enum"],
+        "c": source["scene"]["properties"]["camera"]["enum"],
+        "m": source["scene"]["properties"]["motion"]["enum"],
+        "pose": source["character"]["properties"]["pose"]["enum"],
+        "face": source["character"]["properties"]["expression"]["enum"],
+        "p": source["prop"]["properties"]["kind"]["enum"],
+        "x": source["connector"]["properties"]["kind"]["enum"],
+    }
+    defaults = {
+        "bg": "paper", "l": "center", "c": "static", "m": "none",
+        "pose": "explaining", "face": "neutral",
+    }
+    normalized = []
+    for item in decisions["scenes"]:
+        if not isinstance(item, dict):
+            normalized.append(item)
+            continue
+        clean = {"i": item.get("i")}
+        for key, allowed in enum_values.items():
+            if key in ("p", "x"):
+                raw = item.get(key, [])
+                if not isinstance(raw, list):
+                    raw = []
+                clean[key] = []
+                for value in raw:
+                    if isinstance(value, str) and value in allowed and value not in clean[key]:
+                        clean[key].append(value)
+                    if len(clean[key]) >= (3 if key == "p" else 2):
+                        break
+            else:
+                value = item.get(key)
+                clean[key] = value if isinstance(value, str) and value in allowed else defaults[key]
+        actor = item.get("a", True)
+        clean["a"] = actor if isinstance(actor, bool) else True
+        normalized.append(clean)
+    return {"scenes": normalized}
+
 def build_request_payload(approved_script, model):
     """Create a compact, bounded model request; no narration-wide duplicate."""
     if model not in ALLOWED_MODELS:
@@ -192,6 +243,7 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
         or len(decisions["scenes"]) != len(scenes_in)
     ):
         raise SceneValidationError("Expected exactly one decision for every approved scene")
+    decisions = _normalize_decisions(decisions, len(scenes_in))
     schema = _decision_schema(len(scenes_in))
     try:
         Draft202012Validator.check_schema(schema)
