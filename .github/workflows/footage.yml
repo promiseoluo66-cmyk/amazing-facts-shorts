@@ -1,12 +1,8 @@
 name: Footage finder
 
-# Step 6: reads output/script.json and picks one Pixabay clip for each visual search phrase.
-# Writes output/footage/footage.json (clip links and credits). Clips are downloaded again at render time.
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/footage.yml'
+# PAUSED: legacy Pixabay footage engine. Do not re-enable without explicit owner approval.
+# The production pipeline now uses Stickman Engine V2.
+on: []
 
 permissions:
   contents: write
