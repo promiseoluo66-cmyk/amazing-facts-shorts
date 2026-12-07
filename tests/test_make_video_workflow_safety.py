@@ -1,4 +1,4 @@
-"""Regression checks for failure-safe job result persistence."""
+"""Regression checks for the Stickman production workflow and safe result persistence."""
 import pathlib
 import unittest
 
@@ -12,15 +12,11 @@ class MakeVideoWorkflowSafetyTests(unittest.TestCase):
         self.text = WORKFLOW.read_text(encoding="utf-8")
 
     def test_optional_video_artifact_is_staged_only_when_present(self):
-        self.assertIn("git add -A -- output/jobs output/footage data/youtube", self.text)
+        self.assertIn("git add -A -- output/jobs data/youtube", self.text)
         self.assertIn(
             "          if [ -f output/video/final.mp4 ]; then\n"
             "            git add -A -- output/video/final.mp4\n"
             "          fi",
-            self.text,
-        )
-        self.assertNotIn(
-            "output/footage output/video/final.mp4",
             self.text,
         )
 
@@ -32,13 +28,21 @@ class MakeVideoWorkflowSafetyTests(unittest.TestCase):
     def test_script_failure_notification_remains_workflow_run_based(self):
         self.assertIn("  script-failed:\n    if: github.event_name == 'workflow_run'", self.text)
 
-    def test_topics_file_is_staged_only_when_present(self):
-        self.assertIn(
-            "          if [ -f data/topics.json ]; then\n"
-            "            git add -A -- data/topics.json\n"
-            "          fi",
-            self.text,
-        )
+    def test_stickman_engine_is_the_only_active_renderer(self):
+        self.assertIn("WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}", self.text)
+        self.assertIn("STICKMAN_MODEL: deepseek-v4.1-flash", self.text)
+        self.assertIn("python3 -m scripts.stickman.scene_generate --model \"$STICKMAN_MODEL\"", self.text)
+        self.assertIn("python3 -m scripts.stickman.pipeline", self.text)
+        self.assertNotIn("PIXABAY_API_KEY", self.text)
+        self.assertNotIn("GROQ_API_KEY", self.text)
+        self.assertNotIn("GONKA_API_KEY", self.text)
+        self.assertNotIn("scripts/make_gate.sh", self.text)
+        self.assertNotIn("scripts/footage.py", self.text)
+
+    def test_stickman_scene_plan_is_kept_with_the_video_artifact(self):
+        self.assertIn("output/stickman/scenes.json", self.text)
+        self.assertIn("output/quality.json", self.text)
+        self.assertIn("output/video/final.mp4", self.text)
 
 
 if __name__ == "__main__":
