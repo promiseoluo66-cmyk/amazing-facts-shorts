@@ -541,6 +541,14 @@
     "id": "T041",
     "topic": "How do woodpeckers hammer trees without hurting their brains?",
     "query": "how woodpeckers protect brain from pecking",
-    "status": "Ready"
+    "status": "Used",
+    "picked_at": "2026-12-07 00:51 UTC",
+    "sources": [
+      "https://www.bbc.com/news/science-environment-15458633",
+      "https://www.nationalgeographic.com/animals/article/woodpeckers-brains-injuries-birds",
+      "https://www.scientificamerican.com/article/head-banging-woodpeckers-could-give-themselves-a-concussion-every-day-heres-how-they-avoid-it",
+      "https://pubmed.ncbi.nlm.nih.gov/35839762",
+      "https://dspace.mit.edu/entities/publication/ae8f79e0-3175-4987-a566-2ceca576bbbb"
+    ]
   }
 ]
