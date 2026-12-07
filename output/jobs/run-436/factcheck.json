@@ -1,0 +1,56 @@
+{
+  "ran": true,
+  "supported": 8,
+  "total": 8,
+  "flagged": 0,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "An octopus has three hearts, and one of them stops beating when it swims.",
+      "verdict": "supported",
+      "note": "Source says third heart stops when swimming"
+    },
+    {
+      "n": 2,
+      "sentence": "Two branchial hearts pump oxygen-poor blood through the gills, where it picks up oxygen.",
+      "verdict": "supported",
+      "note": "Branchial hearts pump blood through gills for oxygen"
+    },
+    {
+      "n": 3,
+      "sentence": "The gills release that blood at low pressure.",
+      "verdict": "supported",
+      "note": "LiveScience: oxygen-rich blood comes out at low pressure"
+    },
+    {
+      "n": 4,
+      "sentence": "The third heart, the systemic heart, pumps the oxygen-rich blood to the organs and muscles.",
+      "verdict": "supported",
+      "note": "Systemic heart circulates oxygenated blood to organs/muscles"
+    },
+    {
+      "n": 5,
+      "sentence": "When the octopus swims, that systemic heart stops beating, so swimming exhausts the animal, and it tends to crawl instead.",
+      "verdict": "supported",
+      "note": "Heart stops when swimming; explains crawling over exhaustion"
+    },
+    {
+      "n": 6,
+      "sentence": "Their blue blood comes from hemocyanin, a copper-based protein, not iron-based hemoglobin like ours.",
+      "verdict": "supported",
+      "note": "Copper hemocyanin vs iron hemoglobin, blue blood"
+    },
+    {
+      "n": 7,
+      "sentence": "Hemocyanin works in cold, low-oxygen water but leaves octopuses sensitive to acidity.",
+      "verdict": "supported",
+      "note": "Cold low-oxygen efficiency; acidity sensitivity stated"
+    },
+    {
+      "n": 8,
+      "sentence": "If the water's pH drops too low, they can't circulate enough oxygen to survive.",
+      "verdict": "supported",
+      "note": "Source states low pH prevents sufficient oxygen circulation"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Why Octopuses Have Three Hearts",
+  "hook": "An octopus has three hearts, and one of them stops beating when it swims.",
+  "narration": "An octopus has three hearts, and one of them stops beating when it swims. Two branchial hearts pump oxygen-poor blood through the gills, where it picks up oxygen. The gills release that blood at low pressure. The third heart, the systemic heart, pumps the oxygen-rich blood to the organs and muscles. When the octopus swims, that systemic heart stops beating, so swimming exhausts the animal, and it tends to crawl instead. Their blue blood comes from hemocyanin, a copper-based protein, not iron-based hemoglobin like ours. Hemocyanin works in cold, low-oxygen water but leaves octopuses sensitive to acidity. If the water's pH drops too low, they can't circulate enough oxygen to survive.",
+  "topic_word": "octopus",
+  "emphasis": [
+    "one of them stops beating when it swims",
+    "The gills release that blood at low pressure",
+    "swimming exhausts the animal",
+    "copper-based protein",
+    "sensitive to acidity"
+  ],
+  "scenes": [
+    {
+      "text": "An octopus has three hearts, and one of them stops beating when it swims.",
+      "visual": "octopus swimming close-up arms"
+    },
+    {
+      "text": "Two branchial hearts pump oxygen-poor blood through the gills, where it picks up oxygen.",
+      "visual": "octopus gills close-up underwater"
+    },
+    {
+      "text": "The gills release that blood at low pressure.",
+      "visual": "octopus gills blood vessels macro"
+    },
+    {
+      "text": "The third heart, the systemic heart, pumps the oxygen-rich blood to the organs and muscles.",
+      "visual": "octopus heart anatomy diagram"
+    },
+    {
+      "text": "When the octopus swims, that systemic heart stops beating, so swimming exhausts the animal, and it tends to crawl instead.",
+      "visual": "octopus crawling along sand"
+    },
+    {
+      "text": "Their blue blood comes from hemocyanin, a copper-based protein, not iron-based hemoglobin like ours.",
+      "visual": "octopus blue blood close-up"
+    },
+    {
+      "text": "Hemocyanin works in cold, low-oxygen water but leaves octopuses sensitive to acidity.",
+      "visual": "octopus deep ocean cold water"
+    },
+    {
+      "text": "If the water's pH drops too low, they can't circulate enough oxygen to survive.",
+      "visual": "octopus near ocean floor low light"
+    }
+  ],
+  "hashtags": [
+    "#octopus",
+    "#marinebiology",
+    "#blueblood",
+    "#animalfacts"
+  ],
+  "claims_to_verify": [
+    "An octopus has three hearts.",
+    "Two branchial hearts pump oxygen-poor blood through the gills, where it picks up oxygen.",
+    "The gills release oxygen-rich blood at low pressure.",
+    "The systemic heart pumps oxygen-rich blood to the organs and muscles.",
+    "The systemic heart stops beating when the octopus swims, so swimming exhausts the animal and it tends to crawl instead.",
+    "Octopus blood is blue because it uses hemocyanin, a copper-based protein, instead of iron-based hemoglobin.",
+    "Hemocyanin works in cold, low-oxygen water but leaves octopuses sensitive to acidity.",
+    "If the water's pH drops too low, octopuses can't circulate enough oxygen to survive."
+  ],
+  "used_sources": [
+    "Smithsonian Magazine: octopuses have three hearts; two move blood past the gills; the third circulates oxygen-rich blood to organs and muscles and stops beating when the octopus swims, which is why crawling is preferred over exhausting swimming.",
+    "Smithsonian Magazine: octopus blood uses copper-containing hemocyanin instead of iron-based hemoglobin, and the copper makes the blood appear blue; hemocyanin transports oxygen efficiently in cold, low-oxygen deep water, but octopuses are extremely sensitive to acidity and can't circulate enough oxygen if pH drops too low.",
+    "Britannica: two branchial hearts pump blood through the gills for oxygenation; the main systemic heart pumps oxygenated blood to the rest of the body.",
+    "New Scientist: cephalopods use copper-based hemocyanin, which is less efficient at binding oxygen than hemoglobin, and octopuses compensate with two branchial hearts and one systemic heart.",
+    "Live Science: blood leaving the gills is at low pressure, so another heart pressurizes it before it goes to the body; hemocyanin carries more oxygen than hemoglobin in low-oxygen, low-temperature environments.",
+    "PMC article: octopuses, squids and cuttlefishes have two branchial hearts and one systemic heart; branchial hearts help oxygenate blood in the gills and are connected to the systemic heart, which pumps blood to the whole body."
+  ],
+  "visual_terms": [
+    "octopus swimming close-up arms",
+    "octopus gills close-up underwater",
+    "octopus gills blood vessels macro",
+    "octopus heart anatomy diagram",
+    "octopus crawling along sand",
+    "octopus blue blood close-up",
+    "octopus deep ocean cold water",
+    "octopus near ocean floor low light"
+  ]
+}

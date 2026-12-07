@@ -1,0 +1,593 @@
+[
+ {
+  "word": "An",
+  "start": 0.0,
+  "end": 0.189
+ },
+ {
+  "word": "octopus",
+  "start": 0.189,
+  "end": 0.694
+ },
+ {
+  "word": "has",
+  "start": 0.694,
+  "end": 0.947
+ },
+ {
+  "word": "three",
+  "start": 0.947,
+  "end": 1.326
+ },
+ {
+  "word": "hearts,",
+  "start": 1.326,
+  "end": 1.831
+ },
+ {
+  "word": "and",
+  "start": 1.831,
+  "end": 2.083
+ },
+ {
+  "word": "one",
+  "start": 2.083,
+  "end": 2.336
+ },
+ {
+  "word": "of",
+  "start": 2.336,
+  "end": 2.525
+ },
+ {
+  "word": "them",
+  "start": 2.525,
+  "end": 2.841
+ },
+ {
+  "word": "stops",
+  "start": 2.841,
+  "end": 3.22
+ },
+ {
+  "word": "beating",
+  "start": 3.22,
+  "end": 3.725
+ },
+ {
+  "word": "when",
+  "start": 3.725,
+  "end": 4.041
+ },
+ {
+  "word": "it",
+  "start": 4.041,
+  "end": 4.23
+ },
+ {
+  "word": "swims.",
+  "start": 4.23,
+  "end": 4.672
+ },
+ {
+  "word": "Two",
+  "start": 4.852,
+  "end": 5.065
+ },
+ {
+  "word": "branchial",
+  "start": 5.065,
+  "end": 5.598
+ },
+ {
+  "word": "hearts",
+  "start": 5.598,
+  "end": 5.971
+ },
+ {
+  "word": "pump",
+  "start": 5.971,
+  "end": 6.237
+ },
+ {
+  "word": "oxygen-poor",
+  "start": 6.237,
+  "end": 6.877
+ },
+ {
+  "word": "blood",
+  "start": 6.877,
+  "end": 7.196
+ },
+ {
+  "word": "through",
+  "start": 7.196,
+  "end": 7.623
+ },
+ {
+  "word": "the",
+  "start": 7.623,
+  "end": 7.836
+ },
+ {
+  "word": "gills,",
+  "start": 7.836,
+  "end": 8.209
+ },
+ {
+  "word": "where",
+  "start": 8.209,
+  "end": 8.528
+ },
+ {
+  "word": "it",
+  "start": 8.528,
+  "end": 8.688
+ },
+ {
+  "word": "picks",
+  "start": 8.688,
+  "end": 9.008
+ },
+ {
+  "word": "up",
+  "start": 9.008,
+  "end": 9.168
+ },
+ {
+  "word": "oxygen.",
+  "start": 9.168,
+  "end": 9.594
+ },
+ {
+  "word": "The",
+  "start": 9.774,
+  "end": 10.0
+ },
+ {
+  "word": "gills",
+  "start": 10.0,
+  "end": 10.34
+ },
+ {
+  "word": "release",
+  "start": 10.34,
+  "end": 10.793
+ },
+ {
+  "word": "that",
+  "start": 10.793,
+  "end": 11.076
+ },
+ {
+  "word": "blood",
+  "start": 11.076,
+  "end": 11.415
+ },
+ {
+  "word": "at",
+  "start": 11.415,
+  "end": 11.585
+ },
+ {
+  "word": "low",
+  "start": 11.585,
+  "end": 11.811
+ },
+ {
+  "word": "pressure.",
+  "start": 11.811,
+  "end": 12.377
+ },
+ {
+  "word": "The",
+  "start": 12.558,
+  "end": 12.81
+ },
+ {
+  "word": "third",
+  "start": 12.81,
+  "end": 13.188
+ },
+ {
+  "word": "heart,",
+  "start": 13.188,
+  "end": 13.629
+ },
+ {
+  "word": "the",
+  "start": 13.629,
+  "end": 13.881
+ },
+ {
+  "word": "systemic",
+  "start": 13.881,
+  "end": 14.449
+ },
+ {
+  "word": "heart,",
+  "start": 14.449,
+  "end": 14.89
+ },
+ {
+  "word": "pumps",
+  "start": 14.89,
+  "end": 15.268
+ },
+ {
+  "word": "the",
+  "start": 15.268,
+  "end": 15.52
+ },
+ {
+  "word": "oxygen-rich",
+  "start": 15.52,
+  "end": 16.277
+ },
+ {
+  "word": "blood",
+  "start": 16.277,
+  "end": 16.655
+ },
+ {
+  "word": "to",
+  "start": 16.655,
+  "end": 16.844
+ },
+ {
+  "word": "the",
+  "start": 16.844,
+  "end": 17.096
+ },
+ {
+  "word": "organs",
+  "start": 17.096,
+  "end": 17.537
+ },
+ {
+  "word": "and",
+  "start": 17.537,
+  "end": 17.79
+ },
+ {
+  "word": "muscles.",
+  "start": 17.79,
+  "end": 18.357
+ },
+ {
+  "word": "When",
+  "start": 18.537,
+  "end": 18.834
+ },
+ {
+  "word": "the",
+  "start": 18.834,
+  "end": 19.072
+ },
+ {
+  "word": "octopus",
+  "start": 19.072,
+  "end": 19.547
+ },
+ {
+  "word": "swims,",
+  "start": 19.547,
+  "end": 19.963
+ },
+ {
+  "word": "that",
+  "start": 19.963,
+  "end": 20.261
+ },
+ {
+  "word": "systemic",
+  "start": 20.261,
+  "end": 20.796
+ },
+ {
+  "word": "heart",
+  "start": 20.796,
+  "end": 21.152
+ },
+ {
+  "word": "stops",
+  "start": 21.152,
+  "end": 21.509
+ },
+ {
+  "word": "beating,",
+  "start": 21.509,
+  "end": 22.044
+ },
+ {
+  "word": "so",
+  "start": 22.044,
+  "end": 22.222
+ },
+ {
+  "word": "swimming",
+  "start": 22.222,
+  "end": 22.757
+ },
+ {
+  "word": "exhausts",
+  "start": 22.757,
+  "end": 23.292
+ },
+ {
+  "word": "the",
+  "start": 23.292,
+  "end": 23.529
+ },
+ {
+  "word": "animal,",
+  "start": 23.529,
+  "end": 24.005
+ },
+ {
+  "word": "and",
+  "start": 24.005,
+  "end": 24.243
+ },
+ {
+  "word": "it",
+  "start": 24.243,
+  "end": 24.421
+ },
+ {
+  "word": "tends",
+  "start": 24.421,
+  "end": 24.777
+ },
+ {
+  "word": "to",
+  "start": 24.777,
+  "end": 24.956
+ },
+ {
+  "word": "crawl",
+  "start": 24.956,
+  "end": 25.312
+ },
+ {
+  "word": "instead.",
+  "start": 25.312,
+  "end": 25.847
+ },
+ {
+  "word": "Their",
+  "start": 26.027,
+  "end": 26.389
+ },
+ {
+  "word": "blue",
+  "start": 26.389,
+  "end": 26.689
+ },
+ {
+  "word": "blood",
+  "start": 26.689,
+  "end": 27.051
+ },
+ {
+  "word": "comes",
+  "start": 27.051,
+  "end": 27.412
+ },
+ {
+  "word": "from",
+  "start": 27.412,
+  "end": 27.713
+ },
+ {
+  "word": "hemocyanin,",
+  "start": 27.713,
+  "end": 28.435
+ },
+ {
+  "word": "a",
+  "start": 28.435,
+  "end": 28.555
+ },
+ {
+  "word": "copper-based",
+  "start": 28.555,
+  "end": 29.337
+ },
+ {
+  "word": "protein,",
+  "start": 29.337,
+  "end": 29.879
+ },
+ {
+  "word": "not",
+  "start": 29.879,
+  "end": 30.12
+ },
+ {
+  "word": "iron-based",
+  "start": 30.12,
+  "end": 30.782
+ },
+ {
+  "word": "hemoglobin",
+  "start": 30.782,
+  "end": 31.444
+ },
+ {
+  "word": "like",
+  "start": 31.444,
+  "end": 31.745
+ },
+ {
+  "word": "ours.",
+  "start": 31.745,
+  "end": 32.106
+ },
+ {
+  "word": "Hemocyanin",
+  "start": 32.286,
+  "end": 32.995
+ },
+ {
+  "word": "works",
+  "start": 32.995,
+  "end": 33.382
+ },
+ {
+  "word": "in",
+  "start": 33.382,
+  "end": 33.575
+ },
+ {
+  "word": "cold,",
+  "start": 33.575,
+  "end": 33.962
+ },
+ {
+  "word": "low-oxygen",
+  "start": 33.962,
+  "end": 34.671
+ },
+ {
+  "word": "water",
+  "start": 34.671,
+  "end": 35.058
+ },
+ {
+  "word": "but",
+  "start": 35.058,
+  "end": 35.316
+ },
+ {
+  "word": "leaves",
+  "start": 35.316,
+  "end": 35.767
+ },
+ {
+  "word": "octopuses",
+  "start": 35.767,
+  "end": 36.411
+ },
+ {
+  "word": "sensitive",
+  "start": 36.411,
+  "end": 37.056
+ },
+ {
+  "word": "to",
+  "start": 37.056,
+  "end": 37.249
+ },
+ {
+  "word": "acidity.",
+  "start": 37.249,
+  "end": 37.83
+ },
+ {
+  "word": "If",
+  "start": 38.01,
+  "end": 38.215
+ },
+ {
+  "word": "the",
+  "start": 38.215,
+  "end": 38.488
+ },
+ {
+  "word": "water's",
+  "start": 38.488,
+  "end": 39.034
+ },
+ {
+  "word": "pH",
+  "start": 39.034,
+  "end": 39.239
+ },
+ {
+  "word": "drops",
+  "start": 39.239,
+  "end": 39.648
+ },
+ {
+  "word": "too",
+  "start": 39.648,
+  "end": 39.922
+ },
+ {
+  "word": "low,",
+  "start": 39.922,
+  "end": 40.263
+ },
+ {
+  "word": "they",
+  "start": 40.263,
+  "end": 40.604
+ },
+ {
+  "word": "can't",
+  "start": 40.604,
+  "end": 41.014
+ },
+ {
+  "word": "circulate",
+  "start": 41.014,
+  "end": 41.697
+ },
+ {
+  "word": "enough",
+  "start": 41.697,
+  "end": 42.175
+ },
+ {
+  "word": "oxygen",
+  "start": 42.175,
+  "end": 42.653
+ },
+ {
+  "word": "to",
+  "start": 42.653,
+  "end": 42.858
+ },
+ {
+  "word": "survive.",
+  "start": 42.858,
+  "end": 43.472
+ },
+ {
+  "word": "Follow",
+  "start": 44.023,
+  "end": 44.471,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 44.471,
+  "end": 44.727,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 44.727,
+  "end": 45.048,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 45.048,
+  "end": 45.432,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 45.432,
+  "end": 45.945,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 45.945,
+  "end": 46.393,
+  "cta": true
+ }
+]
