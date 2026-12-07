@@ -45,5 +45,12 @@ class MakeVideoWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("output/video/final.mp4", self.text)
 
 
+    def test_legacy_pixabay_footage_workflow_is_paused(self):
+        footage = (ROOT / ".github" / "workflows" / "footage.yml").read_text(encoding="utf-8")
+        self.assertIn("on: []", footage)
+        self.assertIn("PAUSED: legacy Pixabay footage engine", footage)
+        self.assertNotIn("workflow_dispatch:", footage)
+
+
 if __name__ == "__main__":
     unittest.main()
