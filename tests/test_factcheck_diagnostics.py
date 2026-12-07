@@ -40,7 +40,7 @@ class FactcheckDiagnosticTests(unittest.TestCase):
 
     def test_factcheck_api_key_is_trimmed_like_script_generator(self):
         from unittest.mock import patch
-        with patch.dict("os.environ", {"WEKOYA_API_KEY": "  test-key\\n"}):
+        with patch.dict("os.environ", {"WEKOYA_API_KEY": "  test-key\n"}):
             self.assertEqual(get_api_key(), "test-key")
 
     def test_execution_error_explains_header_failure_without_leaking_key(self):
