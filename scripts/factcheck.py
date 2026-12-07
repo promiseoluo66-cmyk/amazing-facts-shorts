@@ -83,7 +83,7 @@ def safe_execution_error(exc, api_key=""):
         detail = detail.replace(trimmed_key, "[REDACTED]")
     detail = redact(detail)
     # Collapse control characters so exception text cannot forge diagnostic lines.
-    detail = re.sub(r"[\\r\\n\\t]+", " ", detail).strip()
+    detail = re.sub(r"[\r\n\t]+", " ", detail).strip()
     return "Request execution failed: %s: %s" % (type(exc).__name__, detail[:500])
 
 
