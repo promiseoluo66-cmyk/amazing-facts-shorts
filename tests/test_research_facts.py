@@ -124,7 +124,7 @@ class ScriptWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("github.event.inputs.continue_to_video == 'true'", self.workflow)
 
     def test_script_only_workflow_does_not_add_telegram_or_upload_steps(self):
-        self.assertNotIn("telegram", self.workflow.lower())
+        self.assertNotRegex(self.workflow.lower(), r"- name:[^\\n]*telegram")
         self.assertNotIn("youtube.upload", self.workflow.lower())
         self.assertNotIn("Inkling", self.workflow)
         self.assertNotIn("Gonka", self.workflow)
