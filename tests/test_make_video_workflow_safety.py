@@ -46,10 +46,13 @@ class MakeVideoWorkflowSafetyTests(unittest.TestCase):
 
 
     def test_legacy_pixabay_footage_workflow_is_paused(self):
-        footage = (ROOT / ".github" / "workflows" / "footage.yml").read_text(encoding="utf-8")
-        self.assertIn("on: []", footage)
-        self.assertIn("PAUSED: legacy Pixabay footage engine", footage)
-        self.assertNotIn("workflow_dispatch:", footage)
+        active_workflow = ROOT / ".github" / "workflows" / "footage.yml"
+        preserved_source = ROOT / "legacy" / "paused-workflows" / "footage.yml.disabled"
+        self.assertFalse(active_workflow.exists())
+        self.assertTrue(preserved_source.is_file())
+        footage = preserved_source.read_text(encoding="utf-8")
+        self.assertIn("PAUSED legacy workflow source", footage)
+        self.assertIn("PIXABAY_API_KEY", footage)
 
 
 if __name__ == "__main__":
