@@ -4,7 +4,7 @@
 
 The production pipeline runs in **GitHub Actions**. Make.com does not orchestrate video production and does not upload to YouTube. Its intended role is only the instant Telegram callback/command listener for the existing bot @AmazingFactsDeliveryBot.
 
-The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects Pixabay footage, and normally uses Groq's Qwen 3.8 vision model to inspect one still preview image per candidate clip before rendering Shorts and performing quality checks. A dedicated one-video trial option can skip only this per-clip judge while retaining strict Pixabay tag matching, fact-checking and finished-video quality checks. It does not inspect every frame of the full-motion clip. A completed video is sent to Telegram for owner approval.
+The GitHub Actions pipeline discovers topics, researches and fact-checks claims, generates scripts and narration, collects Pixabay footage using strict subject-tag matching, renders Shorts and performs finished-video quality checks. The former external visual-judging service has been removed. Clips must still match the scene's required subject words in Pixabay's tags, pass duration and resolution filters, and avoid known misleading-content tags. If no matching footage is found, the topic is dropped rather than silently substituting unrelated footage. A completed video is sent to Telegram for owner approval.
 
 ## Daily schedule and one-week supervised test
 
@@ -50,6 +50,5 @@ Never commit secrets, API keys, OAuth credentials or bot tokens. Existing GitHub
 - GOOGLE_CLIENT_ID
 - GOOGLE_CLIENT_SECRET
 - GOOGLE_REFRESH_TOKEN
-- GROQ_API_KEY (Groq Qwen vision footage checker)
 
 The Make listener separately needs a fine-grained GitHub token restricted to this repository with Actions write access. Store it as a protected Make credential, never in scenario logs or Telegram messages.

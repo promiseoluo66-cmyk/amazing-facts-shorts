@@ -15,14 +15,6 @@ on:
         description: 'Job ID (folder name under output/jobs)'
         required: false
         default: ''
-      visual_check:
-        description: 'Skip Groq clip judging only for the one-video trial'
-        required: false
-        type: choice
-        options:
-          - checked
-          - skip_for_one_trial
-        default: checked
   workflow_run:
     workflows: ["Script generator"]
     types: [completed]
@@ -70,8 +62,6 @@ jobs:
       VOICE: ${{ github.event.inputs.voice || 'en_US-joe-medium' }}
       JOB_ID: ${{ github.event.inputs.job_id || (github.event_name == 'workflow_run' && format('S{0}', github.event.workflow_run.run_number)) || format('run-{0}', github.run_number) }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      SKIP_GROQ_CLIP_CHECK: ${{ github.event.inputs.visual_check == 'skip_for_one_trial' && '1' || '0' }}
       WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
       STICKMAN_MODEL: deepseek-v4.1-flash
       GH_TOKEN: ${{ github.token }}
@@ -124,7 +114,7 @@ jobs:
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: python3 scripts/voice.py
 
-      - name: Strict Groq visual footage selection, render and quality check
+      - name: Strict tag-matched footage selection, render and quality check
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         id: gate
         run: bash scripts/make_gate.sh
