@@ -393,16 +393,11 @@ class SceneBenchmarkTests(unittest.TestCase):
             generator.assert_not_called()
 
     def test_cli_returns_nonzero_and_saves_report_when_a_candidate_fails(self):
+        # The approved candidate list is intentionally DeepSeek-only.
+        # A single failed candidate must still produce a failed benchmark report.
         results = [
             {
                 "model": bench.CANDIDATE_MODELS[0],
-                "accepted": True,
-                "passed": True,
-                "schema_valid": True,
-                "approved_script_binding_valid": True,
-            },
-            {
-                "model": bench.CANDIDATE_MODELS[1],
                 "accepted": True,
                 "passed": False,
                 "schema_valid": False,

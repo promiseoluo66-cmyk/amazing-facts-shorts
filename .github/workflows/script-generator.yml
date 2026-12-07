@@ -1,10 +1,8 @@
 name: Script generator
 
-# Step 3: topic (and optional source facts from Tavily) in, Short script JSON out (output/script.json)
-# Retries transient Wekoya Bridge errors with bounded backoff;
-# and asks for a rewrite if the narration is outside 85-125 words.
-# The script has "scenes": each scene is a piece of the narration plus the footage to show while it is spoken.
-# The source facts are saved to output/facts.txt so the video workflow can fact-check the script against them.
+# Step 3: topic and source facts in, Short script JSON out (output/script.json).
+# If facts are not supplied manually, research them with Tavily before calling DeepSeek.
+# Video rendering remains separately gated by continue_to_video=true.
 on:
   workflow_dispatch:
     inputs:
@@ -13,7 +11,7 @@ on:
         required: false
         default: 'Why octopuses have three hearts'
       facts:
-        description: 'Source facts (from Tavily)'
+        description: 'Optional source facts (leave blank to research automatically with Tavily)'
         required: false
         default: ''
       continue_to_video:
@@ -54,14 +52,41 @@ jobs:
         id: pause
         run: python3 scripts/check_pause.py
 
+      - name: Research source facts when none were supplied
+        if: steps.pause.outputs.paused != 'true' && github.event.inputs.facts == ''
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
+        run: python3 scripts/research_facts.py
+
+      - name: Prepare source facts for script generation
+        if: steps.pause.outputs.paused != 'true'
+        env:
+          FACTS_INPUT: ${{ github.event.inputs.facts || '' }}
+        run: |
+          if [ -n "$FACTS_INPUT" ]; then
+            printf '%s\n' "$FACTS_INPUT" > output/facts.txt
+          fi
+          python3 - <<'PY'
+          import base64
+          import os
+          from pathlib import Path
+          facts = Path("output/facts.txt").read_text(encoding="utf-8").strip()
+          if len(facts) < 300:
+              raise SystemExit("Source facts are missing or shorter than 300 characters")
+          if facts.count("http://") + facts.count("https://") < 2:
+              raise SystemExit("Source facts must contain at least two source URLs")
+          encoded = base64.b64encode(facts.encode("utf-8")).decode("ascii")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write("FACTS_B64=" + encoded + "\n")
+          PY
       - name: Generate script with DeepSeek
         id: generate
         if: steps.pause.outputs.paused != 'true'
         env:
           WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
           TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
-          FACTS: ${{ github.event.inputs.facts || '' }}
-        run: python3 scripts/generate_script.py
+        run: FACTS="$(printf '%s' "$FACTS_B64" | base64 -d)" python3 scripts/generate_script.py
 
       - name: Record this exact script run result
         if: always()
