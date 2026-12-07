@@ -1,0 +1,75 @@
+name: Wekoya fact-check diagnostic
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Existing failed job folder under output/jobs"
+        required: true
+        type: string
+        default: "run-366"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    name: One-request Wekoya diagnostic only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
+      FACTCHECK_MAX_ATTEMPTS: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Prepare the selected saved script and sources
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$JOB_ID" =~ ^[A-Za-z0-9_-]+$ ]]; then
+            echo "Invalid job ID. Use only letters, numbers, underscores and hyphens."
+            exit 1
+          fi
+          JOB_DIR="output/jobs/$JOB_ID"
+          test -s "$JOB_DIR/script.json" || { echo "Missing $JOB_DIR/script.json"; exit 1; }
+          test -s "$JOB_DIR/facts.txt" || { echo "Missing $JOB_DIR/facts.txt"; exit 1; }
+          mkdir -p output
+          cp "$JOB_DIR/script.json" output/script.json
+          cp "$JOB_DIR/facts.txt" output/facts.txt
+          echo "Using saved inputs from $JOB_DIR. No video workflow will be started."
+
+      - name: Run exactly one Wekoya fact-check request
+        run: python3 scripts/factcheck.py
+
+      - name: Add a short diagnostic summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          path = "output/factcheck.json"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("## Wekoya diagnostic result\n")
+              if not os.path.isfile(path):
+                  summary.write("No diagnostic report was produced. Check the preceding step.\n")
+              else:
+                  data = json.load(open(path))
+                  summary.write("- Fact-check completed: **%s**\n" % data.get("ran", False))
+                  summary.write("- Result: %s\n" % data.get("reason", "A response was received."))
+                  diag = data.get("diagnostics", {})
+                  if diag:
+                      summary.write("- HTTP status: %s\n" % diag.get("http_status", "unknown"))
+                      summary.write("- Provider error: %s\n" % diag.get("provider_error", "not supplied"))
+                      summary.write("- Model: %s\n" % diag.get("model", "unknown"))
+          PY
+
+      - name: Save sanitized diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wekoya-factcheck-diagnostic
+          path: output/factcheck.json
+          if-no-files-found: warn
+          retention-days: 3

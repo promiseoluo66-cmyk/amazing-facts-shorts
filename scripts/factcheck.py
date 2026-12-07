@@ -12,6 +12,16 @@ from urllib.parse import urlparse
 
 URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
 MODEL = "deepseek-v4.1-flash"
+
+def request_attempt_limit():
+    """Allow diagnostic runs to make one request while preserving normal retry behavior."""
+    try:
+        requested = int(os.environ.get("FACTCHECK_MAX_ATTEMPTS", "5"))
+    except (TypeError, ValueError):
+        requested = 5
+    return min(5, max(1, requested))
+
+
 key = os.environ.get("WEKOYA_API_KEY", "")
 MAX_ERROR_CHARS = 1200
 SECRET_PATTERNS = [
@@ -133,7 +143,8 @@ def main():
         json.dump(payload, handle)
     status, body, headers, stderr, transport_error = "", "", "", "", None
     started = time.monotonic()
-    for attempt in range(5):
+    max_attempts = request_attempt_limit()
+    for attempt in range(max_attempts):
         try:
             result = subprocess.run(
                 ["curl", "-sS", "-m", "180", "-D", "fc-headers.txt", "-o", "fc-resp.json",
@@ -152,7 +163,7 @@ def main():
         except Exception as exc:
             transport_error = "Request execution failed: %s" % type(exc).__name__
             break
-        if attempt < 4:
+        if attempt < max_attempts - 1:
             time.sleep(20)
     if status != "200":
         diagnostic = diagnostic_record(status, body, headers, stderr, transport_error, int((time.monotonic() - started) * 1000))
