@@ -1,0 +1,539 @@
+[
+ {
+  "word": "An",
+  "start": 0.0,
+  "end": 0.204
+ },
+ {
+  "word": "octopus",
+  "start": 0.204,
+  "end": 0.746
+ },
+ {
+  "word": "has",
+  "start": 0.746,
+  "end": 1.018
+ },
+ {
+  "word": "three",
+  "start": 1.018,
+  "end": 1.425
+ },
+ {
+  "word": "hearts,",
+  "start": 1.425,
+  "end": 1.967
+ },
+ {
+  "word": "but",
+  "start": 1.967,
+  "end": 2.239
+ },
+ {
+  "word": "one",
+  "start": 2.239,
+  "end": 2.51
+ },
+ {
+  "word": "stops",
+  "start": 2.51,
+  "end": 2.917
+ },
+ {
+  "word": "beating",
+  "start": 2.917,
+  "end": 3.46
+ },
+ {
+  "word": "when",
+  "start": 3.46,
+  "end": 3.799
+ },
+ {
+  "word": "it",
+  "start": 3.799,
+  "end": 4.002
+ },
+ {
+  "word": "swims.",
+  "start": 4.002,
+  "end": 4.477
+ },
+ {
+  "word": "Two",
+  "start": 4.658,
+  "end": 4.863
+ },
+ {
+  "word": "branchial",
+  "start": 4.863,
+  "end": 5.377
+ },
+ {
+  "word": "hearts",
+  "start": 5.377,
+  "end": 5.737
+ },
+ {
+  "word": "pump",
+  "start": 5.737,
+  "end": 5.994
+ },
+ {
+  "word": "blood",
+  "start": 5.994,
+  "end": 6.302
+ },
+ {
+  "word": "through",
+  "start": 6.302,
+  "end": 6.714
+ },
+ {
+  "word": "the",
+  "start": 6.714,
+  "end": 6.919
+ },
+ {
+  "word": "gills",
+  "start": 6.919,
+  "end": 7.228
+ },
+ {
+  "word": "to",
+  "start": 7.228,
+  "end": 7.382
+ },
+ {
+  "word": "pick",
+  "start": 7.382,
+  "end": 7.639
+ },
+ {
+  "word": "up",
+  "start": 7.639,
+  "end": 7.793
+ },
+ {
+  "word": "oxygen.",
+  "start": 7.793,
+  "end": 8.204
+ },
+ {
+  "word": "The",
+  "start": 8.385,
+  "end": 8.642
+ },
+ {
+  "word": "third,",
+  "start": 8.642,
+  "end": 9.092
+ },
+ {
+  "word": "the",
+  "start": 9.092,
+  "end": 9.349
+ },
+ {
+  "word": "systemic",
+  "start": 9.349,
+  "end": 9.927
+ },
+ {
+  "word": "heart,",
+  "start": 9.927,
+  "end": 10.377
+ },
+ {
+  "word": "then",
+  "start": 10.377,
+  "end": 10.699
+ },
+ {
+  "word": "pushes",
+  "start": 10.699,
+  "end": 11.148
+ },
+ {
+  "word": "that",
+  "start": 11.148,
+  "end": 11.47
+ },
+ {
+  "word": "oxygen-rich",
+  "start": 11.47,
+  "end": 12.241
+ },
+ {
+  "word": "blood",
+  "start": 12.241,
+  "end": 12.627
+ },
+ {
+  "word": "to",
+  "start": 12.627,
+  "end": 12.82
+ },
+ {
+  "word": "the",
+  "start": 12.82,
+  "end": 13.077
+ },
+ {
+  "word": "organs",
+  "start": 13.077,
+  "end": 13.527
+ },
+ {
+  "word": "and",
+  "start": 13.527,
+  "end": 13.784
+ },
+ {
+  "word": "muscles.",
+  "start": 13.784,
+  "end": 14.362
+ },
+ {
+  "word": "But",
+  "start": 14.542,
+  "end": 14.791
+ },
+ {
+  "word": "when",
+  "start": 14.791,
+  "end": 15.103
+ },
+ {
+  "word": "the",
+  "start": 15.103,
+  "end": 15.352
+ },
+ {
+  "word": "octopus",
+  "start": 15.352,
+  "end": 15.85
+ },
+ {
+  "word": "swims,",
+  "start": 15.85,
+  "end": 16.286
+ },
+ {
+  "word": "the",
+  "start": 16.286,
+  "end": 16.535
+ },
+ {
+  "word": "systemic",
+  "start": 16.535,
+  "end": 17.096
+ },
+ {
+  "word": "heart",
+  "start": 17.096,
+  "end": 17.469
+ },
+ {
+  "word": "stops",
+  "start": 17.469,
+  "end": 17.843
+ },
+ {
+  "word": "beating.",
+  "start": 17.843,
+  "end": 18.403
+ },
+ {
+  "word": "That's",
+  "start": 18.584,
+  "end": 18.957
+ },
+ {
+  "word": "why",
+  "start": 18.957,
+  "end": 19.171
+ },
+ {
+  "word": "they",
+  "start": 19.171,
+  "end": 19.437
+ },
+ {
+  "word": "prefer",
+  "start": 19.437,
+  "end": 19.811
+ },
+ {
+  "word": "crawling\u2014swimming",
+  "start": 19.811,
+  "end": 20.772
+ },
+ {
+  "word": "exhausts",
+  "start": 20.772,
+  "end": 21.252
+ },
+ {
+  "word": "them.",
+  "start": 21.252,
+  "end": 21.572
+ },
+ {
+  "word": "Their",
+  "start": 21.753,
+  "end": 22.101
+ },
+ {
+  "word": "blood",
+  "start": 22.101,
+  "end": 22.449
+ },
+ {
+  "word": "uses",
+  "start": 22.449,
+  "end": 22.739
+ },
+ {
+  "word": "a",
+  "start": 22.739,
+  "end": 22.855
+ },
+ {
+  "word": "copper-based",
+  "start": 22.855,
+  "end": 23.609
+ },
+ {
+  "word": "protein",
+  "start": 23.609,
+  "end": 24.073
+ },
+ {
+  "word": "called",
+  "start": 24.073,
+  "end": 24.479
+ },
+ {
+  "word": "hemocyanin,",
+  "start": 24.479,
+  "end": 25.175
+ },
+ {
+  "word": "which",
+  "start": 25.175,
+  "end": 25.523
+ },
+ {
+  "word": "makes",
+  "start": 25.523,
+  "end": 25.871
+ },
+ {
+  "word": "it",
+  "start": 25.871,
+  "end": 26.045
+ },
+ {
+  "word": "blue.",
+  "start": 26.045,
+  "end": 26.393
+ },
+ {
+  "word": "Hemocyanin",
+  "start": 26.573,
+  "end": 27.272
+ },
+ {
+  "word": "carries",
+  "start": 27.272,
+  "end": 27.78
+ },
+ {
+  "word": "oxygen",
+  "start": 27.78,
+  "end": 28.225
+ },
+ {
+  "word": "well",
+  "start": 28.225,
+  "end": 28.542
+ },
+ {
+  "word": "in",
+  "start": 28.542,
+  "end": 28.733
+ },
+ {
+  "word": "cold,",
+  "start": 28.733,
+  "end": 29.114
+ },
+ {
+  "word": "low-oxygen",
+  "start": 29.114,
+  "end": 29.813
+ },
+ {
+  "word": "water,",
+  "start": 29.813,
+  "end": 30.257
+ },
+ {
+  "word": "but",
+  "start": 30.257,
+  "end": 30.512
+ },
+ {
+  "word": "it's",
+  "start": 30.512,
+  "end": 30.829
+ },
+ {
+  "word": "less",
+  "start": 30.829,
+  "end": 31.147
+ },
+ {
+  "word": "effective",
+  "start": 31.147,
+  "end": 31.782
+ },
+ {
+  "word": "at",
+  "start": 31.782,
+  "end": 31.973
+ },
+ {
+  "word": "binding",
+  "start": 31.973,
+  "end": 32.481
+ },
+ {
+  "word": "oxygen",
+  "start": 32.481,
+  "end": 32.926
+ },
+ {
+  "word": "at",
+  "start": 32.926,
+  "end": 33.116
+ },
+ {
+  "word": "room",
+  "start": 33.116,
+  "end": 33.434
+ },
+ {
+  "word": "temperature.",
+  "start": 33.434,
+  "end": 34.26
+ },
+ {
+  "word": "So",
+  "start": 34.811,
+  "end": 34.989,
+  "reveal": true
+ },
+ {
+  "word": "the",
+  "start": 34.989,
+  "end": 35.227
+ },
+ {
+  "word": "three-heart",
+  "start": 35.227,
+  "end": 35.941
+ },
+ {
+  "word": "system",
+  "start": 35.941,
+  "end": 36.358
+ },
+ {
+  "word": "helps",
+  "start": 36.358,
+  "end": 36.715
+ },
+ {
+  "word": "compensate,",
+  "start": 36.715,
+  "end": 37.429
+ },
+ {
+  "word": "ensuring",
+  "start": 37.429,
+  "end": 37.964
+ },
+ {
+  "word": "oxygen",
+  "start": 37.964,
+  "end": 38.381
+ },
+ {
+  "word": "delivery",
+  "start": 38.381,
+  "end": 38.916
+ },
+ {
+  "word": "even",
+  "start": 38.916,
+  "end": 39.214
+ },
+ {
+  "word": "with",
+  "start": 39.214,
+  "end": 39.511
+ },
+ {
+  "word": "less",
+  "start": 39.511,
+  "end": 39.809
+ },
+ {
+  "word": "efficient",
+  "start": 39.809,
+  "end": 40.404
+ },
+ {
+  "word": "binding.",
+  "start": 40.404,
+  "end": 40.939
+ },
+ {
+  "word": "Follow",
+  "start": 41.49,
+  "end": 41.943,
+  "cta": true
+ },
+ {
+  "word": "for",
+  "start": 41.943,
+  "end": 42.202,
+  "cta": true
+ },
+ {
+  "word": "more",
+  "start": 42.202,
+  "end": 42.526,
+  "cta": true
+ },
+ {
+  "word": "weird",
+  "start": 42.526,
+  "end": 42.914,
+  "cta": true
+ },
+ {
+  "word": "science",
+  "start": 42.914,
+  "end": 43.432,
+  "cta": true
+ },
+ {
+  "word": "facts.",
+  "start": 43.432,
+  "end": 43.886,
+  "cta": true
+ }
+]

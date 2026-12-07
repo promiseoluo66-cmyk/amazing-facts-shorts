@@ -1,0 +1,56 @@
+{
+  "ran": true,
+  "supported": 7,
+  "total": 8,
+  "flagged": 1,
+  "items": [
+    {
+      "n": 1,
+      "sentence": "An octopus has three hearts, but one stops beating when it swims.",
+      "verdict": "supported",
+      "note": "Three hearts; one stops beating when swimming."
+    },
+    {
+      "n": 2,
+      "sentence": "Two branchial hearts pump blood through the gills to pick up oxygen.",
+      "verdict": "supported",
+      "note": "Branchial hearts pump blood through gills for oxygen."
+    },
+    {
+      "n": 3,
+      "sentence": "The third, the systemic heart, then pushes that oxygen-rich blood to the organs and muscles.",
+      "verdict": "supported",
+      "note": "Systemic heart circulates oxygenated blood to organs/muscles."
+    },
+    {
+      "n": 4,
+      "sentence": "But when the octopus swims, the systemic heart stops beating.",
+      "verdict": "supported",
+      "note": "Smithsonian says latter heart stops beating when swimming."
+    },
+    {
+      "n": 5,
+      "sentence": "That's why they prefer crawling—swimming exhausts them.",
+      "verdict": "supported",
+      "note": "Crawling preferred; swimming exhausts them."
+    },
+    {
+      "n": 6,
+      "sentence": "Their blood uses a copper-based protein called hemocyanin, which makes it blue.",
+      "verdict": "supported",
+      "note": "Copper-based hemocyanin makes blood blue."
+    },
+    {
+      "n": 7,
+      "sentence": "Hemocyanin carries oxygen well in cold, low-oxygen water, but it's less effective at binding oxygen at room temperature.",
+      "verdict": "supported",
+      "note": "LiveScience: effective in cold/low oxygen; less effective at room temp."
+    },
+    {
+      "n": 8,
+      "sentence": "So the three-heart system helps compensate, ensuring oxygen delivery even with less efficient binding.",
+      "verdict": "partly",
+      "note": "Compensation idea stated, but 'less efficient binding' nuance varies."
+    }
+  ]
+}

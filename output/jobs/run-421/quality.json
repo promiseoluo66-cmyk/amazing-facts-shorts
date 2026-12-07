@@ -1,0 +1,9 @@
+{
+  "verdict": "fail",
+  "engine": "stickman_v2",
+  "technical": {},
+  "scene_validation": null,
+  "reasons": [
+    "render_failed:RenderError"
+  ]
+}
