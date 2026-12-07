@@ -1,9 +1,8 @@
-Only 1 topics Ready, asking for more
+Only 0 topics Ready, asking for more
 DeepSeek answered 0, retrying
 DeepSeek answered 0, retrying
 DeepSeek answered 0, retrying
 DeepSeek answered 0, retrying
 DeepSeek answered 0, retrying
 Could not get new topics from DeepSeek
-Picked T041: How do woodpeckers hammer trees without hurting their brains? (5 sources from reputable sites)
-Script generator started
+No topics left
