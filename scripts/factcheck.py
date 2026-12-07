@@ -15,9 +15,9 @@ MODEL = "deepseek-v4.1-flash"
 key = os.environ.get("WEKOYA_API_KEY", "")
 MAX_ERROR_CHARS = 1200
 SECRET_PATTERNS = [
-    (re.compile(r"(?i)(authorization\\s*[:=]\\s*bearer\\s+)[^\\s,;]+"), r"\\1[REDACTED]"),
-    (re.compile(r"(?i)(bearer\\s+)[A-Za-z0-9._~+/=-]+"), r"\\1[REDACTED]"),
-    (re.compile(r"(?i)(\\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|secret|password)\\b\\s*[:=]\\s*)['\\"]?[^\\s,'\"}]+"), r"\\1[REDACTED]"),
+    (re.compile(r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,;]+"), r"\1[REDACTED]"),
+    (re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]+"), r"\1[REDACTED]"),
+    (re.compile(r"(?i)(\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|secret|password)\b\s*[:=]\s*)['\"]?[^\s,'\"}]+"), r"\1[REDACTED]"),
     (re.compile(r"(?i)(sk-[A-Za-z0-9_-]{8,})"), "[REDACTED]"),
 ]
 
@@ -94,7 +94,7 @@ def save(obj):
 
 
 def sentences_of(text):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\\s+", text.strip()) if s.strip()]
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
 
 
 def parse_items(content):
@@ -120,12 +120,12 @@ def main():
     if not key:
         save({"ran": False, "reason": "WEKOYA_API_KEY missing, fact-check skipped"})
         return
-    numbered = "\\n".join("%d. %s" % (i + 1, s) for i, s in enumerate(sents))
+    numbered = "\n".join("%d. %s" % (i + 1, s) for i, s in enumerate(sents))
     system = ("You are a strict fact-checker. You get SOURCE TEXT and numbered SENTENCES from a video script. "
               "For each sentence decide whether the source text supports it. Judge only against the source text, "
               "not your own knowledge. Verdicts: supported, partly, unsupported, no_claim. Be strict about wording. "
-              "Output only a JSON array in order: {\\"n\\": number, \\"verdict\\": one of the four, \\"note\\": under 15 words}.")
-    user = "SOURCE TEXT:\\n%s\\n\\nSENTENCES:\\n%s" % (facts[:12000], numbered)
+              "Output only a JSON array in order: {\"n\": number, \"verdict\": one of the four, \"note\": under 15 words}.")
+    user = "SOURCE TEXT:\n%s\n\nSENTENCES:\n%s" % (facts[:12000], numbered)
     payload = {"model": MODEL, "max_tokens": 8000, "messages": [
         {"role": "system", "content": system}, {"role": "user", "content": user}]}
     with open("fc-body.json", "w") as handle:
