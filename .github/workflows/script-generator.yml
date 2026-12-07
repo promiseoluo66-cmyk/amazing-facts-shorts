@@ -68,6 +68,7 @@ jobs:
             printf '%s\n' "$FACTS_INPUT" > output/facts.txt
           fi
           python3 - <<'PY'
+          import base64
           import os
           from pathlib import Path
           facts = Path("output/facts.txt").read_text(encoding="utf-8").strip()
@@ -75,19 +76,17 @@ jobs:
               raise SystemExit("Source facts are missing or shorter than 300 characters")
           if facts.count("http://") + facts.count("https://") < 2:
               raise SystemExit("Source facts must contain at least two source URLs")
+          encoded = base64.b64encode(facts.encode("utf-8")).decode("ascii")
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write("FACTS<<FACTS_EOF\n")
-              env.write(facts + "\n")
-              env.write("FACTS_EOF\n")
+              env.write("FACTS_B64=" + encoded + "\n")
           PY
-
       - name: Generate script with DeepSeek
         id: generate
         if: steps.pause.outputs.paused != 'true'
         env:
           WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
           TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
-        run: python3 scripts/generate_script.py
+        run: FACTS="$(printf '%s' "$FACTS_B64" | base64 -d)" python3 scripts/generate_script.py
 
       - name: Record this exact script run result
         if: always()
