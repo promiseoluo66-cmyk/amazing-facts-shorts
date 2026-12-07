@@ -87,6 +87,40 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertEqual(plan["scenes"][0]["characters"][0]["pose"], "explaining")
         self.assertEqual(plan["source_script_sha256"], self.digest)
 
+
+    def test_invalid_enum_values_are_normalized_and_limb_extras_ignored(self):
+        data = decisions(self.script)
+        data["scenes"][1]["face"] = "smiling_happily"
+        data["scenes"][1]["pose"] = "walking_with_waving_hands"
+        data["scenes"][1]["bg"] = "deep_sea_glow"
+        data["scenes"][1]["c"] = "dynamic_pan"
+        data["scenes"][1]["m"] = "arm_wave"
+        data["scenes"][1]["p"] = ["octopus", "unknown_limb_prop", None]
+        data["scenes"][1]["x"] = ["arrow", "hand_to_hand"]
+        data["scenes"][1]["hands"] = {"left": "raised"}
+        data["scenes"][1]["legs"] = "crossed"
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        actor = plan["scenes"][1]["characters"][0]
+        self.assertEqual(actor["expression"], "neutral")
+        self.assertEqual(actor["pose"], "explaining")
+        self.assertEqual(plan["scenes"][1]["background"], "paper")
+        self.assertEqual(plan["scenes"][1]["camera"], "static")
+        self.assertEqual(plan["scenes"][1]["motion"], "none")
+        self.assertEqual([p["kind"] for p in plan["scenes"][1]["props"]], ["octopus"])
+        self.assertEqual([c["kind"] for c in plan["scenes"][1]["connectors"]], ["arrow"])
+
+    def test_invalid_or_missing_enum_values_never_break_optional_visual_choices(self):
+        data = decisions(self.script)
+        data["scenes"][0]["face"] = None
+        data["scenes"][0]["pose"] = 7
+        data["scenes"][0]["p"] = "not-an-array"
+        data["scenes"][0]["x"] = None
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        self.assertEqual(plan["scenes"][0]["characters"][0]["expression"], "neutral")
+        self.assertEqual(plan["scenes"][0]["characters"][0]["pose"], "explaining")
+        self.assertEqual(plan["scenes"][0]["props"], [])
+        self.assertEqual(plan["scenes"][0]["connectors"], [])
+
     def test_python_supplies_positions_and_optional_visual_defaults(self):
         data = decisions(self.script)
         data["scenes"][0].update({"l": "left_right", "a": False, "p": ["sun"] , "x": []})
