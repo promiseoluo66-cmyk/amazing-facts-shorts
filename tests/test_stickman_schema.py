@@ -64,6 +64,14 @@ class StickmanSceneSchemaTests(unittest.TestCase):
         self.assertEqual(scene["props"]["maxItems"], 8)
         self.assertEqual(scene["connectors"]["maxItems"], 8)
 
+    def test_story_action_vocabulary_is_bounded_and_documented(self):
+        actions = self.schema["$defs"]["character"]["properties"]["action"]["enum"]
+        self.assertEqual(actions, [
+            "idle", "walk", "wave", "point", "hold", "touch", "present",
+            "sit", "stand", "run", "swim", "crouch", "climb", "celebrate",
+            "think", "lie", "shrug",
+        ])
+
     def test_model_output_has_no_free_form_text_or_executable_fields(self):
         scene_properties = self.schema["$defs"]["scene"]["properties"]
         self.assertNotIn("narration", self.schema["properties"])
