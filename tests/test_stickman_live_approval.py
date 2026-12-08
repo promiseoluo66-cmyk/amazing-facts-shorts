@@ -31,7 +31,7 @@ class _FakeResponse:
         return False
 
     def read(self, size=-1):
-        body = json.dumps({"choices": [{"message": {"content": "{\\"ok\\":true}"}}]})
+        body = json.dumps({"choices": [{"message": {"content": json.dumps({"ok": True})}}]})
         return body.encode("utf-8")[:size]
 
 
