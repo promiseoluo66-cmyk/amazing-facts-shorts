@@ -93,6 +93,77 @@ def _decision_schema(scene_count):
     }
 
 
+
+# The renderer draws complete limbs and facial features from pose/expression.
+# These optional anatomy descriptions are intentionally ignored, not interpreted.
+UNSUPPORTED_ANATOMY_KEYS = frozenset({
+    "arm", "arms", "hand", "hands", "finger", "fingers",
+    "leg", "legs", "foot", "feet", "limb", "limbs",
+    "body", "head", "eye", "eyes", "mouth", "hand_pose", "leg_pose",
+})
+MODEL_DECISION_KEYS = frozenset({"i", "bg", "l", "c", "m", "a", "pose", "face", "p", "x"})
+
+
+def _normalize_decisions(decisions, scene_count):
+    """Normalize optional visual choices while keeping the model contract strict.
+
+    Known anatomy-only extras are discarded because local geometry owns them.
+    Unknown extra keys are preserved so the schema rejects them. Scene indexes
+    and overall structure are never guessed or repaired.
+    """
+    if not isinstance(decisions, dict) or not isinstance(decisions.get("scenes"), list):
+        return decisions
+    source = load_scene_schema()["$defs"]
+    enum_values = {
+        "bg": source["scene"]["properties"]["background"]["enum"],
+        "l": source["scene"]["properties"]["layout"]["enum"],
+        "c": source["scene"]["properties"]["camera"]["enum"],
+        "m": source["scene"]["properties"]["motion"]["enum"],
+        "pose": source["character"]["properties"]["pose"]["enum"],
+        "face": source["character"]["properties"]["expression"]["enum"],
+        "p": source["prop"]["properties"]["kind"]["enum"],
+        "x": source["connector"]["properties"]["kind"]["enum"],
+    }
+    defaults = {
+        "bg": "paper", "l": "center", "c": "static", "m": "none",
+        "pose": "explaining", "face": "neutral",
+    }
+    normalized = []
+    for item in decisions["scenes"]:
+        if not isinstance(item, dict):
+            normalized.append(item)
+            continue
+        clean = {"i": item.get("i")}
+        for key, value in item.items():
+            if key not in MODEL_DECISION_KEYS and key not in UNSUPPORTED_ANATOMY_KEYS:
+                clean[key] = value
+        for key, allowed in enum_values.items():
+            if key in ("p", "x"):
+                raw = item.get(key, [])
+                if not isinstance(raw, list):
+                    raw = []
+                clean[key] = []
+                limit = 3 if key == "p" else 2
+                for value in raw:
+                    if isinstance(value, str) and value in allowed and value not in clean[key]:
+                        clean[key].append(value)
+                    if len(clean[key]) >= limit:
+                        break
+            else:
+                value = item.get(key)
+                clean[key] = value if isinstance(value, str) and value in allowed else defaults[key]
+        actor = item.get("a", True)
+        clean["a"] = actor if isinstance(actor, bool) else True
+        # Never let an optional "hide actor" choice create an empty scene.
+        if not clean["a"] and not clean["p"]:
+            clean["a"] = True
+        normalized.append(clean)
+    result = {"scenes": normalized}
+    for key, value in decisions.items():
+        if key != "scenes":
+            result[key] = value
+    return result
+
 def build_request_payload(approved_script, model):
     """Create a compact, bounded model request; no narration-wide duplicate."""
     if model not in ALLOWED_MODELS:
@@ -192,6 +263,7 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
         or len(decisions["scenes"]) != len(scenes_in)
     ):
         raise SceneValidationError("Expected exactly one decision for every approved scene")
+    decisions = _normalize_decisions(decisions, len(scenes_in))
     schema = _decision_schema(len(scenes_in))
     try:
         Draft202012Validator.check_schema(schema)
