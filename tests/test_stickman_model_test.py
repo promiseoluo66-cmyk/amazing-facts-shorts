@@ -1,6 +1,7 @@
 """Offline tests for the one-shot Wekoya Bridge diagnostic client."""
 import io
 import json
+import os
 import unittest
 import urllib.error
 from unittest.mock import patch
@@ -33,6 +34,11 @@ def provider_payload(content='{"ok":true}', usage=None):
 
 
 class StickmanModelTestTests(unittest.TestCase):
+    def setUp(self):
+        self.approval = patch.dict(os.environ, {"STICKMAN_LIVE_API_APPROVED": "YES"})
+        self.approval.start()
+        self.addCleanup(self.approval.stop)
+
     def test_candidate_allow_list_contains_only_remaining_models(self):
         self.assertEqual(model_test.CANDIDATE_MODELS, ("deepseek-v4.1-flash",))
         self.assertNotIn("inkling-2-mini", model_test.CANDIDATE_MODELS)

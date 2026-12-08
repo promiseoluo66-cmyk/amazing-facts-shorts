@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import os
 import tempfile
 from pathlib import Path
 """Regression tests for the Wekoya-backed Stickman V2 generator."""
@@ -50,6 +51,9 @@ class FakeResponse:
 
 class SceneGenerationV2Tests(unittest.TestCase):
     def setUp(self):
+        self.approval = patch.dict(os.environ, {"STICKMAN_LIVE_API_APPROVED": "YES"})
+        self.approval.start()
+        self.addCleanup(self.approval.stop)
         self.script = approved_script()
         self.raw = (json.dumps(self.script, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
         self.digest = hashlib.sha256(self.raw).hexdigest()

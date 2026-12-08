@@ -1,6 +1,7 @@
 """Offline tests for the production Stickman V2 benchmark contract."""
 import hashlib
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -89,6 +90,9 @@ def _generation_report(model, plan, **overrides):
 
 class SceneBenchmarkTests(unittest.TestCase):
     def setUp(self):
+        self.approval = patch.dict(os.environ, {"STICKMAN_LIVE_API_APPROVED": "YES"})
+        self.approval.start()
+        self.addCleanup(self.approval.stop)
         self.script = _script()
         self.script_bytes = bench._script_bytes()
         self.digest = hashlib.sha256(self.script_bytes).hexdigest()
