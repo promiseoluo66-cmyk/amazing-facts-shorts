@@ -18,12 +18,12 @@ script_file="output/script.json"
 status_text=Path(status_file).read_text(encoding="utf-8").strip() if os.path.isfile(status_file) else ""
 if paused:
     state="paused"
-    if not status_text:status_text="PAUSED\\nAutomation pause flag is enabled."
+    if not status_text:status_text="PAUSED\nAutomation pause flag is enabled."
 elif outcome=="success" and os.path.isfile(script_file) and status_text.startswith("SUCCESS"):
     state="success"
 else:
     state="failed"
-    if not status_text:status_text="FAILED\\nScript generation did not produce a verified script."
+    if not status_text:status_text="FAILED\nScript generation did not produce a verified script."
 record={
  "run_id":run_id,"status":state,"generation_step_outcome":outcome,
  "recorded_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -35,7 +35,7 @@ directory=Path("data/pipeline/script-runs")
 directory.mkdir(parents=True,exist_ok=True)
 target=directory/(run_id+".json")
 temp=directory/(run_id+".json.tmp")
-temp.write_text(json.dumps(record,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+temp.write_text(json.dumps(record,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 os.replace(temp,target)
 if state=="success":
     try:
@@ -45,4 +45,4 @@ if state=="success":
         raise SystemExit("Script history registration failed: "+str(exc))
 print("SCRIPT_RUN_STATE: %s (run %s)"%(state,run_id))
 with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as handle:
-    handle.write("state="+state+"\\n")
+    handle.write("state="+state+"\n")

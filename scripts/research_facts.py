@@ -83,7 +83,7 @@ def main():
     evidence = manifest(topic, facts, os.environ.get("NICHE", "general"), os.environ.get("SLOT", "manual"))
     with open("output/research.json.tmp", "w", encoding="utf-8") as handle:
         json.dump(evidence, handle, indent=2, ensure_ascii=False)
-        handle.write("\\n")
+        handle.write("\n")
     os.replace("output/research.json.tmp", "output/research.json")
     print("Research complete: %d unique sources; evidence manifest saved" % len(results[:5]))
 

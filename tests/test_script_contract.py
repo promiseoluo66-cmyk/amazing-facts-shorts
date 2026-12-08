@@ -5,8 +5,8 @@ from script_contract import normalize_topic_key, canonical_url, validate_facts, 
 
 class Stage2ContractTests(unittest.TestCase):
     def setUp(self):
-        self.facts=("Source: https://Example.org/a#fragment\\n"+"Fact A "*35+
-                    "\\n\\nSource: https://example.org/b\\n"+"Fact B "*35)
+        self.facts=("Source: https://Example.org/a#fragment\n"+"Fact A "*35+
+                    "\n\nSource: https://example.org/b\n"+"Fact B "*35)
     def script(self):
         text=["Sentence %d contains an established detail from the supplied source material."%i for i in range(1,8)]
         return {"title":"Test title","hook":text[0],"narration":" ".join(text),
@@ -20,7 +20,7 @@ class Stage2ContractTests(unittest.TestCase):
         self.assertIsNone(canonical_url("https://user:pass@example.org"))
     def test_research_requires_two_distinct_source_blocks(self):
         self.assertEqual(len(validate_facts(self.facts)),2)
-        with self.assertRaises(ValueError): validate_facts("Source: https://a.example\\n"+("x "*200))
+        with self.assertRaises(ValueError): validate_facts("Source: https://a.example\n"+("x "*200))
     def test_contract_binds_source_digest_urls_and_duration(self):
         script,manifest=attach_contract(self.script(),self.facts,"test topic","human_behavior","midday","T099")
         self.assertEqual(script["source_urls"],["https://example.org/a","https://example.org/b"])
