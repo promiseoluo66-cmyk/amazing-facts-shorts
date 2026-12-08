@@ -47,7 +47,7 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v4
       - name: Check Python syntax
-        run: python3 -m compileall -q scripts tests
+        run: python3 -m compileall -q scripts tests stickman_pipeline
       - name: Install Stickman renderer dependencies
         run: python3 -m pip install --quiet -r requirements-stickman.txt
       - name: Install FFmpeg and fonts for real renderer integration test
