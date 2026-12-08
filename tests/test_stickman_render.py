@@ -270,8 +270,10 @@ class StickmanRenderIntegrationTests(unittest.TestCase):
                     "script_scene_index": index, "background": "paper", "layout": "center",
                     "camera": "static", "motion": "none",
                     "characters": [{"pose": "explaining", "expression": "curious",
-                                    "x": 0.5, "y": 0.52, "scale": 0.8, "facing": "right"}],
-                    "props": [{"kind": "book", "x": 0.75, "y": 0.4, "scale": 0.7}],
+                                    "x": 0.5, "y": 0.52, "scale": 0.8, "facing": "right",
+                                    "action": "idle", "interaction_target": None, "layer": 20}],
+                    "props": [{"id": "prop_0", "kind": "book", "x": 0.75, "y": 0.4,
+                               "scale": 0.7, "layer": 10}],
                     "connectors": [],
                 })
                 start = float(index * 2)
