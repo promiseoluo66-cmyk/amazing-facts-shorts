@@ -11,6 +11,12 @@ on:
     - cron: '0 14 * * *'
     - cron: '0 19 * * *'
   workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Choose an editorial niche slot for manual runs'
+        required: false
+        type: choice
+        options: [morning, midday, evening]
   push:
     paths:
       - 'data/run-now.txt'
@@ -34,7 +40,9 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '8056941502' }}
       JOB_ID: ${{ format('daily-{0}', github.run_number) }}
-      EVENT_NAME: ${{ github.event_name }}\n      SCHEDULE_CRON: ${{ github.event.schedule || '' }}\n      STICKMAN_SLOT: ${{ github.event.inputs.slot || '' }}
+      EVENT_NAME: ${{ github.event_name }}
+      SCHEDULE_CRON: ${{ github.event.schedule || '' }}
+      STICKMAN_SLOT: ${{ github.event.inputs.slot || '' }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
