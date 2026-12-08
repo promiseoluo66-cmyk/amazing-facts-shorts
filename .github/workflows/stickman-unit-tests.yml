@@ -8,6 +8,10 @@ on:
     paths:
       - "scripts/stickman/**"
       - "scripts/factcheck.py"
+      - "scripts/generate_script.py"
+      - "scripts/pick_topic.py"
+      - ".github/workflows/daily.yml"
+      - ".github/workflows/script-generator.yml"
       - "tests/test_stickman_*.py"
       - "tests/test_wekoya_approval_paths.py"
       - "data/engine_routing.json"
