@@ -505,6 +505,19 @@ def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
     characters = scene.get("characters", [])
     prop_by_id = {prop.get("id"): prop for prop in props if prop.get("id")}
     # Draw resolved interaction links beneath scene objects.
+    prepared_characters = []
+    for character in characters:
+        prepared = dict(character)
+        target = prop_by_id.get(character.get("interaction_target"))
+        action = character.get("action", "idle")
+        if target is not None and action in ("point", "touch"):
+            prepared["pose"] = "pointing_left" if target["x"] < character["x"] else "pointing_right"
+        elif action == "hold":
+            prepared["pose"] = "holding"
+        elif action == "present":
+            prepared["pose"] = "explaining"
+        prepared_characters.append(prepared)
+    characters = prepared_characters
     for character in characters:
         target = prop_by_id.get(character.get("interaction_target"))
         if target is not None:
