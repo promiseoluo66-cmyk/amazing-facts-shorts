@@ -228,7 +228,12 @@ def main():
         save({"ran": False, "reason": "No script found"})
         return
     sents = sentences_of(script.get("narration", ""))
-    facts = open("output/facts.txt").read().strip() if os.path.exists("output/facts.txt") else ""
+    facts_path = "output/facts.txt"
+    if os.path.exists(facts_path):
+        with open(facts_path, encoding="utf-8") as handle:
+            facts = handle.read().strip()
+    else:
+        facts = ""
     if not facts:
         save({"ran": False, "reason": "No source text was given for this video, so nothing could be checked. Treat every claim as unverified."})
         return
