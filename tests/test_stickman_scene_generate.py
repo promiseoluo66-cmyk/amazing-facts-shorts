@@ -147,6 +147,8 @@ class SceneGenerationV2Tests(unittest.TestCase):
         data = decisions(self.script)
         data["scenes"][0]["p"] = []
         data["scenes"][0]["x"] = ["arrow"]
+        data["scenes"][0]["act"] = "idle"
+        data["scenes"][0]["target"] = None
         plan = gen.materialize_scene_plan(data, self.script, self.digest)
         self.assertEqual(plan["scenes"][0]["connectors"], [])
 
