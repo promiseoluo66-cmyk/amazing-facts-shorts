@@ -137,6 +137,29 @@ class StickmanRuntimeValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(SceneValidationError, "not valid JSON"):
                 validate_scene_files(plan_path, script_path)
 
+    def test_exact_script_bytes_are_bound_even_when_json_semantics_are_unchanged(self):
+        # The digest is over the approved file bytes, not a re-serialized object.
+        # A whitespace-only edit after scene generation must invalidate the plan.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            script_path = root / "script.json"
+            plan_path = root / "scenes.json"
+            script_path.write_bytes(self.script_bytes)
+            plan_path.write_text(json.dumps(self.plan), encoding="utf-8")
+            self.assertEqual(validate_scene_files(plan_path, script_path)["verdict"], "pass")
+
+            script_path.write_bytes(self.script_bytes + b" ")
+            with self.assertRaisesRegex(SceneValidationError, "different approved script"):
+                validate_scene_files(plan_path, script_path)
+
+    def test_scene_plan_rejects_malformed_source_script_digest(self):
+        for invalid_digest in ("A" * 64, "g" * 64, "0" * 63, None):
+            with self.subTest(digest=invalid_digest):
+                broken = json.loads(json.dumps(self.plan))
+                broken["source_script_sha256"] = invalid_digest
+                with self.assertRaises(SceneValidationError):
+                    validate_scene_plan(broken, self.script, self.script_hash)
+
     def test_duplicate_json_keys_and_nonstandard_numbers_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
