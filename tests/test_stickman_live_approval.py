@@ -68,5 +68,5 @@ class LiveWekoyaApprovalTests(unittest.TestCase):
             self.assertIsNone(require_live_api_approval())
 
 
-if __import__("__name__") == "__main__":
+if __name__ == "__main__":
     unittest.main()
