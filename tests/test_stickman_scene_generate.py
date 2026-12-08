@@ -190,6 +190,13 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertEqual(plan["scenes"][0]["connectors"], [])
 
     @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
+    def test_script_reader_enforces_byte_limit_before_hashing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            script_path = Path(directory) / "oversized.json"
+            script_path.write_bytes(b" " * (gen.MAX_SCRIPT_BYTES + 1))
+            with self.assertRaisesRegex(SceneValidationError, "safety limit"):
+                gen._read_script(script_path)
+
     def test_invalid_script_hash_is_rejected_before_network(self, open_url):
         with self.assertRaises(ValueError):
             gen.generate_scene_plan(
