@@ -2,6 +2,8 @@
 import hashlib
 import io
 import json
+import tempfile
+from pathlib import Path
 """Regression tests for the Wekoya-backed Stickman V2 generator."""
 import unittest
 import urllib.error
@@ -189,7 +191,6 @@ class SceneGenerationV2Tests(unittest.TestCase):
         plan = gen.materialize_scene_plan(data, self.script, self.digest)
         self.assertEqual(plan["scenes"][0]["connectors"], [])
 
-    @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
     def test_script_reader_enforces_byte_limit_before_hashing(self):
         with tempfile.TemporaryDirectory() as directory:
             script_path = Path(directory) / "oversized.json"
@@ -197,6 +198,7 @@ class SceneGenerationV2Tests(unittest.TestCase):
             with self.assertRaisesRegex(SceneValidationError, "safety limit"):
                 gen._read_script(script_path)
 
+    @patch("scripts.stickman.scene_generate.urllib.request.urlopen")
     def test_invalid_script_hash_is_rejected_before_network(self, open_url):
         with self.assertRaises(ValueError):
             gen.generate_scene_plan(
