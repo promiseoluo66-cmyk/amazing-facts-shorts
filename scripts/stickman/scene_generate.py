@@ -125,7 +125,7 @@ def build_request_payload(approved_script, model):
         "Return only one valid JSON object matching the decision_schema in the user message. "
         'Example for one scene: {"scenes":[{"i":0,"bg":"paper","l":"center",'
         '"c":"static","m":"none","a":true,"pose":"explaining","face":"curious",'
-        '"p":["book"],"x":[]}]} . '
+        '"act":"idle","target":null,"p":["book"],"x":[]}]} . '
         "Repeat that scene-object structure exactly once for every input scene, in the same "
         "order, using each scene's real index. Choose a fitting background, layout, camera, "
         "motion, optional actor pose/expression, up to 3 listed props and up to 2 connector "
