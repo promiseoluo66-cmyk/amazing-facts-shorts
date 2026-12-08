@@ -18,7 +18,7 @@ class StickmanTaskLedgerTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for task in tasks:
             self.assertTrue(task["title"])
-            self.assertIn(task["status"], {"planned", "complete"})
+            self.assertIn(task["status"], {"planned", "in_progress", "complete"})
             for key in ("owner", "implementation_files", "test_or_check", "approval_gate"):
                 self.assertTrue(task[key])
 
