@@ -181,25 +181,29 @@ E. Verify full CI and then reconcile the ledger.
 
 
 
-### Final acceptance review — 2026-12-08
+### Final acceptance review and remediation — 2026-12-08
 
-**Acceptance status: blocked pending two workflow safeguards.** The Stickman client functions and four updated workflows listed above enforce explicit owner approval. However, the repository still contains two pre-existing manual workflows that can make live Wekoya requests without this confirmation:
+**Remediation status: implemented and verified; Stage 3 exit still awaits explicit owner acceptance.** The two bypasses identified in the initial review are now protected:
 
-- `.github/workflows/wekoya-minimal-probe.yml` — `workflow_dispatch` has no confirmation input and sends a direct `curl` POST to the Wekoya chat-completions endpoint (lines 4, 26, 30–31).
-- `.github/workflows/wekoya-diagnostic.yml` — `workflow_dispatch` has no confirmation input and invokes `scripts/factcheck.py` with the Wekoya secret (lines 4, 21–22, 45); the fact-check client performs its HTTP request at `scripts/factcheck.py:260`.
-
-Both paths must require explicit repository-owner confirmation, and their request clients/workflows need offline regression coverage proving that the default path sends no network request. Until then, Stage 3 exit approval is withheld. This review made documentation-only changes; no live API requests were sent.
+- `.github/workflows/wekoya-minimal-probe.yml` now requires a default-false `confirm_live_request` input, exposes approval only when the repository owner dispatches and confirms, and invokes the shared gate before the direct `curl` request.
+- `.github/workflows/wekoya-diagnostic.yml` now requires the same default-false, owner-only confirmation. Its Python request client also calls the shared gate immediately before any possible HTTP request, so direct script execution cannot bypass the workflow control.
+- The shared gate now uses the project-wide `WEKOYA_LIVE_API_APPROVED=YES` variable. Existing Make video and Stickman comparison workflows and their mocked tests were migrated to the same name.
+- Added `tests/test_wekoya_approval_paths.py` for blocked/no-network behavior, one mocked approved request, workflow default/owner checks, and direct script invocation. The direct-entrypoint test caught and led to a fix for Python's different import path when `factcheck.py` is run as a script.
+- GitHub Actions Stickman unit-test Run #139 passed the full repository pytest suite: 212 passed in 6.62 seconds; FFmpeg/font installation and Stickman compileall passed. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48177068657
+- Make video validation Run #529 passed the full offline unittest suite: 212 passed in 6.295 seconds, including the new approval-path tests; compileall passed and the separate video-generation job was skipped. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48177068740
+- No live Wekoya request, production video generation, schedule change, upload or publishing was executed. Stage 3 remains `in_progress` pending the owner's explicit stage-exit approval.
 
 ## Stage 3.7 — Explicit approval for live Wekoya requests
 
 **Status:** Complete — implementation and offline verification recorded on 2026-12-08.
 
-- Added `scripts/stickman/live_approval.py` as the single fail-closed approval check. Every live Wekoya request path now requires the exact environment value `STICKMAN_LIVE_API_APPROVED=YES`; missing, blank, or alternate values are rejected before network access.
-- Applied the guard to the one-shot model probe and comparison (`scripts/stickman/model_test.py`), production scene generation (`scripts/stickman/scene_generate.py`), and the production-path benchmark (`scripts/stickman/scene_benchmark.py`). The benchmark and lower-level request functions both check approval as defense in depth.
-- Added required, default-false manual confirmation inputs to all Wekoya comparison workflows and the Make video workflow. GitHub Actions only supplies the approval environment value when the repository owner manually dispatches the workflow and confirms the input. The Make video workflow checks this before paid work begins. Automatic/non-manual events cannot set the approval value.
-- Added `tests/test_stickman_live_approval.py` and updated existing mocked API tests to opt in explicitly. Tests cover blocked requests at every entry point, zero network/generator calls when blocked, and rejection of ambiguous approval values.
+- Added `scripts/stickman/live_approval.py` as the single fail-closed approval check. Every protected live Wekoya request path requires the exact environment value `WEKOYA_LIVE_API_APPROVED=YES`; missing, blank, or alternate values are rejected before network access.
+- Applied the guard to the one-shot model probe and comparison (`scripts/stickman/model_test.py`), production scene generation (`scripts/stickman/scene_generate.py`), the production-path benchmark (`scripts/stickman/scene_benchmark.py`), and the Wekoya fact-check request in `scripts/factcheck.py`. Fact-check approval is checked immediately before the request loop.
+- Added required, default-false manual confirmation inputs to all Wekoya comparison workflows, Make video, Wekoya minimal probe, and Wekoya diagnostic. GitHub Actions only supplies the approval environment value when the repository owner manually dispatches the workflow and confirms the input. The Make video workflow checks this before paid work begins. Automatic/non-manual events cannot set the approval value.
+- Added `tests/test_stickman_live_approval.py` and `tests/test_wekoya_approval_paths.py`; migrated existing mocked model, benchmark and scene-generation tests to the shared approval variable. Tests cover blocked requests with zero network calls, one approved mocked fact-check request, default-false/owner-only workflow controls, direct script execution, and rejection of ambiguous approval values.
 - Existing one-request/no-retry behavior, request timeouts, secret environment handling, sanitized diagnostics, the production pause, and private owner-approved upload safeguards remain intact.
 - GitHub Actions Stickman unit-test Run #135 passed on implementation commit `0ccab60dbbfe254c9e304e558cadcc3d0b3335af`: 207 tests passed in 6.45 seconds; FFmpeg/font installation and Stickman compileall passed. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48171989389
 - Make video validation Run #523 passed on the same commit: compileall and all 207 offline unittest tests passed in 5.614 seconds. The video-generation job was skipped. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48171989429
 - No live Wekoya request, production video generation, schedule change, upload or publishing was executed. Graphify remains untouched.
+- Remediation verification: Stickman unit-test Run #139 passed 212 pytest tests in 6.62 seconds and compileall; Make video validation Run #529 passed 212 offline unittest tests in 6.295 seconds and compileall, with video generation skipped. Runs: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48177068657 and https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48177068740.
 - Stage 3 remains `in_progress` until the owner explicitly approves the Stage 3 exit gate; Tasks 3.1–3.7 are complete.
