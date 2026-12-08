@@ -34,7 +34,7 @@ record = {
     "status": state,
     "generation_step_outcome": outcome,
     "recorded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-    "detail": status_text[-1500:],
+    "detail": status_text[-1500:],\n    "topic": os.environ.get("TOPIC", ""),\n    "topic_id": os.environ.get("TOPIC_ID", ""),\n    "niche": os.environ.get("NICHE", "general"),\n    "slot": os.environ.get("SLOT", "manual"),
 }
 path = "data/pipeline/script-runs/" + run_id + ".json"
 temporary = path + ".tmp"
@@ -43,6 +43,13 @@ with open(temporary, "w", encoding="utf-8") as handle:
     handle.write("\n")
 os.replace(temporary, path)
 
+if state == "success":
+    try:
+        script = json.load(open(script_file, encoding="utf-8"))
+        script_history.register(script, run_id, os.environ.get("TOPIC_ID",""),
+                               os.environ.get("NICHE","general"), os.environ.get("SLOT","manual"))
+    except Exception as exc:
+        raise SystemExit("Script history registration failed: " + str(exc))
 print("SCRIPT_RUN_STATE: %s (run %s)" % (state, run_id))
 with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
     handle.write("state=" + state + "\n")

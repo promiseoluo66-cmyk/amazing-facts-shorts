@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p output
           rm -f output/script.json output/script.json.tmp output/script-status.txt
-          rm -f output/raw-response.json output/facts.txt
+          rm -f output/raw-response.json output/facts.txt output/research.json output/research.json.tmp
 
       - name: Check saved automation pause state
         id: pause
@@ -72,7 +72,7 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
               env.write("FACTS_B64=" + encoded + "\n")
           PY
-      - name: Generate script with DeepSeek
+      - name: Check topic is not a duplicate\n        if: steps.pause.outputs.paused != 'true'\n        env:\n          TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}\n          TOPIC_ID: ${{ github.event.inputs.topic_id || '' }}\n        run: python3 scripts/script_history.py check\n\n      - name: Generate script with DeepSeek
         id: generate
         if: steps.pause.outputs.paused != 'true'
         env:
@@ -84,7 +84,7 @@ jobs:
         if: always()
         env:
           GENERATION_OUTCOME: ${{ steps.generate.outcome }}
-          PAUSED: ${{ steps.pause.outputs.paused }}
+          PAUSED: ${{ steps.pause.outputs.paused }}\n          TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}\n          TOPIC_ID: ${{ github.event.inputs.topic_id || '' }}\n          NICHE: ${{ github.event.inputs.niche || 'general' }}\n          SLOT: ${{ github.event.inputs.slot || 'manual' }}
         run: python3 scripts/record_script_run.py
 
       - name: Save script result and run marker
@@ -92,7 +92,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -A output data/pipeline/script-runs
+          git add -A output data/pipeline/script-runs data/pipeline/script-history.json
           git commit -m "Script generator result" || echo "nothing to commit"
           git pull --rebase --autostash -X theirs origin main || true
           git push

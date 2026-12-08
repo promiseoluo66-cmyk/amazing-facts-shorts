@@ -11,12 +11,12 @@ def load_history():
     obj=json.loads(HISTORY.read_text(encoding="utf-8"))
     if not isinstance(obj,dict) or not isinstance(obj.get("records"),list):raise ValueError("Script history file is malformed")
     return obj
-def known_topic_keys(history):
+def known_topic_keys(history,exclude_topic_id=""):
     keys={normalize_topic_key(x.get("topic","")) for x in history["records"] if x.get("topic")}
     if TOPICS.exists():
         try:
             entries=json.loads(TOPICS.read_text(encoding="utf-8"))
-            keys.update(normalize_topic_key(x.get("topic","")) for x in entries if x.get("status")=="Used")
+            keys.update(normalize_topic_key(x.get("topic","")) for x in entries if x.get("status")=="Used" and x.get("id") != exclude_topic_id)
         except (ValueError,TypeError):pass
     return {x for x in keys if x}
 def check(topic,topic_id=""):
@@ -24,7 +24,7 @@ def check(topic,topic_id=""):
     if not key:raise ValueError("Topic is empty")
     if any(x.get("topic_id")==topic_id and topic_id for x in history["records"]):
         raise ValueError("Topic ID has already produced a script")
-    if key in known_topic_keys(history):
+    if key in known_topic_keys(history,topic_id):
         raise ValueError("This topic was already used; duplicate script generation blocked")
     return True
 def register(script,run_id="",topic_id="",niche="general",slot="manual"):
