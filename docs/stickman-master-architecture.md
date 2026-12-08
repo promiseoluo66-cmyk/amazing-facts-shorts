@@ -1,6 +1,6 @@
 # Stickman Master Architecture — Dual-Niche Proposal
 
-**Status:** Proposed architecture recorded 8 December 2026. No production code changes are authorised by this document. Technical reconciliation and owner approval are required before implementation.
+**Status:** Architecture proposal recorded 8 December 2026. Stage 1.2 inventory and Stage 1.3 reuse assessment are now implemented on docs/stickman-completion-roadmap. Production workflows, live provider calls and publishing remain unchanged and gated.
 
 **Repository:** `promiseoluo66-cmyk/amazing-facts-shorts`
 
@@ -81,7 +81,7 @@ This is a hard requirement: no static slideshow output.
 
 The proposal requests a dedicated `stickman_pipeline/` subfolder and explicitly prohibits breaking existing features.
 
-The exact location is not yet settled. The repository already has an Engine V2 package under `scripts/stickman/`, including `scripts/stickman/pipeline.py`, rendering, validation and QC. Before creating a new directory, inspect the current branch and map the responsibilities. The implementation must avoid two competing orchestrators or duplicate renderers.
+The location is settled: the requested dedicated package is the repository-root `stickman_pipeline/`. It owns channel-level orchestration and adapters only. The existing Engine V2 remains under `scripts/stickman/`, with `scripts/stickman/pipeline.py` as the sole render/QC orchestrator. The first tested adapter is `stickman_pipeline/engine_v2.py`; it delegates to Engine V2 and does not duplicate rendering or validation.
 
 Preferred integration principles:
 - Preserve the existing topic/script/fact-check and media output contracts where they remain suitable.
@@ -108,3 +108,10 @@ These are engineering checks, not changes to the user's intended creative strate
 
 - 2026-12-08 — User supplied this dual-niche master architecture. Recorded as a proposal for review; no code, workflow, API, upload or publishing changes were made.
 - The user requires every subsequently agreed architecture decision and every completed task to be recorded in this GitHub project documentation.
+
+
+## 11. Implementation record
+
+- 2026-12-08 — Stage 1.2 created the root-level `stickman_pipeline/` package boundary and inventory documentation on `docs/stickman-completion-roadmap`.
+- 2026-12-08 — Stage 1.3 added `stickman_pipeline/engine_v2.py` as a thin adapter to the existing Engine V2 orchestrator and `tests/test_stickman_pipeline_adapter.py` with offline delegation tests. See `docs/stickman-stage-1.3-reuse-assessment.md`. GitHub Actions validation is the outstanding verification gate.
+- Existing main-branch production files, Graphify, scheduled workflows and private owner-approval upload controls were not modified by these changes.
