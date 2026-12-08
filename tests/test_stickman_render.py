@@ -224,6 +224,24 @@ class StickmanRenderTests(unittest.TestCase):
 
         self.assertNotEqual(render_pose("waving"), render_pose("celebrating"))
 
+    def test_story_action_resolver_maps_each_action_to_supported_pose(self):
+        cases = {
+            "walk": "walking", "wave": "waving", "hold": "holding",
+            "touch": "holding", "present": "explaining", "sit": "sitting",
+            "stand": "standing", "run": "running", "swim": "swimming",
+            "crouch": "crouching", "climb": "climbing",
+            "celebrate": "celebrating", "think": "thinking",
+            "lie": "lying", "shrug": "shrugging",
+        }
+        character = {"pose": "standing", "facing": "right", "x": 0.5}
+        for action, expected in cases.items():
+            with self.subTest(action=action):
+                self.assertEqual(render._resolve_action_pose({**character, "action": action}), expected)
+        self.assertEqual(render._resolve_action_pose({**character, "action": "point"}), "pointing_right")
+        target = {"x": 0.2}
+        self.assertEqual(render._resolve_action_pose({**character, "action": "point"}, target), "pointing_left")
+        self.assertEqual(render._resolve_action_pose({**character, "action": "idle"}), "standing")
+
     def test_pointing_pose_direction_is_independent_of_facing(self):
         from PIL import Image, ImageDraw
 
