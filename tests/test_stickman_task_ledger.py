@@ -14,7 +14,11 @@ class StickmanTaskLedgerTests(unittest.TestCase):
    for key in ("owner","implementation_files","test_or_check","approval_gate"): self.assertTrue(t[key])
  def test_stage_dependencies_resolve_and_are_acyclic(self):
   stages={s["id"]:s for s in self.data["stages"]}
-  for s in stages.values(): self.assertTrue(set(s["depends_on"]).issubset(stages)); self.assertNotIn(s["id"],s["depends_on"])
+  for s in stages.values():
+   self.assertTrue(set(s["depends_on"]).issubset(stages), f"unresolved dependency in stage {s['id']}: {s['depends_on']}")
+   self.assertNotIn(s["id"],s["depends_on"])
+  self.assertTrue({"1.2","1.3","1.4","1.5","1.6","1.7"}.issubset(stages))
+  self.assertEqual(stages["2"]["depends_on"], ["1.7"])
   visiting=set(); visited=set()
   def visit(n):
    self.assertNotIn(n,visiting,"cycle at "+n)

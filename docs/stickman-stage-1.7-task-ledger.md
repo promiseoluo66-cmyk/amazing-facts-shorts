@@ -1,6 +1,6 @@
 # Stickman Master Task Ledger — Stage 1.7
 
-**Stage 1.7:** ledger implementation committed; offline test/CI gate remains pending. **Branch:** `docs/stickman-completion-roadmap`. **Baseline:** `38bd8ddcd5cf792b5d288a3206a29dc517562a4d`.
+**Stage 1.7:** ledger implementation committed; correcting contract failures from Actions run #451, then rerunning CI. **Branch:** `docs/stickman-completion-roadmap`. **Baseline:** `38bd8ddcd5cf792b5d288a3206a29dc517562a4d`.
 
 ## Rules
 
@@ -11,7 +11,7 @@ A task is complete only after source inspection, relevant offline tests, CI evid
 ## Stage dependencies
 
 - **Stage 1.7 — Master task ledger and gates:** in_progress; depends on Stage 1.2, Stage 1.3, Stage 1.4, Stage 1.5, Stage 1.6.
-- **Stage 2 — Research, niche selection and script contract:** not_started; depends on none.
+- **Stage 2 — Research, niche selection and script contract:** not_started; depends on Stage 1.7 (ledger/CI gate).
 - **Stage 3 — Visual asset pipeline:** not_started; depends on Stage 2.
 - **Stage 4 — Character rig compatibility and integration:** not_started; depends on Stage 3.
 - **Stage 5 — Continuous animation and scene interaction:** not_started; depends on Stage 4.

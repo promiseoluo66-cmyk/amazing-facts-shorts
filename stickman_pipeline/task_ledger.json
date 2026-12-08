@@ -67,7 +67,9 @@
       "id": "2",
       "name": "Research, niche selection and script contract",
       "status": "not_started",
-      "depends_on": [],
+      "depends_on": [
+        "1.7"
+      ],
       "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding."
     },
     {
@@ -1361,7 +1363,8 @@
     "Do not change cron until timezone is confirmed.",
     "Preserve Piper/FFmpeg unless tested replacement proves needed.",
     "Keep fail-closed QC, script binding, job isolation and owner review.",
-    "No main merge, deployment, release, upload or public publishing without explicit approval."
+    "No main merge, deployment, release, upload or public publishing without explicit approval.",
+    "private-upload remains owner-approved and private; public publishing requires separate explicit approval."
   ],
   "source_documents": [
     "docs/stickman-engine.md",
