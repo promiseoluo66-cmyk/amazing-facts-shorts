@@ -59,7 +59,7 @@ def _decision_schema(scene_count):
     scene = {
         "type": "object",
         "additionalProperties": False,
-        "required": ["i", "bg", "l", "c", "m", "a", "pose", "face", "p", "x"],
+        "required": ["i", "bg", "l", "c", "m", "a", "pose", "face", "act", "target", "p", "x"],
         "properties": {
             "i": {"type": "integer", "minimum": 0, "maximum": scene_count - 1},
             "bg": {"type": "string", "enum": enum("scene", "background")},
@@ -69,6 +69,8 @@ def _decision_schema(scene_count):
             "a": {"type": "boolean"},
             "pose": {"type": "string", "enum": enum("character", "pose")},
             "face": {"type": "string", "enum": enum("character", "expression")},
+            "act": {"type": "string", "enum": ["idle", "point", "hold", "touch", "present"]},
+            "target": {"anyOf": [{"type": "integer", "minimum": 0, "maximum": 7}, {"type": "null"}]},
             "p": {
                 "type": "array", "maxItems": 3, "uniqueItems": True,
                 "items": {"type": "string", "enum": enum("prop", "kind")},
@@ -210,9 +212,17 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
         layout = choice["l"]
         positions = _scene_positions(layout, len(choice["p"]))
         props = [
-            {"kind": kind, "x": point[0], "y": point[1], "scale": 0.9}
-            for kind, point in zip(choice["p"], positions)
+            {"id": "prop_%d" % prop_index, "kind": kind, "x": point[0], "y": point[1],
+             "scale": 0.9, "layer": 10 + prop_index}
+            for prop_index, (kind, point) in enumerate(zip(choice["p"], positions))
         ]
+        target_index = choice["target"]
+        if target_index is not None and target_index >= len(props):
+            raise SceneValidationError("Interaction target index is outside this scene prop list")
+        if choice["act"] != "idle" and target_index is None:
+            raise SceneValidationError("An active character action requires an interaction target")
+        if choice["act"] == "idle" and target_index is not None:
+            raise SceneValidationError("Idle character actions cannot declare an interaction target")
         # Connectors are optional decoration. Keep only links that can be
         # attached to adjacent props; never let an invalid model count block
         # an otherwise usable scene or create geometry without endpoints.
@@ -225,7 +235,7 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
                 "kind": kind,
                 "from_x": start[0], "from_y": start[1],
                 "to_x": end[0], "to_y": end[1],
-                "color": "accent",
+                "color": "accent", "layer": 5,
             })
         characters = []
         if choice["a"]:
@@ -235,6 +245,9 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
                 "expression": choice["face"],
                 "x": x, "y": y, "scale": 0.9,
                 "facing": "left" if layout == "left_right" else "right",
+                "action": choice["act"],
+                "interaction_target": ("prop_%d" % target_index) if target_index is not None else None,
+                "layer": 20,
             })
         if not characters and not props:
             raise SceneValidationError("Every scene must contain a visible character or prop")
