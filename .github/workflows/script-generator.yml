@@ -26,6 +26,11 @@ on:
         description: 'Editorial slot metadata'
         required: false
         default: 'manual'
+      confirm_live_wekoya_request:
+        description: "I explicitly approve a live Wekoya script-generation request"
+        required: true
+        type: boolean
+        default: false
       continue_to_video:
         description: 'After script creation, start rendering (includes external media calls and Telegram notification)'
         required: false
@@ -96,6 +101,7 @@ jobs:
         if: steps.pause.outputs.paused != 'true'
         env:
           WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
+          WEKOYA_LIVE_API_APPROVED: ${{ github.actor == github.repository_owner && inputs.confirm_live_wekoya_request && 'YES' || '' }}
           TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
           TOPIC_ID: ${{ github.event.inputs.topic_id || '' }}
           NICHE: ${{ github.event.inputs.niche || 'general' }}
