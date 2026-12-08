@@ -12,6 +12,11 @@ on:
     - cron: '0 19 * * *'
   workflow_dispatch:
     inputs:
+      confirm_live_wekoya_request:
+        description: "I explicitly approve Wekoya requests for this manual topic run"
+        required: true
+        type: boolean
+        default: false
       slot:
         description: 'Choose an editorial niche slot for manual runs'
         required: false
@@ -35,6 +40,7 @@ jobs:
     timeout-minutes: 30
     env:
       WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
+      WEKOYA_LIVE_API_APPROVED: ${{ github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && inputs.confirm_live_wekoya_request && 'YES' || '' }}
       TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
