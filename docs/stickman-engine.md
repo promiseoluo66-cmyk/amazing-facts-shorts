@@ -160,7 +160,7 @@ A passing technical report is not a substitute for owner review of the rendered 
 - [x] 1.3 Identify reusable Engine V2 components and implement the thin adapter. Evidence: [Stage 1.3 reuse assessment](stickman-stage-1.3-reuse-assessment.md); adapter and offline tests in stickman_pipeline/engine_v2.py and tests/test_stickman_pipeline_adapter.py. GitHub Actions run #446 is the required verification gate.
 - [x] 1.4 Audit all existing branches and open Stickman pull requests; classify reusable, merged and obsolete work. Evidence: docs/stickman-stage-1.4-branch-audit.md.
 - [x] 1.5 Reconcile this architecture with the executable workflows, package ownership and dependency-ordered implementation plan. Evidence: docs/stickman-stage-1.5-architecture-plan.md; dependency plan/tests in stickman_pipeline/implementation_plan.json and tests/test_stickman_implementation_plan.py. GitHub Actions run #449 passed all 160 tests. Evidence: [Stage 1.5 architecture plan](stickman-stage-1.5-architecture-plan.md) and `stickman_pipeline/implementation_plan.json`.
-- [ ] 1.6 Confirm that Graphify remains untouched and is not duplicated.
+- [x] 1.6 Confirm that Graphify remains untouched and is not duplicated. Evidence: [Stage 1.6 Graphify preservation audit](stickman-stage-1.6-graphify-audit.md); workflow blob SHA matches `main` (`acffa33e9d432275b5b638f1d8c41392cc194aba`), with one Graphify workflow and no duplicate Graphify paths.
 - [ ] 1.7 Create a task ledger with evidence, tests, dependencies and approval gates.
 
 **Exit criteria:** A verified file-by-file reuse/change/add plan exists. No existing production feature has been removed or overwritten. Stage 1.4 branch and PR inventory is complete; no unapproved merges or destructive changes were made. Stage 1.3 implementation and offline Actions verification are complete. Run #446 passed. Stage 1.5 architecture/workflow reconciliation and dependency plan are committed; offline CI result is the final verification gate.
@@ -772,3 +772,8 @@ This audit was source inspection only; no external repository code has been copi
 ## Stage 1.5 implementation note
 
 The root-level `stickman_pipeline/` owns channel-level coordination only. The existing `scripts/stickman/` remains the sole video engine. The actual main workflows were inspected and recorded in `stickman-stage-1.5-architecture-plan.md`. The requested editorial slots (08:00, 12:00, 18:00) differ from the current main workflow (09:00, 15:00, 20:00 WAT); timezone confirmation is required before any cron edit. The machine-readable dependency plan is `stickman_pipeline/implementation_plan.json` and is covered by `tests/test_stickman_implementation_plan.py`.
+
+
+## Stage 1.6 implementation note
+
+The Graphify preservation audit is complete on `docs/stickman-completion-roadmap`. `.github/workflows/graphify.yml` is byte-for-byte identical to `main` (blob SHA `acffa33e9d432275b5b638f1d8c41392cc194aba`). A recursive repository-tree comparison found exactly one Graphify workflow and only two Graphify-named tracked paths: that workflow and `docs/GRAPHIFY.md`. The existing code-only workflow, weekly/manual/change triggers, read-only contents permission, artifact upload and 14-day retention remain intact. Automated offline regression tests now guard the workflow's single-file identity and key safety/output settings. See `docs/stickman-stage-1.6-graphify-audit.md`.

@@ -244,5 +244,31 @@
     "Graphify workflow preserved without edits or duplication.",
     "Dependency graph validated for unique task IDs and existing prerequisites.",
     "No cron, provider, upload or production workflow behavior changed in this stage."
-  ]
+  ],
+  "stage_1_6_graphify_audit": {
+    "status": "verified",
+    "date": "2026-12-08",
+    "branch": "docs/stickman-completion-roadmap",
+    "main_workflow_blob_sha": "acffa33e9d432275b5b638f1d8c41392cc194aba",
+    "branch_workflow_blob_sha": "acffa33e9d432275b5b638f1d8c41392cc194aba",
+    "workflow_content_identical": true,
+    "graphify_workflow_count": 1,
+    "graphify_named_tracked_paths": [
+      ".github/workflows/graphify.yml",
+      "docs/GRAPHIFY.md"
+    ],
+    "workflow_behavior_verified": [
+      "manual workflow_dispatch",
+      "weekly Monday 03:17 UTC schedule",
+      "main push and pull_request path filters",
+      "contents read-only permission",
+      "GRAPHIFY_BACKEND=none",
+      "code-only graph extraction",
+      "graph JSON validation",
+      "Actions artifact upload with 14-day retention"
+    ],
+    "changes_to_graphify_workflow": 0,
+    "automated_regression_test": "tests/test_graphify_preservation.py",
+    "evidence": "docs/stickman-stage-1.6-graphify-audit.md"
+  }
 }

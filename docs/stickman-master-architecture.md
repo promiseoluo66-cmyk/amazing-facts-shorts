@@ -1,6 +1,6 @@
 # Stickman Master Architecture — Dual-Niche Proposal
 
-**Status:** Architecture proposal and Stage 1.2–1.5 planning/integration artifacts are recorded on docs/stickman-completion-roadmap. Production workflows, live provider calls and publishing remain unchanged and gated.
+**Status:** Architecture proposal and Stage 1.2–1.6 planning/integration artifacts are recorded on docs/stickman-completion-roadmap. Production workflows, live provider calls and publishing remain unchanged and gated.
 
 **Repository:** `promiseoluo66-cmyk/amazing-facts-shorts`
 
@@ -117,3 +117,6 @@ These are engineering checks, not changes to the user's intended creative strate
 - Existing main-branch production files, Graphify, scheduled workflows and private owner-approval upload controls were not modified by these changes.
 
 - 2026-12-08 — Stage 1.5 reconciled the root orchestration package with the existing Engine V2, documented actual main-branch workflow behavior and schedule mismatch, added a dependency-ordered implementation plan and automated contract tests, and expanded CI syntax compilation to include `stickman_pipeline/`. See `docs/stickman-stage-1.5-architecture-plan.md`. GitHub Actions run #449 passed all 160 offline tests.
+
+
+- 2026-12-08 — Stage 1.6 verified Graphify preservation: the workflow blob SHA is identical on `main` and `docs/stickman-completion-roadmap`; recursive repository trees contain one Graphify workflow and no duplicate Graphify implementation; `docs/GRAPHIFY.md` confirms generated graph data is stored as a 14-day Actions artifact rather than committed. Added offline regression tests and recorded evidence in `docs/stickman-stage-1.6-graphify-audit.md`. Graphify workflow itself was not modified.
