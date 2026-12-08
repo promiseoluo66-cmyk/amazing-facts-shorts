@@ -59,16 +59,13 @@ def _decision_schema(scene_count):
     scene = {
         "type": "object",
         "additionalProperties": False,
-        "required": ["i", "bg", "l", "c", "m", "a", "pose", "face", "act", "target", "p", "x"],
+        "required": ["i", "bg", "l", "a", "face", "act", "target", "p", "x"],
         "properties": {
             "i": {"type": "integer", "minimum": 0, "maximum": scene_count - 1},
             "bg": {"type": "string", "enum": enum("scene", "background")},
             "l": {"type": "string", "enum": enum("scene", "layout")},
-            "c": {"type": "string", "enum": enum("scene", "camera")},
-            "m": {"type": "string", "enum": enum("scene", "motion")},
-            "a": {"type": "boolean"},
-            "pose": {"type": "string", "enum": enum("character", "pose")},
-            "face": {"type": "string", "enum": enum("character", "expression")},
+             "a": {"type": "boolean"},
+             "face": {"type": "string", "enum": enum("character", "expression")},
             "act": {"type": "string", "enum": enum("character", "action")},
             "target": {"anyOf": [{"type": "integer", "minimum": 0, "maximum": 7}, {"type": "null"}]},
             "p": {
@@ -124,11 +121,11 @@ def build_request_payload(approved_script, model):
     system = (
         "Return only one valid JSON object matching the decision_schema in the user message. "
         'Example for one scene: {"scenes":[{"i":0,"bg":"paper","l":"center",'
-        '"c":"static","m":"none","a":true,"pose":"explaining","face":"curious",'
+        '"a":true,"face":"curious",'
         '"act":"idle","target":null,"p":["book"],"x":[]}]} . '
         "Repeat that scene-object structure exactly once for every input scene, in the same "
-        "order, using each scene's real index. Choose a fitting background, layout, camera, "
-        "motion, one story action and optional actor pose/expression, up to 3 listed props and up to 2 connector "
+        "order, using each scene's real index. Choose a fitting background and layout, one story "
+        "action and expression, up to 3 listed props and up to 2 connector "
         "types. Connectors may only link adjacent props: choose no more than max(0, prop_count - 1) "
         "connectors. If there are zero or one props, the connector list must be empty. "
         "Body actions (walk, wave, sit, stand, run, swim, crouch, climb, celebrate, think, lie, shrug) do not use a prop target. Hold and touch require a target; point and present may optionally target a listed prop. Idle has no target. " +
@@ -244,7 +241,7 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
         if choice["a"]:
             x, y = _LAYOUT_ACTOR_POSITION[layout]
             characters.append({
-                "pose": choice["pose"],
+                "pose": "standing",  # Base pose and action-to-rig resolution are Python-owned.
                 "expression": choice["face"],
                 "x": x, "y": y, "scale": 0.9,
                 "facing": "left" if layout == "left_right" else "right",
@@ -258,8 +255,8 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
             "script_scene_index": choice["i"],
             "background": choice["bg"],
             "layout": layout,
-            "camera": choice["c"],
-            "motion": choice["m"],
+            "camera": "static",  # Rendering camera is fixed by Python.
+            "motion": "none",  # Animation decisions remain Python-owned.
             "characters": characters,
             "props": props,
             "connectors": connectors,
