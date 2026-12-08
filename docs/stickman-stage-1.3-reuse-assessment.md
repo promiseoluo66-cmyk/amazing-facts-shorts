@@ -81,5 +81,5 @@ These are separate implementation stages and require their own tests and approva
 - [x] Dedicated package responsibility defined without duplicating Engine V2.
 - [x] Thin Engine V2 adapter implemented.
 - [x] Offline adapter regression tests added.
-- [ ] GitHub Actions offline regression workflow passes.
+- [x] GitHub Actions offline regression workflow passes. Run #446: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48044939339
 - [x] Existing production files and Graphify were not modified by this stage.
