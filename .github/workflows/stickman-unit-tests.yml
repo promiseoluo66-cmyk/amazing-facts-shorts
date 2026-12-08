@@ -7,10 +7,14 @@ on:
       - main
     paths:
       - "scripts/stickman/**"
+      - "scripts/factcheck.py"
       - "tests/test_stickman_*.py"
+      - "tests/test_wekoya_approval_paths.py"
       - "data/engine_routing.json"
       - ".github/workflows/stickman-unit-tests.yml"
       - ".github/workflows/stickman-scene-benchmark.yml"
+      - ".github/workflows/wekoya-minimal-probe.yml"
+      - ".github/workflows/wekoya-diagnostic.yml"
       - "requirements-stickman.txt"
   push:
     branches:
