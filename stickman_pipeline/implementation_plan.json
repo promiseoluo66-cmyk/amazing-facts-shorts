@@ -278,5 +278,18 @@
       "elapsed_seconds": 6.545,
       "production_video_job": "skipped"
     }
+  },
+  "stage_1_7_task_ledger": {
+    "status": "in_progress_ci_verification",
+    "date": "2026-12-08",
+    "branch": "docs/stickman-completion-roadmap",
+    "baseline_head": "38bd8ddcd5cf792b5d288a3206a29dc517562a4d",
+    "human_ledger": "docs/stickman-stage-1.7-task-ledger.md",
+    "machine_ledger": "stickman_pipeline/task_ledger.json",
+    "task_count": 117,
+    "tests": "tests/test_stickman_task_ledger.py",
+    "scope": "docs and offline validation only",
+    "approval_gates_preserved": true,
+    "ci": null
   }
 }

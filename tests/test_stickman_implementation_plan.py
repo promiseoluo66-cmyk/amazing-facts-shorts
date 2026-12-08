@@ -50,6 +50,11 @@ class StickmanImplementationPlanTests(unittest.TestCase):
         self.assertEqual(schedule["timezone"], "UNCONFIRMED")
         self.assertIn("Do not change cron", schedule["implementation_gate"])
 
+    def test_stage_1_7_ledger_is_present(self):
+        data = json.loads((ROOT / "stickman_pipeline" / "task_ledger.json").read_text(encoding="utf-8"))
+        self.assertIn("1.7", [stage["id"] for stage in data["stages"]])
+        self.assertTrue(data["tasks"])
+
     def test_live_services_and_upload_remain_gated(self):
         principles = " ".join(self.plan["principles"])
         self.assertIn("owner approval", principles)
