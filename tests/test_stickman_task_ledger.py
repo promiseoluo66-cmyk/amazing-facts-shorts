@@ -18,7 +18,7 @@ class StickmanTaskLedgerTests(unittest.TestCase):
    self.assertTrue(set(s["depends_on"]).issubset(stages), f"unresolved dependency in stage {s['id']}: {s['depends_on']}")
    self.assertNotIn(s["id"],s["depends_on"])
   self.assertTrue({"1.2","1.3","1.4","1.5","1.6","1.7"}.issubset(stages))
-  self.assertEqual(stages["2"]["depends_on"], ["1.7"])
+  self.assertEqual(stages["2"]["depends_on"], ["1.7"])\n  self.assertEqual(stages["1.7"]["status"], "complete")\n  self.assertIn("run #452", stages["1.7"]["evidence"])
   visiting=set(); visited=set()
   def visit(n):
    self.assertNotIn(n,visiting,"cycle at "+n)

@@ -1,6 +1,6 @@
 # Stickman Master Task Ledger — Stage 1.7
 
-**Stage 1.7:** ledger implementation committed; correcting contract failures from Actions run #451, then rerunning CI. **Branch:** `docs/stickman-completion-roadmap`. **Baseline:** `38bd8ddcd5cf792b5d288a3206a29dc517562a4d`.
+**Stage 1.7: COMPLETE.** CI run #452 passed on implementation commit `d77899d077685600e9da03acb13fd409f3f32def`. [Run evidence](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48072851256). Branch: `docs/stickman-completion-roadmap`. Stage 2 remains not started and depends on this verified ledger gate.
 
 ## Rules
 
@@ -42,7 +42,7 @@ Stages 2–9 are the high-level delivery sequence. The detailed roadmap's number
 - **1.4 — Audit all existing branches and open Stickman pull requests; classify reusable, merged and obsolete work. Evidence: docs/stickman-stage-1.4-branch-audit.md.** — historically checked; reconcile evidence. Tests/evidence and actual implementation paths must be verified before status changes.
 - **1.5 — Reconcile this architecture with the executable workflows, package ownership and dependency-ordered implementation plan. Evidence: docs/stickman-stage-1.5-architecture-plan.md; dependency plan/tests in stickman_pipeline/implementation_plan.json and tests/test_stickman_implementation_plan.py. GitHub Actions run #449 passed all 160 tests. Evidence: [Stage 1.5 architecture plan](stickman-stage-1.5-architecture-plan.md) and `stickman_pipeline/implementation_plan.json`.** — historically checked; reconcile evidence. Tests/evidence and actual implementation paths must be verified before status changes.
 - **1.6 — Confirm that Graphify remains untouched and is not duplicated. Evidence: [Stage 1.6 Graphify preservation audit](stickman-stage-1.6-graphify-audit.md); workflow blob SHA matches `main` (`acffa33e9d432275b5b638f1d8c41392cc194aba`), with one Graphify workflow and no duplicate Graphify paths.** — historically checked; reconcile evidence. Tests/evidence and actual implementation paths must be verified before status changes.
-- **1.7 — Create a task ledger with evidence, tests, dependencies and approval gates.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
+- **1.7 — Create a task ledger with evidence, tests, dependencies and approval gates.** — completed. Tests/evidence and actual implementation paths must be verified before status changes.
 - **2.1 — Keep Wekoya Bridge as the OpenAI-compatible DeepSeek connection.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
 - **2.2 — Reuse `WEKOYA_API_KEY` through GitHub Secrets/environment variables only.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
 - **2.3 — Keep the approved DeepSeek model configurable and explicitly allow-listed.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.

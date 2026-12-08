@@ -1,7 +1,7 @@
 # Stage 1.7 — Master task ledger
 
-**Status:** Implementation committed; Actions run #451 exposed two contract failures on commit `03f67eb31b3de4b94a5238a885dd952dcf61ee10`: the tested ledger snapshot omitted historical stage records 1.2–1.6, and the safety gate lacked the explicit `private-upload` phrase. The current branch contains the historical records. This correction adds the explicit gate, makes Stage 2 depend on Stage 1.7, and strengthens the dependency test. CI must pass on the correction commit before the stage is marked complete. **Scope:** documentation and offline contract tests only.
+**Status: COMPLETE.** The corrected implementation commit `d77899d077685600e9da03acb13fd409f3f32def` passed GitHub Actions run **#452**: syntax validation, Stickman renderer dependency setup, FFmpeg/font integration setup, and the full offline regression suite all succeeded. [View run #452](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48072851256).
 
-Created a human-readable task ledger, machine-readable task/dependency index, offline validation tests and synchronized roadmap/architecture records. It retains task IDs from the current roadmap, records module ownership and evidence expectations, and makes explicit approval gates for cost, schedule, production and publishing.
+Run #451 had exposed two contract failures: the test snapshot lacked historical stage records 1.2–1.6, and the safety gate did not include the required `private-upload` phrase. The correction restored/verified the historical records, added the explicit gate, made Stage 2 depend on Stage 1.7, and strengthened dependency checks. Run #452 verifies those corrections.
 
-No production renderer/workflow, Graphify, provider, cron, upload or privacy behavior was changed. Future stages remain planned. The failure and remediation are recorded; final CI evidence will be added after the corrected run.
+**Scope:** documentation and offline contract tests only. No production renderer/workflow, Graphify, provider, cron, upload or privacy behavior was changed. Future stages remain planned and require their own approval and verification.
