@@ -61,11 +61,16 @@ def parse_array(content):
 def post_json(url, payload, headers, timeout=180):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=dict(headers, **{"Content-Type": "application/json", "Accept": "application/json"}))
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, json.load(r)
+        with urllib.request.urlopen(req, timeout=min(timeout, 90)) as response:
+            body = response.read(65537)
+            if len(body) > 65536:
+                return response.status, {"error": "response exceeds 64 KiB limit"}
+            return response.status, json.loads(body.decode("utf-8"))
     except urllib.error.HTTPError as e:
         try:
-            return e.code, json.load(e)
+            body = e.read(65537)
+            if len(body) > 65536: return e.code, {"error": "error body exceeds limit"}
+            return e.code, json.loads(body.decode("utf-8"))
         except Exception:
             return e.code, {}
     except Exception as e:

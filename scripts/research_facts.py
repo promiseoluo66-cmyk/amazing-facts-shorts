@@ -39,7 +39,10 @@ def search(query, key, domains=None):
     )
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
-            data = json.load(response)
+            body = response.read(65537)
+        if len(body) > 65536:
+            raise RuntimeError("Tavily response exceeded 64 KiB")
+        data = json.loads(body.decode("utf-8"))
     except urllib.error.HTTPError as exc:
         raise RuntimeError("Tavily search failed with HTTP %d" % exc.code)
     except (urllib.error.URLError, TimeoutError):

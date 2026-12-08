@@ -19,10 +19,10 @@ MODEL = "deepseek-v4.1-flash"
 def request_attempt_limit():
     """Allow diagnostic runs to make one request while preserving normal retry behavior."""
     try:
-        requested = int(os.environ.get("FACTCHECK_MAX_ATTEMPTS", "5"))
+        requested = int(os.environ.get("FACTCHECK_MAX_ATTEMPTS", "1"))
     except (TypeError, ValueError):
-        requested = 5
-    return min(5, max(1, requested))
+        requested = 1
+    return min(2, max(1, requested))
 
 
 def get_api_key(environ=None):
@@ -174,7 +174,7 @@ def safe_response_headers(raw_headers):
 def diagnostic_record(status, body, raw_headers, transport_detail=None,
                       request_duration_ms=None, request_payload=None):
     payload = request_payload or {
-        "model": MODEL, "max_tokens": 8000,
+        "model": MODEL, "max_tokens": 2500,
         "messages": [{"role": "system", "content": ""}, {"role": "user", "content": ""}],
     }
     record = {
@@ -257,15 +257,15 @@ def main():
             method="POST",
         )
         try:
-            with urllib.request.urlopen(request, timeout=180) as response:
+            with urllib.request.urlopen(request, timeout=90) as response:
                 status = str(response.status)
-                body = response.read().decode("utf-8", errors="replace")
+                body = response.read(65537).decode("utf-8", errors="replace")
                 headers = str(response.headers)
             if status == "200":
                 break
         except urllib.error.HTTPError as exc:
             status = str(exc.code)
-            body = exc.read().decode("utf-8", errors="replace")
+            body = exc.read(65537).decode("utf-8", errors="replace")
             headers = str(exc.headers)
             if exc.code not in (408, 409, 425, 429, 500, 502, 503, 504):
                 break
@@ -276,7 +276,7 @@ def main():
             transport_error = safe_execution_error(exc, key)
             break
         if attempt < max_attempts - 1:
-            time.sleep(20)
+            time.sleep(10)
     provider_error = response_contains_error(body)
     if status != "200" or provider_error:
         diagnostic = diagnostic_record(status, body, headers, transport_error,
