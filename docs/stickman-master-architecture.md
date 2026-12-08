@@ -153,3 +153,15 @@ D. Add semantic and visual regression tests.
 E. Verify full CI and then reconcile the ledger.
 
 **Safety:** No live Wekoya requests, production dispatch, schedule changes, merge/deploy, YouTube upload or publishing in this task.
+
+
+## Stage 3.4 — Python-owned geometry, rig transforms and rendering defaults (in progress)
+
+**Boundary:** The model may choose only bounded story-semantic content (background, layout, character presence, expression, action, prop kinds and connector kinds). It cannot supply a character pose, camera/motion mode, coordinates, scale, facing, rotation, layer, prop placement or connector endpoints.
+
+- Compact model decisions no longer include pose/camera/motion fields. Unknown extra keys are rejected by the decision schema.
+- Python materialization owns the exact layout coordinate tables, character and prop scale, facing, stable IDs, depth layers, connector endpoints/color and fixed camera/motion defaults.
+- The renderer maps the allow-listed action to a supported pose; idle resolves to Python's standing pose. An unmapped action raises a render error rather than falling back to model-provided pose data.
+- This is deterministic scene geometry and pose selection, not continuous skeletal animation. Continuous movement remains in the later animation stage.
+- Acceptance: contract tests prove forbidden geometry/rig fields are absent; materialization tests prove exact transforms/layers; renderer tests prove deterministic idle and fail-closed action mapping; full offline CI and real MP4 quality gate pass.
+- No script/narration/audio/timing changes, live model calls, production dispatch, workflow schedule changes, uploads or publishing.
