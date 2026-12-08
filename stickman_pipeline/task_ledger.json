@@ -373,10 +373,10 @@
       "id": "3.3",
       "stage": 3,
       "title": "Add explicit actions needed by the story, such as walking, waving, pointing, holding, sitting, standing and object interaction.",
-      "status": "planned",
+      "status": "in_progress",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/stickman/scene.schema.json; scripts/stickman/scene_generate.py; scripts/stickman/validate.py; scripts/stickman/render.py; tests/test_stickman_scene_generate.py; tests/test_stickman_validate.py; tests/test_stickman_schema.py; tests/test_stickman_render.py; docs/stickman-master-architecture.md (Stage 3.3 scope).",
+      "test_or_check": "Stage 3.3 scope/acceptance recorded before implementation. Acceptance: allow-listed story actions; deterministic action-to-pose mapping; prop target required only for true object interactions; visible action tests; approved narration/timing immutable; focused tests and full offline CI pass. No live provider or production job.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
