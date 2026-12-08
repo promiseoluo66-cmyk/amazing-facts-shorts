@@ -1,6 +1,6 @@
 # Stickman Explainer Engine — Draft Architecture
 
-Status: Stickman Engine V2 scene planning, deterministic rendering, and offline quality integration are implemented. The production workflow is wired to use Wekoya scene generation and the Stickman renderer on `integrate/stickman-production-default`. The Pixabay path is paused in this proposed cutover. PR review/merge and one owner-approved end-to-end render are still required before calling production verified.
+Status (audited 8 December 2026): Stickman Engine V2 is present on `main` with strict scene planning, deterministic Pillow/FFmpeg rendering, offline media quality checks, and a reusable script/audio handoff. The current character renderer is procedural 2D line-art; it does not yet implement the requested clothed sprite character with a hierarchical skeletal rig. The existing Engine V2 package is the foundation for that upgrade. The scheduled workflow currently creates topics and scripts three times daily; full automatic video production is still gated and is not yet proven to complete three videos per day. See the completion roadmap and current-state audit below.
 
 ## 1. Purpose
 
@@ -141,3 +141,281 @@ Implemented on `scene-generation-v2`:
 - Offline checks do not call the AI provider, deliver to Telegram, or publish to YouTube. The production workflow calls Wekoya only when the owner explicitly continues from script generation into video production.
 
 A passing technical report is not a substitute for owner review of the rendered video.
+
+
+---
+
+# 13. Completion roadmap — three animated Stickman Shorts per day
+
+**Target:** Produce three original, fact-checked, narrated and genuinely animated vertical Shorts every day. Each final video must be 1080 × 1920, 30 FPS, H.264 MP4, and shorter than 59.5 seconds. The character must be clothed and assembled from reusable image sprites attached to a hierarchical rig. The result must be continuous animation, not a slideshow.
+
+**Repository:** `promiseoluo66-cmyk/amazing-facts-shorts`  
+**Production foundation:** existing `scripts/stickman/` Engine V2 package.  
+**Do not create a parallel Stickman engine.** Add focused submodules under the existing package only when the audit proves they are needed. Keep the legacy top-level `scripts/render.py` separate and do not import it into Engine V2.
+
+## 13.1 Stage 1 — Baseline audit and safe integration plan
+
+- [ ] 1.1 Record the exact base commit and branch before implementation.
+- [ ] 1.2 Map all existing Stickman source files, schemas, tests, workflows and output contracts.
+- [ ] 1.3 Identify which Engine V2 components are reusable without modification.
+- [ ] 1.4 Inspect all existing branches and open Stickman pull requests; do not merge them automatically.
+- [ ] 1.5 Reconcile this document with the executable workflow files so documentation does not describe an unmerged branch as production.
+- [ ] 1.6 Confirm that Graphify remains untouched and is not duplicated.
+- [ ] 1.7 Create a task ledger with evidence, tests, dependencies and approval gates.
+
+**Exit criteria:** A verified file-by-file reuse/change/add plan exists. No existing production feature has been removed or overwritten.
+
+## 13.2 Stage 2 — Script, research and fact-check engine
+
+Reuse the existing topic queue, source research, script generator and fact-check gate.
+
+- [ ] 2.1 Keep Wekoya Bridge as the OpenAI-compatible DeepSeek connection.
+- [ ] 2.2 Reuse `WEKOYA_API_KEY` through GitHub Secrets/environment variables only.
+- [ ] 2.3 Keep the approved DeepSeek model configurable and explicitly allow-listed.
+- [ ] 2.4 Generate scripts with title, hook, narration, scene text, visual hints and factual claims.
+- [ ] 2.5 Preserve source URLs and evidence for every factual claim.
+- [ ] 2.6 Require scene text to match the approved narration exactly.
+- [ ] 2.7 Validate the script JSON before any downstream stage.
+- [ ] 2.8 Prevent duplicate topics and scripts.
+- [ ] 2.9 Repair the topic-queue exhaustion condition so the schedule does not stop when no topics are marked Ready.
+- [ ] 2.10 Keep model calls bounded, diagnostics safe and failures closed.
+
+**Exit criteria:** Each production job receives one approved, fact-checked and schema-valid script. No visual model may rewrite facts or narration.
+
+## 13.3 Stage 3 — Visual scene planning with Wekoya DeepSeek
+
+Reuse `scripts/stickman/scene_generate.py`, `schema.py`, `scene.schema.json` and `validate.py`.
+
+- [ ] 3.1 Preserve the compact enum-based model response instead of asking the model to generate arbitrary code or free-form renderer instructions.
+- [ ] 3.2 Extend the scene contract to describe character actions, facing, expressions, props, environment, depth/layer order and interaction targets.
+- [ ] 3.3 Add explicit actions needed by the story, such as walking, waving, pointing, holding, sitting, standing and object interaction.
+- [ ] 3.4 Keep exact geometry, rig transforms and rendering decisions under Python control.
+- [ ] 3.5 Bind every scene plan to the exact approved script using the existing SHA-256 validation.
+- [ ] 3.6 Add schema and regression tests for every new field and action.
+- [ ] 3.7 Keep live Wekoya comparisons and model requests behind explicit approval.
+
+**Exit criteria:** A validated scene plan describes what the character and environment should do without being allowed to execute arbitrary instructions.
+
+## 13.4 Stage 4 — Pollinations image and sprite asset engine
+
+Pollinations is the approved candidate for generated visual assets. The Seed-tier key and free-volume assumptions must be verified against the account's actual limits before production use.
+
+- [ ] 4.1 Verify the current Pollinations endpoint, authentication method, Seed-tier limits and usage terms.
+- [ ] 4.2 Store the Pollinations credential in a GitHub Secret; never commit or log it.
+- [ ] 4.3 Build a separate asset-generation client with timeouts and bounded retries.
+- [ ] 4.4 Apply the requested five-second delay between image requests.
+- [ ] 4.5 Handle HTTP 429 using bounded backoff and provider retry guidance.
+- [ ] 4.6 Generate a consistent master character design.
+- [ ] 4.7 Generate separate transparent sprites for head, torso, upper/lower arms, hands, upper/lower legs and feet as required by the rig.
+- [ ] 4.8 Generate clothing pieces and accessories that can be attached to the corresponding body parts.
+- [ ] 4.9 Generate reusable backgrounds, props and environment assets.
+- [ ] 4.10 Validate dimensions, alpha transparency, image format and file integrity.
+- [ ] 4.11 Store asset metadata, prompt/version information and character identity references.
+- [ ] 4.12 Reuse existing assets where possible instead of regenerating them for every scene.
+
+**Exit criteria:** A consistent, validated sprite and environment library is available to the animation engine. No image-generation call is made during offline tests.
+
+## 13.5 Stage 5 — Skeletal rig and clothed character construction
+
+The required capability is hierarchical skeletal animation. PySpine is a candidate, not a mandatory dependency.
+
+- [ ] 5.1 Inspect the current `SaxonRah/PySpine` implementation, including its newer rewrite, dependencies and licence.
+- [ ] 5.2 Verify compatibility with the repository's selected Python and Pygame versions.
+- [ ] 5.3 Run its own offline examples/tests in an isolated experiment before integration.
+- [ ] 5.4 Confirm that its sprite attachment-point hierarchy can support our character and clothing requirements.
+- [ ] 5.5 If unsuitable, implement a lightweight custom rig using Pygame transforms and rotation math.
+- [ ] 5.6 Define a root/torso hierarchy with neck, head, shoulders, elbows, wrists, hips, knees and ankles.
+- [ ] 5.7 Attach sprites to named pivots and parent bones.
+- [ ] 5.8 Attach shirts, trousers, shoes, hats and accessories to the correct body parts.
+- [ ] 5.9 Preserve draw order and attachment transforms as parents move.
+- [ ] 5.10 Add rig validation, JSON serialization and deterministic reload tests.
+
+**Exit criteria:** One character rig can be loaded and posed. Every attached body and clothing part follows the correct parent transform without visible separation.
+
+## 13.6 Stage 6 — Character animation and motion engine
+
+- [ ] 6.1 Implement keyframe sampling and interpolation.
+- [ ] 6.2 Implement reusable walk and run cycles.
+- [ ] 6.3 Implement waving, pointing, explaining and thinking gestures.
+- [ ] 6.4 Implement sitting, standing, jumping and celebration.
+- [ ] 6.5 Add inverse kinematics if needed for hand/foot targets.
+- [ ] 6.6 Prevent foot sliding and preserve ground contact.
+- [ ] 6.7 Support transitions and blending between actions.
+- [ ] 6.8 Make clothing and accessories follow body movement.
+- [ ] 6.9 Drive action timing from the validated scene plan and narration timing.
+- [ ] 6.10 Render continuous frames at exactly 30 FPS.
+- [ ] 6.11 Add deterministic motion tests and visual regression fixtures.
+
+**Exit criteria:** The character performs continuous, understandable movement at 30 FPS. A static pose sequence or slideshow does not pass.
+
+## 13.7 Stage 7 — Animated environments and object interaction
+
+- [ ] 7.1 Add a scene graph for characters, props and environment layers.
+- [ ] 7.2 Support background, middle-ground and foreground ordering.
+- [ ] 7.3 Implement camera movement and scene transitions.
+- [ ] 7.4 Add depth-aware placement so the character can pass behind or in front of objects.
+- [ ] 7.5 Add lighting and grounded shadows where supported by the renderer.
+- [ ] 7.6 Implement object attachment and holding.
+- [ ] 7.7 Implement defined interactions such as opening a door, picking up an object or pointing at a diagram.
+- [ ] 7.8 Validate contact points and interaction timing.
+- [ ] 7.9 Keep all scene elements within the safe vertical frame.
+
+**Exit criteria:** The character can move through a composed environment and perform tested interactions with props.
+
+## 13.8 Stage 8 — Narration, subtitles and sound
+
+Current repository audio uses Piper and produces narration plus word timings. Edge-TTS is the requested target to evaluate; do not remove Piper until the replacement passes equivalent tests.
+
+- [ ] 8.1 Evaluate Edge-TTS reliability, voice quality, output format and free-use constraints.
+- [ ] 8.2 Implement Edge-TTS narration generation if it meets the project requirements.
+- [ ] 8.3 Preserve Piper as a tested fallback until migration is verified.
+- [ ] 8.4 Generate valid SRT subtitles and accurate timing data.
+- [ ] 8.5 Synchronize scene actions with narration.
+- [ ] 8.6 Add sound effects for meaningful character/environment actions.
+- [ ] 8.7 Balance narration, effects and optional background music.
+- [ ] 8.8 Test audio duration, missing segments and synchronization.
+
+**Exit criteria:** Narration, subtitles, animation and sound effects are synchronized. A failed voice service cannot produce a falsely passing video.
+
+## 13.9 Stage 9 — Frame rendering and MP4 assembly
+
+Reuse the existing output contract and FFmpeg quality-tested path. The renderer may be extended or replaced only after a real comparison proves the new path works.
+
+- [ ] 9.1 Render animation frames from the skeletal runtime.
+- [ ] 9.2 Verify exact 1080 × 1920 dimensions and 30 FPS.
+- [ ] 9.3 Assemble frames and audio with FFmpeg; use MoviePy only if a tested need justifies the dependency.
+- [ ] 9.4 Add subtitles using the approved subtitle timing.
+- [ ] 9.5 Encode H.264 MP4 with AAC audio.
+- [ ] 9.6 Enforce the under-59.5-second Shorts limit.
+- [ ] 9.7 Write through temporary files and replace final outputs only after successful encoding.
+- [ ] 9.8 Preserve the established output paths used by approval and upload workflows.
+
+**Exit criteria:** A real playable MP4 is created from moving rigged frames, narration and subtitles.
+
+## 13.10 Stage 10 — Quality control and visual verification
+
+Reuse `scripts/stickman/qc.py` and its existing offline integration tests, extending them for the new renderer.
+
+- [ ] 10.1 Check file existence, codec, dimensions, FPS and duration.
+- [ ] 10.2 Check audio stream and synchronization.
+- [ ] 10.3 Detect black frames, blank scenes and render corruption.
+- [ ] 10.4 Verify that the character is visible and within frame bounds.
+- [ ] 10.5 Verify that the character actually changes pose/moves across frames.
+- [ ] 10.6 Check sprite attachment and clothing alignment using deterministic fixtures.
+- [ ] 10.7 Check scene transitions and object interactions.
+- [ ] 10.8 Check narration/subtitle agreement and fact-check status.
+- [ ] 10.9 Produce a detailed `output/quality.json` report.
+- [ ] 10.10 Fail closed if any required check is missing or fails.
+- [ ] 10.11 Require owner visual review before any upload.
+
+**Exit criteria:** Technical tests and a real rendered-video inspection both pass. Rendering completion alone is not a quality pass.
+
+## 13.11 Stage 11 — Orchestrator and reliable daily production
+
+- [ ] 11.1 Connect the existing script, fact-check, scene, asset, rig, animation, audio, render and QC stages.
+- [ ] 11.2 Keep the orchestration idempotent so reruns do not duplicate a video.
+- [ ] 11.3 Track each video's job ID and stage status.
+- [ ] 11.4 Add bounded retries only for safe transient failures.
+- [ ] 11.5 Save useful diagnostics without credentials or raw secret data.
+- [ ] 11.6 Resume from safe checkpoints where possible.
+- [ ] 11.7 Clean temporary files without deleting approved outputs.
+- [ ] 11.8 Preserve the existing Telegram notification and approval handoff.
+
+**Exit criteria:** One orchestrated job can produce one complete quality-approved video from an approved topic.
+
+## 13.12 Stage 12 — GitHub Actions scheduling and three-video capacity
+
+- [ ] 12.1 Preserve the existing three daily Nigeria-time schedule slots unless the owner changes them.
+- [ ] 12.2 Connect scheduled topic/script jobs to complete video production only after the full pipeline is verified.
+- [ ] 12.3 Ensure three jobs use unique job IDs and do not overwrite shared outputs.
+- [ ] 12.4 Use safe concurrency and isolated per-job working directories.
+- [ ] 12.5 Verify GitHub Actions runtime, artifact retention and storage limits.
+- [ ] 12.6 Verify Wekoya and Pollinations account limits before enabling daily production.
+- [ ] 12.7 Test one complete job first, then a controlled multi-job run.
+- [ ] 12.8 Monitor failures and prevent repeated API calls or duplicate uploads.
+
+**Exit criteria:** Three complete videos can be produced each day within verified free/approved service limits. Three script-generation runs alone do not satisfy this stage.
+
+## 13.13 Stage 13 — YouTube delivery, approval and launch
+
+- [ ] 13.1 Reuse the existing Telegram approval and private-upload safeguards.
+- [ ] 13.2 Generate and validate title, description, tags and thumbnail.
+- [ ] 13.3 Deliver the completed video for owner review.
+- [ ] 13.4 Verify the approval record before upload.
+- [ ] 13.5 Upload privately only after the existing approval process authorizes it.
+- [ ] 13.6 Verify the uploaded video's metadata and processing status.
+- [ ] 13.7 Keep public publishing disabled until separately authorized and eligible.
+- [ ] 13.8 Run a monitored production trial before enabling the full daily schedule.
+
+**Exit criteria:** The system safely generates, reviews and delivers three videos per day. Public publishing remains subject to explicit owner approval.
+
+---
+
+# 14. Current-state audit — 8 December 2026
+
+This section records what was observed on `main` during the read-only audit. It is not a claim that all production stages are complete.
+
+## 14.1 Confirmed reusable components
+
+| Existing component | Current role | Roadmap decision |
+|---|---|---|
+| `scripts/pick_topic.py` and topic data | Topic selection/research | Reuse; fix queue exhaustion |
+| `scripts/generate_script.py` | Wekoya DeepSeek script generation | Reuse and harden |
+| `scripts/factcheck.py` / `factcheck_gate.py` | Fact validation | Preserve |
+| `scripts/voice.py` | Piper narration and word timing | Preserve while evaluating Edge-TTS |
+| `scripts/stickman/scene_generate.py` | Wekoya visual scene decisions | Extend schema and action vocabulary |
+| `scripts/stickman/schema.py`, `validate.py` | Strict scene contract and script binding | Preserve and extend with tests |
+| `scripts/stickman/render.py` | Pillow drawing and FFmpeg rendering | Reuse selectively; upgrade character runtime |
+| `scripts/stickman/pipeline.py` | Validate → render → QC orchestration | Extend; avoid duplicate orchestrator |
+| `scripts/stickman/qc.py` | Fail-closed media checks | Extend for motion and rig checks |
+| `scripts/approval_prepare.py` and Telegram approval | Owner review/private upload handoff | Preserve |
+
+## 14.2 Confirmed gaps against the new target
+
+- Current `scripts/stickman/render.py` imports Pillow and uses FFmpeg; it does not import Pygame.
+- Current character drawing is procedural 2D line art, not a reusable clothed sprite rig.
+- `requirements-stickman.txt` currently lists JSON Schema and Pillow; it does not install PySpine, Pygame, MoviePy or Edge-TTS.
+- No Pollinations asset-generation client or sprite-part library was found in the audited Engine V2 package.
+- No verified skeletal hierarchy, clothing attachments, inverse kinematics or prop-contact system is present in the current renderer.
+- Existing media tests prove deterministic MP4 rendering and technical QC for the current renderer; they do not prove the new skeletal-animation requirements.
+
+## 14.3 Current automation boundary
+
+- `.github/workflows/daily.yml` schedules topic/script runs at 08:00, 14:00 and 19:00 UTC (09:00, 15:00 and 20:00 Nigeria time).
+- The daily workflow comment and configuration state that video generation is separately gated.
+- `.github/workflows/script-generator.yml` defaults `continue_to_video` to `false`.
+- Its explicit continuation starts `make-video.yml` only when the input is `true`.
+- The Make video workflow's production video job is manual-dispatch-only in the current main workflow configuration.
+- Therefore, the existing three daily scheduled runs do not yet prove three complete videos per day.
+- The existing Telegram review/private-upload flow is a safety boundary and must not be bypassed.
+
+## 14.4 Wekoya DeepSeek integration and cost control
+
+- Use the existing OpenAI-compatible Wekoya Bridge endpoint: `https://wekoya-api.wekoya.tech/v1/chat/completions`.
+- Use the existing `WEKOYA_API_KEY` secret and environment injection.
+- The current configured Stickman scene model is `deepseek-v4.1-flash`.
+- Keep model requests separate from offline tests and manual diagnostics.
+- Never print, commit or include the API key in artifacts.
+- Wekoya documentation describes usage billed against a naira balance. Do not assume requests are free; check the account's available balance/pricing and obtain explicit approval before any request that may incur a charge.
+- Do not reintroduce Gonka or Groq.
+
+## 14.5 Visual and animation implementation decision
+
+- First evaluate the current PySpine repository and its newer rewrite in an isolated test environment.
+- PySpine is described by its repository as an experimental Python/Pygame sprite-attachment and hierarchical animation toolkit. Compatibility and suitability must be demonstrated by running its tests and a project-specific rig example.
+- If PySpine is outdated, incompatible or insufficient, build a small custom hierarchical rig using the chosen Pygame runtime.
+- The project requirement is hierarchical sprite animation with moving clothing, not loyalty to a particular third-party library.
+- Pollinations generates source assets; it does not replace the rig, animation runtime or scene graph.
+- The preferred rendering flow is: approved script → Wekoya scene plan → Pollinations sprites/backgrounds/props → rigged character → 30-FPS animation frames → FFmpeg MP4 → quality gate → owner review.
+
+## 14.6 Protection rules
+
+1. Do not create a second Stickman engine or duplicate existing scene-generation, validation, orchestration, audio or QC code.
+2. Do not change or delete the legacy stock-footage renderer as part of the skeletal-animation work.
+3. Do not modify Graphify or create another Graphify workflow.
+4. Do not add paid services, activate billing, or spend Wekoya/Pollinations credits without explicit approval.
+5. Keep API keys in GitHub Secrets and environment variables only.
+6. Keep development tests offline and mocked unless a live call is explicitly approved.
+7. Keep new production runs manual during development; no automatic Telegram delivery or YouTube upload from branch tests.
+8. Do not merge, deploy, publish or change production routing without separate approval.
+9. Update this document and the task ledger when each task is verified; never mark work complete from code inspection alone.
