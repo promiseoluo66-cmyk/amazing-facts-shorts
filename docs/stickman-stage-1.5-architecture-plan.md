@@ -1,6 +1,6 @@
 # Stage 1.5 — Architecture and workflow reconciliation
 
-**Status:** IMPLEMENTED — offline validation queued by the test/workflow commits; final pass must be confirmed from GitHub Actions.
+**Status:** IMPLEMENTED — final offline CI run #449 is queued. Initial run #447 exposed one new test assertion wording mismatch (all other tests passed); the assertion was corrected in commit ce3f58f. Do not mark fully verified until #449 passes.
 **Branch:** docs/stickman-completion-roadmap
 **Production baseline:** main, inspected read-only.
 **Scope:** Consolidate the architecture, folder ownership, real workflow behavior, dependency order and test gates. No production schedule/provider/upload behavior is changed.
@@ -86,6 +86,6 @@ No main-branch workflow, schedule, provider, voice, renderer, Graphify, upload o
 - [x] Automated tests added for dependency graph and safety boundaries.
 - [x] CI compile command expanded to include `stickman_pipeline`.
 - [x] Graphify workflow preserved without edits or duplication.
-- [ ] GitHub Actions offline validation passes.
+- [ ] GitHub Actions offline validation passes. Run #447: one new assertion failed; fixed in ce3f58f. Run #449 is queued for the corrected commit.
 
 **Stage 1.5 is implementation-complete; mark fully verified only after the Actions run passes.**
