@@ -242,6 +242,13 @@ class StickmanRenderTests(unittest.TestCase):
         self.assertEqual(render._resolve_action_pose({**character, "action": "point"}, target), "pointing_left")
         self.assertEqual(render._resolve_action_pose({**character, "action": "idle"}), "standing")
 
+    def test_idle_pose_is_python_default_and_unknown_action_fails_closed(self):
+        from scripts.stickman.render import RenderError
+        character = {"pose": "running", "facing": "right", "x": 0.5, "action": "idle"}
+        self.assertEqual(render._resolve_action_pose(character), "standing")
+        with self.assertRaisesRegex(RenderError, "Unsupported character action"):
+            render._resolve_action_pose({**character, "action": "unlisted_action"})
+
     def test_pointing_pose_direction_is_independent_of_facing(self):
         from PIL import Image, ImageDraw
 
