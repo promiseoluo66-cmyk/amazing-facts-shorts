@@ -1,6 +1,8 @@
 """Regression tests for every legacy Wekoya workflow entry point."""
 import json
 import os
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -58,6 +60,25 @@ class WekoyaApprovalPathTests(unittest.TestCase):
                     request.assert_not_called()
             finally:
                 os.chdir(previous)
+
+    def test_factcheck_direct_script_entrypoint_imports_shared_gate(self):
+        repository_root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as root:
+            (Path(root) / "output").mkdir()
+            result = subprocess.run(
+                [sys.executable, str(repository_root / "scripts" / "factcheck.py")],
+                cwd=root,
+                env={
+                    **os.environ,
+                    "WEKOYA_API_KEY": "",
+                    "WEKOYA_LIVE_API_APPROVED": "",
+                },
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("No script found", result.stdout)
 
     def test_factcheck_allows_one_mocked_request_after_approval(self):
         with tempfile.TemporaryDirectory() as root:
