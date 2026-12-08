@@ -11,12 +11,16 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from topic_queue import load_config, choose_slot, niche_for_slot, add_topics as queue_add, refill_from_curated
 
 TOPICS = "data/topics.json"
 MIN_READY = 4
 NEW_PER_REFILL = 12
 WEKOYA_URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
-MODEL = "deepseek-v4.1-flash"
+APPROVED_MODELS = {"deepseek-v4.1-flash"}
+MODEL = os.environ.get("WEKOYA_TOPIC_MODEL", "deepseek-v4.1-flash").strip()
+if MODEL not in APPROVED_MODELS:
+    raise RuntimeError("Topic model is not approved")
 GOOD_DOMAINS = [
     "nasa.gov", "noaa.gov", "nih.gov", "cdc.gov", "usgs.gov", "esa.int", "who.int", "si.edu", "smithsonianmag.com",
     "nature.com", "science.org", "scientificamerican.com", "nationalgeographic.com", "britannica.com", "bbc.com",
@@ -46,17 +50,8 @@ def next_id(items):
 
 
 def add_new_topics(items, new):
-    seen = {t["topic"].strip().lower() for t in items}
-    added = 0
-    for n in new:
-        topic, query = str(n.get("topic", "")).strip(), str(n.get("query", "")).strip()
-        if not topic or not query or topic.lower() in seen:
-            continue
-        seen.add(topic.lower())
-        items.append({"id": next_id(items), "topic": topic, "query": query, "status": "Ready"})
-        added += 1
-    return added
-
+    return queue_add(items, new, globals().get("ACTIVE_NICHE", "general"),
+                     globals().get("ACTIVE_SLOT", "manual"))
 
 def parse_array(content):
     obj, _ = json.JSONDecoder().raw_decode(content[content.find("["):])   # first complete array only
@@ -78,40 +73,37 @@ def post_json(url, payload, headers, timeout=180):
 
 
 def ask_deepseek(system, user):
-    key = os.environ.get("WEKOYA_API_KEY", "")
-    for attempt in range(5):
-        code, resp = post_json(WEKOYA_URL, {"model": MODEL, "max_tokens": 8000, "messages": [
-            {"role": "system", "content": system}, {"role": "user", "content": user}]},
-            {"Authorization": "Bearer " + key})
-        if code == 200:
-            return resp["choices"][0]["message"]["content"]
-        say("DeepSeek answered %s, retrying" % code)
-        time.sleep(20)
-    return None
-
+    key = os.environ.get("WEKOYA_API_KEY", "").strip()
+    if not key:
+        say("WEKOYA_API_KEY missing; curated refill will be used")
+        return None
+    code, response = post_json(WEKOYA_URL, {"model": MODEL, "max_tokens": 2500,
+        "messages": [{"role":"system","content":system},{"role":"user","content":user}]},
+        {"Authorization":"Bearer "+key}, timeout=90)
+    if code != 200:
+        say("Topic model status %s; no retry" % code)
+        return None
+    try:
+        return response["choices"][0]["message"]["content"]
+    except (KeyError, TypeError, IndexError):
+        say("Topic model response incomplete")
+        return None
 
 def refill(items):
-    existing = "\n".join("- " + t["topic"] for t in items)
-    system = ("You suggest topics for a YouTube Shorts channel called Amazing Facts Explained: short, surprising, true facts "
-              "from science, nature, space, the human body, animals, weather, food, history and technology. Each topic must be "
-              "specific, checkable on reputable sites (NASA, NOAA, NIH, Smithsonian, universities, science magazines), safe for "
-              "all ages, and not a myth that needs debunking unless the topic is the debunking. Spread them over different areas. "
-              "Prefer topics with clear visual concepts that can be explained using simple stickman scenes, props and diagrams. "
-              "Output only a JSON array of %d objects: {\"topic\": a short title phrased as a surprising fact or why/how question, "
-              "\"query\": a search query of 4 to 9 words that would find reliable sources about it}. Keep your private "
-              "reasoning short." % NEW_PER_REFILL)
-    content = ask_deepseek(system, "Topics already used or queued (do not repeat or closely copy any of them):\n" + existing)
-    if not content:
-        say("Could not get new topics from DeepSeek")
-        return 0
-    try:
-        added = add_new_topics(items, parse_array(content))
-    except Exception as e:
-        say("Could not read the new topics (%s)" % type(e).__name__)
-        return 0
-    say("Added %d new topics" % added)
-    return added
-
+    existing = "\\n".join("- " + item.get("topic","") for item in items)
+    prompt = ("Suggest safe, fact-checkable Shorts topics for niche " + ACTIVE_NICHE +
+      ". Return only a JSON array of objects containing topic and search query. Avoid all existing titles.")
+    content = ask_deepseek(prompt, "Existing topics:\\n" + existing)
+    count = 0
+    if content:
+        try:
+            count = add_new_topics(items, parse_array(content))
+        except Exception as exc:
+            say("Model topic list rejected (%s)" % type(exc).__name__)
+    if count < MIN_READY:
+        count += refill_from_curated(items, ACTIVE_NICHE, ACTIVE_SLOT, MIN_READY-count)
+    say("Refill added %d topics" % count)
+    return count
 
 def research(query):
     key = os.environ.get("TAVILY_API_KEY", "")
@@ -130,10 +122,14 @@ def research(query):
 
 
 def main():
+    global ACTIVE_NICHE, ACTIVE_SLOT
+    config = load_config()
+    ACTIVE_SLOT = choose_slot(os.environ.get("SCHEDULE_CRON",""), os.environ.get("STICKMAN_SLOT",""), config)
+    ACTIVE_NICHE = niche_for_slot(ACTIVE_SLOT, config)
     items = load_topics()
     ready = [t for t in items if t["status"] == "Ready"]
     if len(ready) < MIN_READY:
-        say("Only %d topics Ready, asking for more" % len(ready))
+        say("Only %d topics Ready for %s/%s; refill needed" % (len(ready), ACTIVE_SLOT, ACTIVE_NICHE))
         refill(items)
         save_topics(items)
     for attempt in range(3):
@@ -151,9 +147,9 @@ def main():
         facts = "\n\n".join("Source: %s\n%s" % (r["url"], r["content"].strip()) for r in results)[:9000]
         say("Picked %s: %s (%d sources from %s)" % (t["id"], t["topic"], len(results), label))
         os.makedirs("output", exist_ok=True)
-        json.dump({"id": t["id"], "topic": t["topic"]}, open("output/pick-context.json", "w"))
+        json.dump({"id":t["id"],"topic":t["topic"],"niche":ACTIVE_NICHE,"slot":ACTIVE_SLOT}, open("output/pick-context.json","w"))
         command = ["gh", "workflow", "run", "script-generator.yml", "--ref", "main",
-                   "-f", "topic=" + t["topic"], "-f", "facts=" + facts]
+                   "-f", "topic=" + t["topic"], "-f", "topic_id=" + t["id"], "-f", "niche=" + ACTIVE_NICHE, "-f", "slot=" + ACTIVE_SLOT, "-f", "facts=" + facts]
         r = subprocess.run(command, capture_output=True, text=True)
         if r.returncode != 0:
             say("Could not start the script generator: %s" % r.stderr.strip()[-300:])
