@@ -136,7 +136,7 @@ class WekoyaApprovalPathTests(unittest.TestCase):
             request.assert_not_called()
 
     def test_topic_refill_blocks_before_network_without_approval(self):
-        with patch.dict(os.environ, {"WEKOYA_LIVE_API_APPROVED": ""}), patch.object(
+        with patch.dict(os.environ, {"WEKOYA_LIVE_API_APPROVED": "", "WEKOYA_API_KEY": "dummy-key"}), patch.object(
             pick_topic, "post_json"
         ) as request:
             with self.assertRaisesRegex(ValueError, "explicit approval"):
