@@ -1,6 +1,6 @@
 # Stage 1.3 — Engine V2 reuse assessment and integration proof
 
-**Status:** Implementation committed; offline GitHub Actions verification started and must pass before this stage is marked fully verified.
+**Status:** COMPLETE — implementation committed and offline GitHub Actions validation passed (run #446).
 **Audited production ref:** main (read-only)
 **Implementation ref:** docs/stickman-completion-roadmap
 **Scope:** Reuse mapping and a thin adapter only. No production workflow cutover, live API calls, upload or publishing.
