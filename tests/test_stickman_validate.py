@@ -40,6 +40,9 @@ def valid_plan(script, script_hash):
                     {
                         "pose": "explaining",
                         "expression": "curious",
+                        "action": "idle",
+                        "interaction_target": null,
+                        "layer": 20,
                         "x": 0.5,
                         "y": 0.65,
                         "scale": 1.0,
