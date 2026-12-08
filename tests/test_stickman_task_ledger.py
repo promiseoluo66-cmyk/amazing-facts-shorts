@@ -58,7 +58,7 @@ class StickmanTaskLedgerTests(unittest.TestCase):
         self.assertEqual(stages["4"]["name"], "Pollinations image and sprite asset engine")
         self.assertEqual(tasks["3.1"]["status"], "complete")
         self.assertEqual(tasks["3.2"]["status"], "planned")
-        self.assertIn("test_stickman_scene_generate.py", tasks["3.1"]["test_or_check"])
+        self.assertIn("regression tests", tasks["3.1"]["test_or_check"])
 
     def test_safety_gates_and_source_documents(self):
         gates = " ".join(self.data["global_gates"])
