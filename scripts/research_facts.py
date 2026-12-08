@@ -56,7 +56,7 @@ def search(query, key, domains=None):
         if not url or not isinstance(content, str) or not content.strip() or url in seen:
             continue
         seen.add(url)
-        results.append((url, content.strip())
+        results.append((url, content.strip()))
     return results
 
 
@@ -80,7 +80,12 @@ def main():
     os.makedirs("output", exist_ok=True)
     with open("output/facts.txt", "w", encoding="utf-8") as handle:
         handle.write(facts + "\n")
-    print("Research complete: %d sources, %d characters" % (len(results[:5]), len(facts)))
+    evidence = manifest(topic, facts, os.environ.get("NICHE", "general"), os.environ.get("SLOT", "manual"))
+    with open("output/research.json.tmp", "w", encoding="utf-8") as handle:
+        json.dump(evidence, handle, indent=2, ensure_ascii=False)
+        handle.write("\\n")
+    os.replace("output/research.json.tmp", "output/research.json")
+    print("Research complete: %d unique sources; evidence manifest saved" % len(results[:5]))
 
 
 if __name__ == "__main__":

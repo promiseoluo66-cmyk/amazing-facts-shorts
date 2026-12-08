@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-from generate_script import API_URL, MODEL, SYSTEM_PROMPT, first_json, validate_script
+from generate_script import API_URL, MODEL, SYSTEM_PROMPT, first_json, validate_script, MAX_MODEL_REQUESTS, APPROVED_MODELS
 
 
 def valid_script():
@@ -32,7 +32,7 @@ def valid_script():
 class GenerateScriptValidationTests(unittest.TestCase):
     def test_uses_wekoya_deepseek_provider(self):
         self.assertEqual(API_URL, "https://wekoya-api.wekoya.tech/v1/chat/completions")
-        self.assertEqual(MODEL, "deepseek-v4.1-flash")
+        self.assertEqual(MODEL, "deepseek-v4.1-flash")\n        self.assertIn(MODEL, APPROVED_MODELS)\n        self.assertEqual(MAX_MODEL_REQUESTS, 3)
 
     def test_extracts_json_with_code_fence(self):
         fence = chr(96) * 3
