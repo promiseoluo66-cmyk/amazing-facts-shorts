@@ -10,6 +10,11 @@ from unittest.mock import patch
 
 from scripts import factcheck
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPOSITORY_ROOT / "scripts"))
+import generate_script
+import pick_topic
+
 
 class _Response:
     status = 200
@@ -119,6 +124,38 @@ class WekoyaApprovalPathTests(unittest.TestCase):
         self.assertIn("github.actor == github.repository_owner", workflow)
         self.assertIn("WEKOYA_LIVE_API_APPROVED", workflow)
 
+
+    def test_script_generator_blocks_before_network_without_approval(self):
+        with patch.dict(os.environ, {"WEKOYA_LIVE_API_APPROVED": ""}), patch.object(
+            generate_script.urllib.request, "urlopen"
+        ) as request:
+            with self.assertRaisesRegex(ValueError, "explicit approval"):
+                generate_script.call_model(
+                    [{"role": "user", "content": "test"}], "dummy-key"
+                )
+            request.assert_not_called()
+
+    def test_topic_refill_blocks_before_network_without_approval(self):
+        with patch.dict(os.environ, {"WEKOYA_LIVE_API_APPROVED": ""}), patch.object(
+            pick_topic, "post_json"
+        ) as request:
+            with self.assertRaisesRegex(ValueError, "explicit approval"):
+                pick_topic.ask_deepseek("system", "user")
+            request.assert_not_called()
+
+    def test_daily_workflow_requires_owner_confirmation_for_live_wekoya(self):
+        workflow = Path(".github/workflows/daily.yml").read_text(encoding="utf-8")
+        self.assertIn("confirm_live_wekoya_request:", workflow)
+        self.assertIn("default: false", workflow)
+        self.assertIn("github.actor == github.repository_owner", workflow)
+        self.assertIn("WEKOYA_LIVE_API_APPROVED", workflow)
+
+    def test_script_generator_workflow_requires_owner_confirmation_for_live_wekoya(self):
+        workflow = Path(".github/workflows/script-generator.yml").read_text(encoding="utf-8")
+        self.assertIn("confirm_live_wekoya_request:", workflow)
+        self.assertIn("default: false", workflow)
+        self.assertIn("github.actor == github.repository_owner", workflow)
+        self.assertIn("WEKOYA_LIVE_API_APPROVED", workflow)
 
 if __name__ == "__main__":
     unittest.main()
