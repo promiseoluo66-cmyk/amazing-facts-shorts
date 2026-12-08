@@ -2,34 +2,72 @@
 import json
 import unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
 class StickmanTaskLedgerTests(unittest.TestCase):
- @classmethod
- def setUpClass(cls): cls.data=json.loads((ROOT/"stickman_pipeline/task_ledger.json").read_text(encoding="utf-8"))
- def test_unique_task_ids_and_required_fields(self):
-  tasks=self.data["tasks"]; ids=[t["id"] for t in tasks]
-  self.assertTrue(tasks); self.assertEqual(len(ids),len(set(ids)))
-  for t in tasks:
-   self.assertTrue(t["title"]); self.assertIn(t["status"],{"planned","complete"})
-   for key in ("owner","implementation_files","test_or_check","approval_gate"): self.assertTrue(t[key])
- def test_stage_dependencies_resolve_and_are_acyclic(self):
-  stages={s["id"]:s for s in self.data["stages"]}
-  for s in stages.values():
-   self.assertTrue(set(s["depends_on"]).issubset(stages), f"unresolved dependency in stage {s['id']}: {s['depends_on']}")
-   self.assertNotIn(s["id"],s["depends_on"])
-  self.assertTrue({"1.2","1.3","1.4","1.5","1.6","1.7"}.issubset(stages))
-  self.assertEqual(stages["2"]["depends_on"], ["1.7"])
-  self.assertEqual(stages["1.7"]["status"], "complete")
-  self.assertIn("run #452", stages["1.7"]["evidence"])
-  visiting=set(); visited=set()
-  def visit(n):
-   self.assertNotIn(n,visiting,"cycle at "+n)
-   if n in visited:return
-   visiting.add(n)
-   for d in stages[n]["depends_on"]:visit(d)
-   visiting.remove(n);visited.add(n)
-  for n in stages:visit(n)
- def test_safety_gates_and_source_documents(self):
-  gates=" ".join(self.data["global_gates"]); self.assertIn("explicit approval",gates);self.assertIn("Graphify",gates);self.assertIn("private-upload",gates)
-  for p in self.data["source_documents"]:self.assertTrue((ROOT/p).is_file(),p)
-if __name__=="__main__":unittest.main()
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads((ROOT / "stickman_pipeline/task_ledger.json").read_text(encoding="utf-8"))
+
+    def test_unique_task_ids_and_required_fields(self):
+        tasks = self.data["tasks"]
+        ids = [task["id"] for task in tasks]
+        self.assertTrue(tasks)
+        self.assertEqual(len(ids), len(set(ids)))
+        for task in tasks:
+            self.assertTrue(task["title"])
+            self.assertIn(task["status"], {"planned", "complete"})
+            for key in ("owner", "implementation_files", "test_or_check", "approval_gate"):
+                self.assertTrue(task[key])
+
+    def test_stage_dependencies_resolve_and_are_acyclic(self):
+        stages = {stage["id"]: stage for stage in self.data["stages"]}
+        for stage in stages.values():
+            self.assertTrue(set(stage["depends_on"]).issubset(stages),
+                            f"unresolved dependency in stage {stage['id']}: {stage['depends_on']}")
+            self.assertNotIn(stage["id"], stage["depends_on"])
+        self.assertTrue({"1.2", "1.3", "1.4", "1.5", "1.6", "1.7"}.issubset(stages))
+        self.assertEqual(stages["2"]["depends_on"], ["1.7"])
+        self.assertEqual(stages["1.7"]["status"], "complete")
+        self.assertIn("run #452", stages["1.7"]["evidence"])
+        visiting, visited = set(), set()
+
+        def visit(node):
+            self.assertNotIn(node, visiting, "cycle at " + node)
+            if node in visited:
+                return
+            visiting.add(node)
+            for dependency in stages[node]["depends_on"]:
+                visit(dependency)
+            visiting.remove(node)
+            visited.add(node)
+
+        for node in stages:
+            visit(node)
+
+    def test_stage2_completion_and_stage3_gate_are_evidence_backed(self):
+        stages = {stage["id"]: stage for stage in self.data["stages"]}
+        tasks = {task["id"]: task for task in self.data["tasks"]}
+        self.assertEqual(stages["2"]["status"], "complete")
+        self.assertIn("run #471", stages["2"]["evidence"])
+        self.assertTrue(all(tasks[f"2.{i}"]["status"] == "complete" for i in range(1, 11)))
+        self.assertEqual(stages["3"]["status"], "in_progress")
+        self.assertEqual(stages["3"]["name"], "Visual scene planning with Wekoya DeepSeek")
+        self.assertEqual(stages["4"]["name"], "Pollinations image and sprite asset engine")
+        self.assertEqual(tasks["3.1"]["status"], "complete")
+        self.assertEqual(tasks["3.2"]["status"], "planned")
+        self.assertIn("test_stickman_scene_generate.py", tasks["3.1"]["test_or_check"])
+
+    def test_safety_gates_and_source_documents(self):
+        gates = " ".join(self.data["global_gates"])
+        self.assertIn("explicit approval", gates)
+        self.assertIn("Graphify", gates)
+        self.assertIn("private-upload", gates)
+        for path in self.data["source_documents"]:
+            self.assertTrue((ROOT / path).is_file(), path)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1373,6 +1373,7 @@
     "docs/stickman-engine.md",
     "docs/stickman-master-architecture.md",
     "stickman_pipeline/implementation_plan.json",
-    "docs/stickman-stage-1.6-graphify-audit.md"
+    "docs/stickman-stage-1.6-graphify-audit.md",
+    "docs/stickman-stage-2-completion.md"
   ]
 }
