@@ -109,8 +109,29 @@ class SceneGenerationV2Tests(unittest.TestCase):
         data = decisions(self.script)
         data["scenes"][0]["act"] = "idle"
         data["scenes"][0]["target"] = 0
-        with self.assertRaisesRegex(SceneValidationError, "Idle character actions"):
+        with self.assertRaisesRegex(SceneValidationError, "cannot declare an interaction target"):
             gen.materialize_scene_plan(data, self.script, self.digest)
+    def test_story_body_action_can_be_selected_without_a_prop(self):
+        data = decisions(self.script)
+        data["scenes"][0]["act"] = "walk"
+        data["scenes"][0]["target"] = None
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        character = plan["scenes"][0]["characters"][0]
+        self.assertEqual(character["action"], "walk")
+        self.assertIsNone(character["interaction_target"])
+
+    def test_object_interaction_requires_target_but_pointing_does_not(self):
+        data = decisions(self.script)
+        data["scenes"][0]["act"] = "hold"
+        data["scenes"][0]["target"] = None
+        with self.assertRaisesRegex(SceneValidationError, "requires a prop target"):
+            gen.materialize_scene_plan(data, self.script, self.digest)
+        data = decisions(self.script)
+        data["scenes"][0]["act"] = "point"
+        data["scenes"][0]["target"] = None
+        plan = gen.materialize_scene_plan(data, self.script, self.digest)
+        self.assertEqual(plan["scenes"][0]["characters"][0]["action"], "point")
+
     def test_rejects_missing_or_reordered_scene_decisions(self):
         data = decisions(self.script)
         data["scenes"].pop()
