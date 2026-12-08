@@ -12,7 +12,10 @@ import urllib.request
 import time
 from urllib.parse import urlparse
 
-from scripts.stickman.live_approval import require_live_api_approval
+if __package__:
+    from scripts.stickman.live_approval import require_live_api_approval
+else:
+    from stickman.live_approval import require_live_api_approval
 
 URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
 MODEL = "deepseek-v4.1-flash"
