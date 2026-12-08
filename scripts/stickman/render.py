@@ -496,6 +496,7 @@ def _resolve_action_pose(character, target=None):
     """Resolve an allow-listed story action to one deterministic supported pose."""
     action = character.get("action", "idle")
     action_poses = {
+        "idle": "standing",
         "walk": "walking",
         "wave": "waving",
         "hold": "holding",
@@ -516,7 +517,9 @@ def _resolve_action_pose(character, target=None):
         if target is not None:
             return "pointing_left" if target["x"] < character["x"] else "pointing_right"
         return "pointing_left" if character.get("facing", "right") == "left" else "pointing_right"
-    return action_poses.get(action, character["pose"])
+    if action not in action_poses:
+        raise RenderError("Unsupported character action: %s" % action)
+    return action_poses[action]
 
 
 def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
