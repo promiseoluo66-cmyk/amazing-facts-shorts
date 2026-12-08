@@ -156,7 +156,7 @@ A passing technical report is not a substitute for owner review of the rendered 
 ## 13.1 Stage 1 — Baseline audit and safe integration plan
 
 - [ ] 1.1 Record the exact base commit and branch before implementation.
-- [ ] 1.2 Map all existing Stickman source files, schemas, tests, workflows and output contracts.
+- [x] 1.2 Map all existing Stickman source files, schemas, tests, workflows and output contracts. Evidence: [Stage 1.2 inventory](stickman-stage-1.2-inventory.md); dedicated package boundary: [stickman_pipeline/README.md](../stickman_pipeline/README.md).
 - [ ] 1.3 Identify which Engine V2 components are reusable without modification.
 - [ ] 1.4 Inspect all existing branches and open Stickman pull requests; do not merge them automatically.
 - [ ] 1.5 Reconcile this document with the executable workflow files so documentation does not describe an unmerged branch as production.
