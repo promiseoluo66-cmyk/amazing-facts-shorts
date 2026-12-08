@@ -84,7 +84,14 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
               env.write("FACTS_B64=" + encoded + "\n")
           PY
-      - name: Check topic is not a duplicate\n        if: steps.pause.outputs.paused != 'true'\n        env:\n          TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}\n          TOPIC_ID: ${{ github.event.inputs.topic_id || '' }}\n        run: python3 scripts/script_history.py check\n\n      - name: Generate script with DeepSeek
+      - name: Check topic is not a duplicate
+        if: steps.pause.outputs.paused != 'true'
+        env:
+          TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
+          TOPIC_ID: ${{ github.event.inputs.topic_id || '' }}
+        run: python3 scripts/script_history.py check
+
+      - name: Generate script with DeepSeek
         id: generate
         if: steps.pause.outputs.paused != 'true'
         env:
@@ -99,7 +106,11 @@ jobs:
         if: always()
         env:
           GENERATION_OUTCOME: ${{ steps.generate.outcome }}
-          PAUSED: ${{ steps.pause.outputs.paused }}\n          TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}\n          TOPIC_ID: ${{ github.event.inputs.topic_id || '' }}\n          NICHE: ${{ github.event.inputs.niche || 'general' }}\n          SLOT: ${{ github.event.inputs.slot || 'manual' }}
+          PAUSED: ${{ steps.pause.outputs.paused }}
+          TOPIC: ${{ github.event.inputs.topic || 'Why octopuses have three hearts' }}
+          TOPIC_ID: ${{ github.event.inputs.topic_id || '' }}
+          NICHE: ${{ github.event.inputs.niche || 'general' }}
+          SLOT: ${{ github.event.inputs.slot || 'manual' }}
         run: python3 scripts/record_script_run.py
 
       - name: Save script result and run marker
