@@ -32,7 +32,9 @@ def valid_script():
 class GenerateScriptValidationTests(unittest.TestCase):
     def test_uses_wekoya_deepseek_provider(self):
         self.assertEqual(API_URL, "https://wekoya-api.wekoya.tech/v1/chat/completions")
-        self.assertEqual(MODEL, "deepseek-v4.1-flash")\n        self.assertIn(MODEL, APPROVED_MODELS)\n        self.assertEqual(MAX_MODEL_REQUESTS, 3)
+        self.assertEqual(MODEL, "deepseek-v4.1-flash")
+        self.assertIn(MODEL, APPROVED_MODELS)
+        self.assertEqual(MAX_MODEL_REQUESTS, 3)
 
     def test_extracts_json_with_code_fence(self):
         fence = chr(96) * 3
