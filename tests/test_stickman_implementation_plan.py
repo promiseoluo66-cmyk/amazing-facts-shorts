@@ -42,7 +42,7 @@ class StickmanImplementationPlanTests(unittest.TestCase):
     def test_engine_and_channel_orchestration_have_separate_owners(self):
         owners = self.plan["ownership"]
         self.assertIn("Channel-level", owners["stickman_pipeline/"])
-        self.assertIn("rendering engine", owners["scripts/stickman/"])
+        self.assertIn("Authoritative", owners["scripts/stickman/"])
         self.assertIn("owner approval", owners["scripts/approval_prepare.py and approval workflow"])
 
     def test_schedule_timezone_is_not_assumed(self):
