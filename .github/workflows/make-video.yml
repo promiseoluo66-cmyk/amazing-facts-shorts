@@ -34,7 +34,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: make-video
+  group: ${{ github.event_name == 'workflow_dispatch' && 'make-video-production' || format('make-video-validation-{0}', github.sha) }}
   cancel-in-progress: false
 
 jobs:
