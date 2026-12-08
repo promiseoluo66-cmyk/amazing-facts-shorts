@@ -501,22 +501,35 @@ def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
     image = Image.new("RGB", (w, h), BACKGROUND[scene["background"]][0])
     draw = ImageDraw.Draw(image)
     _draw_background(draw, scene, w, h)
-    for connector in scene.get("connectors", []):
-        color = PALETTE.get(connector.get("color", "accent"), ACCENT)
-        start = (connector["from_x"] * w, connector["from_y"] * h)
-        end = (connector["to_x"] * w, connector["to_y"] * h)
-        draw.line((start, end), fill=color, width=8 * factor)
-        if connector["kind"] != "line":
-            import math as _math
-            angle = _math.atan2(end[1]-start[1], end[0]-start[0])
-            size = 24 * factor
-            left = (end[0]-size*_math.cos(angle-0.5), end[1]-size*_math.sin(angle-0.5))
-            right = (end[0]-size*_math.cos(angle+0.5), end[1]-size*_math.sin(angle+0.5))
-            draw.polygon([end, left, right], fill=color)
-    for prop in scene.get("props", []):
-        _draw_prop(draw, prop, w, h)
-    for character in scene.get("characters", []):
-        _draw_character(draw, character, w, h)
+    props = scene.get("props", [])
+    characters = scene.get("characters", [])
+    prop_by_id = {prop.get("id"): prop for prop in props if prop.get("id")}
+    # Draw resolved interaction links beneath scene objects.
+    for character in characters:
+        target = prop_by_id.get(character.get("interaction_target"))
+        if target is not None:
+            draw.line((character["x"] * w, character["y"] * h, target["x"] * w, target["y"] * h),
+                      fill=ACCENT, width=5 * factor)
+    elements = []
+    elements.extend((item.get("layer", 10), "prop", item) for item in props)
+    elements.extend((item.get("layer", 20), "character", item) for item in characters)
+    elements.extend((item.get("layer", 5), "connector", item) for item in scene.get("connectors", []))
+    for _, kind, item in sorted(elements, key=lambda entry: entry[0]):
+        if kind == "prop":
+            _draw_prop(draw, item, w, h)
+        elif kind == "character":
+            _draw_character(draw, item, w, h)
+        else:
+            color = PALETTE.get(item.get("color", "accent"), ACCENT)
+            start_point = (item["from_x"] * w, item["from_y"] * h)
+            end_point = (item["to_x"] * w, item["to_y"] * h)
+            draw.line((start_point, end_point), fill=color, width=8 * factor)
+            if item["kind"] != "line":
+                angle = math.atan2(end_point[1]-start_point[1], end_point[0]-start_point[0])
+                size = 24 * factor
+                left = (end_point[0]-size*math.cos(angle-0.5), end_point[1]-size*math.sin(angle-0.5))
+                right = (end_point[0]-size*math.cos(angle+0.5), end_point[1]-size*math.sin(angle+0.5))
+                draw.polygon([end_point, left, right], fill=color)
 
     # The only on-screen sentence is the exact approved script scene text.
     font = _font(48 * factor, bold=True)
