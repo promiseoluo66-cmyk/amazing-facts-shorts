@@ -102,7 +102,11 @@ def validate_scene_plan(plan, approved_script, source_script_sha256):
         raise SceneValidationError("Scene plan root must be a JSON object")
     if not isinstance(approved_script, dict):
         raise SceneValidationError("Approved script root must be a JSON object")
-    if not isinstance(source_script_sha256, str) or len(source_script_sha256) != 64:
+    if (
+        not isinstance(source_script_sha256, str)
+        or len(source_script_sha256) != 64
+        or any(character not in "0123456789abcdef" for character in source_script_sha256)
+    ):
         raise SceneValidationError("Approved script SHA-256 is invalid")
 
     script_texts = _script_scene_texts(approved_script)
