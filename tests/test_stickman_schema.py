@@ -25,7 +25,7 @@ def valid_document():
                         "pose": "explaining",
                         "expression": "curious",
                         "action": "idle",
-                        "interaction_target": null,
+                        "interaction_target": None,
                         "layer": 20,
                         "x": 0.5,
                         "y": 0.65,
