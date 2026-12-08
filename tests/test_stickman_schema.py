@@ -24,6 +24,9 @@ def valid_document():
                     {
                         "pose": "explaining",
                         "expression": "curious",
+                        "action": "idle",
+                        "interaction_target": null,
+                        "layer": 20,
                         "x": 0.5,
                         "y": 0.65,
                         "scale": 1.0,
@@ -31,7 +34,7 @@ def valid_document():
                     }
                 ],
                 "props": [
-                    {"kind": "heart", "x": 0.7, "y": 0.4, "scale": 0.8, "color": "accent"}
+                    {"id": "prop_0", "kind": "heart", "x": 0.7, "y": 0.4, "scale": 0.8, "color": "accent", "layer": 10}
                 ],
                 "connectors": [],
             }
