@@ -1,6 +1,6 @@
 # Stickman Master Architecture — Dual-Niche Proposal
 
-**Status:** Architecture proposal recorded 8 December 2026. Stage 1.2 inventory and Stage 1.3 reuse assessment are now implemented on docs/stickman-completion-roadmap. Production workflows, live provider calls and publishing remain unchanged and gated.
+**Status:** Architecture proposal and Stage 1.2–1.5 planning/integration artifacts are recorded on docs/stickman-completion-roadmap. Production workflows, live provider calls and publishing remain unchanged and gated.
 
 **Repository:** `promiseoluo66-cmyk/amazing-facts-shorts`
 
@@ -113,5 +113,7 @@ These are engineering checks, not changes to the user's intended creative strate
 ## 11. Implementation record
 
 - 2026-12-08 — Stage 1.2 created the root-level `stickman_pipeline/` package boundary and inventory documentation on `docs/stickman-completion-roadmap`.
-- 2026-12-08 — Stage 1.3 added `stickman_pipeline/engine_v2.py` as a thin adapter to the existing Engine V2 orchestrator and `tests/test_stickman_pipeline_adapter.py` with offline delegation tests. See `docs/stickman-stage-1.3-reuse-assessment.md`. GitHub Actions validation is the outstanding verification gate.
+- 2026-12-08 — Stage 1.3 added `stickman_pipeline/engine_v2.py` as a thin adapter to the existing Engine V2 orchestrator and `tests/test_stickman_pipeline_adapter.py` with offline delegation tests. See `docs/stickman-stage-1.3-reuse-assessment.md`. GitHub Actions run #446 passed.
 - Existing main-branch production files, Graphify, scheduled workflows and private owner-approval upload controls were not modified by these changes.
+
+- 2026-12-08 — Stage 1.5 reconciled the root orchestration package with the existing Engine V2, documented actual main-branch workflow behavior and schedule mismatch, added a dependency-ordered implementation plan and automated contract tests, and expanded CI syntax compilation to include `stickman_pipeline/`. See `docs/stickman-stage-1.5-architecture-plan.md`.
