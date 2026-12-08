@@ -373,10 +373,10 @@
       "id": "3.3",
       "stage": 3,
       "title": "Add explicit actions needed by the story, such as walking, waving, pointing, holding, sitting, standing and object interaction.",
-      "status": "in_progress",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
       "implementation_files": "scripts/stickman/scene.schema.json; scripts/stickman/scene_generate.py; scripts/stickman/validate.py; scripts/stickman/render.py; tests/test_stickman_scene_generate.py; tests/test_stickman_validate.py; tests/test_stickman_schema.py; tests/test_stickman_render.py; docs/stickman-master-architecture.md (Stage 3.3 scope).",
-      "test_or_check": "Stage 3.3 scope/acceptance recorded before implementation. Acceptance: allow-listed story actions; deterministic action-to-pose mapping; prop target required only for true object interactions; visible action tests; approved narration/timing immutable; focused tests and full offline CI pass. No live provider or production job.",
+      "test_or_check": "Stage 3.3 acceptance verified. Latest branch-head GitHub Actions Run #502 passed on implementation commit 9dd701c58775487495ac6fdd4fd34611ca86982f: full offline regression suite, 191 tests, OK. CI successfully installed FFmpeg and fonts and completed all validation steps. No live provider calls or production video job executed. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48157621039",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
