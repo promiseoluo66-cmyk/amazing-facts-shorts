@@ -11,6 +11,11 @@ import sys
 import time
 import urllib.error
 import urllib.request
+if __package__:
+    from scripts.stickman.live_approval import require_live_api_approval
+else:
+    from stickman.live_approval import require_live_api_approval
+
 from topic_queue import load_config, choose_slot, niche_for_slot, add_topics as queue_add, refill_from_curated
 
 TOPICS = "data/topics.json"
@@ -82,6 +87,7 @@ def ask_deepseek(system, user):
     if not key:
         say("WEKOYA_API_KEY missing; curated refill will be used")
         return None
+    require_live_api_approval()
     code, response = post_json(WEKOYA_URL, {"model": MODEL, "max_tokens": 2500,
         "messages": [{"role":"system","content":system},{"role":"user","content":user}]},
         {"Authorization":"Bearer "+key}, timeout=90)
