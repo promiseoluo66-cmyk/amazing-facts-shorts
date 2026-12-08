@@ -1,0 +1,248 @@
+{
+  "plan_version": 1,
+  "status": "implementation_baseline",
+  "repository": "promiseoluo66-cmyk/amazing-facts-shorts",
+  "principles": [
+    "Reuse existing production components before adding new ones.",
+    "stickman_pipeline coordinates channel jobs; scripts.stickman owns the rendering engine.",
+    "Mock all external services in offline tests.",
+    "Never bypass owner approval or private-upload safeguards.",
+    "No paid service, billing activation or live external generation without explicit approval.",
+    "Every stage must pass its acceptance tests before dependent stages begin."
+  ],
+  "ownership": {
+    "stickman_pipeline/": "Channel-level configuration, job manifests, idempotency, adapters and orchestration only.",
+    "scripts/pick_topic.py and scripts/research_facts.py": "Existing topic discovery and source research; extend rather than duplicate.",
+    "scripts/generate_script.py and fact-check scripts": "Existing script generation and source-backed factual validation; extend schemas/prompts with regression tests.",
+    "scripts/voice.py": "Existing Piper voice and word timing contract; evaluate alternatives behind this interface only.",
+    "scripts/stickman/": "Authoritative scene schema, planning, validation, character rig, animation, environment, rendering, FFmpeg handoff and media QC.",
+    ".github/workflows/": "Thin triggers and CI; no business logic or second renderer.",
+    "scripts/approval_prepare.py and approval workflow": "Existing owner approval and private YouTube upload; never bypass."
+  },
+  "schedule": {
+    "requested_local_slots": [
+      "08:00",
+      "12:00",
+      "18:00"
+    ],
+    "timezone": "UNCONFIRMED",
+    "existing_main_workflow_utc": [
+      "08:00",
+      "14:00",
+      "19:00"
+    ],
+    "existing_main_workflow_wat": [
+      "09:00",
+      "15:00",
+      "20:00"
+    ],
+    "implementation_gate": "Do not change cron until the owner confirms the intended timezone and local schedule."
+  },
+  "niches": [
+    {
+      "slot": "morning",
+      "category": "Dumb Criminals & Bizarre History",
+      "tone": "comedic, evidence-based"
+    },
+    {
+      "slot": "midday",
+      "category": "Dark Psychology & Human Behavior",
+      "tone": "educational, relatable"
+    },
+    {
+      "slot": "evening",
+      "category": "Blended crime/history and psychology",
+      "tone": "story-led, evidence-based"
+    }
+  ],
+  "phases": [
+    {
+      "id": "2",
+      "name": "Research, niche selection and script contract",
+      "depends_on": [],
+      "owners": [
+        "stickman_pipeline/config",
+        "stickman_pipeline/jobs",
+        "scripts/pick_topic.py",
+        "scripts/research_facts.py",
+        "scripts/generate_script.py",
+        "scripts/factcheck.py"
+      ],
+      "deliverables": [
+        "timezone-aware slot/niche config",
+        "source-evidence research manifest",
+        "validated ~45-second script JSON contract",
+        "duplicate-topic protection"
+      ],
+      "acceptance": [
+        "unit tests for all three slots and niche mapping",
+        "script schema rejects missing sources and invalid fields",
+        "fact-check gate fails closed",
+        "no real provider calls in tests"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Visual asset pipeline",
+      "depends_on": [
+        "2"
+      ],
+      "owners": [
+        "scripts/stickman/assets",
+        "assets/stickman",
+        "output/stickman/jobs"
+      ],
+      "deliverables": [
+        "provider-neutral asset manifest/cache",
+        "Pollinations adapter only after free-tier and endpoint verification",
+        "image dimension/alpha/content validation"
+      ],
+      "acceptance": [
+        "mocked HTTP tests cover timeout, retry, bad response and cache",
+        "asset files stay within job workspace or approved reusable asset library",
+        "live generation disabled in CI"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Character rig compatibility and integration",
+      "depends_on": [
+        "3"
+      ],
+      "owners": [
+        "scripts/stickman/character",
+        "assets/stickman/characters"
+      ],
+      "deliverables": [
+        "tested rig data model and parent transforms",
+        "clothing/accessory attachment points",
+        "versioned rig snapshot per job"
+      ],
+      "acceptance": [
+        "head/torso/limbs/clothing hierarchy tests",
+        "transform and alpha/draw-order tests",
+        "headless Pillow frame export test",
+        "dependency and licensing record for reused code"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Continuous animation and scene interaction",
+      "depends_on": [
+        "4"
+      ],
+      "owners": [
+        "scripts/stickman/animation",
+        "scripts/stickman/environment"
+      ],
+      "deliverables": [
+        "keyframe sampling and action clips",
+        "walk/stop/gesture/prop interaction",
+        "continuous motion at 30 FPS"
+      ],
+      "acceptance": [
+        "deterministic motion sampling tests",
+        "measured non-static frame differences",
+        "contact/prop interaction tests",
+        "no slideshow-only output accepted"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Audio and subtitle synchronization",
+      "depends_on": [
+        "2",
+        "5"
+      ],
+      "owners": [
+        "scripts/voice.py",
+        "scripts/stickman/audio_sync.py"
+      ],
+      "deliverables": [
+        "stable voice-provider interface",
+        "audio duration and word timings",
+        "subtitle alignment and optional sound effects"
+      ],
+      "acceptance": [
+        "Piper regression remains passing",
+        "alternative TTS tested against same interface before adoption",
+        "audio/subtitle timing tolerances tested offline"
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Video assembly and quality assurance",
+      "depends_on": [
+        "3",
+        "5",
+        "6"
+      ],
+      "owners": [
+        "scripts/stickman/render.py",
+        "scripts/stickman/pipeline.py",
+        "scripts/stickman/qc.py"
+      ],
+      "deliverables": [
+        "1080x1920 30-FPS H.264/AAC MP4",
+        "integrated audio/captions/animation",
+        "quality report and inspectable render artifact"
+      ],
+      "acceptance": [
+        "real FFmpeg integration render passes",
+        "duration below 59.5 seconds",
+        "QC rejects static/slideshow-like or malformed output",
+        "all failures produce fail verdict"
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Three daily end-to-end jobs",
+      "depends_on": [
+        "7"
+      ],
+      "owners": [
+        "stickman_pipeline/config",
+        "stickman_pipeline/jobs",
+        "stickman_pipeline/orchestrator.py",
+        ".github/workflows/daily.yml"
+      ],
+      "deliverables": [
+        "three idempotent daily job slots",
+        "safe retries and per-job state",
+        "free-tier quota and concurrency controls"
+      ],
+      "acceptance": [
+        "three complete end-to-end test jobs using fixtures",
+        "no duplicate job/topic on retry",
+        "timezone and schedule explicitly approved",
+        "no paid provider use without approval"
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Owner review and delivery",
+      "depends_on": [
+        "8"
+      ],
+      "owners": [
+        "scripts/approval_prepare.py",
+        ".github/workflows/approve-video.yml"
+      ],
+      "deliverables": [
+        "approval package for each completed video",
+        "existing private upload after explicit owner approval"
+      ],
+      "acceptance": [
+        "owner identity and exact job/run validation pass",
+        "reject path prevents upload",
+        "public publishing remains disabled unless separately authorised"
+      ]
+    }
+  ],
+  "stage_1_5_gates": [
+    "Architecture and executable workflow map reconciled.",
+    "Graphify workflow preserved without edits or duplication.",
+    "Dependency graph validated for unique task IDs and existing prerequisites.",
+    "No cron, provider, upload or production workflow behavior changed in this stage."
+  ]
+}
