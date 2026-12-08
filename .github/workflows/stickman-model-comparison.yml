@@ -2,6 +2,12 @@ name: Stickman Wekoya live model comparison
 
 on:
   workflow_dispatch:
+    inputs:
+      confirm_live_request:
+        description: "I explicitly approve one live Wekoya model request"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,4 +32,5 @@ jobs:
       - name: Run exactly one diagnostic request per model
         env:
           WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
+          STICKMAN_LIVE_API_APPROVED: ${{ inputs.confirm_live_request && 'YES' || '' }}
         run: python -m scripts.stickman.model_test
