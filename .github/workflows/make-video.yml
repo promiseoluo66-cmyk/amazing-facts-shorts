@@ -13,7 +13,7 @@ on:
         description: 'Job ID (folder name under output/jobs)'
         required: false
         default: ''
-      confirm_live_weko_request:
+      confirm_live_wekoya_request:
         description: 'Explicitly approve one live Wekoya-backed video run'
         required: true
         type: boolean
@@ -71,7 +71,7 @@ jobs:
       JOB_ID: ${{ github.event.inputs.job_id || format('run-{0}', github.run_number) }}
       WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
       STICKMAN_MODEL: deepseek-v4.1-flash
-      STICKMAN_LIVE_API_APPROVED: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_live_weko_request && 'YES' || '' }}
+      STICKMAN_LIVE_API_APPROVED: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_live_wekoya_request && 'YES' || '' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       EVENT_NAME: ${{ github.event_name }}
