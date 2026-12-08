@@ -83,6 +83,22 @@ class StickmanRuntimeValidationTests(unittest.TestCase):
                 with self.assertRaisesRegex(SceneValidationError, "exactly once in order"):
                     validate_scene_plan(broken, self.script, self.script_hash)
 
+    def test_body_action_without_target_is_valid_and_target_with_body_action_is_rejected(self):
+        plan = json.loads(json.dumps(self.plan))
+        plan["scenes"][0]["characters"][0]["action"] = "walk"
+        plan["scenes"][0]["characters"][0]["interaction_target"] = None
+        self.assertEqual(validate_scene_plan(plan, self.script, self.script_hash)["verdict"], "pass")
+        plan["scenes"][0]["characters"][0]["interaction_target"] = "prop_0"
+        with self.assertRaisesRegex(SceneValidationError, "Body action cannot declare"):
+            validate_scene_plan(plan, self.script, self.script_hash)
+
+    def test_hold_action_requires_resolvable_prop_target(self):
+        plan = json.loads(json.dumps(self.plan))
+        plan["scenes"][0]["characters"][0]["action"] = "hold"
+        plan["scenes"][0]["characters"][0]["interaction_target"] = None
+        with self.assertRaisesRegex(SceneValidationError, "requires a prop target"):
+            validate_scene_plan(plan, self.script, self.script_hash)
+
     def test_scene_count_must_match_approved_script(self):
         broken = json.loads(json.dumps(self.plan))
         broken["scenes"].append(dict(broken["scenes"][-1]))
