@@ -82,7 +82,7 @@
         "2"
       ],
       "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding.",
-      "evidence": "Task 3.1 complete; Task 3.2 complete after full offline CI Run #489 passed 185 tests on commit ad1994ad2417718bc4f22729c1ee90b6a4f05cd3. Stage remains in_progress; tasks 3.3 onward are gated and not started."
+      "evidence": "Tasks 3.1–3.7 are implemented and verified. Task 3.7 passed Stickman unit-test Run #135 and Make video validation Run #523 on commit 0ccab60dbbfe254c9e304e558cadcc3d0b3335af (207 tests in each suite); explicit Stage 3 gate approval is still required before proceeding to the next stage."
     },
     {
       "id": "4",
@@ -413,10 +413,10 @@
       "id": "3.7",
       "stage": 3,
       "title": "Keep live Wekoya comparisons and model requests behind explicit approval.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/stickman/live_approval.py; scripts/stickman/model_test.py; scripts/stickman/scene_generate.py; scripts/stickman/scene_benchmark.py; tests/test_stickman_live_approval.py; updated existing model/generator/benchmark regression tests; .github/workflows/make-video.yml; .github/workflows/stickman-model-comparison.yml; .github/workflows/stickman-scene-benchmark.yml; .github/workflows/stickman-wekoya-v2-comparison.yml; docs/stickman-master-architecture.md.",
+      "test_or_check": "Implemented and verified on commit 0ccab60dbbfe254c9e304e558cadcc3d0b3335af. Shared fail-closed gate requires exact STICKMAN_LIVE_API_APPROVED=YES before model probe, comparison, scene generation or benchmark requests. Manual workflows default the confirmation to false and only expose the approval environment value when the repository owner dispatches and confirms. Regression tests prove no request/probe/generator call occurs without approval and reject ambiguous values. Stickman unit-test Run #135 passed the full pytest suite: 207 passed in 6.45s; FFmpeg/font installation and Stickman compileall passed. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48171989389. Make video validation Run #523 passed compileall and all 207 offline unittest tests in 5.614s; video-generation job was skipped. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48171989429. No live provider request, production video job, schedule change, upload or publishing was executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {

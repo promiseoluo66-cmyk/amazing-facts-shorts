@@ -178,3 +178,18 @@ E. Verify full CI and then reconcile the ledger.
 - GitHub Actions Stickman unit-test Run #128 passed on commit `a28dfe6c0e3f4a23bbdad5e0bd982008f7ba6f21`: complete repository pytest suite, 202 passed in 6.80 seconds, plus Stickman module compilation. FFmpeg and DejaVu font installation succeeded. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48165452673
 - Make video validation Run #515 passed on the same commit: complete offline unittest suite, 202 passed in 5.115 seconds, including `test_real_mp4_render_passes_stickman_quality_gate`. The separate video-generation job was skipped. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48165452661
 - No schema, renderer, script, narration, audio, schedule, production pause, live provider, approval or upload behavior was changed. Graphify remains untouched.
+
+
+## Stage 3.7 — Explicit approval for live Wekoya requests
+
+**Status:** Complete — implementation and offline verification recorded on 2026-12-08.
+
+- Added `scripts/stickman/live_approval.py` as the single fail-closed approval check. Every live Wekoya request path now requires the exact environment value `STICKMAN_LIVE_API_APPROVED=YES`; missing, blank, or alternate values are rejected before network access.
+- Applied the guard to the one-shot model probe and comparison (`scripts/stickman/model_test.py`), production scene generation (`scripts/stickman/scene_generate.py`), and the production-path benchmark (`scripts/stickman/scene_benchmark.py`). The benchmark and lower-level request functions both check approval as defense in depth.
+- Added required, default-false manual confirmation inputs to all Wekoya comparison workflows and the Make video workflow. GitHub Actions only supplies the approval environment value when the repository owner manually dispatches the workflow and confirms the input. The Make video workflow checks this before paid work begins. Automatic/non-manual events cannot set the approval value.
+- Added `tests/test_stickman_live_approval.py` and updated existing mocked API tests to opt in explicitly. Tests cover blocked requests at every entry point, zero network/generator calls when blocked, and rejection of ambiguous approval values.
+- Existing one-request/no-retry behavior, request timeouts, secret environment handling, sanitized diagnostics, the production pause, and private owner-approved upload safeguards remain intact.
+- GitHub Actions Stickman unit-test Run #135 passed on implementation commit `0ccab60dbbfe254c9e304e558cadcc3d0b3335af`: 207 tests passed in 6.45 seconds; FFmpeg/font installation and Stickman compileall passed. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48171989389
+- Make video validation Run #523 passed on the same commit: compileall and all 207 offline unittest tests passed in 5.614 seconds. The video-generation job was skipped. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48171989429
+- No live Wekoya request, production video generation, schedule change, upload or publishing was executed. Graphify remains untouched.
+- Stage 3 remains `in_progress` until the owner explicitly approves the Stage 3 exit gate; Tasks 3.1–3.7 are complete.
