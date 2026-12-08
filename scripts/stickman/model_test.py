@@ -10,6 +10,8 @@ import time
 import urllib.error
 import urllib.request
 
+from scripts.stickman.live_approval import require_live_api_approval
+
 # Prevent pytest from collecting the production client module itself.
 __test__ = False
 
@@ -102,6 +104,7 @@ def test_model(model, api_key):
 
     if model not in CANDIDATE_MODELS:
         raise ValueError("Model is not in the approved candidate list")
+    require_live_api_approval()
     if not isinstance(api_key, str) or not api_key.strip():
         raise ValueError("WEKOYA_API_KEY is missing")
 
@@ -241,6 +244,7 @@ def test_model(model, api_key):
 
 def run_comparison(api_key=None):
     """Run one request for each candidate, sequentially, with no retries."""
+    require_live_api_approval()
     key = api_key if api_key is not None else os.environ.get("WEKOYA_API_KEY", "")
     if not isinstance(key, str) or not key.strip():
         raise ValueError("WEKOYA_API_KEY is missing")

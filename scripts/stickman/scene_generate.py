@@ -18,6 +18,8 @@ from jsonschema import Draft202012Validator, ValidationError
 
 from scripts.stickman.model_test import API_URL, CANDIDATE_MODELS, MAX_RESPONSE_BYTES
 from scripts.stickman.schema import load_scene_schema
+from scripts.stickman.live_approval import require_live_api_approval
+
 from scripts.stickman.validate import (
     MAX_SCRIPT_BYTES,
     SceneValidationError,
@@ -420,6 +422,7 @@ def generate_scene_plan(approved_script, script_sha256, api_key=None, model=None
     model = model or os.environ.get("STICKMAN_MODEL", "")
     if model not in ALLOWED_MODELS:
         raise ValueError("STICKMAN_MODEL must be an allow-listed model")
+    require_live_api_approval()
     key = api_key if api_key is not None else os.environ.get("WEKOYA_API_KEY", "")
     if not isinstance(key, str) or not key.strip():
         raise ValueError("WEKOYA_API_KEY is missing")

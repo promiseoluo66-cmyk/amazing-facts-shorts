@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 
 from scripts.stickman.model_test import CANDIDATE_MODELS
+from scripts.stickman.live_approval import require_live_api_approval
 from scripts.stickman.scene_generate import (
     MAX_COMPLETION_TOKENS,
     TIMEOUT_SECONDS,
@@ -235,6 +236,7 @@ def evaluate_one(model, api_key, approved_script=None, script_sha256=None):
 
 def run_benchmark(api_key=None, models=None):
     """Run exactly one sequential V2 request for each explicitly selected model."""
+    require_live_api_approval()
     key = api_key if api_key is not None else os.environ.get("WEKOYA_API_KEY", "")
     if not isinstance(key, str) or not key.strip():
         raise ValueError("WEKOYA_API_KEY is missing")
