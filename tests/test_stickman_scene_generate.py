@@ -21,8 +21,8 @@ def approved_script():
 
 def decisions(script):
     return {"scenes": [
-        {"i": i, "bg": "paper", "l": "center", "c": "static", "m": "none",
-         "a": True, "pose": "explaining", "face": "curious", "act": "point", "target": 0,
+        {"i": i, "bg": "paper", "l": "center",
+         "a": True, "face": "curious", "act": "point", "target": 0,
          "p": ["book", "lightning"], "x": ["arrow"]}
         for i, _ in enumerate(script["scenes"])
     ]}
@@ -84,13 +84,29 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertEqual(len(plan["scenes"]), 7)
         self.assertEqual(plan["scenes"][0]["props"][0]["kind"], "book")
         self.assertEqual(plan["scenes"][0]["connectors"][0]["kind"], "arrow")
-        self.assertEqual(plan["scenes"][0]["characters"][0]["pose"], "explaining")
+        self.assertEqual(plan["scenes"][0]["characters"][0]["pose"], "standing")
         self.assertEqual(plan["scenes"][0]["characters"][0]["action"], "point")
         self.assertEqual(plan["scenes"][0]["characters"][0]["interaction_target"], "prop_0")
         self.assertEqual(plan["scenes"][0]["props"][0]["id"], "prop_0")
         self.assertEqual(plan["scenes"][0]["props"][0]["layer"], 10)
         self.assertEqual(plan["scenes"][0]["characters"][0]["layer"], 20)
         self.assertEqual(plan["source_script_sha256"], self.digest)
+
+    def test_model_decision_schema_excludes_rig_geometry_and_render_controls(self):
+        properties = gen._decision_schema(7)["properties"]["scenes"]["items"]["properties"]
+        for forbidden in ("pose", "c", "m", "x_position", "y_position", "scale", "facing", "layer", "rotation"):
+            self.assertNotIn(forbidden, properties)
+        self.assertEqual(set(properties), {"i", "bg", "l", "a", "face", "act", "target", "p", "x"})
+
+    def test_python_owns_character_transforms_and_render_defaults(self):
+        plan = gen.materialize_scene_plan(decisions(self.script), self.script, self.digest)
+        scene = plan["scenes"][0]
+        character = scene["characters"][0]
+        self.assertEqual((character["x"], character["y"], character["scale"]), (0.5, 0.82, 0.9))
+        self.assertEqual((character["facing"], character["layer"]), ("right", 20))
+        self.assertEqual((scene["camera"], scene["motion"]), ("static", "none"))
+        self.assertEqual((scene["props"][0]["x"], scene["props"][0]["y"], scene["props"][0]["scale"], scene["props"][0]["layer"]), (0.5, 0.48, 0.9, 10))
+        self.assertEqual((scene["connectors"][0]["layer"], scene["connectors"][0]["color"]), (5, "accent"))
 
     def test_python_supplies_positions_and_optional_visual_defaults(self):
         data = decisions(self.script)
