@@ -51,6 +51,8 @@ def _valid_plan(script, digest):
                 "a": True,
                 "pose": "swimming",
                 "face": "curious",
+                "act": "idle",
+                "target": None,
                 "p": ["octopus"],
                 "x": [],
             }
