@@ -1,0 +1,110 @@
+# Stickman Master Architecture — Dual-Niche Proposal
+
+**Status:** Proposed architecture recorded 8 December 2026. No production code changes are authorised by this document. Technical reconciliation and owner approval are required before implementation.
+
+**Repository:** `promiseoluo66-cmyk/amazing-facts-shorts`
+
+## 1. Channel strategy and daily schedule
+
+The channel will use one consistent animated-stickman visual identity, voice and pacing across two core niches and one blended daily slot.
+
+| Slot | Content |
+|---|---|
+| 8:00 AM | Niche A — Dumb Criminals & Bizarre History (comedic storytelling) |
+| 12:00 PM | Niche B — Dark Psychology & Human Behavior (educational/relatable) |
+| 6:00 PM | Blended topic combining crime/history with psychology/behavior |
+
+The stickman design remains consistent. Hats, clothing details and props may change to fit each story (for example, a ski mask or cowboy hat).
+
+**Timezone must be fixed before workflow implementation.** GitHub Actions cron uses UTC. For Nigeria local time (WAT, UTC+1), the requested 08:00, 12:00 and 18:00 slots correspond to UTC cron hours 07:00, 11:00 and 17:00. A cron expression of `0 8,12,18 * * *` instead runs at 09:00, 13:00 and 19:00 in Nigeria. The workflow must explicitly use the owner's intended timezone.
+
+## 2. Phase 1 — Research and scripting
+
+### Tavily research
+- Use the `tavily-python` package and Tavily API.
+- Research a real, verifiable bizarre story appropriate to the scheduled slot.
+- Save source-backed raw research to the job's `current_story.txt`.
+- Preserve source URLs and evidence; do not treat an unsupported search snippet as a verified fact.
+
+### DeepSeek scripting
+- Use the `openai` Python package with the DeepSeek-compatible endpoint `https://api.deepseek.com`.
+- Read the research file and produce a fast-paced script targeting approximately 45 seconds.
+- Output validated JSON containing at minimum: `niche_category`, `scenes`, `dialogue`, `stickman_actions`, `stickman_props`, viral title, description and hashtags.
+- Validate claims and script structure before downstream generation. A script must not invent factual details beyond its evidence.
+
+## 3. Phase 2 — Pollinations image assets
+
+- Use Python `requests` and the account's Pollinations Seed-tier API credentials.
+- Load the credential only from `os.getenv("POLLINATIONS_API_KEY")` / GitHub Secrets.
+- Include the requested `nologo=true` parameter.
+- Respect the requested five-second delay between image requests.
+- Generate backgrounds and complex factual images; draw the recurring stickman programmatically for character consistency.
+- Verify the actual endpoint, authentication, Seed-tier allowance, parameter support, usage terms and free limits before enabling live calls. Do not assume the tier is unlimited or that a no-logo parameter is supported until verified.
+- Use timeouts, bounded retries, safe diagnostics and caching. Offline tests must mock provider calls.
+
+## 4. Phase 3 — Audio
+
+- Evaluate and integrate `edge-tts` for voice generation.
+- Generate MP3 narration and matching SRT subtitles from the approved script dialogue.
+- Verify subtitle timing against the actual generated audio; do not assume dialogue text alone provides accurate timings.
+- Preserve the existing Piper voice interface and working output until Edge-TTS passes quality, timing and regression tests. Avoid creating duplicate audio pipelines.
+
+## 5. Phase 4 — Continuous skeletal animation
+
+This is a hard requirement: no static slideshow output.
+
+- Evaluate PySpine, especially the newer PySpine V2 implementation, before building a custom rig.
+- If PySpine is unsuitable, implement a custom skeletal rig using the selected Python graphics runtime.
+- Draw the stickman consistently in code and attach clothing and props to named bone pivots.
+- Parse validated `stickman_actions` and animate appropriate bones for actions such as walking, waving, pointing, holding and interacting with props.
+- Render continuous movement at exactly 30 FPS.
+- Apply a Ken Burns pan/zoom treatment to factual still images where appropriate.
+- Verify movement through rendered frame sequences and actual MP4 playback, not only unit tests or static screenshots.
+
+## 6. Phase 5 — Assembly and quality checks
+
+- Produce a vertical 1080 × 1920 H.264 MP4 with narration and subtitles.
+- Use FFmpeg as the proven assembly and encoding foundation. Evaluate MoviePy only if it supplies a demonstrated capability that the existing FFmpeg path cannot provide; avoid duplicate assembly implementations.
+- Preserve the repository's existing output contract and fail-closed quality checks.
+- Require measured checks for duration, dimensions, frame rate, audio, subtitles and valid video output.
+- The target runtime is approximately 45 seconds and must remain within the existing YouTube Shorts duration constraints.
+
+## 7. Phase 6 — Scheduling and YouTube delivery
+
+- Add the requested daily orchestration only after timezone, concurrency, duplicate protection and failure handling are settled.
+- Each scheduled run must derive its niche from the intended local-time slot, not rely on an ambiguous UTC hour.
+- Reuse the existing YouTube uploader and approval safeguards where possible.
+- The proposal requests Public YouTube Shorts uploads. This is a change from the repository's existing owner-approval/private-upload safeguard. Public auto-upload is **not authorised by this document** and must remain disabled until the owner explicitly approves that change after reviewing the complete workflow and safeguards.
+- Load Tavily, DeepSeek, Pollinations and YouTube credentials only from GitHub Secrets/environment variables. Never commit or print secrets.
+
+## 8. Proposed code organisation and integration boundary
+
+The proposal requests a dedicated `stickman_pipeline/` subfolder and explicitly prohibits breaking existing features.
+
+The exact location is not yet settled. The repository already has an Engine V2 package under `scripts/stickman/`, including `scripts/stickman/pipeline.py`, rendering, validation and QC. Before creating a new directory, inspect the current branch and map the responsibilities. The implementation must avoid two competing orchestrators or duplicate renderers.
+
+Preferred integration principles:
+- Preserve the existing topic/script/fact-check and media output contracts where they remain suitable.
+- Reuse the existing Stickman Engine V2 renderer, validator, QC and FFmpeg path where they pass the new requirements.
+- Keep new niche research, story selection and dual-slot scheduling isolated from unrelated existing workflows.
+- Do not overwrite or remove existing workflows, Graphify, approval controls or working features.
+- Do not create duplicate entry points or a parallel pipeline merely to satisfy a folder name. If a dedicated `stickman_pipeline/` package is retained, it must be a thin, clearly owned extension that delegates to existing components rather than duplicating them.
+
+## 9. Reconciliation items before implementation
+
+These are engineering checks, not changes to the user's intended creative strategy:
+
+1. Confirm whether the schedule means Nigeria local time (08:00, 12:00, 18:00 WAT) or UTC.
+2. Inspect the latest repository state and decide the exact location and ownership of the requested `stickman_pipeline/` folder without duplicating `scripts/stickman/pipeline.py`.
+3. Compare direct DeepSeek API use with the existing Wekoya Bridge integration, including current credentials, model availability, cost and free-tier assumptions. Do not silently replace the working integration.
+4. Verify current Pollinations Seed-tier endpoint, key handling, `nologo` support, rate limits and free allowance.
+5. Verify Edge-TTS availability, voice choice, subtitle timing and reliability in GitHub Actions.
+6. Run an isolated PySpine V2 compatibility experiment before deciding whether to adopt it or write a custom rig.
+7. Compare MoviePy with the existing FFmpeg assembly and keep only one authoritative assembly path.
+8. Reconcile the requested Public auto-upload with the existing manual approval/private-upload safety gate. No public publishing without explicit approval.
+9. Confirm that three complete videos per day can fit the repository's actual GitHub Actions minutes, concurrency and free service limits. Do not promise three completed uploads until measured end-to-end runs prove it.
+
+## 10. Approval and change log
+
+- 2026-12-08 — User supplied this dual-niche master architecture. Recorded as a proposal for review; no code, workflow, API, upload or publishing changes were made.
+- The user requires every subsequently agreed architecture decision and every completed task to be recorded in this GitHub project documentation.
