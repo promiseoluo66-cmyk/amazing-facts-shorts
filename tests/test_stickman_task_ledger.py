@@ -47,16 +47,22 @@ class StickmanTaskLedgerTests(unittest.TestCase):
         for node in stages:
             visit(node)
 
-    def test_stage2_completion_and_stage3_gate_are_evidence_backed(self):
+    def test_stage2_and_stage3_completion_are_evidence_backed(self):
         stages = {stage["id"]: stage for stage in self.data["stages"]}
         tasks = {task["id"]: task for task in self.data["tasks"]}
         self.assertEqual(stages["2"]["status"], "complete")
         self.assertIn("run #471", stages["2"]["evidence"])
         self.assertTrue(all(tasks[f"2.{i}"]["status"] == "complete" for i in range(1, 11)))
-        self.assertEqual(stages["3"]["status"], "in_progress")
+        self.assertEqual(stages["3"]["status"], "complete")
+        self.assertIn("Run #142", stages["3"]["evidence"])
+        self.assertIn("Run #536", stages["3"]["evidence"])
+        self.assertIn("owner in chat", stages["3"]["evidence"])
         self.assertEqual(stages["3"]["name"], "Visual scene planning with Wekoya DeepSeek")
         self.assertEqual(stages["4"]["name"], "Pollinations image and sprite asset engine")
         self.assertEqual(tasks["3.1"]["status"], "complete")
+        self.assertIn("scripts/generate_script.py", tasks["3.7"]["implementation_files"])
+        self.assertIn("scripts/pick_topic.py", tasks["3.7"]["implementation_files"])
+        self.assertIn("Run #142", tasks["3.7"]["test_or_check"])
         self.assertEqual(tasks["3.2"]["status"], "complete")
         self.assertIn("Run #489", tasks["3.2"]["test_or_check"])
         self.assertIn("ad1994ad2417718bc4f22729c1ee90b6a4f05cd3", tasks["3.2"]["test_or_check"])
