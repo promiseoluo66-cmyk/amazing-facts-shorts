@@ -56,7 +56,7 @@ def search(query, key, domains=None):
         if not url or not isinstance(content, str) or not content.strip() or url in seen:
             continue
         seen.add(url)
-        results.append((url, content.strip())))
+        results.append((url, content.strip()))
     return results
 
 
