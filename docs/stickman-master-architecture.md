@@ -180,6 +180,16 @@ E. Verify full CI and then reconcile the ledger.
 - No schema, renderer, script, narration, audio, schedule, production pause, live provider, approval or upload behavior was changed. Graphify remains untouched.
 
 
+
+### Final acceptance review — 2026-12-08
+
+**Acceptance status: blocked pending two workflow safeguards.** The Stickman client functions and four updated workflows listed above enforce explicit owner approval. However, the repository still contains two pre-existing manual workflows that can make live Wekoya requests without this confirmation:
+
+- `.github/workflows/wekoya-minimal-probe.yml` — `workflow_dispatch` has no confirmation input and sends a direct `curl` POST to the Wekoya chat-completions endpoint (lines 4, 26, 30–31).
+- `.github/workflows/wekoya-diagnostic.yml` — `workflow_dispatch` has no confirmation input and invokes `scripts/factcheck.py` with the Wekoya secret (lines 4, 21–22, 45); the fact-check client performs its HTTP request at `scripts/factcheck.py:260`.
+
+Both paths must require explicit repository-owner confirmation, and their request clients/workflows need offline regression coverage proving that the default path sends no network request. Until then, Stage 3 exit approval is withheld. This review made documentation-only changes; no live API requests were sent.
+
 ## Stage 3.7 — Explicit approval for live Wekoya requests
 
 **Status:** Complete — implementation and offline verification recorded on 2026-12-08.
