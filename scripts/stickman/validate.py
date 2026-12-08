@@ -159,6 +159,22 @@ def validate_scene_plan(plan, approved_script, source_script_sha256):
             "script_scene_index values must cover every approved scene exactly once in order"
         )
 
+    for scene_index, scene in enumerate(visual_scenes):
+        prop_ids = [prop["id"] for prop in scene["props"]]
+        if len(prop_ids) != len(set(prop_ids)):
+            raise SceneValidationError("Scene %d contains duplicate prop IDs" % scene_index)
+        for character in scene["characters"]:
+            target = character["interaction_target"]
+            action = character["action"]
+            if action == "idle" and target is not None:
+                raise SceneValidationError("Idle character cannot have an interaction target")
+            if action != "idle" and target is None:
+                raise SceneValidationError("Active character action requires an interaction target")
+            if target is not None and target not in prop_ids:
+                raise SceneValidationError("Character interaction target does not resolve to a scene prop")
+        layers = [item["layer"] for item in scene["props"] + scene["characters"] + scene["connectors"]]
+        if any(isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= 100 for v in layers):
+            raise SceneValidationError("Scene layer values must be integers from 0 to 100")
     return {
         "verdict": "pass",
         "schema_version": SCHEMA_VERSION,
