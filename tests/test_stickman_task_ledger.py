@@ -58,7 +58,7 @@ class StickmanTaskLedgerTests(unittest.TestCase):
         self.assertEqual(stages["4"]["name"], "Pollinations image and sprite asset engine")
         self.assertEqual(tasks["3.1"]["status"], "complete")
         self.assertEqual(tasks["3.2"]["status"], "complete")
-        self.assertIn("run #489", tasks["3.2"]["test_or_check"])
+        self.assertIn("Run #489", tasks["3.2"]["test_or_check"])
         self.assertIn("ad1994ad2417718bc4f22729c1ee90b6a4f05cd3", tasks["3.2"]["test_or_check"])
         self.assertIn("185 tests", tasks["3.2"]["test_or_check"])
         self.assertIn("real MP4 render integration test passed", tasks["3.2"]["test_or_check"])
