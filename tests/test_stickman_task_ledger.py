@@ -63,6 +63,8 @@ class StickmanTaskLedgerTests(unittest.TestCase):
         self.assertIn("scripts/generate_script.py", tasks["3.7"]["implementation_files"])
         self.assertIn("scripts/pick_topic.py", tasks["3.7"]["implementation_files"])
         self.assertIn("Run #142", tasks["3.7"]["test_or_check"])
+        self.assertIn("Final acceptance self-review", tasks["3.7"]["review"])
+        self.assertNotIn("pending explicit owner review", tasks["3.7"]["review"])
         self.assertEqual(tasks["3.2"]["status"], "complete")
         self.assertIn("Run #489", tasks["3.2"]["test_or_check"])
         self.assertIn("ad1994ad2417718bc4f22729c1ee90b6a4f05cd3", tasks["3.2"]["test_or_check"])
