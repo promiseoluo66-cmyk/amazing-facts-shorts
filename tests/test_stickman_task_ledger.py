@@ -60,6 +60,8 @@ class StickmanTaskLedgerTests(unittest.TestCase):
         self.assertEqual(tasks["3.2"]["status"], "complete")
         self.assertIn("run #489", tasks["3.2"]["test_or_check"])
         self.assertIn("ad1994ad2417718bc4f22729c1ee90b6a4f05cd3", tasks["3.2"]["test_or_check"])
+        self.assertIn("185 tests", tasks["3.2"]["test_or_check"])
+        self.assertIn("real MP4 render integration test passed", tasks["3.2"]["test_or_check"])
         self.assertIn("regression tests", tasks["3.1"]["test_or_check"])
 
     def test_safety_gates_and_source_documents(self):
