@@ -123,3 +123,33 @@ These are engineering checks, not changes to the user's intended creative strate
 
 
 - 2026-12-08 — Stage 1.7 ledger artifacts and regression tests were committed. Dependency structure and source references were checked through repository reads; the full offline test/CI gate remains pending because no Actions run was triggered for the API-created commit and this runtime could not clone the repository. No production behavior changed.
+
+
+## Stage 3.3 — Story-driven character actions (in progress)
+
+**Boundary:** Expand the validated scene plan's bounded action vocabulary and render each selected action as a distinct supported pose. This is discrete per-scene action selection, not continuous skeletal animation; continuous frame-by-frame movement belongs to later animation stages.
+
+### Preserve the working foundation
+- Keep the Engine V2 schema, validator, deterministic Pillow/FFmpeg renderer, and Wekoya compact-response adapter. Do not create a second renderer or orchestration path.
+- Approved narration, scene text, script digest, word timings and audio remain immutable.
+- Existing poses include standing, walking, running, sitting, lying, swimming, pointing, celebrating, thinking, explaining, waving, shrugging, crouching, climbing and holding.
+- Current interaction actions (`point`, `hold`, `touch`, `present`) currently require a prop target. Stage 3.3 must distinguish ordinary body actions from genuine object interactions.
+
+### Acceptance criteria
+1. Define a documented allow-listed story-action vocabulary. No free-form model instructions, executable code, file paths or arbitrary assets.
+2. Use one deterministic action-to-pose resolver in the existing renderer.
+3. Require a target only for actions that truly need an object (such as hold/touch). Pointing and presenting must also work without a prop; when a target is supplied it must resolve to a prop in that scene.
+4. Reject dangling targets and invalid action/target combinations before rendering.
+5. Add tests proving each supported action has an intentional, visible result and invalid inputs fail closed.
+6. Keep compact model decisions and Python-owned geometry, IDs and layers.
+7. Do not change scripts, narration, schedule, pause state, approval gates or upload behavior.
+8. Run focused tests and the full offline CI suite. Task 3.3 is complete only when the final implementation commit has passing CI evidence.
+
+### Implementation sequence
+A. Lock vocabulary and target semantics in contract tests.
+B. Update compact decision schema and Python materialization.
+C. Add the single renderer mapping and behavior.
+D. Add semantic and visual regression tests.
+E. Verify full CI and then reconcile the ledger.
+
+**Safety:** No live Wekoya requests, production dispatch, schedule changes, merge/deploy, YouTube upload or publishing in this task.
