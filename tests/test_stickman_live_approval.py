@@ -20,6 +20,21 @@ def approved_script():
     }
 
 
+class _FakeResponse:
+    status = 200
+    headers = {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self, size=-1):
+        body = json.dumps({"choices": [{"message": {"content": "{\\"ok\\":true}"}}]})
+        return body.encode("utf-8")[:size]
+
+
 class LiveWekoyaApprovalTests(unittest.TestCase):
     def setUp(self):
         self.no_approval = patch.dict(os.environ, {"STICKMAN_LIVE_API_APPROVED": ""})
@@ -39,7 +54,7 @@ class LiveWekoyaApprovalTests(unittest.TestCase):
         request.assert_not_called()
 
     def test_model_probe_blocks_before_network_without_approval(self):
-        with patch("scripts.stickman.model_test.urllib.request.urlopen") as request:
+        with patch("scripts.stickman.model_test.urllib.request.urlopen", return_value=_FakeResponse()) as request:
             with self.assertRaisesRegex(ValueError, "explicit approval"):
                 model_test.test_model(model_test.CANDIDATE_MODELS[0], "test-key")
         request.assert_not_called()
@@ -51,7 +66,7 @@ class LiveWekoyaApprovalTests(unittest.TestCase):
         probe.assert_not_called()
 
     def test_scene_benchmark_blocks_before_generator_without_approval(self):
-        with patch("scripts.stickman.scene_benchmark.generate_scene_plan") as generator:
+        with patch("scripts.stickman.scene_benchmark.generate_scene_plan", return_value=(None, {})) as generator:
             with self.assertRaisesRegex(ValueError, "explicit approval"):
                 scene_benchmark.run_benchmark(api_key="test-key")
         generator.assert_not_called()
