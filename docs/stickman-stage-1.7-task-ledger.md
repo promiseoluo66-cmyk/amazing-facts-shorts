@@ -1,6 +1,6 @@
 # Stickman Master Task Ledger — Stage 1.7
 
-**Stage 1.7:** canonical task inventory and execution gates. **Branch:** `docs/stickman-completion-roadmap`. **Baseline:** `38bd8ddcd5cf792b5d288a3206a29dc517562a4d`.
+**Stage 1.7:** ledger implementation committed; offline test/CI gate remains pending. **Branch:** `docs/stickman-completion-roadmap`. **Baseline:** `38bd8ddcd5cf792b5d288a3206a29dc517562a4d`.
 
 ## Rules
 
