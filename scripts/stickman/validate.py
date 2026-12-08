@@ -166,10 +166,12 @@ def validate_scene_plan(plan, approved_script, source_script_sha256):
         for character in scene["characters"]:
             target = character["interaction_target"]
             action = character["action"]
-            if action == "idle" and target is not None:
-                raise SceneValidationError("Idle character cannot have an interaction target")
-            if action != "idle" and target is None:
-                raise SceneValidationError("Active character action requires an interaction target")
+            required_target_actions = {"hold", "touch"}
+            optional_target_actions = {"point", "present"}
+            if action in required_target_actions and target is None:
+                raise SceneValidationError("Object interaction action requires a prop target")
+            if action not in required_target_actions | optional_target_actions and target is not None:
+                raise SceneValidationError("Body action cannot declare an interaction target")
             if target is not None and target not in prop_ids:
                 raise SceneValidationError("Character interaction target does not resolve to a scene prop")
         layers = [item["layer"] for item in scene["props"] + scene["characters"] + scene["connectors"]]
