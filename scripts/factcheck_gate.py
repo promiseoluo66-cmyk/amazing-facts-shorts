@@ -3,6 +3,8 @@ import json
 import os
 import re
 import sys
+import hashlib
+from script_contract import validate_facts
 
 def stop(reason):
     print("BLOCKED: " + reason)
@@ -19,8 +21,19 @@ except Exception as exc:
     stop("could not read script or fact-check result: " + type(exc).__name__)
 
 facts=open("output/facts.txt", encoding="utf-8").read().strip()
-if len(facts) < 300 or len(re.findall(r"https?://", facts)) < 2:
-    stop("source material is missing or fewer than two source links were provided")
+try:
+    source_records = validate_facts(facts)
+except ValueError as exc:
+    stop(str(exc))
+if script.get("contract_version") != "1.0":
+    stop("script does not satisfy the Stage 2 versioned contract")
+digest = hashlib.sha256(facts.strip().encode("utf-8")).hexdigest()
+if script.get("research_digest") != digest:
+    stop("source evidence digest does not match this job's facts")
+if script.get("source_urls") != [s["url"] for s in source_records]:
+    stop("script source URLs do not match research evidence")
+if script.get("target_duration_seconds") != 45:
+    stop("script target duration must be 45 seconds")
 if not check.get("ran"):
     stop("automatic fact-check did not complete: " + str(check.get("reason", "unknown reason")))
 narration=str(script.get("narration", "")).strip()

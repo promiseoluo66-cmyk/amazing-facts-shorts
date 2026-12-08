@@ -5,6 +5,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from script_contract import canonical_url, manifest
 
 API_URL = "https://api.tavily.com/search"
 GOOD_DOMAINS = [
@@ -50,14 +51,12 @@ def search(query, key, domains=None):
     for item in data.get("results", []):
         if not isinstance(item, dict):
             continue
-        url = item.get("url", "")
+        url = canonical_url(item.get("url", ""))
         content = item.get("content", "")
-        if not isinstance(url, str) or not re.match(r"^https?://", url):
-            continue
-        if not isinstance(content, str) or not content.strip() or url in seen:
+        if not url or not isinstance(content, str) or not content.strip() or url in seen:
             continue
         seen.add(url)
-        results.append((url, content.strip()))
+        results.append((url, content.strip())
     return results
 
 

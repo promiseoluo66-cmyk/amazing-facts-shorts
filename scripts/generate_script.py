@@ -3,12 +3,18 @@ import json
 import os
 import re
 import sys
-import time
 import urllib.error
 import urllib.request
 
 API_URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
-MODEL = "deepseek-v4.1-flash"
+APPROVED_MODELS = {"deepseek-v4.1-flash"}
+MODEL = os.environ.get("WEKOYA_SCRIPT_MODEL", "deepseek-v4.1-flash").strip()
+if MODEL not in APPROVED_MODELS:
+    raise RuntimeError("Model is not in the approved allow-list")
+MAX_MODEL_REQUESTS = 3
+MAX_RESPONSE_BYTES = 65536
+API_CALLS = 0
+from script_contract import attach_contract, validate_facts
 
 SYSTEM_PROMPT = """You write scripts for YouTube Shorts on Amazing Facts Explained. Output exactly one JSON object. Required keys: title, hook, narration, topic_word, emphasis, scenes, hashtags, claims_to_verify, used_sources. Narration should preferably be 95–115 words, plain spoken English, and include the hook as its first sentence. Scenes must contain 7–9 objects in spoken order, each with text and visual. Scene texts joined with spaces are the complete narration. topic_word must be one lowercase word; a single hyphenated compound is allowed (for example, deep-sea), but never include spaces. Each visual must start with topic_word and add one or two useful search terms. Emphasis is 4–6 short phrases copied exactly from narration. Hashtags is an array of 4 starting with #. claims_to_verify is a list of factual claims. used_sources is a list of short paraphrases of the supplied source facts. Every factual claim in the narration must be supported by the supplied source facts. Do not guess or generalize beyond them. Match the strength of sources. If source facts are too thin for 95 words, write a shorter script rather than adding unsupported claims. Prefer dramatic footage and close-ups. Avoid ambiguous topic words when a clearer one exists. Use comparisons carefully: when sources say two things share a pigment class or category (for example, carotenoids occur in both leaves and carrots), say "the same type of pigment" or "the same pigment group"; do not imply the exact chemical compounds are identical unless a source explicitly confirms that. Tone: sharp, curious friend; conversational and playful; no grand or poetic phrasing. Open a curiosity loop in the first two lines. The hook must be exactly true and not exaggerated. Never start with Did you know, Have you ever wondered or Here is why. Use short sentences and concrete details. Put the biggest surprising number or fact in its own short sentence. Avoid filler transitions and the words fascinating, amazing, incredible and wonder. End with a concrete fact or callback, never a question. Do not add like, follow or subscribe lines. Output JSON only."""
 
@@ -98,46 +104,30 @@ def get_content(data):
         content = "\n".join(str(p.get("text", "")) for p in content if isinstance(p, dict))
     return content
 
-def call_model(messages, key, max_attempts=6):
-    payload = json.dumps({"model": MODEL, "messages": messages, "max_tokens": 8000},
+def call_model(messages, key, max_attempts=1):
+    """Make one bounded provider request; never retry or persist raw provider output."""
+    global API_CALLS
+    if API_CALLS >= MAX_MODEL_REQUESTS:
+        raise RuntimeError("Model request budget exceeded")
+    API_CALLS += 1
+    payload = json.dumps({"model": MODEL, "messages": messages, "max_tokens": 3500},
                          ensure_ascii=False).encode("utf-8")
-    retryable = {408, 409, 425, 429, 500, 502, 503, 504}
-    last_error = "unknown provider error"
-    for attempt in range(1, max_attempts + 1):
-        req = urllib.request.Request(API_URL, data=payload, headers={
-            "Authorization": "Bearer " + key,
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-        }, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=180) as response:
-                result = json.load(response)
-                if not isinstance(result, dict):
-                    raise ValueError("Provider returned invalid JSON")
-                with open("output/raw-response.json", "w", encoding="utf-8") as handle:
-                    json.dump(result, handle, indent=2, ensure_ascii=False)
-                return get_content(result), attempt
-        except urllib.error.HTTPError as exc:
-            body = exc.read().decode("utf-8", errors="replace")
-            try:
-                parsed = json.loads(body)
-                details = (parsed.get("error") or {}).get("message", body)
-            except Exception:
-                details = body
-            last_error = "HTTP %s: %s" % (exc.code, str(details)[:300])
-            if exc.code not in retryable:
-                break
-        except (urllib.error.URLError, TimeoutError) as exc:
-            last_error = "Network error: " + type(exc).__name__
-        except Exception as exc:
-            last_error = type(exc).__name__ + ": " + str(exc)[:250]
-            break
-        if attempt < max_attempts:
-            delay = min(60, 10 * attempt)
-            print("Model attempt %d/%d failed (%s); retrying in %ds" %
-                  (attempt, max_attempts, last_error, delay), flush=True)
-            time.sleep(delay)
-    raise RuntimeError("Model provider failed after %d attempts: %s" % (attempt, last_error))
+    req = urllib.request.Request(API_URL, data=payload, headers={
+        "Authorization": "Bearer " + key, "Content-Type": "application/json",
+        "Accept": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=90) as response:
+            body = response.read(MAX_RESPONSE_BYTES + 1)
+        if len(body) > MAX_RESPONSE_BYTES:
+            raise RuntimeError("Model response exceeded the 64 KiB limit")
+        result = json.loads(body.decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("Provider returned invalid JSON")
+        return get_content(result), 1
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError("Model provider returned HTTP %d; no retry made" % exc.code)
+    except (urllib.error.URLError, TimeoutError):
+        raise RuntimeError("Model request failed due to network/timeout; no retry made")
 
 def main():
     os.makedirs("output", exist_ok=True)
@@ -152,13 +142,18 @@ def main():
         fail("TOPIC input is empty")
     if len(facts) < 300:
         fail("Source facts are missing or shorter than 300 characters")
-    url_count = len(re.findall(r"https?://", facts))
-    if url_count < 2:
-        fail("Source facts contain %d URL(s); at least two source URLs are required" % url_count)
+    try:
+        sources = validate_facts(facts)
+    except ValueError as exc:
+        fail(str(exc))
+    url_count = len(sources)
+    niche = os.environ.get("NICHE", "general").strip()
+    slot = os.environ.get("SLOT", "manual").strip()
+    topic_id = os.environ.get("TOPIC_ID", "").strip()
 
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": "Topic: " + topic + "\n\nVerified source facts:\n" + facts},
+        {"role": "user", "content": "Topic: " + topic + "\nNiche: " + niche + "\nSlot: " + slot + "\n\nVerified source facts:\n" + facts},
     ]
     try:
         content, attempts = call_model(messages, key)
@@ -178,7 +173,7 @@ def main():
             attempts += used
             obj = first_json(repaired)
         words = len(str(obj.get("narration", "")).split())
-        for _ in range(2):
+        for _ in range(1):
             if 85 <= words <= 125:
                 break
             messages.extend([
@@ -193,6 +188,11 @@ def main():
             words = len(str(obj.get("narration", "")).split())
 
         obj = validate_script(obj)
+        obj, evidence = attach_contract(obj, facts, topic, niche, slot, topic_id)
+        with open("output/research.json.tmp", "w", encoding="utf-8") as handle:
+            json.dump(evidence, handle, indent=2, ensure_ascii=False)
+            handle.write("\\n")
+        os.replace("output/research.json.tmp", "output/research.json")
         temporary = "output/script.json.tmp"
         with open(temporary, "w", encoding="utf-8") as handle:
             json.dump(obj, handle, indent=2, ensure_ascii=False)
