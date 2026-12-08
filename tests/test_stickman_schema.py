@@ -117,5 +117,162 @@ class StickmanSceneSchemaTests(unittest.TestCase):
         self.assertTrue(list(validator.iter_errors(too_many_scenes)))
 
 
+    @unittest.skipUnless(Draft202012Validator is not None, "jsonschema package is not installed in this environment")
+    def test_every_schema_field_is_declared_and_requiredness_is_explicit(self):
+        expected = {
+            "root": ({"schema_version", "source_script_sha256", "scenes"},
+                     {"schema_version", "source_script_sha256", "scenes"}),
+            "scene": ({"script_scene_index", "background", "layout", "camera", "motion",
+                       "characters", "props", "connectors"},
+                      {"script_scene_index", "background", "layout", "camera", "motion",
+                       "characters", "props", "connectors"}),
+            "character": ({"pose", "expression", "x", "y", "scale", "facing", "action",
+                           "interaction_target", "layer"},
+                          {"pose", "expression", "x", "y", "scale", "facing", "action",
+                           "interaction_target", "layer"}),
+            "prop": ({"kind", "x", "y", "scale", "rotation", "color", "id", "layer"},
+                     {"kind", "x", "y", "scale", "id", "layer"}),
+            "connector": ({"kind", "from_x", "from_y", "to_x", "to_y", "color", "layer"},
+                          {"kind", "from_x", "from_y", "to_x", "to_y", "color", "layer"}),
+        }
+        actual = {
+            "root": self.schema["properties"],
+            **{name: self.schema["$defs"][name]["properties"]
+               for name in ("scene", "character", "prop", "connector")},
+        }
+        documents = valid_document()
+        documents["scenes"][0]["connectors"] = [{
+            "kind": "arrow", "from_x": 0.2, "from_y": 0.3,
+            "to_x": 0.7, "to_y": 0.8, "color": "accent", "layer": 15,
+        }]
+        samples = {
+            "root": documents,
+            "scene": documents["scenes"][0],
+            "character": documents["scenes"][0]["characters"][0],
+            "prop": documents["scenes"][0]["props"][0],
+            "connector": documents["scenes"][0]["connectors"][0],
+        }
+        validator = Draft202012Validator(self.schema)
+        for name, (fields, required) in expected.items():
+            with self.subTest(object=name):
+                self.assertEqual(set(actual[name]), fields)
+                schema_required = (
+                    set(self.schema.get("required", [])) if name == "root"
+                    else set(self.schema["$defs"][name].get("required", []))
+                )
+                self.assertEqual(schema_required, required)
+                self.assertTrue(required.issubset(samples[name]))
+                for field in required:
+                    broken = __import__("copy").deepcopy(documents)
+                    target = {
+                        "root": broken,
+                        "scene": broken["scenes"][0],
+                        "character": broken["scenes"][0]["characters"][0],
+                        "prop": broken["scenes"][0]["props"][0],
+                        "connector": broken["scenes"][0]["connectors"][0],
+                    }[name]
+                    del target[field]
+                    self.assertTrue(list(validator.iter_errors(broken)),
+                                    "%s.%s unexpectedly accepted when missing" % (name, field))
+
+    @unittest.skipUnless(Draft202012Validator is not None, "jsonschema package is not installed in this environment")
+    def test_every_enum_field_accepts_all_allowlisted_values_and_rejects_unknown_values(self):
+        import copy
+
+        document = valid_document()
+        document["scenes"][0]["connectors"] = [{
+            "kind": "arrow", "from_x": 0.2, "from_y": 0.3,
+            "to_x": 0.7, "to_y": 0.8, "color": "accent", "layer": 15,
+        }]
+        validator = Draft202012Validator(self.schema)
+        cases = [
+            ("scene", document["scenes"][0]),
+            ("character", document["scenes"][0]["characters"][0]),
+            ("prop", document["scenes"][0]["props"][0]),
+            ("connector", document["scenes"][0]["connectors"][0]),
+        ]
+        for object_name, sample in cases:
+            properties = self.schema["$defs"][object_name]["properties"]
+            for field, definition in properties.items():
+                if "enum" not in definition:
+                    continue
+                for value in definition["enum"]:
+                    candidate = copy.deepcopy(document)
+                    target = {
+                        "scene": candidate["scenes"][0],
+                        "character": candidate["scenes"][0]["characters"][0],
+                        "prop": candidate["scenes"][0]["props"][0],
+                        "connector": candidate["scenes"][0]["connectors"][0],
+                    }[object_name]
+                    target[field] = value
+                    self.assertEqual(list(validator.iter_errors(candidate)), [],
+                                     "%s.%s rejected allowed value %r" % (object_name, field, value))
+                candidate = copy.deepcopy(document)
+                target = {
+                    "scene": candidate["scenes"][0],
+                    "character": candidate["scenes"][0]["characters"][0],
+                    "prop": candidate["scenes"][0]["props"][0],
+                    "connector": candidate["scenes"][0]["connectors"][0],
+                }[object_name]
+                target[field] = "__not_allowlisted__"
+                self.assertTrue(list(validator.iter_errors(candidate)),
+                                "%s.%s accepted an unknown enum value" % (object_name, field))
+
+    @unittest.skipUnless(Draft202012Validator is not None, "jsonschema package is not installed in this environment")
+    def test_all_coordinate_endpoints_and_interaction_ids_enforce_their_contracts(self):
+        import copy
+
+        document = valid_document()
+        document["scenes"][0]["connectors"] = [{
+            "kind": "arrow", "from_x": 0.2, "from_y": 0.3,
+            "to_x": 0.7, "to_y": 0.8, "color": "accent", "layer": 15,
+        }]
+        validator = Draft202012Validator(self.schema)
+        coordinate_targets = [
+            ("character", "x"), ("character", "y"),
+            ("prop", "x"), ("prop", "y"),
+            ("connector", "from_x"), ("connector", "from_y"),
+            ("connector", "to_x"), ("connector", "to_y"),
+        ]
+        for object_name, field in coordinate_targets:
+            for value in (0, 1):
+                candidate = copy.deepcopy(document)
+                target = {
+                    "character": candidate["scenes"][0]["characters"][0],
+                    "prop": candidate["scenes"][0]["props"][0],
+                    "connector": candidate["scenes"][0]["connectors"][0],
+                }[object_name]
+                target[field] = value
+                self.assertEqual(list(validator.iter_errors(candidate)), [],
+                                 "%s.%s rejected boundary %s" % (object_name, field, value))
+            for value in (-0.001, 1.001):
+                candidate = copy.deepcopy(document)
+                target = {
+                    "character": candidate["scenes"][0]["characters"][0],
+                    "prop": candidate["scenes"][0]["props"][0],
+                    "connector": candidate["scenes"][0]["connectors"][0],
+                }[object_name]
+                target[field] = value
+                self.assertTrue(list(validator.iter_errors(candidate)),
+                                "%s.%s accepted out-of-range value %s" % (object_name, field, value))
+
+        for target_value in [None] + ["prop_%d" % index for index in range(8)]:
+            candidate = copy.deepcopy(document)
+            candidate["scenes"][0]["characters"][0]["interaction_target"] = target_value
+            self.assertEqual(list(validator.iter_errors(candidate)), [])
+        for target_value in ("prop_8", "prop_x", "", 0):
+            candidate = copy.deepcopy(document)
+            candidate["scenes"][0]["characters"][0]["interaction_target"] = target_value
+            self.assertTrue(list(validator.iter_errors(candidate)))
+
+        for prop_id in ("prop_%d" % index for index in range(8)):
+            candidate = copy.deepcopy(document)
+            candidate["scenes"][0]["props"][0]["id"] = prop_id
+            self.assertEqual(list(validator.iter_errors(candidate)), [])
+        candidate = copy.deepcopy(document)
+        candidate["scenes"][0]["props"][0]["id"] = "prop_8"
+        self.assertTrue(list(validator.iter_errors(candidate)))
+
+
 if __name__ == "__main__":
     unittest.main()
