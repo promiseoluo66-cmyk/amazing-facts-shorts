@@ -131,6 +131,7 @@ def build_request_payload(approved_script, model):
         "motion, one story action and optional actor pose/expression, up to 3 listed props and up to 2 connector "
         "types. Connectors may only link adjacent props: choose no more than max(0, prop_count - 1) "
         "connectors. If there are zero or one props, the connector list must be empty. "
+        "Body actions (walk, wave, sit, stand, run, swim, crouch, climb, celebrate, think, lie, shrug) do not use a prop target. Hold and touch require a target; point and present may optionally target a listed prop. Idle has no target. " +
         "Use connectors only when a clear visual relationship exists. Use the script sentence "
         "and visual hint to make distinct, meaningful choices. "
         "Never add facts, narration, captions, labels, markdown, or extra keys. Preserve every index. "
