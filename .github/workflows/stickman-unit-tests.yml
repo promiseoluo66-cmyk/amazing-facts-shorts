@@ -17,6 +17,7 @@ on:
       - stickman-engine
       - scene-generation-v2
       - integrate/stickman-engine-2
+      - docs/stickman-completion-roadmap
     paths:
       - "scripts/stickman/**"
       - "tests/test_stickman_*.py"
