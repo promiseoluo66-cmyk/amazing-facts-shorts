@@ -159,7 +159,7 @@ A passing technical report is not a substitute for owner review of the rendered 
 - [x] 1.2 Map all existing Stickman source files, schemas, tests, workflows and output contracts. Evidence: [Stage 1.2 inventory](stickman-stage-1.2-inventory.md); dedicated package boundary: [stickman_pipeline/README.md](../stickman_pipeline/README.md).
 - [x] 1.3 Identify reusable Engine V2 components and implement the thin adapter. Evidence: [Stage 1.3 reuse assessment](stickman-stage-1.3-reuse-assessment.md); adapter and offline tests in stickman_pipeline/engine_v2.py and tests/test_stickman_pipeline_adapter.py. GitHub Actions run #446 is the required verification gate.
 - [x] 1.4 Audit all existing branches and open Stickman pull requests; classify reusable, merged and obsolete work. Evidence: docs/stickman-stage-1.4-branch-audit.md.
-- [x] 1.5 Reconcile this architecture with the executable workflows, package ownership and dependency-ordered implementation plan. Evidence: [Stage 1.5 architecture plan](stickman-stage-1.5-architecture-plan.md) and `stickman_pipeline/implementation_plan.json`.
+- [ ] 1.5 Reconcile this architecture with the executable workflows, package ownership and dependency-ordered implementation plan. Implementation committed; final offline CI verification is pending. Evidence: [Stage 1.5 architecture plan](stickman-stage-1.5-architecture-plan.md) and `stickman_pipeline/implementation_plan.json`.
 - [ ] 1.6 Confirm that Graphify remains untouched and is not duplicated.
 - [ ] 1.7 Create a task ledger with evidence, tests, dependencies and approval gates.
 
