@@ -492,6 +492,33 @@ def _draw_prop(draw, prop, width, height):
         raise RenderError("Unsupported prop kind: %s" % kind)
 
 
+def _resolve_action_pose(character, target=None):
+    """Resolve an allow-listed story action to one deterministic supported pose."""
+    action = character.get("action", "idle")
+    action_poses = {
+        "walk": "walking",
+        "wave": "waving",
+        "hold": "holding",
+        "touch": "holding",
+        "present": "explaining",
+        "sit": "sitting",
+        "stand": "standing",
+        "run": "running",
+        "swim": "swimming",
+        "crouch": "crouching",
+        "climb": "climbing",
+        "celebrate": "celebrating",
+        "think": "thinking",
+        "lie": "lying",
+        "shrug": "shrugging",
+    }
+    if action == "point":
+        if target is not None:
+            return "pointing_left" if target["x"] < character["x"] else "pointing_right"
+        return "pointing_left" if character.get("facing", "right") == "left" else "pointing_right"
+    return action_poses.get(action, character["pose"])
+
+
 def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
     """Render one deterministic RGB scene image at the requested size."""
     if scene.get("background") not in BACKGROUND:
@@ -510,12 +537,7 @@ def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
         prepared = dict(character)
         target = prop_by_id.get(character.get("interaction_target"))
         action = character.get("action", "idle")
-        if target is not None and action in ("point", "touch"):
-            prepared["pose"] = "pointing_left" if target["x"] < character["x"] else "pointing_right"
-        elif action == "hold":
-            prepared["pose"] = "holding"
-        elif action == "present":
-            prepared["pose"] = "explaining"
+        prepared["pose"] = _resolve_action_pose(character, target)
         prepared_characters.append(prepared)
     characters = prepared_characters
     for character in characters:
