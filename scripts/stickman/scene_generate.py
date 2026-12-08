@@ -531,7 +531,8 @@ def generate_scene_plan(approved_script, script_sha256, api_key=None, model=None
 
 def _read_script(path):
     try:
-        raw = Path(path).read_bytes()
+        with Path(path).open("rb") as handle:
+            raw = handle.read(MAX_SCRIPT_BYTES + 1)
     except OSError as exc:
         raise SceneValidationError("Approved script could not be read") from exc
     if not raw or len(raw) > MAX_SCRIPT_BYTES:
