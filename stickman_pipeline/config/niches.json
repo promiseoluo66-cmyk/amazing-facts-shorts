@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "channel": "Amazing Facts Explained",
+  "slot_niches": {
+    "morning": {
+      "niche": "bizarre_history",
+      "label": "Bizarre History & Unusual Events",
+      "tone": "curious, lightly comedic, evidence-based"
+    },
+    "midday": {
+      "niche": "human_behavior",
+      "label": "Psychology & Human Behavior",
+      "tone": "educational, relatable, evidence-based"
+    },
+    "evening": {
+      "niche": "blended",
+      "label": "Blended History and Human Behavior",
+      "tone": "story-led, evidence-based"
+    }
+  },
+  "schedule_policy": {
+    "timezone": "Africa/Lagos",
+    "requested_local_slots": [
+      "08:00",
+      "12:00",
+      "18:00"
+    ],
+    "existing_workflow_local_slots": [
+      "09:00",
+      "15:00",
+      "20:00"
+    ],
+    "cron_changed": false,
+    "note": "Slot mapping is configuration only. Existing cron remains unchanged pending owner confirmation."
+  },
+  "fallback_topics": [
+    {
+      "niche": "bizarre_history",
+      "topic": "The London Beer Flood was a real disaster caused by a giant vat",
+      "query": "London Beer Flood 1814 historical records"
+    },
+    {
+      "niche": "bizarre_history",
+      "topic": "The Great Emu War involved soldiers and Australian emus",
+      "query": "Great Emu War 1932 Australian history sources"
+    },
+    {
+      "niche": "bizarre_history",
+      "topic": "The 1904 Olympic marathon had a chaotic finish",
+      "query": "1904 Olympic marathon unusual race history"
+    },
+    {
+      "niche": "bizarre_history",
+      "topic": "A medieval court once put an animal on trial",
+      "query": "medieval animal trials documented historical examples"
+    },
+    {
+      "niche": "bizarre_history",
+      "topic": "An early alarm clock could ring at only one set time",
+      "query": "Levi Hutchins 1787 early alarm clock history"
+    },
+    {
+      "niche": "human_behavior",
+      "topic": "Why do people sometimes copy another person's yawn",
+      "query": "contagious yawning social psychology research"
+    },
+    {
+      "niche": "human_behavior",
+      "topic": "Why can your brain notice your name in noisy rooms",
+      "query": "cocktail party effect own name attention research"
+    },
+    {
+      "niche": "human_behavior",
+      "topic": "Why can a familiar song get stuck in your head",
+      "query": "earworms involuntary musical imagery psychology study"
+    },
+    {
+      "niche": "human_behavior",
+      "topic": "Why do people remember unfinished tasks",
+      "query": "Zeigarnik effect unfinished tasks evidence psychology"
+    },
+    {
+      "niche": "blended",
+      "topic": "How a mistaken map label can become a place name",
+      "query": "historical place name cartographic error documented"
+    },
+    {
+      "niche": "blended",
+      "topic": "Why photographs can alter how people remember events",
+      "query": "memory photographs misinformation effect research"
+    },
+    {
+      "niche": "blended",
+      "topic": "How a strange invention solved an everyday problem",
+      "query": "historical invention unexpected practical use museum"
+    }
+  ]
+}
