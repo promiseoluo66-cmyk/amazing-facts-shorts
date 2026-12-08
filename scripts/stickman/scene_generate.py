@@ -69,7 +69,7 @@ def _decision_schema(scene_count):
             "a": {"type": "boolean"},
             "pose": {"type": "string", "enum": enum("character", "pose")},
             "face": {"type": "string", "enum": enum("character", "expression")},
-            "act": {"type": "string", "enum": ["idle", "point", "hold", "touch", "present"]},
+            "act": {"type": "string", "enum": enum("character", "action")},
             "target": {"anyOf": [{"type": "integer", "minimum": 0, "maximum": 7}, {"type": "null"}]},
             "p": {
                 "type": "array", "maxItems": 3, "uniqueItems": True,
@@ -128,7 +128,7 @@ def build_request_payload(approved_script, model):
         '"act":"idle","target":null,"p":["book"],"x":[]}]} . '
         "Repeat that scene-object structure exactly once for every input scene, in the same "
         "order, using each scene's real index. Choose a fitting background, layout, camera, "
-        "motion, optional actor pose/expression, up to 3 listed props and up to 2 connector "
+        "motion, one story action and optional actor pose/expression, up to 3 listed props and up to 2 connector "
         "types. Connectors may only link adjacent props: choose no more than max(0, prop_count - 1) "
         "connectors. If there are zero or one props, the connector list must be empty. "
         "Use connectors only when a clear visual relationship exists. Use the script sentence "
@@ -219,10 +219,12 @@ def materialize_scene_plan(decisions, approved_script, script_sha256):
         target_index = choice["target"]
         if target_index is not None and target_index >= len(props):
             raise SceneValidationError("Interaction target index is outside this scene prop list")
-        if choice["act"] != "idle" and target_index is None:
-            raise SceneValidationError("An active character action requires an interaction target")
-        if choice["act"] == "idle" and target_index is not None:
-            raise SceneValidationError("Idle character actions cannot declare an interaction target")
+        required_target_actions = {"hold", "touch"}
+        optional_target_actions = {"point", "present"}
+        if choice["act"] in required_target_actions and target_index is None:
+            raise SceneValidationError("This object interaction action requires a prop target")
+        if choice["act"] not in required_target_actions | optional_target_actions and target_index is not None:
+            raise SceneValidationError("This body action cannot declare an interaction target")
         # Connectors are optional decoration. Keep only links that can be
         # attached to adjacent props; never let an invalid model count block
         # an otherwise usable scene or create geometry without endpoints.
