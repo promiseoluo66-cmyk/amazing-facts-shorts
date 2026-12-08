@@ -90,7 +90,7 @@ def _generation_report(model, plan, **overrides):
 
 class SceneBenchmarkTests(unittest.TestCase):
     def setUp(self):
-        self.approval = patch.dict(os.environ, {"STICKMAN_LIVE_API_APPROVED": "YES"})
+        self.approval = patch.dict(os.environ, {"WEKOYA_LIVE_API_APPROVED": "YES"})
         self.approval.start()
         self.addCleanup(self.approval.stop)
         self.script = _script()
