@@ -159,11 +159,11 @@ A passing technical report is not a substitute for owner review of the rendered 
 - [x] 1.2 Map all existing Stickman source files, schemas, tests, workflows and output contracts. Evidence: [Stage 1.2 inventory](stickman-stage-1.2-inventory.md); dedicated package boundary: [stickman_pipeline/README.md](../stickman_pipeline/README.md).
 - [x] 1.3 Identify reusable Engine V2 components and implement the thin adapter. Evidence: [Stage 1.3 reuse assessment](stickman-stage-1.3-reuse-assessment.md); adapter and offline tests in stickman_pipeline/engine_v2.py and tests/test_stickman_pipeline_adapter.py. GitHub Actions run #446 is the required verification gate.
 - [x] 1.4 Audit all existing branches and open Stickman pull requests; classify reusable, merged and obsolete work. Evidence: docs/stickman-stage-1.4-branch-audit.md.
-- [ ] 1.5 Reconcile this document with the executable workflow files so documentation does not describe an unmerged branch as production.
+- [x] 1.5 Reconcile this architecture with the executable workflows, package ownership and dependency-ordered implementation plan. Evidence: [Stage 1.5 architecture plan](stickman-stage-1.5-architecture-plan.md) and `stickman_pipeline/implementation_plan.json`.
 - [ ] 1.6 Confirm that Graphify remains untouched and is not duplicated.
 - [ ] 1.7 Create a task ledger with evidence, tests, dependencies and approval gates.
 
-**Exit criteria:** A verified file-by-file reuse/change/add plan exists. No existing production feature has been removed or overwritten. Stage 1.4 branch and PR inventory is complete; no unapproved merges or destructive changes were made. Stage 1.3 implementation and offline Actions verification are complete. Run #446 passed.
+**Exit criteria:** A verified file-by-file reuse/change/add plan exists. No existing production feature has been removed or overwritten. Stage 1.4 branch and PR inventory is complete; no unapproved merges or destructive changes were made. Stage 1.3 implementation and offline Actions verification are complete. Run #446 passed. Stage 1.5 architecture/workflow reconciliation and dependency plan are committed; offline CI result is the final verification gate.
 
 ## 13.2 Stage 2 — Script, research and fact-check engine
 
@@ -767,3 +767,8 @@ This audit was source inspection only; no external repository code has been copi
 - [ ] Select exact reusable files and record attribution in a third-party notices document before integration.
 
 **No code has yet been imported from these external repositories.** The first implementation experiment should be PySpine V2, because it is the closest match to our most important missing capability: a reusable hierarchical sprite rig with headless frame export.
+
+
+## Stage 1.5 implementation note
+
+The root-level `stickman_pipeline/` owns channel-level coordination only. The existing `scripts/stickman/` remains the sole video engine. The actual main workflows were inspected and recorded in `stickman-stage-1.5-architecture-plan.md`. The requested editorial slots (08:00, 12:00, 18:00) differ from the current main workflow (09:00, 15:00, 20:00 WAT); timezone confirmation is required before any cron edit. The machine-readable dependency plan is `stickman_pipeline/implementation_plan.json` and is covered by `tests/test_stickman_implementation_plan.py`.
