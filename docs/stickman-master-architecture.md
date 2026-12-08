@@ -165,3 +165,16 @@ E. Verify full CI and then reconcile the ledger.
 - This is deterministic scene geometry and pose selection, not continuous skeletal animation. Continuous movement remains in the later animation stage.
 - Acceptance: contract tests prove forbidden geometry/rig fields are absent; materialization tests prove exact transforms/layers; renderer tests prove deterministic idle and fail-closed action mapping; full offline CI and real MP4 quality gate pass.
 - No script/narration/audio/timing changes, live model calls, production dispatch, workflow schedule changes, uploads or publishing.
+
+
+## Stage 3.6 — Complete schema and action regression coverage
+
+**Status:** Complete — implementation and verification recorded on 2026-12-08.
+
+- Audited the production scene schema against its root, scene, character, prop and connector objects. The existing schema already declared the intended contract, so no duplicate schema or renderer implementation was introduced.
+- Expanded `tests/test_stickman_schema.py` to assert the complete field inventory and required/optional status for every object; validate every allow-listed enum value and reject unknown values; exercise all coordinate endpoints, numeric bounds, SHA-256 format, interaction-target and prop-ID patterns, and each scene resource collection's maximum.
+- Existing renderer regression coverage already maps every allow-listed story action to a deterministic supported pose and rejects unknown actions. Existing generation and runtime-validator tests cover compact model decisions, target resolution, fail-closed validation and exact approved-script binding.
+- Added `docs/stickman-completion-roadmap` to the dedicated Stickman unit-test workflow's push branches. Before this change, the dedicated workflow did not automatically test this branch.
+- GitHub Actions Stickman unit-test Run #128 passed on commit `a28dfe6c0e3f4a23bbdad5e0bd982008f7ba6f21`: complete repository pytest suite, 202 passed in 6.80 seconds, plus Stickman module compilation. FFmpeg and DejaVu font installation succeeded. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48165452673
+- Make video validation Run #515 passed on the same commit: complete offline unittest suite, 202 passed in 5.115 seconds, including `test_real_mp4_render_passes_stickman_quality_gate`. The separate video-generation job was skipped. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48165452661
+- No schema, renderer, script, narration, audio, schedule, production pause, live provider, approval or upload behavior was changed. Graphify remains untouched.
