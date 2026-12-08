@@ -22,7 +22,7 @@ def approved_script():
 def decisions(script):
     return {"scenes": [
         {"i": i, "bg": "paper", "l": "center", "c": "static", "m": "none",
-         "a": True, "pose": "explaining", "face": "curious",
+         "a": True, "pose": "explaining", "face": "curious", "act": "point", "target": 0,
          "p": ["book", "lightning"], "x": ["arrow"]}
         for i, _ in enumerate(script["scenes"])
     ]}
@@ -85,6 +85,11 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertEqual(plan["scenes"][0]["props"][0]["kind"], "book")
         self.assertEqual(plan["scenes"][0]["connectors"][0]["kind"], "arrow")
         self.assertEqual(plan["scenes"][0]["characters"][0]["pose"], "explaining")
+        self.assertEqual(plan["scenes"][0]["characters"][0]["action"], "point")
+        self.assertEqual(plan["scenes"][0]["characters"][0]["interaction_target"], "prop_0")
+        self.assertEqual(plan["scenes"][0]["props"][0]["id"], "prop_0")
+        self.assertEqual(plan["scenes"][0]["props"][0]["layer"], 10)
+        self.assertEqual(plan["scenes"][0]["characters"][0]["layer"], 20)
         self.assertEqual(plan["source_script_sha256"], self.digest)
 
     def test_python_supplies_positions_and_optional_visual_defaults(self):
@@ -96,6 +101,16 @@ class SceneGenerationV2Tests(unittest.TestCase):
         self.assertEqual(scene["props"][0]["x"], 0.32)
         self.assertEqual(scene["props"][0]["y"], 0.5)
 
+    def test_interaction_target_must_resolve_and_action_target_pair_is_valid(self):
+        data = decisions(self.script)
+        data["scenes"][0]["target"] = 7
+        with self.assertRaisesRegex(SceneValidationError, "outside this scene prop list"):
+            gen.materialize_scene_plan(data, self.script, self.digest)
+        data = decisions(self.script)
+        data["scenes"][0]["act"] = "idle"
+        data["scenes"][0]["target"] = 0
+        with self.assertRaisesRegex(SceneValidationError, "Idle character actions"):
+            gen.materialize_scene_plan(data, self.script, self.digest)
     def test_rejects_missing_or_reordered_scene_decisions(self):
         data = decisions(self.script)
         data["scenes"].pop()
