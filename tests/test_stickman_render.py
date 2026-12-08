@@ -79,10 +79,10 @@ class StickmanRenderTests(unittest.TestCase):
             "interaction_target": None, "x": .5, "y": .5, "scale": .5, "facing": "right", "layer": 15}]
         from unittest.mock import patch
         calls = []
-        with patch.object(render, "_draw_prop", side_effect=lambda d, p, w, h: calls.append(("prop", p["id"]))), \\
-             patch.object(render, "_draw_character", side_effect=lambda d, c, w, h: calls.append(("character", c["layer"]))):
-            render.render_scene_image(scene, self.script["scenes"][0], 180, 320)
-        self.assertEqual(calls, [("prop", "back"), ("character", 15), ("prop", "front")])
+        with patch.object(render, "_draw_prop", side_effect=lambda d, p, w, h: calls.append(("prop", p["id"]))):
+            with patch.object(render, "_draw_character", side_effect=lambda d, c, w, h: calls.append(("character", c["layer"], c["pose"]))):
+                render.render_scene_image(scene, self.script["scenes"][0], 180, 320)
+        self.assertEqual(calls, [("prop", "back"), ("character", 15, "standing"), ("prop", "front")])
     def test_ffmpeg_filter_uses_fixed_fps_and_valid_camera_presets(self):
         filt = render.camera_filter(self.plan["scenes"][1], 60, 360, 640, 30)
         self.assertIn("zoompan", filt)
