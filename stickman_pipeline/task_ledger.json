@@ -383,10 +383,10 @@
       "id": "3.4",
       "stage": 3,
       "title": "Keep exact geometry, rig transforms and rendering decisions under Python control.",
-      "status": "in_progress",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
       "implementation_files": "scripts/stickman/scene_generate.py; scripts/stickman/scene.schema.json; scripts/stickman/render.py; tests/test_stickman_scene_generate.py; tests/test_stickman_schema.py; tests/test_stickman_render.py; docs/stickman-master-architecture.md.",
-      "test_or_check": "Stage 3.4 scope locked before implementation: AI may choose bounded semantic content only; Python owns exact positions, sizes, facing, layers, connector endpoints, pose resolution, and deterministic camera/motion defaults. Acceptance: compact schema excludes direct geometry/rig/render parameters; materializer assigns deterministic transforms; renderer does not trust model pose fallback; tests prove geometry/layers/transforms are Python-derived and unsafe or missing values fail closed. Full offline CI and real MP4 quality gate required. No live model or production job.",
+      "test_or_check": "Implemented and verified: compact model schema excludes direct pose/camera/motion and rig/geometry parameters; Python assigns deterministic layout coordinates, scale, facing, IDs, layers, connector endpoints/color and fixed camera/motion defaults; renderer resolves idle to standing and fails closed on unsupported actions. Regression tests cover schema exclusions and exact materialized transforms. GitHub Actions Run #507 passed on commit fff84dbe2858e2d9a0e6e8aa52ba9efc5d85f1d6: 194 offline tests, OK; FFmpeg/font install passed and test_real_mp4_render_passes_stickman_quality_gate passed. No live model requests or production video job. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48159902476",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
