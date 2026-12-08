@@ -274,5 +274,78 @@ class StickmanSceneSchemaTests(unittest.TestCase):
         self.assertTrue(list(validator.iter_errors(candidate)))
 
 
+    @unittest.skipUnless(Draft202012Validator is not None, "jsonschema package is not installed in this environment")
+    def test_all_numeric_limits_and_script_digest_pattern_are_enforced(self):
+        import copy
+
+        document = valid_document()
+        document["scenes"][0]["connectors"] = [{
+            "kind": "arrow", "from_x": 0.2, "from_y": 0.3,
+            "to_x": 0.7, "to_y": 0.8, "color": "accent", "layer": 15,
+        }]
+        validator = Draft202012Validator(self.schema)
+        cases = [
+            (("scenes", 0, "script_scene_index"), 0, 8, -1, 9),
+            (("scenes", 0, "characters", 0, "scale"), 0.35, 1.5, 0.349, 1.501),
+            (("scenes", 0, "characters", 0, "layer"), 0, 100, -1, 101),
+            (("scenes", 0, "props", 0, "scale"), 0.2, 2, 0.199, 2.001),
+            (("scenes", 0, "props", 0, "rotation"), -180, 180, -181, 181),
+            (("scenes", 0, "props", 0, "layer"), 0, 100, -1, 101),
+            (("scenes", 0, "connectors", 0, "layer"), 0, 100, -1, 101),
+        ]
+        for path, minimum, maximum, below, above in cases:
+            for value in (minimum, maximum):
+                candidate = copy.deepcopy(document)
+                target = candidate
+                for part in path[:-1]:
+                    target = target[part]
+                target[path[-1]] = value
+                self.assertEqual(list(validator.iter_errors(candidate)), [],
+                                 "%s rejected inclusive bound %s" % (path, value))
+            for value in (below, above):
+                candidate = copy.deepcopy(document)
+                target = candidate
+                for part in path[:-1]:
+                    target = target[part]
+                target[path[-1]] = value
+                self.assertTrue(list(validator.iter_errors(candidate)),
+                                "%s accepted out-of-range value %s" % (path, value))
+
+        for digest in ("a" * 64, "0" * 64):
+            candidate = copy.deepcopy(document)
+            candidate["source_script_sha256"] = digest
+            self.assertEqual(list(validator.iter_errors(candidate)), [])
+        for digest in ("A" * 64, "g" * 64, "a" * 63, "a" * 65, ""):
+            candidate = copy.deepcopy(document)
+            candidate["source_script_sha256"] = digest
+            self.assertTrue(list(validator.iter_errors(candidate)))
+
+    @unittest.skipUnless(Draft202012Validator is not None, "jsonschema package is not installed in this environment")
+    def test_each_scene_resource_collection_enforces_its_maximum(self):
+        import copy
+
+        validator = Draft202012Validator(self.schema)
+        limits = (("characters", 3), ("props", 8), ("connectors", 8))
+        for collection, maximum in limits:
+            candidate = copy.deepcopy(valid_document())
+            sample = candidate["scenes"][0][collection][0] if candidate["scenes"][0][collection] else None
+            if sample is None:
+                sample = {
+                    "characters": {"pose": "standing", "expression": "neutral", "x": 0.5,
+                                   "y": 0.6, "scale": 1.0, "facing": "right", "action": "idle",
+                                   "interaction_target": None, "layer": 1},
+                    "props": {"kind": "heart", "x": 0.5, "y": 0.5, "scale": 1.0,
+                              "id": "prop_0", "layer": 1},
+                    "connectors": {"kind": "line", "from_x": 0.1, "from_y": 0.1,
+                                   "to_x": 0.9, "to_y": 0.9, "color": "accent", "layer": 1},
+                }[collection]
+            candidate["scenes"][0][collection] = [copy.deepcopy(sample) for _ in range(maximum)]
+            self.assertEqual(list(validator.iter_errors(candidate)), [],
+                             "%s rejected its maximum permitted count" % collection)
+            candidate["scenes"][0][collection].append(copy.deepcopy(sample))
+            self.assertTrue(list(validator.iter_errors(candidate)),
+                            "%s accepted more than its maximum permitted count" % collection)
+
+
 if __name__ == "__main__":
     unittest.main()
