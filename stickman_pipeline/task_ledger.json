@@ -82,7 +82,7 @@
         "2"
       ],
       "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding.",
-      "evidence": "Task 3.1 verified as already implemented by scripts/stickman/scene_generate.py and tests/test_stickman_scene_generate.py; complete offline CI evidence is recorded in docs/stickman-stage-2-completion.md. Continue with 3.2."
+      "evidence": "Task 3.1 complete; Task 3.2 complete after full offline CI Run #489 passed 185 tests on commit ad1994ad2417718bc4f22729c1ee90b6a4f05cd3. Stage remains in_progress; tasks 3.3 onward are gated and not started."
     },
     {
       "id": "4",
@@ -363,10 +363,10 @@
       "id": "3.2",
       "stage": 3,
       "title": "Extend the scene contract to describe character actions, facing, expressions, props, environment, depth/layer order and interaction targets.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
       "implementation_files": "scripts/stickman/scene.schema.json; scripts/stickman/scene_generate.py; scripts/stickman/validate.py; scripts/stickman/render.py; tests/test_stickman_scene_generate.py and renderer/validator tests.",
-      "test_or_check": "Extend scene schema with explicit action, facing/expression, props/environment, layer/depth and interaction-target semantics; add fail-closed schema/contract tests; run full offline CI and a deterministic renderer fixture.",
+      "test_or_check": "Implemented and regression-verified on commit ad1994ad2417718bc4f22729c1ee90b6a4f05cd3. GitHub Actions Run #489 passed the full offline suite: 185 tests, OK; real MP4 render integration test passed. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48097174103. No live provider calls or production video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
