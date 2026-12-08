@@ -37,7 +37,7 @@ class _FakeResponse:
 
 class LiveWekoyaApprovalTests(unittest.TestCase):
     def setUp(self):
-        self.no_approval = patch.dict(os.environ, {"STICKMAN_LIVE_API_APPROVED": ""})
+        self.no_approval = patch.dict(os.environ, {"WEKOYA_LIVE_API_APPROVED": ""})
         self.no_approval.start()
         self.addCleanup(self.no_approval.stop)
 
@@ -75,11 +75,11 @@ class LiveWekoyaApprovalTests(unittest.TestCase):
         from scripts.stickman.live_approval import require_live_api_approval
         for value in ("yes", "true", "1", " YES ", "no"):
             with self.subTest(value=value), patch.dict(
-                os.environ, {"STICKMAN_LIVE_API_APPROVED": value}
+                os.environ, {"WEKOYA_LIVE_API_APPROVED": value}
             ):
                 with self.assertRaisesRegex(ValueError, "explicit approval"):
                     require_live_api_approval()
-        with patch.dict(os.environ, {"STICKMAN_LIVE_API_APPROVED": "YES"}):
+        with patch.dict(os.environ, {"WEKOYA_LIVE_API_APPROVED": "YES"}):
             self.assertIsNone(require_live_api_approval())
 
 

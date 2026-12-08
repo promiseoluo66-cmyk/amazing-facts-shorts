@@ -2,6 +2,12 @@ name: Wekoya minimal API probe
 
 on:
   workflow_dispatch:
+    inputs:
+      confirm_live_request:
+        description: "I explicitly approve one live Wekoya API request"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,6 +18,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Require explicit repository-owner approval before any request
+        env:
+          WEKOYA_LIVE_API_APPROVED: ${{ github.actor == github.repository_owner && inputs.confirm_live_request && 'YES' || '' }}
+        run: python3 -c 'from scripts.stickman.live_approval import require_live_api_approval; require_live_api_approval()'
+
       - name: Send exactly one minimal request using the production transport
         env:
           WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}

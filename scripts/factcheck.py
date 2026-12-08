@@ -12,6 +12,8 @@ import urllib.request
 import time
 from urllib.parse import urlparse
 
+from scripts.stickman.live_approval import require_live_api_approval
+
 URL = "https://wekoya-api.wekoya.tech/v1/chat/completions"
 MODEL = "deepseek-v4.1-flash"
 
@@ -243,6 +245,8 @@ def main():
         {"role": "system", "content": system}, {"role": "user", "content": user}]}
     request_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     status, body, headers, transport_error = "", "", "", None
+    # Fail closed immediately before the first possible provider request.
+    require_live_api_approval()
     started = time.monotonic()
     max_attempts = request_attempt_limit()
     for attempt in range(max_attempts):

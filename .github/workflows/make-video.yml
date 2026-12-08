@@ -71,7 +71,7 @@ jobs:
       JOB_ID: ${{ github.event.inputs.job_id || format('run-{0}', github.run_number) }}
       WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
       STICKMAN_MODEL: deepseek-v4.1-flash
-      STICKMAN_LIVE_API_APPROVED: ${{ github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && inputs.confirm_live_wekoya_request && 'YES' || '' }}
+      WEKOYA_LIVE_API_APPROVED: ${{ github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && inputs.confirm_live_wekoya_request && 'YES' || '' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       EVENT_NAME: ${{ github.event_name }}
@@ -96,7 +96,7 @@ jobs:
       - name: Require explicit approval before any live Wekoya request
         if: steps.upstream.outputs.ready == 'true' && steps.pause.outputs.paused != 'true'
         run: |
-          if [ "$STICKMAN_LIVE_API_APPROVED" != "YES" ]; then
+          if [ "$WEKOYA_LIVE_API_APPROVED" != "YES" ]; then
             echo "::error::Live Wekoya request blocked. The repository owner must manually dispatch this workflow and confirm the live request input."
             exit 1
           fi

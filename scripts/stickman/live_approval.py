@@ -1,7 +1,7 @@
-"""Shared fail-closed approval gate for every live Stickman Wekoya request."""
+"""Shared fail-closed approval gate for every live Wekoya request."""
 import os
 
-APPROVAL_ENV_VAR = "STICKMAN_LIVE_API_APPROVED"
+APPROVAL_ENV_VAR = "WEKOYA_LIVE_API_APPROVED"
 APPROVAL_VALUE = "YES"
 
 

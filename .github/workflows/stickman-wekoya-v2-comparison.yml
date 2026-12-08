@@ -39,7 +39,7 @@ jobs:
       - name: Run exactly one production V2 request for the selected model
         env:
           WEKOYA_API_KEY: ${{ secrets.WEKOYA_API_KEY }}
-          STICKMAN_LIVE_API_APPROVED: ${{ github.actor == github.repository_owner && inputs.confirm_live_request && 'YES' || '' }}
+          WEKOYA_LIVE_API_APPROVED: ${{ github.actor == github.repository_owner && inputs.confirm_live_request && 'YES' || '' }}
         run: |
           python -m scripts.stickman.scene_benchmark --model "${{ inputs.model }}" --report-path benchmark-report.json
       - name: Upload sanitized V2 benchmark report
