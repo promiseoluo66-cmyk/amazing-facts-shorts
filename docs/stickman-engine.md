@@ -163,7 +163,7 @@ A passing technical report is not a substitute for owner review of the rendered 
 - [ ] 1.6 Confirm that Graphify remains untouched and is not duplicated.
 - [ ] 1.7 Create a task ledger with evidence, tests, dependencies and approval gates.
 
-**Exit criteria:** A verified file-by-file reuse/change/add plan exists. No existing production feature has been removed or overwritten. Stage 1.3 implementation and offline Actions verification are complete. Run #446 passed.
+**Exit criteria:** A verified file-by-file reuse/change/add plan exists. No existing production feature has been removed or overwritten. Stage 1.4 branch and PR inventory is complete; no unapproved merges or destructive changes were made. Stage 1.3 implementation and offline Actions verification are complete. Run #446 passed.
 
 ## 13.2 Stage 2 — Script, research and fact-check engine
 
