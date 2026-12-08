@@ -97,7 +97,7 @@ def ask_deepseek(system, user):
 def refill(items):
     existing = "\n".join("- " + item.get("topic","") for item in items)
     prompt = ("Suggest safe, fact-checkable Shorts topics for niche " + ACTIVE_NICHE +
-      ". Return only a JSON array of objects containing topic and search query. Avoid all existing titles.")
+      ". Prefer topics explainable with stickman scenes, props and diagrams. Return only a JSON array of objects containing topic and search query. Avoid all existing titles.")
     content = ask_deepseek(prompt, "Existing topics:\n" + existing)
     count = 0
     if content:

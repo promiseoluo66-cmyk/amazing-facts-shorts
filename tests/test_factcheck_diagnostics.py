@@ -12,9 +12,9 @@ class FactcheckDiagnosticTests(unittest.TestCase):
         with patch.dict("os.environ", {"FACTCHECK_MAX_ATTEMPTS": "1"}):
             self.assertEqual(request_attempt_limit(), 1)
         with patch.dict("os.environ", {"FACTCHECK_MAX_ATTEMPTS": "99"}):
-            self.assertEqual(request_attempt_limit(), 5)
+            self.assertEqual(request_attempt_limit(), 2)
         with patch.dict("os.environ", {"FACTCHECK_MAX_ATTEMPTS": "invalid"}):
-            self.assertEqual(request_attempt_limit(), 5)
+            self.assertEqual(request_attempt_limit(), 1)
 
     def test_extracts_nested_provider_validation_details(self):
         detail = safe_error_detail(
