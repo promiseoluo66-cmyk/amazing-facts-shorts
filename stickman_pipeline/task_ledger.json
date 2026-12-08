@@ -383,10 +383,10 @@
       "id": "3.4",
       "stage": 3,
       "title": "Keep exact geometry, rig transforms and rendering decisions under Python control.",
-      "status": "planned",
+      "status": "in_progress",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/stickman/scene_generate.py; scripts/stickman/scene.schema.json; scripts/stickman/render.py; tests/test_stickman_scene_generate.py; tests/test_stickman_schema.py; tests/test_stickman_render.py; docs/stickman-master-architecture.md.",
+      "test_or_check": "Stage 3.4 scope locked before implementation: AI may choose bounded semantic content only; Python owns exact positions, sizes, facing, layers, connector endpoints, pose resolution, and deterministic camera/motion defaults. Acceptance: compact schema excludes direct geometry/rig/render parameters; materializer assigns deterministic transforms; renderer does not trust model pose fallback; tests prove geometry/layers/transforms are Python-derived and unsafe or missing values fail closed. Full offline CI and real MP4 quality gate required. No live model or production job.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
