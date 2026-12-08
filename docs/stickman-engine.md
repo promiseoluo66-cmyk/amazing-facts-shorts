@@ -419,3 +419,351 @@ This section records what was observed on `main` during the read-only audit. It 
 7. Keep new production runs manual during development; no automatic Telegram delivery or YouTube upload from branch tests.
 8. Do not merge, deploy, publish or change production routing without separate approval.
 9. Update this document and the task ledger when each task is verified; never mark work complete from code inspection alone.
+
+
+---
+
+# 15. Target architecture and folder responsibilities
+
+**Architecture decision:** Extend the existing `scripts/stickman/` Engine V2 package. Do not create a parallel `stickman_pipeline/` or a new root `main.py`. The existing `scripts/stickman/pipeline.py` remains the Stickman pipeline entry point and is extended to call new modules. The existing top-level topic, script, fact-check, voice, approval, upload and workflow systems remain the owners of those responsibilities.
+
+The tree below is the **target architecture**, not a claim that every listed new file already exists. Items marked **[existing]** are current Engine V2 or existing repository responsibilities; items marked **[new]** are proposed additions to implement only after the relevant task is approved and tested.
+
+```text
+amazing-facts-shorts/
+├── .github/
+│   └── workflows/
+│       ├── daily.yml                     [existing]
+│       ├── script-generator.yml          [existing]
+│       ├── make-video.yml                [existing]
+│       ├── approve-video.yml             [existing]
+│       └── graphify.yml                  [existing - DO NOT DUPLICATE/CHANGE]
+│
+├── data/
+│   ├── topics.json                       [existing]
+│   └── stickman/                         [new]
+│       ├── characters.json               [new: stable character identity/config]
+│       ├── asset_catalog.json             [new: reusable asset index]
+│       └── presets/                       [new: visual/rig/action presets]
+│
+├── assets/
+│   └── stickman/                         [new: reusable source visual assets]
+│       ├── characters/
+│       │   └── main_character/
+│       │       ├── sprites/               [head, torso, upper/lower limbs, hands, feet]
+│       │       ├── clothing/              [shirt, trousers, shoes, optional layers]
+│       │       ├── accessories/           [hat, glasses, carried/worn items]
+│       │       ├── references/            [approved character reference views]
+│       │       └── rig.json               [sprite attachment and hierarchy data]
+│       ├── backgrounds/
+│       ├── props/
+│       ├── effects/
+│       └── manifests/
+│
+├── scripts/
+│   ├── generate_script.py                [existing: Wekoya/DeepSeek script]
+│   ├── factcheck.py                      [existing: factual verification]
+│   ├── voice.py                          [existing: Piper voice + word timing]
+│   └── stickman/
+│       ├── __init__.py                   [existing or add only if required]
+│       ├── scene_generate.py              [existing: Wekoya scene planner]
+│       ├── schema.py                      [existing: scene data contract]
+│       ├── scene.schema.json              [existing: JSON Schema]
+│       ├── validate.py                    [existing: strict validation/script binding]
+│       ├── pipeline.py                    [existing: central Stickman stage runner]
+│       ├── render.py                      [existing: current Pillow/FFmpeg renderer]
+│       ├── qc.py                          [existing: technical media quality gate]
+│       │
+│       ├── assets/                        [new: provider-neutral asset orchestration]
+│       │   ├── __init__.py
+│       │   ├── pollinations_client.py     [new: Pollinations HTTP client/retries]
+│       │   ├── prompts.py                 [new: deterministic prompt templates]
+│       │   ├── image_validation.py        [new: alpha/size/corruption checks]
+│       │   └── catalog.py                 [new: asset manifest/cache lookup]
+│       │
+│       ├── character/                     [new: rig and sprite attachment]
+│       │   ├── __init__.py
+│       │   ├── rig_loader.py              [new: load/validate rig project]
+│       │   ├── attachments.py             [new: named pivot/attachment points]
+│       │   └── character_config.py        [new: character identity and clothing]
+│       │
+│       ├── animation/                     [new: motion and pose sampling]
+│       │   ├── __init__.py
+│       │   ├── keyframes.py               [new: keyframe sampling/interpolation]
+│       │   ├── clips.py                   [new: walk/wave/point/sit/etc. clips]
+│       │   ├── motion.py                  [new: action-to-rig controls]
+│       │   └── ik.py                      [new only if selected rig needs an adapter]
+│       │
+│       ├── environment/                   [new: world and object composition]
+│       │   ├── __init__.py
+│       │   ├── scene_graph.py              [new: scene entities and hierarchy]
+│       │   ├── layers.py                   [new: depth/z-order]
+│       │   ├── props.py                    [new: prop placement and transforms]
+│       │   └── interactions.py             [new: hand/prop/door contact rules]
+│       │
+│       └── audio_sync.py                  [new only if timing bridge is not already covered]
+│
+├── output/
+│   └── stickman/
+│       └── jobs/<job_id>/
+│           ├── script.json                [job input snapshot]
+│           ├── scene_plan.json            [validated Wekoya plan]
+│           ├── asset_manifest.json        [resolved reusable/generated assets]
+│           ├── rig_snapshot.json          [rig version used]
+│           ├── frames/                    [temporary rendered frame sequence]
+│           ├── audio/                     [job-specific narration/subtitles/effects]
+│           ├── final.mp4                  [final video]
+│           └── quality.json               [required quality report]
+│
+├── tests/
+│   └── stickman/                          [new tests; keep existing tests in place]
+│       ├── test_scene_contract.py
+│       ├── test_asset_client_mocked.py
+│       ├── test_asset_validation.py
+│       ├── test_rig_hierarchy.py
+│       ├── test_animation_sampling.py
+│       ├── test_scene_interactions.py
+│       ├── test_audio_sync.py
+│       ├── test_render_integration.py
+│       └── fixtures/
+│
+├── docs/
+│   └── stickman-engine.md                 [this architecture, roadmap and audit]
+│
+├── requirements-stickman.txt              [existing: update only after dependency tests]
+└── existing Amazing Facts files/workflows [preserve]
+```
+
+## 15.1 Folder and module ownership rules
+
+- `scripts/stickman/scene_generate.py` owns AI scene planning. It calls the existing Wekoya integration; it does not generate images or render video.
+- `scripts/stickman/schema.py`, `scene.schema.json` and `validate.py` own data contracts and validation. They must reject unknown/invalid actions and unsafe renderer instructions.
+- `scripts/stickman/assets/` owns image-provider calls, prompt templates, image checks and cache/catalog logic. Only `pollinations_client.py` knows Pollinations-specific HTTP details.
+- `assets/stickman/` stores reusable source art and character configuration. Generated per-video files belong under `output/stickman/jobs/<job_id>/`, not in the reusable asset library.
+- `scripts/stickman/character/` owns rig loading, pivots and clothing/accessory attachment configuration. It must not own video assembly.
+- `scripts/stickman/animation/` owns action clips, keyframe sampling and movement. It must not call Wekoya or Pollinations.
+- `scripts/stickman/environment/` owns scene composition, layers, props and interactions. It must not generate narration or upload videos.
+- `scripts/stickman/render.py` remains the existing renderer entry point. It can delegate to the rig runtime after the new renderer is proven, preserving its existing command/output contract.
+- `scripts/stickman/pipeline.py` remains the one Stickman stage orchestrator. Do not add another root `main.py` or competing pipeline runner.
+- `scripts/voice.py` remains the repository's voice-generation owner. Evaluate Edge-TTS behind that existing interface; do not create a second unrelated audio system.
+- Existing FFmpeg assembly and `scripts/stickman/qc.py` remain the video output and quality-gate owners.
+- Existing Telegram approval, YouTube upload and privacy controls remain outside the rendering engine and must not be bypassed.
+- GitHub Actions schedules the pipeline; it does not contain duplicate business logic or a second renderer.
+
+## 15.2 End-to-end data flow
+
+```text
+daily.yml (3 scheduled slots)
+       |
+       v
+existing topic selection + duplicate protection
+       |
+       v
+generate_script.py -- Wekoya Bridge / DeepSeek
+       |
+       v
+factcheck.py + approved narration
+       |
+       +----------------------> voice.py (Piper now; Edge-TTS evaluated)
+       |                               |
+       v                               v
+stickman/scene_generate.py         MP3 + word timings + SRT
+       |                               |
+       v                               |
+schema.py + validate.py                 |
+       |                               |
+       v                               |
+validated scene_plan.json               |
+       |                               |
+       v                               |
+assets/catalog.py <---- reusable assets/character references
+       |
+       +---- cache hit: reuse existing approved asset
+       |
+       +---- cache miss: Pollinations client (approved credentials,
+                         verified tier/limits, delay, bounded 429 retries)
+       |
+       v
+asset manifest: sprites + backgrounds + props
+       |
+       v
+character rig loader + attachment hierarchy
+       |
+       v
+animation clips + keyframe/IK sampling
+       |
+       v
+environment scene graph + layers + interactions
+       |
+       v
+30-FPS frame renderer
+       |
+       +----------------------+
+       |                      |
+       v                      v
+frames + scene timing     narration + subtitles + SFX
+       |                      |
+       +----------+-----------+
+                  |
+                  v
+          FFmpeg MP4 assembly
+                  |
+                  v
+       existing Stickman QC gate
+                  |
+           PASS / FAIL closed
+                  |
+             PASS only
+                  |
+                  v
+     existing Telegram/owner approval
+                  |
+                  v
+       existing private YouTube upload
+```
+
+## 15.3 Data contracts between stages
+
+Every stage exchanges versioned files/data rather than relying on hidden in-memory assumptions.
+
+| Contract | Producer | Consumer | Required content |
+|---|---|---|---|
+| Approved script | Existing script + fact-check | Scene planner, voice | Script ID/hash, narration, factual sources |
+| Scene plan | Wekoya scene planner | Asset resolver, renderer | Scene timing, actions, background, props, dialogue alignment |
+| Asset manifest | Asset resolver | Rig and environment | File paths, dimensions, alpha, asset IDs, prompt/provider metadata |
+| Rig project | Character/rig tools | Animation runtime | Sprite definitions, named pivots, parent links, z-order, clothing attachments |
+| Animation clip | Animation runtime | Frame renderer | Time/frame, pose channels, action identity |
+| Scene graph | Environment planner | Frame renderer | Camera, layers, props, depth and interaction targets |
+| Audio manifest | Existing voice pipeline | Assembler/QC | Audio paths, duration, word timings, subtitle path |
+| Quality report | Existing QC | Approval workflow | PASS/FAIL, measured properties, test/version references |
+
+Contracts must be schema-validated and versioned. No model-generated arbitrary Python, shell commands, file paths outside the job workspace or renderer code may be executed.
+
+## 15.4 Runtime and dependency strategy
+
+- Keep the existing production Engine V2 Pillow/FFmpeg path working while the skeletal runtime is developed.
+- Treat PySpine V2 as the leading candidate because its rewrite separates core geometry/model/solver/animation from optional Pygame and Pillow renderers.
+- Prefer its reusable, headless core and existing Pillow renderer for CI/export if tests confirm compatibility; use Pygame only where its runtime adds necessary value.
+- Avoid requiring a graphical display in GitHub Actions. Headless rendering must be testable.
+- Do not add MoviePy merely because another repository uses it. Existing FFmpeg assembly already exists; add MoviePy only if a specific missing feature is demonstrated.
+- Pin tested dependency versions in the Stickman dependency file. Do not copy an external repository's entire requirements file.
+- Keep image generation, Wekoya calls and TTS live requests mocked in offline CI tests.
+
+---
+
+# 16. External repository reuse audit
+
+The following repositories were inspected for source structure, key implementation files and licensing evidence. The goal is to reuse compatible modules or proven algorithms, not clone an entire project and not import unnecessary dependencies.
+
+## 16.1 SaxonRah/PySpine — strongest skeletal-runtime candidate
+
+Repository: https://github.com/SaxonRah/PySpine  
+License: MIT; root `LICENSE` inspected.
+
+**Important discovery:** The current root README describes PySpine 0.3 as experimental and sprite-attachment based. Its `PySpine_v2/` directory is a more complete rewrite. Do not evaluate only the older version.
+
+Inspected V2 components:
+- `pyspine/core/model.py`: Sprite, AttachmentPoint, Instance, Rig, Track, Clip and Project data models.
+- `pyspine/core/solver.py`: deterministic hierarchical parent-to-child world-pose solver.
+- `pyspine/core/ik.py`: two-bone inverse kinematics.
+- `pyspine/runtime/renderer_pygame.py`: Pygame sprite renderer.
+- `pyspine/runtime/renderer_pillow.py`: headless Pillow frame renderer.
+- `pyspine/core/animation.py`, geometry, validation and export modules are present in the V2 package tree.
+- V2 README documents JSON projects, validation, animation sampling, PNG frame export, GIF previews and optional Pygame/Pillow runtimes.
+
+**Reuse decision:** Adopt V2 as the first compatibility experiment. If its tests and project-specific character proof pass, prefer reusing its core project model, attachment solver, animation sampling and suitable renderer through a thin adapter. Do not copy the editor UI or bundle unrelated tools into production. Keep an option to write a small adapter/fork if the project needs clothing-specific attachment behavior.
+
+**Risks to resolve before adoption:**
+- V2 is a substantial rewrite and still needs independent compatibility testing.
+- The inspected root `LICENSE` is MIT, but retain attribution and license notice if code is copied.
+- Confirm exact V2 package layout, test commands, Python version and pygame-ce compatibility in an isolated branch/workspace.
+- Verify sprite scaling/rotation, alpha handling, draw order, parent transforms and 30-FPS output with the actual generated character assets.
+- Verify whether the current V2 IK and keyframe implementation covers the motion requirements; do not assume all desired animation features exist.
+
+## 16.2 SyedBahjat/claude-stickman-shorts — motion and rig algorithms
+
+Repository: https://github.com/SyedBahjat/claude-stickman-shorts  
+License: MIT; root `LICENSE` inspected.
+
+Inspected:
+- `src/kit/Stick.tsx`: typed pose model, articulated limb angles, smooth walk cycle, distance-driven walk phase, natural stop/settle and two-bone IK.
+- `src/kit/Props.tsx`: reusable animated props and contact-oriented scene elements.
+- `src/kit/Overlays.tsx`: word-synchronized caption/HUD layout.
+- `scripts/audio/decide_sfx.py`: original synthesized audio/SFX approach using NumPy and SciPy.
+
+**Reuse decision:** Port selected algorithms and ideas into Python only where they improve the chosen rig. Especially useful: distance-driven walk cycle, stop easing, joint angle conventions, two-bone IK, props held in hands and word-timed caption behavior. Preserve attribution and MIT notice for any copied code.
+
+**Compatibility limits:** The primary animation renderer is TypeScript/React/Remotion, not Python/Pygame. Do not add Node/Remotion to the production runtime just to reuse a walk algorithm. Reimplement/adapt only the small algorithms needed. SFX code requires NumPy/SciPy and must be tested against the current dependency budget.
+
+## 16.3 kaomei/stickman-video-director — directing workflow and visual QA
+
+Repository: https://github.com/kaomei/stickman-video-director  
+License: MIT; root `LICENSE` inspected.
+
+Inspected:
+- `skills/directing-stickman-videos/SKILL.md`: workflow guidance for storyboard, scene intent, approval and code-driven layered animation.
+- B8 approved-standard reference: emphasizes coherent character style, full-body poses, visible contact, causal action, actual motion inspection and native portrait composition.
+- README describes a Code Engine using layered assets and local code animation, with scene-specific assets, captions, voiceover and SFX.
+
+**Reuse decision:** Adapt the storyboard discipline, shot planning, contact/causal review, scene continuity and visual review checklist. It is especially useful for avoiding a sequence of unrelated poses and for planning meaningful action. We can reuse MIT-licensed code only after a specific file is inspected and shown to fit our Python architecture.
+
+**Compatibility limits:** This is an agent skill/workflow with multiple styles and tooling paths, not a drop-in Python skeletal-animation library. Do not import its whole skill, styles or media library. The B8 visual standard is an example workflow, not automatically our chosen channel style. Inspect individual asset licenses before using any bundled audio/images.
+
+## 16.4 saiedpod-bot/Stickman-Studio — phase orchestration and typed project models
+
+Repository: https://github.com/saiedpod-bot/Stickman-Studio  
+README advertises MIT; the expected root `LICENSE` path returned 404 during this audit, so the licence file has not been independently verified. Do not copy its source code until a valid license file or explicit grant is confirmed.
+
+Inspected:
+- `stickman_studio/models.py`: typed Scene/StoryBoard data classes and serialization.
+- `stickman_studio/phases/phase4_assembly.py`: FFmpeg-based final assembly pattern.
+- `stickman_studio/retry.py`: centralized retry/backoff pattern using Tenacity.
+- `requirements.txt`: includes Vertex AI, Imagen, Veo, Google Cloud services, Edge-TTS, MoviePy and Streamlit.
+
+**Reuse decision:** Study its typed phase contracts, project manifest and centralized retry structure. We already have Wekoya, Pollinations and a Pillow/FFmpeg renderer, so do not copy Vertex AI/Imagen/Veo/GCS/Streamlit dependencies or its slideshow path. No code copying until licence evidence is resolved.
+
+## 16.5 harry0703/MoneyPrinterTurbo — media assembly and production reliability patterns
+
+Repository: https://github.com/harry0703/MoneyPrinterTurbo  
+License: MIT; root `LICENSE` inspected.
+
+Inspected:
+- `pyproject.toml` and `requirements.txt`: pinned dependency and optional-dependency strategy.
+- `app/services/video.py`: MoviePy composition, audio/video clip handling, subtitle support, media utilities and temporary-file handling.
+
+**Reuse decision:** Study its dependency pinning, optional extras, media composition and cleanup/reliability patterns. Keep our existing FFmpeg assembly unless a measured requirement proves MoviePy provides something missing. Do not import its Streamlit/FastAPI/Redis/provider stack or stock-footage workflow.
+
+## 16.6 Reuse priority
+
+| Priority | Repository | Reuse target | Implementation approach |
+|---|---|---|---|
+| 1 | PySpine V2 | Rig data model, attachment solver, keyframes, IK, renderer | Isolated compatibility experiment, then adapter if proven |
+| 2 | claude-stickman-shorts | Walk cycle, foot-distance phase, stop easing, IK, prop/caption algorithms | Port selected algorithms into Python |
+| 3 | stickman-video-director | Storyboard discipline, contact/causal review, visual QA | Adapt workflow/checklists; inspect any code before copying |
+| 4 | Stickman-Studio | Typed phase contracts, manifests, retry pattern | Study/adapt patterns; code reuse blocked pending licence confirmation |
+| 5 | MoneyPrinterTurbo | Media composition and dependency/reliability patterns | Study/adapt only where current FFmpeg path has a proven gap |
+
+## 16.7 Legal and engineering reuse rules
+
+1. MIT code may be copied/adapted only when the exact source file is confirmed to be covered by the repository's MIT license. Preserve copyright and license notices.
+2. A repository README saying “open source” is not sufficient by itself; verify the actual license.
+3. A repository's code license does not automatically license bundled images, fonts, voices, music or sound effects. Audit assets individually.
+4. Do not copy entire projects or dependency files. Extract only the smallest useful module or algorithm.
+5. Record source repository, source file, commit SHA, license and local destination for every copied/adapted code component.
+6. Prefer adapting a tested algorithm over introducing a second runtime or duplicate orchestration framework.
+7. Re-run our own tests after every port. External project tests do not prove compatibility with our renderer or GitHub Actions environment.
+8. Do not use a third-party visual style, character or reference media as if it were our own. Our channel's character design and assets must be original or properly licensed.
+
+## 16.8 Audit status and next verification actions
+
+This audit was source inspection only; no external repository code has been copied into the production repository and no live generation API was called.
+
+- [ ] Clone/download PySpine V2 into an isolated temporary test workspace; inspect its full tests and dependency metadata.
+- [ ] Run PySpine V2 unit tests and CLI validation using the repository's intended Python runtime.
+- [ ] Create a tiny test rig with head, torso, two arms, two legs and a shirt sprite; verify parent transforms and clothing alignment.
+- [ ] Export a short 30-FPS PNG frame sequence using its Pillow renderer; compare with Pygame renderer if available.
+- [ ] Port the distance-driven walk cycle and settle algorithm only after a matching Python unit test is written.
+- [ ] Confirm the Stickman-Studio license file or obtain explicit permission before copying any source.
+- [ ] Select exact reusable files and record attribution in a third-party notices document before integration.
+
+**No code has yet been imported from these external repositories.** The first implementation experiment should be PySpine V2, because it is the closest match to our most important missing capability: a reusable hierarchical sprite rig with headless frame export.
