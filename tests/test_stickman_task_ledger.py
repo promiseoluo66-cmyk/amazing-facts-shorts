@@ -57,7 +57,9 @@ class StickmanTaskLedgerTests(unittest.TestCase):
         self.assertEqual(stages["3"]["name"], "Visual scene planning with Wekoya DeepSeek")
         self.assertEqual(stages["4"]["name"], "Pollinations image and sprite asset engine")
         self.assertEqual(tasks["3.1"]["status"], "complete")
-        self.assertEqual(tasks["3.2"]["status"], "planned")
+        self.assertEqual(tasks["3.2"]["status"], "complete")
+        self.assertIn("run #489", tasks["3.2"]["test_or_check"])
+        self.assertIn("ad1994ad2417718bc4f22729c1ee90b6a4f05cd3", tasks["3.2"]["test_or_check"])
         self.assertIn("regression tests", tasks["3.1"]["test_or_check"])
 
     def test_safety_gates_and_source_documents(self):
