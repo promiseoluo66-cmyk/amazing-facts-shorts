@@ -106,10 +106,22 @@
           "type": "string",
           "enum": [
             "idle",
+            "walk",
+            "wave",
             "point",
             "hold",
             "touch",
-            "present"
+            "present",
+            "sit",
+            "stand",
+            "run",
+            "swim",
+            "crouch",
+            "climb",
+            "celebrate",
+            "think",
+            "lie",
+            "shrug"
           ]
         },
         "interaction_target": {
