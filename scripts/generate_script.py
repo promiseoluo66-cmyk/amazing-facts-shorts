@@ -14,6 +14,11 @@ if MODEL not in APPROVED_MODELS:
 MAX_MODEL_REQUESTS = 3
 MAX_RESPONSE_BYTES = 65536
 API_CALLS = 0
+if __package__:
+    from scripts.stickman.live_approval import require_live_api_approval
+else:
+    from stickman.live_approval import require_live_api_approval
+
 from script_contract import attach_contract, validate_facts
 
 SYSTEM_PROMPT = """You write scripts for YouTube Shorts on Amazing Facts Explained. Output exactly one JSON object. Required keys: title, hook, narration, topic_word, emphasis, scenes, hashtags, claims_to_verify, used_sources. Narration should preferably be 95–115 words, plain spoken English, and include the hook as its first sentence. Scenes must contain 7–9 objects in spoken order, each with text and visual. Scene texts joined with spaces are the complete narration. topic_word must be one lowercase word; a single hyphenated compound is allowed (for example, deep-sea), but never include spaces. Each visual must start with topic_word and add one or two useful search terms. Emphasis is 4–6 short phrases copied exactly from narration. Hashtags is an array of 4 starting with #. claims_to_verify is a list of factual claims. used_sources is a list of short paraphrases of the supplied source facts. Every factual claim in the narration must be supported by the supplied source facts. Do not guess or generalize beyond them. Match the strength of sources. If source facts are too thin for 95 words, write a shorter script rather than adding unsupported claims. Prefer dramatic footage and close-ups. Avoid ambiguous topic words when a clearer one exists. Use comparisons carefully: when sources say two things share a pigment class or category (for example, carotenoids occur in both leaves and carrots), say "the same type of pigment" or "the same pigment group"; do not imply the exact chemical compounds are identical unless a source explicitly confirms that. Tone: sharp, curious friend; conversational and playful; no grand or poetic phrasing. Open a curiosity loop in the first two lines. The hook must be exactly true and not exaggerated. Never start with Did you know, Have you ever wondered or Here is why. Use short sentences and concrete details. Put the biggest surprising number or fact in its own short sentence. Avoid filler transitions and the words fascinating, amazing, incredible and wonder. End with a concrete fact or callback, never a question. Do not add like, follow or subscribe lines. Output JSON only."""
@@ -107,6 +112,7 @@ def get_content(data):
 def call_model(messages, key, max_attempts=1):
     """Make one bounded provider request; never retry or persist raw provider output."""
     global API_CALLS
+    require_live_api_approval()
     if API_CALLS >= MAX_MODEL_REQUESTS:
         raise RuntimeError("Model request budget exceeded")
     API_CALLS += 1
