@@ -1,6 +1,6 @@
 # Stage 1.6 — Graphify preservation audit
 
-**Status:** COMPLETE — repository structure and workflow contract verified; offline regression tests added.  
+**Status:** COMPLETE — repository structure, workflow contract and CI regression tests verified. GitHub Actions run #450 passed all 165 tests.  
 **Repository:** `promiseoluo66-cmyk/amazing-facts-shorts`  
 **Audit branch:** `docs/stickman-completion-roadmap`  
 **Production comparison:** `main`  
@@ -66,4 +66,7 @@ These tests read repository files only. They do not install Graphify, invoke ext
 
 ## 6. Verification boundary
 
-The preservation audit itself is verified by GitHub blob identity, full-tree inspection and the five deterministic offline regression checks. The new test suite must also pass in GitHub Actions before this stage is declared fully CI-verified. A Graphify workflow execution is deliberately not required for this preservation-only stage.
+The preservation audit itself is verified by GitHub blob identity, full-tree inspection and the five deterministic offline regression checks. GitHub Actions run #450 passed all 165 offline tests in 6.545 seconds (`OK`), including all five new Graphify preservation tests. Syntax compilation, dependency installation and FFmpeg/font setup also passed. The production video job was skipped as intended. A Graphify workflow execution was deliberately not required for this preservation-only stage.
+
+
+**CI evidence:** [GitHub Actions run #450](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48048996847) — success, commit `c1c933842a8b087d86cdc84ac222d823fc57f78d`.
