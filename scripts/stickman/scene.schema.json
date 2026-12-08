@@ -42,7 +42,10 @@
         "x",
         "y",
         "scale",
-        "facing"
+        "facing",
+        "action",
+        "interaction_target",
+        "layer"
       ],
       "properties": {
         "pose": {
@@ -98,6 +101,32 @@
             "left",
             "right"
           ]
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "point",
+            "hold",
+            "touch",
+            "present"
+          ]
+        },
+        "interaction_target": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^prop_[0-7]$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
         }
       }
     },
@@ -108,7 +137,9 @@
         "kind",
         "x",
         "y",
-        "scale"
+        "scale",
+        "id",
+        "layer"
       ],
       "properties": {
         "kind": {
@@ -187,6 +218,15 @@
             "white",
             "black"
           ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^prop_[0-7]$"
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
         }
       }
     },
@@ -199,7 +239,8 @@
         "from_y",
         "to_x",
         "to_y",
-        "color"
+        "color",
+        "layer"
       ],
       "properties": {
         "kind": {
@@ -236,6 +277,11 @@
             "white",
             "black"
           ]
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
         }
       }
     },
