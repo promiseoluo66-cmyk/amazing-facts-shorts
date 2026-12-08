@@ -67,24 +67,26 @@
     {
       "id": "2",
       "name": "Research, niche selection and script contract",
-      "status": "not_started",
+      "status": "complete",
       "depends_on": [
         "1.7"
       ],
-      "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding."
+      "exit": "Tasks 2.1–2.10 implemented and verified by offline CI; source/evidence contract, topic/niche fallback and deduplication, and bounded model calls pass; no production dispatch.",
+      "evidence": "GitHub Actions run #471 passed the complete offline validation suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48081072193"
     },
     {
       "id": "3",
-      "name": "Visual asset pipeline",
-      "status": "not_started",
+      "name": "Visual scene planning with Wekoya DeepSeek",
+      "status": "in_progress",
       "depends_on": [
         "2"
       ],
-      "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding."
+      "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding.",
+      "evidence": "Task 3.1 verified as already implemented by scripts/stickman/scene_generate.py and tests/test_stickman_scene_generate.py; complete offline CI evidence is recorded in docs/stickman-stage-2-completion.md. Continue with 3.2."
     },
     {
       "id": "4",
-      "name": "Character rig compatibility and integration",
+      "name": "Pollinations image and sprite asset engine",
       "status": "not_started",
       "depends_on": [
         "3"
@@ -251,110 +253,110 @@
       "id": "2.1",
       "stage": 2,
       "title": "Keep Wekoya Bridge as the OpenAI-compatible DeepSeek connection.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "Existing Wekoya-compatible client and scripts/stickman/model_test.py; model endpoint reused, no new client.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.2",
       "stage": 2,
       "title": "Reuse `WEKOYA_API_KEY` through GitHub Secrets/environment variables only.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "GitHub Actions secret environment; no credential committed.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.3",
       "stage": 2,
       "title": "Keep the approved DeepSeek model configurable and explicitly allow-listed.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/generate_script.py and scripts/pick_topic.py model allowlists/config.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.4",
       "stage": 2,
       "title": "Generate scripts with title, hook, narration, scene text, visual hints and factual claims.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/generate_script.py; script schema/contract validation.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.5",
       "stage": 2,
       "title": "Preserve source URLs and evidence for every factual claim.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/research_facts.py; scripts/script_contract.py.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.6",
       "stage": 2,
       "title": "Require scene text to match the approved narration exactly.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/script_contract.py and tests/test_script_contract.py.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.7",
       "stage": 2,
       "title": "Validate the script JSON before any downstream stage.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "schemas/short-script.schema.json; scripts/script_contract.py.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.8",
       "stage": 2,
       "title": "Prevent duplicate topics and scripts.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/script_history.py; data/pipeline/script-history.json.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.9",
       "stage": 2,
       "title": "Repair the topic-queue exhaustion condition so the schedule does not stop when no topics are marked Ready.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/topic_queue.py; stickman_pipeline/config/niches.json.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "2.10",
       "stage": 2,
       "title": "Keep model calls bounded, diagnostics safe and failures closed.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/generate_script.py, scripts/research_facts.py, scripts/factcheck.py and scripts/pick_topic.py.",
+      "test_or_check": "GitHub Actions Run #471 passed the full offline regression suite on implementation commit 0155de6028b9d5f7ac42e30812929a9b5789d49d; no live provider requests or video job executed.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
       "id": "3.1",
       "stage": 3,
       "title": "Preserve the compact enum-based model response instead of asking the model to generate arbitrary code or free-form renderer instructions.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/stickman/scene_generate.py (_decision_schema, build_request_payload, materialize_scene_plan); tests/test_stickman_scene_generate.py.",
+      "test_or_check": "Existing regression tests assert compact JSON-only input, allowlisted enum choices, no free-form renderer instructions, safe schema rejection, and deterministic Python geometry. Included in successful offline Run #471.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
@@ -363,8 +365,8 @@
       "title": "Extend the scene contract to describe character actions, facing, expressions, props, environment, depth/layer order and interaction targets.",
       "status": "planned",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/stickman/scene.schema.json; scripts/stickman/scene_generate.py; scripts/stickman/validate.py; scripts/stickman/render.py; tests/test_stickman_scene_generate.py and renderer/validator tests.",
+      "test_or_check": "Extend scene schema with explicit action, facing/expression, props/environment, layer/depth and interaction-target semantics; add fail-closed schema/contract tests; run full offline CI and a deterministic renderer fixture.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {

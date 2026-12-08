@@ -1,6 +1,6 @@
 # Stickman Master Task Ledger — Stage 1.7
 
-**Stage 1.7: COMPLETE.** CI run #452 passed on implementation commit `d77899d077685600e9da03acb13fd409f3f32def`. [Run evidence](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48072851256). Branch: `docs/stickman-completion-roadmap`. Stage 2 remains not started and depends on this verified ledger gate.
+**Stage 1.7: COMPLETE.** CI run #452 passed on implementation commit `d77899d077685600e9da03acb13fd409f3f32def`. [Run evidence](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48072851256). Branch: `docs/stickman-completion-roadmap`. Stage 2 is complete (Run #471; evidence: [Stage 2 completion record](stickman-stage-2-completion.md)). Stage 3 has begun with task 3.1 verified as pre-existing; task 3.2 is next.
 
 ## Rules
 
@@ -11,9 +11,9 @@ A task is complete only after source inspection, relevant offline tests, CI evid
 ## Stage dependencies
 
 - **Stage 1.7 — Master task ledger and gates:** in_progress; depends on Stage 1.2, Stage 1.3, Stage 1.4, Stage 1.5, Stage 1.6.
-- **Stage 2 — Research, niche selection and script contract:** not_started; depends on Stage 1.7 (ledger/CI gate).
-- **Stage 3 — Visual asset pipeline:** not_started; depends on Stage 2.
-- **Stage 4 — Character rig compatibility and integration:** not_started; depends on Stage 3.
+- **Stage 2 — Research, niche selection and script contract:** complete; Run #471 on commit `0155de6028b9d5f7ac42e30812929a9b5789d49d`; see [Stage 2 completion record](stickman-stage-2-completion.md).
+- **Stage 3 — Visual scene planning with Wekoya DeepSeek:** in_progress; task 3.1 verified by existing code/tests; task 3.2 is next.
+- **Stage 4 — Pollinations image and sprite asset engine:** not_started; depends on Stage 3.
 - **Stage 5 — Continuous animation and scene interaction:** not_started; depends on Stage 4.
 - **Stage 6 — Audio and subtitle synchronization:** not_started; depends on Stage 2, Stage 5.
 - **Stage 7 — Video assembly and quality assurance:** not_started; depends on Stage 3, Stage 5, Stage 6.
@@ -25,6 +25,10 @@ A task is complete only after source inspection, relevant offline tests, CI evid
 - **Stage 13 — Narration, subtitles, sound, rendering, QA, orchestration, scheduling and delivery:** not_started; depends on Stage 12.
 
 Stages 2–9 are the high-level delivery sequence. The detailed roadmap's numbered implementation tasks (including skeletal rig, animation, environments, audio, rendering, QC, orchestration, schedule and delivery) are preserved below by exact task ID.
+
+## Stage 2 / Stage 3 status and evidence
+
+See [Stage 2 completion evidence](stickman-stage-2-completion.md). Task 3.1 is verified as existing implementation; Stage 3 is active and task 3.2 is the next implementation item. Detailed stage numbering is aligned with `docs/stickman-engine.md` (Stage 3 scene planning; Stage 4 Pollinations assets).
 
 ## Ownership
 
@@ -53,8 +57,8 @@ Stages 2–9 are the high-level delivery sequence. The detailed roadmap's number
 - **2.8 — Prevent duplicate topics and scripts.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
 - **2.9 — Repair the topic-queue exhaustion condition so the schedule does not stop when no topics are marked Ready.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
 - **2.10 — Keep model calls bounded, diagnostics safe and failures closed.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
-- **3.1 — Preserve the compact enum-based model response instead of asking the model to generate arbitrary code or free-form renderer instructions.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
-- **3.2 — Extend the scene contract to describe character actions, facing, expressions, props, environment, depth/layer order and interaction targets.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
+- **3.1 — Preserve the compact enum-based model response instead of asking the model to generate arbitrary code or free-form renderer instructions.** — complete; existing implementation and regression tests verified in Run #471. Tests/evidence and actual implementation paths must be verified before status changes.
+- **3.2 — Extend the scene contract to describe character actions, facing, expressions, props, environment, depth/layer order and interaction targets.** — in_progress (next implementation task). Tests/evidence and actual implementation paths must be verified before status changes.
 - **3.3 — Add explicit actions needed by the story, such as walking, waving, pointing, holding, sitting, standing and object interaction.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
 - **3.4 — Keep exact geometry, rig transforms and rendering decisions under Python control.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
 - **3.5 — Bind every scene plan to the exact approved script using the existing SHA-256 validation.** — planned. Tests/evidence and actual implementation paths must be verified before status changes.
