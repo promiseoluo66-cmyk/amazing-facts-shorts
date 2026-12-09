@@ -107,6 +107,20 @@ class SpriteAtlasTests(unittest.TestCase):
                 slicer.slice_sprite_atlas(root / "missing.png", output_dir)
             self.assertFalse(output_dir.exists())
 
+    def test_sprite_crop_regions_do_not_overlap(self):
+        slicer = load_slicer()
+        rectangles = list(slicer.SPRITE_RECTS.values())
+        for index, first in enumerate(rectangles):
+            for second in rectangles[index + 1:]:
+                left = max(first[0], second[0])
+                top = max(first[1], second[1])
+                right = min(first[2], second[2])
+                bottom = min(first[3], second[3])
+                self.assertFalse(
+                    left < right and top < bottom,
+                    f"Sprite crop regions overlap: {first} and {second}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
