@@ -3,6 +3,8 @@ import importlib
 import os
 import threading
 import unittest
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 from urllib.request import Request
@@ -358,9 +360,9 @@ class PollinationsClientTests(unittest.TestCase):
                 self.assertEqual(len(attempts), 2)
                 self.assertEqual(sleeps, [1])
 
-    def test_http_400_401_403_and_429_are_not_retried(self):
+    def test_http_400_401_and_403_are_not_retried(self):
         api = self.client_api()
-        for status in (400, 401, 403, 429):
+        for status in (400, 401, 403):
             with self.subTest(status=status):
                 attempts = []
                 sleeps = []
@@ -377,6 +379,265 @@ class PollinationsClientTests(unittest.TestCase):
                 self.assertEqual(len(attempts), 1)
                 self.assertEqual(sleeps, [])
                 self.assertEqual(caught.exception.status_code, status)
+
+
+    def test_http_429_retries_after_numeric_retry_after(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise HTTPError(
+                    request.full_url, 429, "rate limited",
+                    {"Retry-After": "7"}, None
+                )
+            return FakeResponse()
+
+        client = self.make_client(api, transport, sleeps.append)
+        result = client.generate_image("private prompt")
+
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(sleeps, [7.0])
+
+    def test_http_429_retries_after_http_date(self):
+        api = self.client_api()
+        now = datetime(2026, 12, 9, 12, 0, 0, tzinfo=timezone.utc)
+        sleeps = []
+        attempts = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            if len(attempts) == 1:
+                retry_at = format_datetime(now + timedelta(seconds=12), usegmt=True)
+                raise HTTPError(
+                    request.full_url, 429, "rate limited",
+                    {"Retry-After": retry_at}, None
+                )
+            return FakeResponse()
+
+        client = self.make_client(
+            api, transport, sleeps.append, _wall_clock=lambda: now
+        )
+        result = client.generate_image("date retry")
+
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(sleeps, [12.0])
+
+    def test_retry_after_header_lookup_is_case_insensitive(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise HTTPError(
+                    request.full_url, 429, "rate limited",
+                    {"retry-after": "4"}, None
+                )
+            return FakeResponse()
+
+        client = self.make_client(api, transport, sleeps.append)
+        client.generate_image("case-insensitive header")
+
+        self.assertEqual(sleeps, [4.0])
+
+    def test_retry_after_in_the_past_is_zero(self):
+        api = self.client_api()
+        now = datetime(2026, 12, 9, 12, 0, 0, tzinfo=timezone.utc)
+        past = format_datetime(now - timedelta(seconds=3), usegmt=True)
+
+        self.assertEqual(api._retry_after_seconds(past, now), 0.0)
+
+    def test_http_429_missing_retry_after_uses_existing_backoff(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise HTTPError(request.full_url, 429, "rate limited", {}, None)
+            return FakeResponse()
+
+        client = self.make_client(api, transport, sleeps.append)
+        client.generate_image("missing header")
+
+        self.assertEqual(sleeps, [1])
+
+    def test_http_429_invalid_retry_after_uses_existing_backoff(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise HTTPError(
+                    request.full_url, 429, "rate limited",
+                    {"Retry-After": "not-a-date-or-number"}, None
+                )
+            return FakeResponse()
+
+        client = self.make_client(api, transport, sleeps.append)
+        client.generate_image("invalid header")
+
+        self.assertEqual(sleeps, [1])
+
+    def test_http_429_retries_stop_at_configured_attempt_limit(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            raise HTTPError(
+                request.full_url, 429, "rate limited",
+                {"Retry-After": "2"}, None
+            )
+
+        client = self.make_client(
+            api, transport, sleeps.append, max_attempts=2
+        )
+        with self.assertRaises(api.PollinationsClientError) as caught:
+            client.generate_image("retry exhaustion")
+
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(sleeps, [2.0])
+        self.assertEqual(caught.exception.status_code, 429)
+
+    def test_retry_after_exactly_60_seconds_is_allowed(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise HTTPError(
+                    request.full_url, 429, "rate limited",
+                    {"Retry-After": "60"}, None
+                )
+            return FakeResponse()
+
+        client = self.make_client(api, transport, sleeps.append)
+        result = client.generate_image("sixty second boundary")
+
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(sleeps, [60.0])
+
+    def test_retry_after_over_60_seconds_aborts_without_sleep_or_retry(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            raise HTTPError(
+                request.full_url, 429, "sensitive provider body",
+                {"Retry-After": "61"}, None
+            )
+
+        client = self.make_client(api, transport, sleeps.append)
+        with self.assertRaises(api.PollinationsClientError) as caught:
+            client.generate_image("private prompt")
+
+        self.assertEqual(caught.exception.category, "retry_after_limit")
+        self.assertEqual(len(attempts), 1)
+        self.assertEqual(sleeps, [])
+
+    def test_retry_after_over_cap_emits_safe_warning(self):
+        api = self.client_api()
+        secret = "sk_do_not_leak"
+        prompt = "private prompt"
+        def transport(request, timeout):
+            raise HTTPError(
+                request.full_url, 429, "sensitive provider body",
+                {"Retry-After": "61"}, None
+            )
+
+        client = self.make_client(
+            api, transport, api_key=secret
+        )
+        with self.assertLogs(
+            "scripts.stickman.assets.pollinations_client", level="WARNING"
+        ) as captured:
+            with self.assertRaises(api.PollinationsClientError):
+                client.generate_image(prompt)
+
+        warning = " ".join(captured.output)
+        self.assertIn("Retry-After", warning)
+        self.assertNotIn(secret, warning)
+        self.assertNotIn(prompt, warning)
+        self.assertNotIn("sensitive provider body", warning)
+
+    def test_http_date_retry_after_over_60_seconds_aborts(self):
+        api = self.client_api()
+        now = datetime(2026, 12, 9, 12, 0, 0, tzinfo=timezone.utc)
+        retry_at = format_datetime(now + timedelta(seconds=61), usegmt=True)
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            raise HTTPError(
+                request.full_url, 429, "rate limited",
+                {"Retry-After": retry_at}, None
+            )
+
+        client = self.make_client(
+            api, transport, sleeps.append, _wall_clock=lambda: now
+        )
+        with self.assertRaises(api.PollinationsClientError) as caught:
+            client.generate_image("date over cap")
+
+        self.assertEqual(caught.exception.category, "retry_after_limit")
+        self.assertEqual(len(attempts), 1)
+        self.assertEqual(sleeps, [])
+
+    def test_retry_after_over_cap_aborts_even_on_last_attempt(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            raise HTTPError(
+                request.full_url, 429, "rate limited",
+                {"Retry-After": "61"}, None
+            )
+
+        client = self.make_client(
+            api, transport, sleeps.append, max_attempts=1
+        )
+        with self.assertRaises(api.PollinationsClientError) as caught:
+            client.generate_image("last attempt over cap")
+
+        self.assertEqual(caught.exception.category, "retry_after_limit")
+        self.assertEqual(len(attempts), 1)
+        self.assertEqual(sleeps, [])
+
+    def test_negative_numeric_retry_after_uses_fallback_backoff(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise HTTPError(
+                    request.full_url, 429, "rate limited",
+                    {"Retry-After": "-3"}, None
+                )
+            return FakeResponse()
+
+        client = self.make_client(api, transport, sleeps.append)
+        client.generate_image("negative delta seconds")
+
+        self.assertEqual(sleeps, [1])
 
     def test_http_error_message_does_not_leak_url_prompt_or_key(self):
         api = self.client_api()
