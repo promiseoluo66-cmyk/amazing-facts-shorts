@@ -205,7 +205,7 @@ Pollinations is the approved candidate for generated visual assets. The Seed-tie
 - [ ] 4.3 Build a separate asset-generation client with timeouts and bounded retries.
 - [ ] 4.4 Apply the requested five-second delay between image requests.
 - [ ] 4.5 Handle HTTP 429 using bounded backoff and provider retry guidance.
-- [ ] 4.6 Generate a consistent master character design.
+- [x] 4.6 Generate a consistent master character design. Evidence: [Stage 4.6 approved master-stickman reference](stickman-stage-4.6-master-character.md); owner-approved image stored at `assets/stickman/characters/fact-shock-mascot-v1/reference.webp`; prompt, asset integrity and full offline regression tests passed (Make Video Run #574 and Stickman Run #157).
 - [ ] 4.7 Generate separate transparent sprites for head, torso, upper/lower arms, hands, upper/lower legs and feet as required by the rig.
 - [ ] 4.8 Generate clothing pieces and accessories that can be attached to the corresponding body parts.
 - [ ] 4.9 Generate reusable backgrounds, props and environment assets.

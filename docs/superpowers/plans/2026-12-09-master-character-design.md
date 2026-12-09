@@ -34,6 +34,9 @@
 **Files:**
 - Create: `scripts/stickman/assets/master_character.py`
 - Create: `tests/test_master_character.py`
+- Create: `tests/test_master_character_layout.py`
+- Create: `tests/test_master_character_asset.py`
+- Add: `assets/stickman/characters/fact-shock-mascot-v1/reference.webp`
 - Create: `docs/stickman-stage-4.6-master-character.md`
 - Modify: `stickman_pipeline/task_ledger.json` only after final verification
 
@@ -51,7 +54,6 @@
 
 ## Completion boundary
 
-The code contract can be offline-verified, but the actual master reference image is not generated in this task because live provider calls and credits are not approved and Stage 4.2 remains owner-action-required. Do not mark task 4.6 fully complete until a controlled reference image is generated and reviewed under a separate explicit approval.
+Stage 4.6 is complete: the owner-approved stickman reference is generated with the explicitly approved ChatGPT ImageGen alternative, stored in the repository, and checked by offline asset tests. The canonical prompt now matches the chosen cap, hoodie, stick limbs, gloves and sneakers. The flattened reference is not an animation rig; Stage 4.7 remains responsible for transparent body-part sprites.
 
-
-**Execution result:** Offline implementation, full regression tests, compilation, evidence document and task-ledger reconciliation are complete. The real master image is intentionally pending owner action; task 4.6 remains `owner_action_required` until a separately approved live generation and visual review.
+**Execution result:** Make Video validation Run #574 passed 275 unittest tests; Stickman unit Run #157 passed 275 pytest tests and `compileall`. No Pollinations API request, live credit spend or production video job occurred. Stage 4.2 remains independently `owner_action_required`.

@@ -1,7 +1,7 @@
 # Stage 4.6 — Master character design contract
 
 Date: 2026-12-09
-Status: Approved for offline implementation under the owner's Stage 4.6 instruction
+Status: Complete — owner-approved reference generated, stored and verified
 Branch: `docs/stickman-completion-roadmap`
 
 ## Intent
@@ -10,42 +10,50 @@ Define one reusable master character reference for Amazing Facts Shorts so later
 
 ## Existing architecture
 
-- `scripts/stickman/assets/pollinations_client.py` is the sole Pollinations image HTTP client. It already owns credentials, timeouts, pacing, bounded retries, redirect rejection and safe HTTP errors.
-- The existing Engine V2 renderer remains authoritative. Stage 4.6 must not add a renderer or modify production scene/render workflows.
-- Stage 4.7 will create separate transparent body-part sprites; Stage 4.8 will create clothing/accessory assets. This stage defines only the full-character reference prompt and a small opt-in adapter.
+- `scripts/stickman/assets/pollinations_client.py` remains the sole Pollinations image HTTP client. It owns credentials, timeouts, pacing, bounded retries, redirect rejection and safe HTTP errors.
+- The existing Engine V2 renderer remains authoritative. Stage 4.6 adds no renderer and does not modify production scene/render workflows.
+- Stage 4.7 generates separate transparent body-part sprites for the existing rig; Stage 4.8 generates clothing/accessory assets. Stage 4.6 supplies the visual reference only.
 
-## Master character identity
+## Owner-approved master character identity
 
 Character ID: `fact-shock-mascot-v1`.
 
-The fixed reference must describe one original, polished 2D cartoon stickman mascot:
-- round, expressive head with clearly visible eyes, eyebrows and mouth;
-- simple, articulated arms and legs with readable joints;
-- complete, fitted everyday clothing, not a bare line-art figure;
-- recognizable, repeatable proportions and silhouette;
-- friendly, curious, energetic expression suitable for factual storytelling;
-- clean, professional cartoon illustration with smooth outlines and restrained shading.
+The approved visual direction is one polished 2D cartoon stickman:
+- large white round head with expressive eyes, eyebrows and mouth;
+- backward cobalt-blue cap;
+- cobalt-blue hoodie;
+- thin articulated black stick arms and legs;
+- white gloves;
+- blue-and-white sneakers;
+- friendly, curious, energetic expression and a recognizable repeatable silhouette.
 
-The canonical prompt fixes a signature cobalt-blue hoodie, charcoal trousers and simple light sneakers. Story-specific hats, clothing variants and props are separate future assets and must not alter this base identity. The reference contains one full-body character, front-facing, centered, with hands and feet fully visible against a plain neutral background. No text, logos, watermark, extra characters, props, collage, photorealism or 3D rendering.
+The approved concept illustration also contains an educational setting, signage, books and a book prop. Those scene elements are not part of the character's body identity and must not be copied into the body-part sprites. The canonical prompt keeps future single-character references free of scene props and extra characters.
 
 ## Approaches considered
 
-1. **Generate a prompt through the existing client (selected):** keep one canonical, versioned-in-code prompt and an explicit adapter that requires an injected client. This reuses the existing security/rate-limit implementation and is straightforward to test offline.
-2. Add a second image client or a parallel rendering path: rejected because it duplicates the existing client/renderer and weakens credential/rate-limit safeguards.
-3. Make the renderer itself draw the master reference: rejected because it conflates Pollinations asset generation with Engine V2 rendering and makes later sprite extraction harder.
+1. **Keep the existing explicit adapter and owner-approved reference (selected):** the deterministic prompt remains in code and `generate_master_character_design(client)` continues to require an injected existing client. The actual preview was generated with ChatGPT ImageGen only after the owner explicitly approved that as the alternative to Pollinations in this session.
+2. Add a second image client or parallel rendering path: rejected because it duplicates the existing client/renderer and weakens credential/rate-limit safeguards.
+3. Make the renderer itself draw the master reference: rejected because it conflates asset generation with Engine V2 rendering and makes later sprite work harder.
 
 ## Scope and acceptance
 
-- Add a deterministic canonical prompt builder for `fact-shock-mascot-v1`.
-- Add an explicit `generate_master_character_design(client)` adapter that calls the existing client's `generate_image` exactly once and returns its response unchanged.
-- Require an injected client; importing the module or building the prompt must never read credentials or make a network request.
-- Cover exact prompt stability, required identity/style constraints, client delegation, response passthrough and safe error propagation with offline tests.
-- Do not save, transform, split, validate or cache generated bytes here; those belong to later Stage 4 tasks.
+- Keep the stable identity `fact-shock-mascot-v1` and deterministic prompt.
+- Prompt must preserve the owner-approved head, cap, hoodie, stick limbs, gloves and sneakers.
+- Keep `generate_master_character_design(client)` as an opt-in adapter that calls the existing client's `generate_image` exactly once and returns its response unchanged.
+- Importing the module or building the prompt must never read credentials or make a network request.
+- Store the owner-approved visual reference at `assets/stickman/characters/fact-shock-mascot-v1/reference.webp`; test its format, dimensions, size, checksum and stable identity path.
+- The stored image is a flat visual reference, not separated transparent sprites or a skeletal rig. Body-part extraction, alpha validation and rig construction remain later stages.
 - Do not integrate the adapter into production workflows.
-- Run the full offline regression suite and Python compilation; record CI evidence before updating the task ledger.
+
+## Verification
+
+- RED asset check: Make Video validation Run #570 — expected missing-reference failure.
+- RED prompt contract: Run #572 — five expected missing-design-phrase failures; Run #573 — one expected phrase-alignment failure.
+- GREEN Make Video validation Run #574: 275 unittest tests passed; syntax, dependencies and FFmpeg/font setup passed; production jobs skipped.
+- GREEN Stickman unit tests Run #157: 275 pytest tests passed and `python -m compileall -q scripts/stickman` passed.
 
 ## Explicit safety gates
 
-Stage 4.2 remains `owner_action_required`. This task does not inspect secrets, make a live Pollinations request, generate an image, check account balance, spend credits, or change provider settings. A real reference image can only be generated after the owner separately confirms the private credential, checks the selected model's price/licence and approves a controlled live request.
+No Pollinations request, key access, balance lookup or Pollinations credit spend was made. The owner explicitly authorized ChatGPT ImageGen as the one-time alternative. Stage 4.2 remains `owner_action_required` until the private Pollinations secret is independently configured/confirmed; this does not block the completed Stage 4.6 alternative-reference deliverable.
 
-No production dispatch, schedule change, Telegram message, YouTube upload/publish, merge, deployment or release is authorised.
+No production dispatch, schedule change, Telegram message, YouTube upload/publish, merge, deployment or release was performed.
