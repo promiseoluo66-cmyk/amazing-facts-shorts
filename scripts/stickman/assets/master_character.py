@@ -19,7 +19,7 @@ _MASTER_CHARACTER_PROMPT = (
     "both hands, both legs and both feet fully visible and not cropped. "
     "The character has a large white round head with clearly visible expressive "
     "eyes, eyebrows and mouth; a backward cobalt-blue cap; a cobalt-blue hoodie; "
-    "thin articulated black stick arms and legs with clear joints; simple "
+    "thin articulated black stick limbs (both arms and legs) with clear joints; simple "
     "white gloves; and blue-and-white sneakers. Preserve a classic readable "
     "stickman silhouette rather than realistic human anatomy or bulky limbs. "
     "Give the mascot a friendly, curious, energetic expression suitable for "
