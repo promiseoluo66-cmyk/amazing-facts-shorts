@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import math
 import socket
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -22,6 +23,40 @@ from scripts.stickman.pollinations_credentials import (
 _ENDPOINT = "https://gen.pollinations.ai/image/"
 _RETRYABLE_STATUS_CODES = frozenset({500, 502, 503, 504})
 _MAX_TOTAL_ATTEMPTS = 3
+
+
+class _RequestPacer:
+    """Thread-safe minimum interval between outbound request start slots."""
+
+    def __init__(
+        self,
+        monotonic: Callable[[], float] | None = None,
+        sleep: Callable[[float], None] | None = None,
+        interval: float = 5.0,
+    ) -> None:
+        self._monotonic = monotonic or time.monotonic
+        self._sleep = sleep or time.sleep
+        self._interval = interval
+        self._lock = threading.Lock()
+        self._last_request_started: float | None = None
+
+    def wait_for_slot(self) -> None:
+        """Wait until five seconds have elapsed since the previous slot."""
+        with self._lock:
+            if self._last_request_started is None:
+                self._last_request_started = self._monotonic()
+                return
+
+            while True:
+                now = self._monotonic()
+                remaining = self._interval - (now - self._last_request_started)
+                if remaining <= 0:
+                    self._last_request_started = now
+                    return
+                self._sleep(remaining)
+
+
+_DEFAULT_REQUEST_PACER = _RequestPacer()
 
 
 class PollinationsClientError(RuntimeError):
@@ -77,6 +112,7 @@ class PollinationsImageClient:
         *,
         _urlopen: Callable | None = None,
         _sleep: Callable[[float], None] | None = None,
+        _request_pacer: _RequestPacer | None = None,
     ) -> None:
         if (
             not isinstance(timeout, (int, float))
@@ -96,6 +132,7 @@ class PollinationsImageClient:
         self.max_attempts = max_attempts
         self._api_key = api_key
         self._sleep = _sleep or time.sleep
+        self._request_pacer = _request_pacer or _DEFAULT_REQUEST_PACER
         self._opener = None
         if _urlopen is None:
             self._opener = urllib.request.build_opener(_NoRedirectHandler())
@@ -137,6 +174,7 @@ class PollinationsImageClient:
 
         for attempt in range(self.max_attempts):
             try:
+                self._request_pacer.wait_for_slot()
                 with self._urlopen(request, timeout=self.timeout) as response:
                     image_bytes = response.read()
                     if not isinstance(image_bytes, bytes):
