@@ -1,0 +1,1 @@
+"""Stickman asset provider clients."""
