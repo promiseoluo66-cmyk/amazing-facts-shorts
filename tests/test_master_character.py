@@ -46,7 +46,7 @@ class MasterCharacterTests(unittest.TestCase):
             "charcoal trousers",
             "light sneakers",
             "plain neutral background",
-            "one character",
+            "single character",
         )
         for phrase in required:
             with self.subTest(phrase=phrase):
