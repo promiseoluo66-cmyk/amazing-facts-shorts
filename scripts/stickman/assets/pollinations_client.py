@@ -4,7 +4,9 @@ This module is opt-in only. Importing it performs no network request.
 """
 from __future__ import annotations
 
+import logging
 import math
+import re
 import socket
 import threading
 import time
@@ -12,6 +14,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import Callable
 
 from scripts.stickman.pollinations_credentials import (
@@ -23,6 +27,8 @@ from scripts.stickman.pollinations_credentials import (
 _ENDPOINT = "https://gen.pollinations.ai/image/"
 _RETRYABLE_STATUS_CODES = frozenset({500, 502, 503, 504})
 _MAX_TOTAL_ATTEMPTS = 3
+_MAX_RETRY_AFTER_SECONDS = 60.0
+_LOGGER = logging.getLogger(__name__)
 
 
 class _RequestPacer:
@@ -71,6 +77,11 @@ class PollinationsClientError(RuntimeError):
             message = "Pollinations image client credentials are unavailable or invalid"
         elif category == "transport":
             message = "Pollinations image request failed due to a transport error"
+        elif category == "retry_after_limit":
+            message = (
+                "Pollinations image request aborted because Retry-After "
+                "exceeds the 60-second client limit"
+            )
         else:
             message = "Pollinations image request failed"
         super().__init__(message)
@@ -101,6 +112,47 @@ def _backoff_seconds(retry_index: int) -> int:
     return min(2 ** retry_index, 2)
 
 
+def _retry_after_seconds(
+    value: str | None, now: datetime
+) -> float | None:
+    """Parse Retry-After delta-seconds or HTTP-date into a nonnegative delay."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+
+    candidate = value.strip()
+    if re.fullmatch(r"[0-9]+", candidate):
+        return float(int(candidate))
+
+    try:
+        retry_at = parsedate_to_datetime(candidate)
+        if retry_at is None or retry_at.tzinfo is None:
+            return None
+        if now.tzinfo is None:
+            return None
+        retry_at = retry_at.astimezone(timezone.utc)
+        current_time = now.astimezone(timezone.utc)
+        return max(0.0, (retry_at - current_time).total_seconds())
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _header_value_case_insensitive(headers, name: str) -> str | None:
+    """Read a header from HTTPMessage or mapping without assuming key casing."""
+    if headers is None:
+        return None
+    getter = getattr(headers, "get", None)
+    if callable(getter):
+        value = getter(name)
+        if value is not None:
+            return value
+    items = getattr(headers, "items", None)
+    if callable(items):
+        for key, value in items():
+            if isinstance(key, str) and key.casefold() == name.casefold():
+                return value
+    return None
+
+
 class PollinationsImageClient:
     """Make explicit, bounded image requests to the verified Pollinations API."""
 
@@ -113,6 +165,7 @@ class PollinationsImageClient:
         _urlopen: Callable | None = None,
         _sleep: Callable[[float], None] | None = None,
         _request_pacer: _RequestPacer | None = None,
+        _wall_clock: Callable[[], datetime] | None = None,
     ) -> None:
         if (
             not isinstance(timeout, (int, float))
@@ -133,6 +186,7 @@ class PollinationsImageClient:
         self._api_key = api_key
         self._sleep = _sleep or time.sleep
         self._request_pacer = _request_pacer or _DEFAULT_REQUEST_PACER
+        self._wall_clock = _wall_clock or (lambda: datetime.now(timezone.utc))
         self._opener = None
         if _urlopen is None:
             self._opener = urllib.request.build_opener(_NoRedirectHandler())
@@ -197,7 +251,28 @@ class PollinationsImageClient:
                     )
             except urllib.error.HTTPError as error:
                 status_code = error.code
-                if (
+                if status_code == 429:
+                    retry_after = _retry_after_seconds(
+                        _header_value_case_insensitive(error.headers, "Retry-After"),
+                        self._wall_clock(),
+                    )
+                    delay = (
+                        _backoff_seconds(attempt)
+                        if retry_after is None
+                        else retry_after
+                    )
+                    if delay > _MAX_RETRY_AFTER_SECONDS:
+                        _LOGGER.warning(
+                            "Pollinations HTTP 429 Retry-After exceeds the "
+                            "60-second client limit; aborting request."
+                        )
+                        raise PollinationsClientError(
+                            "retry_after_limit", status_code=429
+                        ) from None
+                    if attempt + 1 < self.max_attempts:
+                        self._sleep(delay)
+                        continue
+                elif (
                     status_code in _RETRYABLE_STATUS_CODES
                     and attempt + 1 < self.max_attempts
                 ):
