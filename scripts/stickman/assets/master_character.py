@@ -1,4 +1,4 @@
-"""Canonical master character prompt for the Stickman asset pipeline.
+"""Canonical version-one master character prompt for the Stickman asset pipeline.
 
 This module is deliberately opt-in: importing it or building the prompt does
 not read credentials, instantiate a provider client, or make a network call.
