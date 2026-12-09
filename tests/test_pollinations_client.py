@@ -139,15 +139,11 @@ class PollinationsClientTests(unittest.TestCase):
         api = self.client_api()
         clock = FakeClock()
         pacer = api._RequestPacer(monotonic=clock.monotonic, sleep=clock.sleep)
-        starts = []
-        starts_lock = threading.Lock()
         barrier = threading.Barrier(4)
 
         def caller():
             barrier.wait()
             pacer.wait_for_slot()
-            with starts_lock:
-                starts.append(clock.monotonic())
 
         threads = [threading.Thread(target=caller) for _ in range(3)]
         for thread in threads:
@@ -157,11 +153,10 @@ class PollinationsClientTests(unittest.TestCase):
             thread.join(timeout=2)
             self.assertFalse(thread.is_alive())
 
-        ordered = sorted(starts)
-        self.assertEqual(len(ordered), 3)
-        self.assertTrue(
-            all(right - left >= 5.0 for left, right in zip(ordered, ordered[1:]))
-        )
+        # The lock serializes slot reservations: first is immediate, next
+        # two each advance the fake clock by a full five-second interval.
+        self.assertEqual(clock.sleeps, [5.0, 5.0])
+        self.assertEqual(clock.monotonic(), 10.0)
 
     def test_default_redirect_handler_rejects_redirects(self):
         api = self.client_api()
