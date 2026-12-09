@@ -87,11 +87,12 @@
     {
       "id": "4",
       "name": "Pollinations image and sprite asset engine",
-      "status": "not_started",
+      "status": "in_progress",
       "depends_on": [
         "3"
       ],
-      "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding."
+      "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding.",
+      "evidence": "Stage 4.1 provider research completed and documented on 2026-12-09; task 4.1 CI evidence is being verified. Remaining 4.2–4.12 tasks are not started. Live image generation remains disabled until account-specific balance, model cost and licence are owner-verified and a controlled request is approved."
     },
     {
       "id": "5",
