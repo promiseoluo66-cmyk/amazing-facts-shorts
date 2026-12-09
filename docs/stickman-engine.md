@@ -796,5 +796,5 @@ Evidence and limitations: [Stage 4.2 credential setup](stickman-stage-4.2-pollin
 - Uses the verified image endpoint, Bearer authorization, URL-encoded prompts, a 30-second default timeout, and at most three total attempts.
 - Retries only connection/time-out failures and HTTP 500/502/503/504 with exponential backoff capped at two seconds. HTTP 429 and all other 4xx responses are not retried; redirects are rejected.
 - Returns image bytes and safe response metadata. Error messages exclude credentials, prompt text, request URLs and raw provider details.
-- Offline tests inject transport and sleep functions. Stickman unit-test Run #148 passed 244 tests in 6.53s and compileall; Make video validation Run #551 passed 244 unittest tests in 8.064s. See [Stage 4.3 verification](stickman-stage-4.3-pollinations-client.md).
+- Offline tests inject transport and sleep functions. Stickman unit-test Run #148 passed 244 tests in 6.53s and compileall; final Make video validation Run #553 passed 245 unittest tests in 5.707s, including all 20 client tests and 5 credential tests. See [Stage 4.3 verification](stickman-stage-4.3-pollinations-client.md).
 - The client is not connected to a production workflow. No live API call or credit spend occurred. Tasks 4.4 and 4.5 remain separate and planned.
