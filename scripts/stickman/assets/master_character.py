@@ -27,7 +27,7 @@ _MASTER_CHARACTER_PROMPT = (
     "body proportions, silhouette and outfit details consistent across any "
     "future views of this exact character. The character must be fully clothed; "
     "do not reduce it to bare line-art. Place the single character against a "
-    "plain neutral background with a light tone with generous empty space around the body. "
+    "plain neutral background with generous empty space around the body. "
     "No text, no logos, no watermark, no extra characters, no props, no collage, "
     "no photorealism and no 3D rendering."
 )
