@@ -18,7 +18,7 @@ class PollinationsStage41ResearchTests(unittest.TestCase):
             "sk_",
             "pk_",
             "Seed",
-            "no universal current plan",
+            "universal current plan called",
             "nologo",
             "upstream licence",
             "2026-11-28",
@@ -33,7 +33,7 @@ class PollinationsStage41ResearchTests(unittest.TestCase):
         stage = next(item for item in ledger["stages"] if item["id"] == "4")
         self.assertEqual(task["status"], "complete")
         self.assertIn("docs/stickman-stage-4.1-pollinations-verification.md", task["implementation_files"])
-        self.assertIn("official Pollinations API docs", task["test_or_check"].lower())
+        self.assertIn("official pollinations api docs", task["test_or_check"].lower())
         self.assertEqual(stage["status"], "in_progress")
         self.assertIn("Stage 4.1 provider research completed", stage["evidence"])
         self.assertEqual(next(item for item in ledger["tasks"] if item["id"] == "4.2")["status"], "planned")
