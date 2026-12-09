@@ -3,7 +3,7 @@
 **Date:** 2026-12-09  
 **Branch:** `docs/stickman-completion-roadmap`  
 **Design:** [Pollinations Request Pacing Design](../specs/2026-12-09-pollinations-request-pacing-design.md)  
-**Status:** Proposed — owner approval required before implementation
+**Status:** Approved, implemented and verified
 
 ## Objective
 
