@@ -207,3 +207,8 @@ E. Verify full CI and then reconcile the ledger.
 - No live Wekoya request, production video generation, schedule change, upload or publishing was executed. Graphify remains untouched.
 - Remediation verification: Stickman unit-test Run #139 passed 212 pytest tests in 6.62 seconds and compileall; Make video validation Run #529 passed 212 offline unittest tests in 6.295 seconds and compileall, with video generation skipped. Runs: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48177068657 and https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48177068740.
 - Stage 3 remains `in_progress` until the owner explicitly approves the Stage 3 exit gate; Tasks 3.1–3.7 are complete.
+
+
+## Stage 4.1 implementation record — Pollinations provider verification
+
+**Complete, 9 December 2026.** Public endpoint, authentication, model-catalog pricing/limits and Terms of Service verified in [Stage 4.1 provider research](stickman-stage-4.1-pollinations-verification.md). The current public docs do not establish a fixed/unlimited Seed-tier free quota; `nologo=true` is not documented. The actual account balance/key budget and chosen model's current price/licence remain owner-verified prerequisites before any live image call. No credential or live request was used. Stage 4 overall remains in progress.
