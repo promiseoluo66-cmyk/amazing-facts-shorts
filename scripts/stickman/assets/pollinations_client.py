@@ -121,7 +121,14 @@ def _retry_after_seconds(
 
     candidate = value.strip()
     if re.fullmatch(r"[0-9]+", candidate):
-        return float(int(candidate))
+        # Compare decimal text before converting so an untrusted, extremely
+        # large header cannot overflow Python's integer-to-float conversion.
+        normalized = candidate.lstrip("0") or "0"
+        if len(normalized) > 2 or (
+            len(normalized) == 2 and normalized > "60"
+        ):
+            return _MAX_RETRY_AFTER_SECONDS + 1.0
+        return float(int(normalized))
 
     try:
         retry_at = parsedate_to_datetime(candidate)
