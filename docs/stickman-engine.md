@@ -788,3 +788,13 @@ The Graphify preservation audit is complete on `docs/stickman-completion-roadmap
 - [ ] Keep live image generation disabled until balance/model cost/licence are checked and the first controlled request is explicitly approved.
 
 Evidence and limitations: [Stage 4.2 credential setup](stickman-stage-4.2-pollinations-credentials.md).
+
+
+## Stage 4.3 — Pollinations image client
+
+- Added the isolated, opt-in `scripts/stickman/assets/pollinations_client.py`; it reuses the Stage 4.2 credential reader and Python standard-library `urllib`.
+- Uses the verified image endpoint, Bearer authorization, URL-encoded prompts, a 30-second default timeout, and at most three total attempts.
+- Retries only connection/time-out failures and HTTP 500/502/503/504 with exponential backoff capped at two seconds. HTTP 429 and all other 4xx responses are not retried; redirects are rejected.
+- Returns image bytes and safe response metadata. Error messages exclude credentials, prompt text, request URLs and raw provider details.
+- Offline tests inject transport and sleep functions. Stickman unit-test Run #148 passed 244 tests in 6.53s and compileall; Make video validation Run #551 passed 244 unittest tests in 8.064s. See [Stage 4.3 verification](stickman-stage-4.3-pollinations-client.md).
+- The client is not connected to a production workflow. No live API call or credit spend occurred. Tasks 4.4 and 4.5 remain separate and planned.
