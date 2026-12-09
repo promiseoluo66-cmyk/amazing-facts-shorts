@@ -1,0 +1,112 @@
+"""TDD contract for the Stage 4.7 transparent mascot sprite slicer.
+
+The atlas is sliced into bilateral body parts. The written anatomy list expands
+to 14 independently movable pieces: head, torso, two upper arms, two lower
+arms, two hands, two upper legs, two lower legs, and two feet.
+"""
+import importlib
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+
+MODULE = "scripts.stickman.assets.sprite_atlas"
+EXPECTED_SPRITE_IDS = {
+    "head",
+    "torso",
+    "upper_arm_left",
+    "upper_arm_right",
+    "lower_arm_left",
+    "lower_arm_right",
+    "hand_left",
+    "hand_right",
+    "upper_leg_left",
+    "upper_leg_right",
+    "lower_leg_left",
+    "lower_leg_right",
+    "foot_left",
+    "foot_right",
+}
+
+
+def load_slicer():
+    try:
+        return importlib.import_module(MODULE)
+    except ModuleNotFoundError as exc:
+        if exc.name == MODULE:
+            raise AssertionError(
+                "Stage 4.7 slicer is not implemented yet (expected RED)"
+            ) from exc
+        raise
+
+
+class SpriteAtlasTests(unittest.TestCase):
+    def test_slicer_declares_all_fourteen_bilateral_sprite_parts(self):
+        slicer = load_slicer()
+        self.assertEqual(set(slicer.SPRITE_RECTS), EXPECTED_SPRITE_IDS)
+
+    def test_background_removal_only_clears_white_connected_to_image_edge(self):
+        slicer = load_slicer()
+        image = Image.new("RGBA", (9, 9), (255, 255, 255, 255))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((2, 2, 6, 6), fill=(30, 90, 210, 255))
+        draw.rectangle((3, 3, 4, 4), fill=(255, 255, 255, 255))
+
+        cleaned = slicer.remove_connected_background(image)
+
+        self.assertEqual(cleaned.getpixel((0, 0))[3], 0)
+        self.assertEqual(cleaned.getpixel((3, 3)), (255, 255, 255, 255))
+        self.assertEqual(cleaned.getpixel((2, 2)), (30, 90, 210, 255))
+
+    def test_background_removal_preserves_existing_alpha_transparency(self):
+        slicer = load_slicer()
+        image = Image.new("RGBA", (5, 5), (255, 255, 255, 0))
+        image.putpixel((2, 2), (255, 255, 255, 255))
+
+        cleaned = slicer.remove_connected_background(image)
+
+        self.assertEqual(cleaned.getpixel((0, 0))[3], 0)
+        self.assertEqual(cleaned.getpixel((2, 2))[3], 255)
+
+    def test_slicer_writes_each_component_as_a_nonempty_rgba_png(self):
+        slicer = load_slicer()
+        width = max(rect[2] for rect in slicer.SPRITE_RECTS.values())
+        height = max(rect[3] for rect in slicer.SPRITE_RECTS.values())
+        atlas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        for index, rect in enumerate(slicer.SPRITE_RECTS.values(), start=1):
+            ImageDraw.Draw(atlas).rectangle(
+                (rect[0], rect[1], rect[2] - 1, rect[3] - 1),
+                fill=(index * 10, 80, 180, 255),
+            )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            atlas_path = root / "atlas.png"
+            output_dir = root / "sprites"
+            atlas.save(atlas_path)
+
+            outputs = slicer.slice_sprite_atlas(atlas_path, output_dir)
+
+            self.assertEqual(set(outputs), EXPECTED_SPRITE_IDS)
+            self.assertEqual(len(list(output_dir.glob("*.png"))), 14)
+            for sprite_id, output_path in outputs.items():
+                self.assertTrue(output_path.is_file(), sprite_id)
+                with Image.open(output_path) as sprite:
+                    self.assertEqual(sprite.format, "PNG")
+                    self.assertEqual(sprite.mode, "RGBA")
+                    self.assertIsNotNone(sprite.getchannel("A").getbbox())
+
+    def test_slicer_rejects_a_missing_atlas_without_creating_partial_outputs(self):
+        slicer = load_slicer()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output_dir = root / "sprites"
+            with self.assertRaises(FileNotFoundError):
+                slicer.slice_sprite_atlas(root / "missing.png", output_dir)
+            self.assertFalse(output_dir.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
