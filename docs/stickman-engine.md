@@ -200,7 +200,7 @@ Reuse `scripts/stickman/scene_generate.py`, `schema.py`, `scene.schema.json` and
 
 Pollinations is the approved candidate for generated visual assets. The Seed-tier key and free-volume assumptions must be verified against the account's actual limits before production use.
 
-- [ ] 4.1 Verify the current Pollinations endpoint, authentication method, Seed-tier limits and usage terms.
+- [x] 4.1 Verify the current Pollinations endpoint, authentication method, Seed-tier/free-quota assumptions and usage terms. Evidence: [Stage 4.1 Pollinations provider verification](stickman-stage-4.1-pollinations-verification.md); public contract verified 2026-12-09. No universal Seed-tier quota documented; account balance and model price must be owner-checked before live generation.
 - [ ] 4.2 Store the Pollinations credential in a GitHub Secret; never commit or log it.
 - [ ] 4.3 Build a separate asset-generation client with timeouts and bounded retries.
 - [ ] 4.4 Apply the requested five-second delay between image requests.
