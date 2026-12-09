@@ -1,5 +1,7 @@
 """Stage 4.2: Pollinations credential boundary tests (offline only)."""
+import os
 import unittest
+from unittest.mock import patch
 
 from scripts.stickman.pollinations_credentials import (
     PollinationsCredentialError,
@@ -13,6 +15,11 @@ class PollinationsCredentialTests(unittest.TestCase):
         env = {"POLLINATIONS_API_KEY": secret}
         self.assertEqual(get_pollinations_api_key(env), secret)
         self.assertEqual(env["POLLINATIONS_API_KEY"], secret)
+
+    def test_default_environment_lookup_reads_secret_name(self):
+        secret = "sk_test_placeholder_not_a_real_credential"
+        with patch.dict(os.environ, {"POLLINATIONS_API_KEY": secret}):
+            self.assertEqual(get_pollinations_api_key(), secret)
 
     def test_missing_or_blank_secret_fails_closed(self):
         for env in ({}, {"POLLINATIONS_API_KEY": ""}, {"POLLINATIONS_API_KEY": "   "}):
