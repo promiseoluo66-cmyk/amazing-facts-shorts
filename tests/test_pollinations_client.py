@@ -1,6 +1,7 @@
 """Stage 4.3 Pollinations client contract tests; all transport is mocked."""
 import importlib
 import os
+import threading
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
@@ -29,6 +30,27 @@ class FakeResponse:
         return self.status
 
 
+class FakeClock:
+    """Thread-safe monotonic clock; fake sleep advances time without waiting."""
+    def __init__(self):
+        self.current = 0.0
+        self.sleeps = []
+        self.lock = threading.Lock()
+
+    def monotonic(self):
+        with self.lock:
+            return self.current
+
+    def sleep(self, seconds):
+        with self.lock:
+            self.sleeps.append(seconds)
+            self.current += seconds
+
+    def advance(self, seconds):
+        with self.lock:
+            self.current += seconds
+
+
 class PollinationsClientTests(unittest.TestCase):
     def client_api(self):
         try:
@@ -42,10 +64,104 @@ class PollinationsClientTests(unittest.TestCase):
 
     def make_client(self, api, transport, sleep=None, **kwargs):
         options = {"api_key": "sk_test_placeholder", "_urlopen": transport}
+        if hasattr(api, "_RequestPacer"):
+            clock = FakeClock()
+            options["_request_pacer"] = api._RequestPacer(
+                monotonic=clock.monotonic, sleep=clock.sleep
+            )
         if sleep is not None:
             options["_sleep"] = sleep
         options.update(kwargs)
         return api.PollinationsImageClient(**options)
+
+    def test_pacer_first_request_is_immediate_and_second_waits_remaining(self):
+        api = self.client_api()
+        clock = FakeClock()
+        pacer = api._RequestPacer(monotonic=clock.monotonic, sleep=clock.sleep)
+
+        pacer.wait_for_slot()
+        clock.advance(2.0)
+        pacer.wait_for_slot()
+
+        self.assertEqual(clock.sleeps, [3.0])
+        self.assertEqual(clock.monotonic(), 5.0)
+
+    def test_separate_default_clients_share_the_same_pacer(self):
+        api = self.client_api()
+        clock = FakeClock()
+        shared_pacer = api._RequestPacer(
+            monotonic=clock.monotonic, sleep=clock.sleep
+        )
+        starts = []
+
+        def transport(request, timeout):
+            starts.append(clock.monotonic())
+            return FakeResponse()
+
+        with patch.object(api, "_DEFAULT_REQUEST_PACER", shared_pacer):
+            first = api.PollinationsImageClient(
+                api_key="sk_test_placeholder", _urlopen=transport
+            )
+            second = api.PollinationsImageClient(
+                api_key="sk_test_placeholder", _urlopen=transport
+            )
+            first.generate_image("first")
+            clock.advance(2.0)
+            second.generate_image("second")
+
+        self.assertEqual(starts, [0.0, 5.0])
+        self.assertEqual(clock.sleeps, [3.0])
+
+    def test_retry_attempt_is_paced_after_existing_backoff(self):
+        api = self.client_api()
+        clock = FakeClock()
+        pacer = api._RequestPacer(monotonic=clock.monotonic, sleep=clock.sleep)
+        starts = []
+        outcomes = [URLError("temporary"), FakeResponse()]
+
+        def transport(request, timeout):
+            starts.append(clock.monotonic())
+            outcome = outcomes.pop(0)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
+        client = self.make_client(
+            api, transport, sleep=clock.sleep, _request_pacer=pacer
+        )
+        result = client.generate_image("retry pacing")
+
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(starts, [0.0, 5.0])
+        self.assertEqual(clock.sleeps, [1, 4.0])
+
+    def test_concurrent_callers_reserve_slots_at_least_five_seconds_apart(self):
+        api = self.client_api()
+        clock = FakeClock()
+        pacer = api._RequestPacer(monotonic=clock.monotonic, sleep=clock.sleep)
+        starts = []
+        starts_lock = threading.Lock()
+        barrier = threading.Barrier(4)
+
+        def caller():
+            barrier.wait()
+            pacer.wait_for_slot()
+            with starts_lock:
+                starts.append(clock.monotonic())
+
+        threads = [threading.Thread(target=caller) for _ in range(3)]
+        for thread in threads:
+            thread.start()
+        barrier.wait()
+        for thread in threads:
+            thread.join(timeout=2)
+            self.assertFalse(thread.is_alive())
+
+        ordered = sorted(starts)
+        self.assertEqual(len(ordered), 3)
+        self.assertTrue(
+            all(right - left >= 5.0 for left, right in zip(ordered, ordered[1:]))
+        )
 
     def test_default_redirect_handler_rejects_redirects(self):
         api = self.client_api()
