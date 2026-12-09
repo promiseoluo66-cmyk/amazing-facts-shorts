@@ -4,6 +4,7 @@ import os
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
+from urllib.request import Request
 
 
 class FakeResponse:
@@ -45,6 +46,22 @@ class PollinationsClientTests(unittest.TestCase):
             options["_sleep"] = sleep
         options.update(kwargs)
         return api.PollinationsImageClient(**options)
+
+    def test_default_redirect_handler_rejects_redirects(self):
+        api = self.client_api()
+        handler = api._NoRedirectHandler()
+        request = Request("https://gen.pollinations.ai/image/test")
+
+        redirected = handler.redirect_request(
+            request,
+            None,
+            302,
+            "Found",
+            {},
+            "https://unexpected.example/image/test",
+        )
+
+        self.assertIsNone(redirected)
 
     def test_success_returns_bytes_and_safe_response_metadata(self):
         api = self.client_api()
