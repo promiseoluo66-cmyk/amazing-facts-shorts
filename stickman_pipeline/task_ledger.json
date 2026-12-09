@@ -92,7 +92,7 @@
         "3"
       ],
       "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding.",
-      "evidence": "Stage 4.1 official-source research and CI verified in Make video validation Run #542 (219 tests, compileall, real MP4 render/QC). Stage 4.2 secret-reader/tests/docs implemented; owner-only repository Secret setup remains outstanding. Tasks 4.3–4.12 not started. Live image generation remains disabled pending account-specific balance, model cost/licence verification and explicit approval."
+      "evidence": "Stage 4.1 official-source research and CI verified in Make video validation Run #542 (219 tests, compileall, real MP4 render/QC). Stage 4.2 credential reader/tests/docs are implemented; owner reports adding POLLINATIONS_API_KEY privately, but the secret value was not accessed and repository configuration is not independently verifiable, so task 4.2 remains owner_action_required. Stage 4.3 client implemented and offline-verified: Stickman unit-test Run #148 passed 244 tests in 6.53s plus compileall; Make video validation Run #551 passed 244 unittest tests in 8.064s; RED Run #550 recorded 19 expected failures before implementation. Tasks 4.4–4.12 remain planned. No live image-generation call or credit spend; production integration remains disabled pending account-specific balance, model price/licence verification and explicit approval."
     },
     {
       "id": "5",
@@ -448,11 +448,12 @@
       "id": "4.3",
       "stage": 4,
       "title": "Build a separate asset-generation client with timeouts and bounded retries.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
-      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
+      "implementation_files": "scripts/stickman/assets/__init__.py; scripts/stickman/assets/pollinations_client.py; tests/test_pollinations_client.py; docs/stickman-stage-4.3-pollinations-client.md; docs/stickman-engine.md",
+      "test_or_check": "RED: Make video validation Run #550 failed with 19 expected missing-client failures (244 tests total). GREEN: Stickman unit tests Run #148 passed 244 tests in 6.53s and python -m compileall -q scripts/stickman passed. Regression: Make video validation Run #551 passed 244 unittest tests in 8.064s; verbose logs show all 19 client tests and 5 credential tests passed. No live network or provider call.",
+      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval.",
+      "review": "Implemented per approved design. Standard-library urllib only; credential reader reused; default timeout 30s; maximum 3 total attempts; retries only connection/time-out and HTTP 500/502/503/504; exponential backoff capped at 2s; 429 and other 4xx are not retried. Redirects rejected; errors do not expose key, prompt, URL or raw provider details. Client is not referenced by production workflows. Stage 4.4 delay and Stage 4.5 rate-limit handling remain unchanged and planned."
     },
     {
       "id": "4.4",
