@@ -32,19 +32,20 @@ class MasterCharacterTests(unittest.TestCase):
             build_master_character_prompt(),
         )
 
-    def test_prompt_locks_the_approved_cartoon_identity(self):
+    def test_prompt_locks_the_owner_approved_stickman_identity(self):
         prompt = build_master_character_prompt().casefold()
         required = (
-            "polished 2d cartoon",
-            "round",
+            "polished 2d cartoon stickman",
+            "white round head",
             "expressive",
             "eyes",
             "eyebrows",
-            "articulated",
+            "thin articulated black stick limbs",
             "full-body",
+            "backward cobalt-blue cap",
             "cobalt-blue hoodie",
-            "charcoal trousers",
-            "light sneakers",
+            "white gloves",
+            "blue-and-white sneakers",
             "plain neutral background",
             "single character",
         )
