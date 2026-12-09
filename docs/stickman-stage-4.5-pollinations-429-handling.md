@@ -33,7 +33,16 @@ Both full offline workflows passed on the implementation commit:
 1. [Stickman unit tests — Run #48271433863](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48271433863): `python -m pytest -q` — **262 passed in 9.41s**; `python -m compileall -q scripts/stickman` — passed.
 2. [Make video validation — Run #48271434358](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48271434358): offline unittest regression suite — **262 tests passed in 5.652s**; Python syntax check and FFmpeg/font setup — passed. The production video job and script-failed job were skipped.
 
-The full suite includes all 13 new Retry-After/429 cases plus existing credential, request-pacing, redirect, transport, renderer, workflow-safety, and repository regression tests. No live Pollinations request or other provider request was made by this task.
+The first implementation verification passed 262 tests. A final review then added a regression case for an extremely large numeric Retry-After header: the RED run exposed an integer-to-float overflow. The parser was hardened to compare bounded decimal text before conversion, so untrusted oversized values now enter the same safe over-cap abort path.
+
+The added regression test was confirmed RED in [Make video validation — Run #48271902693](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48271902693): 263 tests ran and the new case failed with the expected `OverflowError` before the fix.
+
+Final GREEN verification on commit `f8a20a4311eb4c3f938a5bdfffe23537cd30f488`:
+
+1. [Stickman unit tests — Run #48272060819](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48272060819): **263 passed in 9.28s**; `python -m compileall -q scripts/stickman` passed.
+2. [Make video validation — Run #48272060698](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48272060698): **263 unittest tests passed in 8.527s**; Python syntax check and FFmpeg/font setup passed. The production video job and script-failed job were skipped.
+
+The full suite includes all 14 Retry-After/429 cases plus existing credential, request-pacing, redirect, transport, renderer, workflow-safety, and repository regression tests. No live Pollinations request or other provider request was made by this task.
 
 ## Scope and safety
 
