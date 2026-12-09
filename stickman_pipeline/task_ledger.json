@@ -429,9 +429,9 @@
       "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
       "implementation_files": "docs/stickman-stage-4.1-pollinations-verification.md; tests/test_pollinations_stage_4_1.py; docs/stickman-master-architecture.md; docs/stickman-engine.md",
-      "test_or_check": "Official Pollinations API docs, live model-catalog design, and Terms of Service (last updated 2026-11-28) reviewed. Confirmed current gateway/endpoints, sk_ bearer auth vs pk_ OAuth app key, dynamic model pricing/limits, and that no universal fixed Seed-tier/free quota is documented. nologo=true remains undocumented/unverified. Account-specific balance and model eligibility were not queried. Offline contract test tests/test_pollinations_stage_4_1.py; CI run evidence pending final commit.",
+      "test_or_check": "Official Pollinations API docs and Terms of Service reviewed. Contract tests in tests/test_pollinations_stage_4_1.py passed in GitHub Actions Make video validation Run #542: 219 tests passed in 6.414s; compileall passed; real FFmpeg MP4 render/QC integration passed. Run: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48241796919 (verified commit 15f8036ce7110e6f4e3e824e5f3e2b87c1a690a6). No live image-generation call, credential access or credit spend.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval.",
-      "review": "Stage 4.1 is provider-contract research only. No credential creation, live image generation, account modification or credit spend. Account-specific free/Quest balance must be checked by owner before any live request."
+      "review": "Stage 4.1 completed from public source verification plus offline CI. No universal Seed-tier free quota documented; current key/account credit and selected-model cost/licence must be owner-checked before live use. `nologo=true` is not documented. No image-generation request or secret creation."
     },
     {
       "id": "4.2",
@@ -1379,6 +1379,8 @@
     "stickman_pipeline/implementation_plan.json",
     "docs/stickman-stage-1.6-graphify-audit.md",
     "docs/stickman-stage-2-completion.md",
-    "docs/stickman-stage-3-completion.md"
+    "docs/stickman-stage-3-completion.md",
+    "docs/stickman-stage-4.1-pollinations-verification.md",
+    "tests/test_pollinations_stage_4_1.py"
   ]
 }
