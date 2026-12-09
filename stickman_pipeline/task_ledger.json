@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "repository": "promiseoluo66-cmyk/amazing-facts-shorts",
   "branch": "docs/stickman-completion-roadmap",
   "baseline_head": "38bd8ddcd5cf792b5d288a3206a29dc517562a4d",
@@ -92,7 +92,7 @@
         "3"
       ],
       "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding.",
-      "evidence": "Stage 4.1 provider research completed and documented on 2026-12-09; task 4.1 CI evidence is being verified. Remaining 4.2–4.12 tasks are not started. Live image generation remains disabled until account-specific balance, model cost and licence are owner-verified and a controlled request is approved."
+      "evidence": "Stage 4.1 official-source research and CI verified in Make video validation Run #542 (219 tests, compileall, real MP4 render/QC). Stage 4.2 secret-reader/tests/docs implemented; owner-only repository Secret setup remains outstanding. Tasks 4.3–4.12 not started. Live image generation remains disabled pending account-specific balance, model cost/licence verification and explicit approval."
     },
     {
       "id": "5",
@@ -437,11 +437,12 @@
       "id": "4.2",
       "stage": 4,
       "title": "Store the Pollinations credential in a GitHub Secret; never commit or log it.",
-      "status": "planned",
+      "status": "owner_action_required",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
-      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
+      "implementation_files": "scripts/stickman/pollinations_credentials.py; tests/test_pollinations_credentials.py; tests/test_pollinations_stage_4_1.py; docs/stickman-stage-4.2-pollinations-credentials.md; docs/stickman-master-architecture.md; docs/stickman-engine.md",
+      "test_or_check": "Offline credential contract tests and full repository CI required. Repository-side helper/documentation implemented; actual GitHub Actions Secret must be privately configured by the owner (no secret value supplied to this task). No provider request or generation is performed.",
+      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval.",
+      "review": "Implementation is fail-closed and secret-safe. Status remains owner_action_required until the repository secret is privately configured/confirmed. Live Pollinations calls remain disabled; verify balance/model price/licence and separately approve a controlled first request."
     },
     {
       "id": "4.3",
