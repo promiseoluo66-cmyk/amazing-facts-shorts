@@ -46,11 +46,11 @@
 - `PollinationsImageResponse(image_bytes: bytes, content_type: str | None, status_code: int)`
 - `PollinationsClientError` exposes safe `category` and optional `status_code`, never raw provider details.
 
-- [ ] **Step 1: Write tests** for success, URL-encoded prompt, bearer authorization, timeout forwarding, missing credential fail-closed, transient retry, max attempt bound, capped backoff, no retry for 400/401/403/429, selected 5xx retry, safe errors, and invalid prompts.
-- [ ] **Step 2: Run focused test** with `python -m unittest tests.test_pollinations_client -v`; expected initial failure because the client module is not present.
-- [ ] **Step 3: Implement the minimal client** using `urllib.request.Request` and `urlopen`, with injectable internal transport/sleep seams. Keep endpoint fixed to `https://gen.pollinations.ai/image/`; URL-encode the prompt as a path segment.
-- [ ] **Step 4: Run focused tests**; all client tests must pass with mocked transport and no network.
-- [ ] **Step 5: Run credential tests** with `python -m unittest tests.test_pollinations_credentials -v`.
+- [x] **Step 1: Write tests** for success, URL-encoded prompt, bearer authorization, timeout forwarding, missing credential fail-closed, transient retry, max attempt bound, capped backoff, no retry for 400/401/403/429, selected 5xx retry, safe errors, and invalid prompts.
+- [x] **Step 2: Verify RED** in Make video validation Run #550; 19 client tests failed because the client module was absent (244 tests total).
+- [x] **Step 3: Implement the minimal client** using `urllib.request.Request` and `urlopen`, with injectable internal transport/sleep seams. Keep endpoint fixed to `https://gen.pollinations.ai/image/`; URL-encode the prompt as a path segment.
+- [x] **Step 4: Verify client tests**; all 20 client tests passed with mocked transport in Make video validation Run #553.
+- [x] **Step 5: Verify credential tests**; all 5 credential tests passed in the same verbose offline run.
 
 ### Task 2: Regression verification and evidence
 
@@ -63,12 +63,22 @@
 - Client interface remains as defined in Task 1.
 - Ledger task 4.3 may be marked complete only after local focused tests, full offline suite, compile check and successful CI evidence.
 
-- [ ] **Step 1: Run focused tests** for the client and credential reader.
-- [ ] **Step 2: Run full offline test suite** using the repository's documented CI command; record exact test count and result.
-- [ ] **Step 3: Run `python -m compileall -q scripts/stickman`** and inspect exit status.
-- [ ] **Step 4: Add evidence documentation** recording implementation contract, test results, CI run, and explicit no-network/no-credit boundary.
-- [ ] **Step 5: Update Stage 4.3 ledger and architecture checklist** only if all required verification succeeds.
-- [ ] **Step 6: Verify changed files and branch head**; do not merge or create a production release.
+- [x] **Step 1: Verify the client and credential tests** in the verbose full-suite CI run; all 25 passed.
+- [x] **Step 2: Run full offline test suite** using the repository's documented CI command; record exact test count and result.
+- [x] **Step 3: Run `python -m compileall -q scripts/stickman`** and inspect exit status.
+- [x] **Step 4: Add evidence documentation** recording implementation contract, test results, CI run, and explicit no-network/no-credit boundary.
+- [x] **Step 5: Update Stage 4.3 ledger and architecture checklist** only if all required verification succeeds.
+- [x] **Step 6: Verify changed files and branch head**; do not merge or create a production release.
+
+
+## Execution record
+
+- Final GREEN verification: Stickman unit-test Run #148 passed 244 tests in 6.53s and `python -m compileall -q scripts/stickman` passed.
+- Final regression verification: Make video validation Run #553 passed 245 unittest tests in 5.707s; all 20 Pollinations client tests and all 5 credential tests passed. The video job was skipped.
+- RED verification: Make video validation Run #550 recorded 19 expected missing-client failures before implementation.
+- Tests were executed by the repository's GitHub Actions runners because no Codespaces terminal was connected to this session. No live provider request or credit spend occurred.
+- Final review: self-review (no subagent tool available); no critical or important findings.
+- No workflow, Graphify, main-branch, production-generation, upload, publishing or deployment changes were made.
 
 ## Acceptance Criteria
 
