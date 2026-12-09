@@ -23,7 +23,7 @@
 
 ## Review Focus
 
-- Negative numeric or past-date Retry-After values: clamp to zero and do not sleep for a negative duration.
+- Negative numeric Retry-After values are invalid and fall back to local backoff; past HTTP-date values produce a zero-second delay.
 - Malformed dates, non-numeric values, and timezone-naive parsing failures: fall back to bounded local backoff.
 - HTTP-date values close to the 60-second boundary: calculate against the injected wall clock, not real test wall time.
 - Header casing and absent headers: read Retry-After case-insensitively and safely handle missing headers.
@@ -82,7 +82,7 @@
 - Test: `tests/test_pollinations_client.py`
 
 **Interfaces:**
-- `_retry_after_seconds(value: str | None, now: datetime) -> float | None`: parse integer/decimal delta-seconds and RFC-compliant HTTP-date; return `None` for invalid input; clamp valid negative/past delays to zero.
+- `_retry_after_seconds(value: str | None, now: datetime) -> float | None`: parse non-negative integer delta-seconds and RFC-compliant HTTP-date; return `None` for invalid input; clamp valid negative/past delays to zero.
 - `PollinationsClientError`: preserve current safe HTTP error behavior and add a distinct safe category for Retry-After values over 60 seconds.
 - `PollinationsImageClient.__init__`: add keyword-only `_wall_clock` injection for deterministic HTTP-date tests.
 
