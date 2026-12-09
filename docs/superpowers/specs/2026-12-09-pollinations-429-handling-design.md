@@ -2,7 +2,7 @@
 
 Date: 2026-12-09
 Stage: 4.5
-Status: Proposed — awaiting user approval
+Status: Approved by owner — implemented and verified in Stage 4.5
 
 ## Intent
 
