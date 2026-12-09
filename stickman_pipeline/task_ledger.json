@@ -425,11 +425,12 @@
       "id": "4.1",
       "stage": 4,
       "title": "Verify the current Pollinations endpoint, authentication method, Seed-tier limits and usage terms.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
-      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
+      "implementation_files": "docs/stickman-stage-4.1-pollinations-verification.md; tests/test_pollinations_stage_4_1.py; docs/stickman-master-architecture.md; docs/stickman-engine.md",
+      "test_or_check": "Official Pollinations API docs, live model-catalog design, and Terms of Service (last updated 2026-11-28) reviewed. Confirmed current gateway/endpoints, sk_ bearer auth vs pk_ OAuth app key, dynamic model pricing/limits, and that no universal fixed Seed-tier/free quota is documented. nologo=true remains undocumented/unverified. Account-specific balance and model eligibility were not queried. Offline contract test tests/test_pollinations_stage_4_1.py; CI run evidence pending final commit.",
+      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval.",
+      "review": "Stage 4.1 is provider-contract research only. No credential creation, live image generation, account modification or credit spend. Account-specific free/Quest balance must be checked by owner before any live request."
     },
     {
       "id": "4.2",
