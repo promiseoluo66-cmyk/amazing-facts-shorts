@@ -639,6 +639,26 @@ class PollinationsClientTests(unittest.TestCase):
 
         self.assertEqual(sleeps, [1])
 
+    def test_extremely_large_numeric_retry_after_aborts_safely(self):
+        api = self.client_api()
+        attempts = []
+        sleeps = []
+
+        def transport(request, timeout):
+            attempts.append(1)
+            raise HTTPError(
+                request.full_url, 429, "rate limited",
+                {"Retry-After": str(10 ** 400)}, None
+            )
+
+        client = self.make_client(api, transport, sleeps.append)
+        with self.assertRaises(api.PollinationsClientError) as caught:
+            client.generate_image("oversized retry header")
+
+        self.assertEqual(caught.exception.category, "retry_after_limit")
+        self.assertEqual(len(attempts), 1)
+        self.assertEqual(sleeps, [])
+
     def test_http_error_message_does_not_leak_url_prompt_or_key(self):
         api = self.client_api()
         secret = "sk_do_not_leak_this"
