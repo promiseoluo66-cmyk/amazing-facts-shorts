@@ -1,4 +1,5 @@
 """Offline integrity tests for the owner-approved Stage 4.6 mascot reference."""
+import hashlib
 import unittest
 from pathlib import Path
 
@@ -16,6 +17,7 @@ REFERENCE_IMAGE = (
     / MASTER_CHARACTER_ID
     / "reference.webp"
 )
+REFERENCE_SHA256 = "cd4bc42a177844a9474a0ac05665f797c198f4ea22c2e81368373f7ba0d47682"
 
 
 class MasterCharacterAssetTests(unittest.TestCase):
@@ -30,6 +32,10 @@ class MasterCharacterAssetTests(unittest.TestCase):
             self.assertEqual(image.size, (192, 288))
             self.assertEqual(image.mode, "RGB")
             image.verify()
+
+    def test_reference_image_matches_approved_asset_checksum(self):
+        digest = hashlib.sha256(REFERENCE_IMAGE.read_bytes()).hexdigest()
+        self.assertEqual(digest, REFERENCE_SHA256)
 
     def test_reference_asset_is_stored_under_the_stable_character_id(self):
         self.assertEqual(REFERENCE_IMAGE.parent.name, MASTER_CHARACTER_ID)
