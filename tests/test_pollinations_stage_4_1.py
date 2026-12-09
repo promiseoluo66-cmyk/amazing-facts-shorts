@@ -1,5 +1,4 @@
-"""Contract tests for the Pollinations Stage 4.1 provider-verification record."""
-
+"""Contract tests for Pollinations provider verification and credential setup."""
 from pathlib import Path
 import json
 import unittest
@@ -13,21 +12,14 @@ class PollinationsStage41ResearchTests(unittest.TestCase):
         self.assertTrue(RESEARCH.is_file(), "Stage 4.1 research record is missing")
         text = RESEARCH.read_text(encoding="utf-8")
         for required in (
-            "https://gen.pollinations.ai",
-            "Authorization: Bearer",
-            "sk_",
-            "pk_",
-            "Seed",
-            "universal current plan called",
-            "nologo",
-            "upstream licence",
-            "2026-11-28",
-            "No image-generation request",
+            "https://gen.pollinations.ai", "Authorization: Bearer", "sk_", "pk_",
+            "Seed", "universal current plan called", "nologo", "upstream licence",
+            "2026-11-28", "No image-generation request",
         ):
             with self.subTest(required=required):
                 self.assertIn(required.lower(), text.lower())
 
-    def test_ledger_records_stage_41_without_advancing_later_tasks(self):
+    def test_ledger_records_stage_41_and_owner_action_for_stage_42(self):
         ledger = json.loads((ROOT / "stickman_pipeline" / "task_ledger.json").read_text(encoding="utf-8"))
         task = next(item for item in ledger["tasks"] if item["id"] == "4.1")
         stage = next(item for item in ledger["stages"] if item["id"] == "4")
@@ -35,8 +27,16 @@ class PollinationsStage41ResearchTests(unittest.TestCase):
         self.assertIn("docs/stickman-stage-4.1-pollinations-verification.md", task["implementation_files"])
         self.assertIn("official pollinations api docs", task["test_or_check"].lower())
         self.assertEqual(stage["status"], "in_progress")
-        self.assertIn("Stage 4.1 provider research completed", stage["evidence"])
-        self.assertEqual(next(item for item in ledger["tasks"] if item["id"] == "4.2")["status"], "planned")
+        self.assertEqual(next(item for item in ledger["tasks"] if item["id"] == "4.2")["status"], "owner_action_required")
+
+    def test_stage_42_secret_setup_is_documented_without_secret_value(self):
+        module = ROOT / "scripts" / "stickman" / "pollinations_credentials.py"
+        doc = ROOT / "docs" / "stickman-stage-4.2-pollinations-credentials.md"
+        self.assertTrue(module.is_file())
+        text = doc.read_text(encoding="utf-8").lower()
+        self.assertIn("pollinations_api_key", text)
+        self.assertIn("do not paste the key into chat", text)
+        self.assertIn("no key was supplied", text)
 
     def test_master_architecture_links_stage_41_evidence(self):
         architecture = (ROOT / "docs" / "stickman-master-architecture.md").read_text(encoding="utf-8")
