@@ -459,10 +459,10 @@
       "id": "4.4",
       "stage": 4,
       "title": "Apply the requested five-second delay between image requests.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
+      "implementation_files": "scripts/stickman/assets/pollinations_client.py; tests/test_pollinations_client.py; docs/stickman-stage-4.4-pollinations-pacing.md",
+      "test_or_check": "249 unittest tests passed in GitHub Actions Make video validation Run #556 (8.162s); 249 pytest tests passed in Stickman unit tests Run #149 (9.78s); python -m compileall -q scripts/stickman passed. RED Run #554 confirmed four expected missing-pacer failures before implementation.",
       "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
     },
     {
