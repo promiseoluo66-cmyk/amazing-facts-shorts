@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 # Rectangles are (left, top, right, bottom), measured from the generated
 # 1536x1024 transparent atlas. They deliberately exclude labels and preview.
 SPRITE_RECTS: dict[str, tuple[int, int, int, int]] = {
-    "head": (0, 35, 365, 405),
+    "head": (0, 35, 362, 405),
     "torso": (362, 60, 670, 412),
     "upper_arm_left": (675, 48, 785, 286),
     "upper_arm_right": (860, 42, 960, 290),
