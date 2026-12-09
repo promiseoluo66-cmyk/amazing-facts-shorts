@@ -1,6 +1,6 @@
 # Stage 4.1 — Pollinations provider verification
 
-**Status:** Complete (public provider contract verified; account-specific allowance remains account-owned)  
+**Status:** Complete (public provider contract verified; account-specific allowance remains account-owned; offline CI passed)  
 **Checked:** 9 December 2026  
 **Repository:** `promiseoluo66-cmyk/amazing-facts-shorts`  
 **Scope:** Verify endpoint, authentication, current free/Seed assumptions and usage terms before adding an image client. This task is documentation/research only.
@@ -37,6 +37,8 @@
 ## Decision for Stage 4.2+
 
 Proceed with a provider-neutral asset client, but keep Pollinations generation **disabled by default** until the owner checks the actual account's free/Quest balance, verifies the selected model's current cost and licence, and explicitly approves a controlled live request. The adapter must read current model metadata rather than assume a legacy Seed allowance or undocumented `nologo` parameter.
+
+Offline verification: Make video validation Run #542 passed 219 tests in 6.414 seconds, compileall and the real FFmpeg MP4 render/QC integration. Evidence: https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48241796919 on commit `15f8036ce7110e6f4e3e824e5f3e2b87c1a690a6`.
 
 No API key was created or inspected. No image-generation request, credit spend, external account change or production workflow was performed.
 
