@@ -35,6 +35,7 @@ class PollinationsStage41ResearchTests(unittest.TestCase):
         self.assertIn("docs/stickman-stage-4.1-pollinations-verification.md", task["implementation_files"])
         self.assertIn("official Pollinations API docs", task["test_or_check"].lower())
         self.assertEqual(stage["status"], "in_progress")
+        self.assertIn("Stage 4.1 provider research completed", stage["evidence"])
         self.assertEqual(next(item for item in ledger["tasks"] if item["id"] == "4.2")["status"], "planned")
 
     def test_master_architecture_links_stage_41_evidence(self):
