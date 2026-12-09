@@ -1,6 +1,6 @@
 # Stage 4.6 Master Character Design Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Define one stable master character prompt and a safe, opt-in adapter that delegates generation to the existing Pollinations client.
 
@@ -41,14 +41,17 @@
 - Consumes: `PollinationsImageClient.generate_image(prompt: str) -> PollinationsImageResponse`
 - Produces: `MASTER_CHARACTER_ID: str`, `build_master_character_prompt() -> str`, and `generate_master_character_design(client: PollinationsImageClient) -> PollinationsImageResponse`
 
-- [ ] **Step 1: Write failing tests** for the stable ID/prompt, required visual identity constraints, exact single delegation, response identity passthrough, invalid client rejection and typed client-error propagation.
-- [ ] **Step 2: Run the focused tests** and confirm they fail because the module/interface does not exist.
-- [ ] **Step 3: Implement the smallest adapter** using one fixed canonical prompt and the existing client; require explicit client injection.
-- [ ] **Step 4: Run focused tests** and confirm all new tests pass.
-- [ ] **Step 5: Run the complete offline regression suite and compilation** using the repository's existing GitHub Actions validation workflows; confirm no provider/video-production job ran.
-- [ ] **Step 6: Review the diff**, write the Stage 4.6 evidence document, and update only task 4.6 in the task ledger after final GREEN evidence.
-- [ ] **Step 7: Commit the implementation and evidence** on the working branch only.
+- [x] **Step 1: Write failing tests** for the stable ID/prompt, required visual identity constraints, exact single delegation, response identity passthrough, invalid client rejection and typed client-error propagation.
+- [x] **Step 2: Run the focused tests** and confirm they fail because the module/interface does not exist.
+- [x] **Step 3: Implement the smallest adapter** using one fixed canonical prompt and the existing client; require explicit client injection.
+- [x] **Step 4: Run focused tests** and confirm all new tests pass.
+- [x] **Step 5: Run the complete offline regression suite and compilation** using the repository's existing GitHub Actions validation workflows; confirm no provider/video-production job ran.
+- [x] **Step 6: Review the diff**, write the Stage 4.6 evidence document, and update only task 4.6 in the task ledger after final GREEN evidence.
+- [x] **Step 7: Commit the implementation and evidence** on the working branch only.
 
 ## Completion boundary
 
 The code contract can be offline-verified, but the actual master reference image is not generated in this task because live provider calls and credits are not approved and Stage 4.2 remains owner-action-required. Do not mark task 4.6 fully complete until a controlled reference image is generated and reviewed under a separate explicit approval.
+
+
+**Execution result:** Offline implementation, full regression tests, compilation, evidence document and task-ledger reconciliation are complete. The real master image is intentionally pending owner action; task 4.6 remains `owner_action_required` until a separately approved live generation and visual review.
