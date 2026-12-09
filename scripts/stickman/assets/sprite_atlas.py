@@ -17,7 +17,7 @@ SPRITE_RECTS: dict[str, tuple[int, int, int, int]] = {
     "head": (0, 35, 365, 405),
     "torso": (362, 60, 670, 412),
     "upper_arm_left": (675, 48, 785, 286),
-    "upper_arm_right": (860, 42, 970, 290),
+    "upper_arm_right": (860, 42, 960, 290),
     "lower_arm_left": (965, 48, 1070, 420),
     "lower_arm_right": (1120, 48, 1200, 420),
     "hand_left": (25, 535, 205, 810),
@@ -26,8 +26,8 @@ SPRITE_RECTS: dict[str, tuple[int, int, int, int]] = {
     "upper_leg_right": (570, 508, 675, 810),
     "lower_leg_left": (735, 520, 815, 810),
     "lower_leg_right": (860, 520, 945, 810),
-    "foot_left": (1005, 690, 1200, 845),
-    "foot_right": (1240, 690, 1455, 845),
+    "foot_left": (1005, 690, 1200, 838),
+    "foot_right": (1240, 690, 1455, 838),
 }
 
 
@@ -123,3 +123,22 @@ def slice_sprite_atlas(
         sprite.save(path, format="PNG", optimize=True)
         outputs[sprite_id] = path
     return outputs
+
+
+def main() -> int:
+    """Command-line entry point for offline atlas slicing."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--atlas", required=True, type=Path, help="Source transparent PNG atlas")
+    parser.add_argument("--output-dir", required=True, type=Path, help="Directory for component PNG files")
+    args = parser.parse_args()
+    outputs = slice_sprite_atlas(args.atlas, args.output_dir)
+    print(f"Wrote {len(outputs)} transparent sprite PNGs to {args.output_dir}")
+    for sprite_id, path in outputs.items():
+        print(f"{sprite_id}: {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
