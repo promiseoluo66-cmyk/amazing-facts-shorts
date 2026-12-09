@@ -19,8 +19,8 @@
 - **RED:** Make video validation Run #48275524401 ran 264 tests and failed with one expected import error because `master_character.py` did not yet exist. [Run #48275524401](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48275524401)
 - The first implementation run exposed a wording mismatch between the prompt and one assertion; the prompt was clarified, and the layout tests were tightened to assert the intended one-character composition.
 - An intermediate test run also exposed a second overly broad wording assertion. The assertion was aligned with the prompt's explicit wording; no provider or renderer behavior was changed.
-- **Final GREEN — Make video validation:** Run #48276612790 passed **272 unittest tests in 6.325s**. Python syntax compilation and FFmpeg/font setup passed. The production video and script-failed jobs were skipped. [Run #48276612790](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48276612790)
-- **Final GREEN — Stickman unit tests:** Run #48276612724 passed **272 pytest tests in 6.66s**; `python -m compileall -q scripts/stickman` passed. [Run #48276612724](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48276612724)
+- **Final GREEN — Make video validation:** Run #48277096682 passed **272 unittest tests in 5.775s**. Python syntax compilation and FFmpeg/font setup passed. The production video and script-failed jobs were skipped. [Run #48276612790](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48277096682)
+- **Final GREEN — Stickman unit tests:** Run #48277096694 passed **272 pytest tests in 6.77s**; `python -m compileall -q scripts/stickman` passed. [Run #48276612724](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48277096694)
 
 ## Review
 
@@ -46,4 +46,4 @@ The code contract is implemented and offline-tested, but **no actual master char
 - `docs/superpowers/specs/2026-12-09-master-character-design.md`
 - `docs/superpowers/plans/2026-12-09-master-character-design.md`
 
-Implementation and final verification commit: `1a90c5f0d7e5796fd0c0fccb702e8f46b9b76040`.
+Implementation and final verification commit: `5a93fed41906559c21ea211afe87595908e919b5`.
