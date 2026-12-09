@@ -34,7 +34,9 @@ class PollinationsClientTests(unittest.TestCase):
             return importlib.import_module(
                 "scripts.stickman.assets.pollinations_client"
             )
-        except ModuleNotFoundError:
+        except ModuleNotFoundError as error:
+            if error.name != "scripts.stickman.assets.pollinations_client":
+                raise
             self.fail("Pollinations image client module has not been implemented")
 
     def make_client(self, api, transport, sleep=None, **kwargs):
