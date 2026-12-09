@@ -777,3 +777,14 @@ The root-level `stickman_pipeline/` owns channel-level coordination only. The ex
 ## Stage 1.6 implementation note
 
 The Graphify preservation audit is complete on `docs/stickman-completion-roadmap`. `.github/workflows/graphify.yml` is byte-for-byte identical to `main` (blob SHA `acffa33e9d432275b5b638f1d8c41392cc194aba`). A recursive repository-tree comparison found exactly one Graphify workflow and only two Graphify-named tracked paths: that workflow and `docs/GRAPHIFY.md`. The existing code-only workflow, weekly/manual/change triggers, read-only contents permission, artifact upload and 14-day retention remain intact. Automated offline regression tests now guard the workflow's single-file identity and key safety/output settings. GitHub Actions run #450 passed all 165 tests. See `docs/stickman-stage-1.6-graphify-audit.md`.
+
+
+## Stage 4.2 — Pollinations credential boundary
+
+- [x] Add an offline-tested, fail-closed environment reader for `POLLINATIONS_API_KEY`; accept only the documented server-side `sk_` prefix and never echo the value.
+- [x] Document the exact GitHub Actions Secret name and private owner setup steps.
+- [x] Keep credential handling separate from the future image client; Stage 4.3 owns requests, timeout and retry policy.
+- [ ] Owner privately adds/verifies the GitHub repository Secret. The connector cannot set protected secret values, and the user must not paste the key into chat.
+- [ ] Keep live image generation disabled until balance/model cost/licence are checked and the first controlled request is explicitly approved.
+
+Evidence and limitations: [Stage 4.2 credential setup](stickman-stage-4.2-pollinations-credentials.md).
