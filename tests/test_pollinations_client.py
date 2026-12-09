@@ -195,20 +195,19 @@ class PollinationsClientTests(unittest.TestCase):
 
     def test_backoff_is_exponential_and_capped_at_two_seconds(self):
         api = self.client_api()
-        attempts = []
-        sleeps = []
-        def transport(request, timeout):
-            attempts.append(1)
-            raise URLError("offline")
-        client = self.make_client(
-            api, transport, sleeps.append, max_attempts=5
+
+        self.assertEqual(
+            [api._backoff_seconds(index) for index in range(4)],
+            [1, 2, 2, 2],
         )
 
-        with self.assertRaises(api.PollinationsClientError):
-            client.generate_image("test")
+    def test_attempt_configuration_cannot_exceed_three_total_attempts(self):
+        api = self.client_api()
 
-        self.assertEqual(len(attempts), 5)
-        self.assertEqual(sleeps, [1, 2, 2, 2])
+        with self.assertRaises(ValueError):
+            api.PollinationsImageClient(
+                api_key="sk_test_placeholder", max_attempts=4
+            )
 
     def test_http_500_502_503_504_are_retried(self):
         api = self.client_api()
