@@ -23,7 +23,7 @@ All tests use injected fake transports and sleep functions. No test contacts Pol
 
 - **RED:** Make video validation Run #550 failed before implementation as expected: 244 tests ran, 19 failed because the client module did not exist. The video job was skipped. [Run #550](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48254582888)
 - **GREEN:** Stickman unit tests Run #148 passed **244 tests** in 6.53 seconds; the `python -m compileall -q scripts/stickman` step also passed. [Run #148](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48254711991)
-- **Regression:** Make video validation Run #551 passed **244 unittest tests** in 8.064 seconds. The verbose log confirms all 19 Pollinations client tests and all 5 credential tests passed. The video job was skipped. [Run #551](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48254711972)
+- **Final regression:** Make video validation Run #553 passed **245 unittest tests** in 5.707 seconds. The verbose log confirms all 20 Pollinations client tests and all 5 credential tests passed, including redirect rejection. The video job was skipped. [Run #553](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48255378512)
 
 ## Boundaries retained
 
@@ -40,4 +40,4 @@ All tests use injected fake transports and sleep functions. No test contacts Pol
 - `tests/test_pollinations_client.py`
 - `docs/stickman-stage-4.3-pollinations-client.md`
 
-Implementation commit: `3b87012b507bceaa7b26f17154ad9c8352c886f0`.
+Implementation commit: `3b87012b507bceaa7b26f17154ad9c8352c886f0`. Final test coverage commit: `49d1bb0ffc48bd7ab4dadc11acbd95d95ad12a70`.
