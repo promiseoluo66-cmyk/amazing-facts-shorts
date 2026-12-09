@@ -18,9 +18,9 @@ class PollinationsStage41ResearchTests(unittest.TestCase):
             "sk_",
             "pk_",
             "Seed",
-            "no universal free",
+            "no universal current plan",
             "nologo",
-            "model licence",
+            "upstream licence",
             "2026-11-28",
             "No image-generation request",
         ):
@@ -33,13 +33,13 @@ class PollinationsStage41ResearchTests(unittest.TestCase):
         stage = next(item for item in ledger["stages"] if item["id"] == "4")
         self.assertEqual(task["status"], "complete")
         self.assertIn("docs/stickman-stage-4.1-pollinations-verification.md", task["implementation_files"])
-        self.assertIn("official documentation", task["test_or_check"].lower())
+        self.assertIn("official Pollinations API docs", task["test_or_check"].lower())
         self.assertEqual(stage["status"], "in_progress")
         self.assertEqual(next(item for item in ledger["tasks"] if item["id"] == "4.2")["status"], "planned")
 
     def test_master_architecture_links_stage_41_evidence(self):
         architecture = (ROOT / "docs" / "stickman-master-architecture.md").read_text(encoding="utf-8")
-        self.assertIn("4.1 — Pollinations provider verification: complete", architecture)
+        self.assertIn("Stage 4.1 implementation record — Pollinations provider verification", architecture)
         self.assertIn("stickman-stage-4.1-pollinations-verification.md", architecture)
 
 
