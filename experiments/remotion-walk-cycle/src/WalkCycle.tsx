@@ -30,7 +30,9 @@ const SIZE: Record<SpriteName, [number, number]> = {
 const limbEnd = (anchor: Point, sprite: SpriteName, pivotY: number, angle: number): Point => {
   const radians = angle * Math.PI / 180;
   const length = SIZE[sprite][1] * SCALE * (1 - pivotY);
-  return {x: anchor.x + Math.sin(radians) * length, y: anchor.y + Math.cos(radians) * length};
+  // SVG's screen-space positive rotation moves a downward vector left; the
+  // Pillow rig uses the opposite sign convention for its endpoint helper.
+  return {x: anchor.x - Math.sin(radians) * length, y: anchor.y + Math.cos(radians) * length};
 };
 
 const Sprite: React.FC<{name: SpriteName; anchor: Point; pivot: [number,number]; angle?: number}> =
