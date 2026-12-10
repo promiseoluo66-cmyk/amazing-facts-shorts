@@ -26,13 +26,14 @@ const leftSleeve = walkCycle.indexOf('<Sprite name="upper_arm_left"');
 const torsoLayer = walkCycle.indexOf('<Sprite name="torso"');
 const forearmLayer = walkCycle.indexOf('{arms.map(');
 const legLayer = walkCycle.indexOf('{legs.map(');
-if (leftSleeve < 0 || torsoLayer < 0 || forearmLayer < 0 ||
-    !(legLayer < leftSleeve && leftSleeve < torsoLayer && torsoLayer < forearmLayer)) {
-  throw new Error('Character layer order is invalid: legs and left sleeve must sit behind the torso, forearms in front');
+if (torsoLayer < 0 || forearmLayer < 0 || legLayer < 0 ||
+    !(legLayer < torsoLayer && torsoLayer < forearmLayer) ||
+    walkCycle.includes('<Sprite name="upper_arm_left"')) {
+  throw new Error('Character layer order is invalid: legs behind torso, forearms in front, hoodie sleeves remain part of torso');
 }
-console.log('Verified asymmetric left sleeve and limb draw order.');
+console.log('Verified Python-compatible torso sleeves and limb draw order.');
 
-if (!walkCycle.includes('anchor.x - Math.sin(radians) * length')) {
+if (!walkCycle.includes('anchor.x + Math.sin(radians) * length')) {
   throw new Error('SVG limb endpoint calculation must account for screen-space rotation direction');
 }
 console.log('Verified SVG limb endpoint direction.');
