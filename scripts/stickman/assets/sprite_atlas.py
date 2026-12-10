@@ -11,8 +11,10 @@ from typing import Mapping
 from PIL import Image, ImageDraw
 
 
-# Rectangles are (left, top, right, bottom), measured from the generated
-# 1536x1024 transparent atlas. They deliberately exclude labels and preview.
+# Rectangles are (left, top, right, bottom), measured from the 1536x1024
+# reference atlas. They are scaled to the dimensions of the committed source.
+REFERENCE_ATLAS_SIZE = (1536, 1024)
+
 SPRITE_RECTS: dict[str, tuple[int, int, int, int]] = {
     "head": (0, 35, 362, 405),
     "torso": (362, 60, 670, 412),
@@ -103,13 +105,27 @@ def slice_sprite_atlas(
 
     with Image.open(source) as opened:
         atlas = opened.convert("RGBA")
-    _validate_regions(regions, atlas.size)
+    if atlas.size == REFERENCE_ATLAS_SIZE:
+        scaled_regions = dict(regions)
+    else:
+        scale_x = atlas.width / REFERENCE_ATLAS_SIZE[0]
+        scale_y = atlas.height / REFERENCE_ATLAS_SIZE[1]
+        scaled_regions = {
+            sprite_id: (
+                round(left * scale_x),
+                round(top * scale_y),
+                round(right * scale_x),
+                round(bottom * scale_y),
+            )
+            for sprite_id, (left, top, right, bottom) in regions.items()
+        }
+    _validate_regions(scaled_regions, atlas.size)
     cleaned = remove_connected_background(atlas)
 
     # Validate all crops before creating the output directory, so a malformed
     # atlas cannot leave a misleading partial sprite set behind.
     crops: dict[str, Image.Image] = {}
-    for sprite_id, rect in regions.items():
+    for sprite_id, rect in scaled_regions.items():
         sprite = cleaned.crop(rect)
         alpha_bounds = sprite.getchannel("A").getbbox()
         if alpha_bounds is None:
