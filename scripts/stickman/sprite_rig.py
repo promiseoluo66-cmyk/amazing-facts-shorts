@@ -19,6 +19,10 @@ EXPECTED_SPRITES = frozenset({
     "lower_leg_left", "lower_leg_right",
     "foot_left", "foot_right",
 })
+TORSO_SLEEVE_CUFF_PIVOTS = {
+    "left": (0.09, 0.74),
+    "right": (0.9, 0.78),
+}
 DEFAULT_ASSET_DIR = (
     Path(__file__).resolve().parents[2]
     / "assets" / "stickman" / "characters" / ASSET_SET
@@ -113,6 +117,12 @@ def _attachment_pivot(base_name: str, side: str, facing: str) -> tuple[float, fl
         pivot = (0.78, 0.18) if source_side == "left" else (0.22, 0.18)
     else:
         raise SpriteRigError("No attachment pivot is defined for " + base_name)
+    return (1.0 - pivot[0], pivot[1]) if facing == "left" else pivot
+
+
+def _sleeve_cuff_pivot(side: str, facing: str) -> tuple[float, float]:
+    """Locate the lower-arm joint on the hoodie sleeves already drawn in torso.png."""
+    pivot = TORSO_SLEEVE_CUFF_PIVOTS[_source_side(side, facing)]
     return (1.0 - pivot[0], pivot[1]) if facing == "left" else pivot
 
 
@@ -251,25 +261,21 @@ def render_character_layer(
             -lower_angle * 0.2, scale,
         )
 
-    # The torso sprite already contains both hoodie sleeves. Use each upper-arm
-    # sprite only to measure the sleeve-to-elbow reach; drawing it again would
-    # duplicate the sleeves. Separate forearms and gloves remain articulated.
+    # The torso sprite already contains both hoodie sleeves. Start each
+    # forearm at the actual cuff edge; drawing upper_arm PNGs again would
+    # duplicate the sleeves and create detached-looking blue pieces.
     hand_anchors = {}
     for side, sign in (("left", -1), ("right", 1)):
-        upper_angle = sign * 10.0
         lower_angle = sign * 7.0
         if is_walk:
             lower_angle += (-swing if side == "left" else swing) * 28.0 * run_factor
         if action == "wave" and side == wave_side:
             lower_angle = direction * (118.0 + 8.0 * math.sin(animated_phase + 0.7))
 
-        shoulder = (x + sign * torso_width * 0.39, shoulder_y)
-        upper_sleeve = _part_for(parts, "upper_arm", side, facing)
-        upper_reach = upper_sleeve.height * scale * (1.0 - 0.06)
-        radians = math.radians(upper_angle)
+        cuff = _sleeve_cuff_pivot(side, facing)
         elbow = (
-            shoulder[0] + math.sin(radians) * upper_reach,
-            shoulder[1] + math.cos(radians) * upper_reach,
+            x + (cuff[0] - 0.5) * torso_width,
+            torso_top + cuff[1] * torso_height,
         )
         wrist = _paste_rotated(
             layer, _part_for(parts, "lower_arm", side, facing),
