@@ -32,7 +32,7 @@ const limbEnd = (anchor: Point, sprite: SpriteName, pivotY: number, angle: numbe
   const length = SIZE[sprite][1] * SCALE * (1 - pivotY);
   // SVG's screen-space positive rotation moves a downward vector left; the
   // Pillow rig uses the opposite sign convention for its endpoint helper.
-  return {x: anchor.x - Math.sin(radians) * length, y: anchor.y + Math.cos(radians) * length};
+  return {x: anchor.x + Math.sin(radians) * length, y: anchor.y + Math.cos(radians) * length};
 };
 
 const Sprite: React.FC<{name: SpriteName; anchor: Point; pivot: [number,number]; angle?: number}> =
@@ -60,14 +60,10 @@ export const FactShockWalkCycle: React.FC = () => {
   const torsoTop = hipY - torsoH;
   const headBottom = torsoTop + torsoH*0.05;
 
-  // The source torso contains its right sleeve, but the left sleeve is a
-  // separate sprite. Attach that sleeve at the left shoulder before the
-  // torso is drawn, then attach the left forearm at its measured cuff end.
-  const leftShoulder = {x:cx - torsoW*0.37, y:torsoTop + torsoH*0.24};
-  const leftUpperAngle = -16 + swing*12;
-  const leftCuff = limbEnd(leftShoulder, 'upper_arm_left', 0.06, leftUpperAngle);
+  // Both hoodie sleeves are baked into torso.png. Match the Python rig's
+  // normalized cuff pivots exactly; upper_arm PNGs are not drawn over the hoodie.
   const cuffs: Record<Side,Point> = {
-    left:leftCuff,
+    left:{x:cx + (0.09-0.5)*torsoW, y:torsoTop+0.74*torsoH},
     right:{x:cx + (0.9-0.5)*torsoW, y:torsoTop+0.78*torsoH}
   };
 
@@ -116,8 +112,7 @@ export const FactShockWalkCycle: React.FC = () => {
     })}
 
     {/* Separate left sleeve: drawn first so its shoulder seam tucks under the hoodie. */}
-    <Sprite name="upper_arm_left" anchor={leftShoulder} pivot={[0.5,0.06]} angle={leftUpperAngle}/>
-    <Sprite name="torso" anchor={{x:cx,y:hipY-torsoH*0.5}} pivot={[0.5,0.5]}/>
+<Sprite name="torso" anchor={{x:cx,y:hipY-torsoH*0.5}} pivot={[0.5,0.5]}/>
     <Sprite name="head" anchor={{x:cx,y:headBottom}} pivot={[0.5,0.96]}/>
 
     {arms.map(p => {
