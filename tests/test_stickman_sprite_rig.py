@@ -24,13 +24,15 @@ EXPECTED = {
 }
 
 
-def _fixture_assets(folder):
+def _fixture_assets(folder, highlight_upper_arms=False):
     folder.mkdir(parents=True, exist_ok=True)
     entries = []
     for name in sorted(EXPECTED):
         image = Image.new("RGBA", (32, 48), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
-        draw.rounded_rectangle((8, 2, 24, 46), radius=5, fill=(40, 110, 210, 255))
+        color = ((230, 30, 30, 255) if highlight_upper_arms and name.startswith("upper_arm_")
+                 else (40, 110, 210, 255))
+        draw.rounded_rectangle((8, 2, 24, 46), radius=5, fill=color)
         path = folder / (name + ".png")
         image.save(path)
         entries.append({
@@ -82,6 +84,21 @@ class SpriteRigAssetTests(unittest.TestCase):
         self.assertEqual(layer.size, (360, 640))
         self.assertIsNotNone(layer.getchannel("A").getbbox())
         self.assertLess(layer.getchannel("A").histogram()[0], 360 * 640)
+
+    def test_torso_embedded_sleeves_are_not_overlaid_by_duplicate_upper_arm_sprites(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            _fixture_assets(root, highlight_upper_arms=True)
+            parts = sprite_rig.load_sprite_parts(root)
+            character = {"x": 0.5, "y": 0.8, "scale": 0.8,
+                         "facing": "right", "pose": "standing", "action": "idle"}
+            layer = sprite_rig.render_character_layer(character, 360, 640,
+                                                       sprite_parts=parts)
+            red_pixels = sum(
+                1 for red, green, blue, alpha in layer.getdata()
+                if alpha and red > 200 and green < 60 and blue < 60
+            )
+            self.assertEqual(red_pixels, 0)
 
     def test_idle_pose_is_deterministic_across_frame_indices(self):
         parts = sprite_rig.load_sprite_parts(ASSET_DIR)
