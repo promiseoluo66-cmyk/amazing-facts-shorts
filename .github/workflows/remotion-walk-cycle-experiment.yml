@@ -2,6 +2,9 @@ name: Remotion walk-cycle experiment
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - experiment/remotion-walk-cycle
 
 permissions:
   contents: read
