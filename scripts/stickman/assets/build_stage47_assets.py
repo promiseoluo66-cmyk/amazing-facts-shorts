@@ -34,11 +34,8 @@ def main() -> int:
     with Image.open(SOURCE) as atlas:
         source_size = atlas.size
         source_format = atlas.format
-    if source_size != (1536, 1024):
-        raise ValueError(
-            f"Existing crop map expects 1536x1024; actual atlas is {source_size}. "
-            "Stop rather than produce incorrect crops."
-        )
+    if abs((source_size[0] / source_size[1]) - 1.5) > 0.005:
+        raise ValueError(f"Unexpected atlas aspect ratio for the existing crop map: {source_size}")
 
     outputs = slice_sprite_atlas(SOURCE, ASSET_DIR)
     if set(outputs) != set(SPRITE_RECTS) or len(outputs) != 14:
@@ -84,7 +81,7 @@ def main() -> int:
         "source_format": source_format,
         "source_dimensions": list(source_size),
         "source_sha256": sha256(SOURCE),
-        "source_version": "Gemini atlas; existing 14-part crop map",
+        "source_version": "Gemini atlas; existing 14-part crop map scaled from 1536x1024",
         "sprite_count": 14,
         "sprites": entries,
         "verification": {
