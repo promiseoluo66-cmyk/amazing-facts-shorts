@@ -93,12 +93,27 @@ def load_sprite_parts(asset_dir: str | Path | None = None) -> dict[str, Image.Im
     return loaded
 
 
+def _source_side(side: str, facing: str) -> str:
+    return ("right" if side == "left" else "left") if facing == "left" else side
+
+
 def _part_for(
     parts: Mapping[str, Image.Image], base_name: str, side: str, facing: str
 ) -> Image.Image:
-    source_side = ("right" if side == "left" else "left") if facing == "left" else side
-    sprite = parts[f"{base_name}_{source_side}"]
+    sprite = parts[f"{base_name}_{_source_side(side, facing)}"]
     return ImageOps.mirror(sprite) if facing == "left" else sprite
+
+
+def _attachment_pivot(base_name: str, side: str, facing: str) -> tuple[float, float]:
+    """Return the source-art wrist/ankle anchor after optional facing mirror."""
+    source_side = _source_side(side, facing)
+    if base_name == "hand":
+        pivot = (0.5, 0.9) if source_side == "left" else (0.36, 0.9)
+    elif base_name == "foot":
+        pivot = (0.78, 0.18) if source_side == "left" else (0.22, 0.18)
+    else:
+        raise SpriteRigError("No attachment pivot is defined for " + base_name)
+    return (1.0 - pivot[0], pivot[1]) if facing == "left" else pivot
 
 
 def _paste_rotated(
@@ -188,7 +203,8 @@ def render_character_layer(
     foot_height = max(parts["foot_left"].height, parts["foot_right"].height) * scale
     lower_leg_height = max(parts["lower_leg_left"].height, parts["lower_leg_right"].height) * scale
     upper_leg_height = max(parts["upper_leg_left"].height, parts["upper_leg_right"].height) * scale
-    hip_y = baseline - foot_height * 0.5 - lower_leg_height - upper_leg_height
+    foot_ankle_fraction = 0.18
+    hip_y = baseline - foot_height * (1.0 - foot_ankle_fraction) - lower_leg_height - upper_leg_height
     torso_top = hip_y - torso_height
     shoulder_y = torso_top + torso_height * 0.23
     head_bottom_y = torso_top + torso_height * 0.05
@@ -225,10 +241,9 @@ def render_character_layer(
         )
         foot = _part_for(parts, "foot", side, facing)
         _paste_rotated(
-            layer, foot, lower_end, (0.18, 0.52),
+            layer, foot, lower_end, _attachment_pivot("foot", side, facing),
             -lower_angle * 0.2, scale,
         )
-        leg_ends[side] = lower_end
 
     # Arms are behind the hoodie; hands are placed after the torso.
     hand_anchors = {}
@@ -265,7 +280,8 @@ def render_character_layer(
     for side, (wrist, arm_angle) in hand_anchors.items():
         _paste_rotated(
             layer, _part_for(parts, "hand", side, facing),
-            wrist, (0.5, 0.12), arm_angle * 0.15, scale,
+            wrist, _attachment_pivot("hand", side, facing),
+            arm_angle * 0.15, scale,
         )
 
     return layer
