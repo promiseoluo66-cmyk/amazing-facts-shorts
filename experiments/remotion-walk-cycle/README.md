@@ -6,8 +6,8 @@ This is an isolated test only. It does not replace or connect to the production 
 - Existing sprite PNGs are reused directly; no duplicate asset copies.
 - Portrait 1080x1920, 30 FPS, 240 frames (8 seconds).
 - Repeating 0.8-second walk cycle with alternating arms and legs, knee motion, body bounce and scrolling ground.
-- Cuff and hand pivots match the existing Python rig conventions. SVG endpoint math accounts for its opposite screen-space rotation direction compared with Pillow; a regression check protects this.
-- The torso includes its right sleeve; the left sleeve is a separate sprite and is layered behind the torso. Both legs are drawn behind the torso, with forearms and hands in front.
+- Cuff and hand pivots, plus limb endpoint direction, match the existing Python Pillow rig.
+- Both hoodie sleeves are already part of torso.png; upper_arm PNGs are not overlaid. Both legs are drawn behind the torso, with forearms and hands in front.
 
 Run from this directory with npm install, npm run check, and npm run render.
 
