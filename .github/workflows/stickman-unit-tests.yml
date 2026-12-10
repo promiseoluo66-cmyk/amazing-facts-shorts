@@ -63,6 +63,16 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "pytest>=8,<9" -r requirements-stickman.txt "Pillow>=10,<13"
       - name: Run complete repository test suite
+        env:
+          STAGE48_KEEP_RENDER: "1"
         run: python -m pytest -q
       - name: Compile Stickman modules
         run: python -m compileall -q scripts/stickman
+      - name: Upload Stage 4.8 rendered animation proof
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage48-render-proof
+          path: output/stage48-render-proof.mp4
+          if-no-files-found: warn
+          retention-days: 3
