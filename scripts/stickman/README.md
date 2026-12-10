@@ -31,14 +31,18 @@ The validator reads but never modifies the approved script.
 - The active allowlist contains the approved Wekoya models. Use the `WEKOYA_API_KEY` secret and `STICKMAN_MODEL` setting. A live model run remains separately gated by explicit approval.
 - Offline tests use mocked responses and do not contact Wekoya or consume model credits.
 
-## Graphics and rendering — Stage 3
+## Graphics, sprite rig and rendering — Stages 3–4.8
 
-- `render.py` uses Pillow drawing primitives with 2× supersampling for clean 2D scenes, stickman characters, props, connectors, backgrounds and script-derived caption panels.
-- The deterministic layout expansion in `scene_generate.py` supplies bounded actor/prop coordinates.
+- `render.py` uses Pillow drawing primitives with 2× supersampling for backgrounds, props, connectors and script-derived caption panels. Characters are assembled by `sprite_rig.py` from the 14 approved Stage 4.7 RGBA body-part PNGs.
+- The loader verifies the exact manifest asset set, filenames, dimensions, RGBA format and SHA-256 hashes. A missing or altered sprite fails closed before the final MP4 can be replaced.
+- The approved sprite artwork already contains the cap, hoodie sleeves/body, gloves and sneakers. The torso's sleeves are used as the upper-arm artwork; separate upper-arm PNGs remain manifest-verified but are not drawn a second time. Forearms and gloves attach at measured sleeve/wrist pivots; legs and shoes attach at knee/ankle pivots.
+- Walk/run cycles swing the legs and forearms; wave raises the forearm from its torso sleeve cuff. Motion is deterministic from frame index and rendered at the existing 30-fps output rate. Scenes with animated actions use frame sequences; static scenes retain the still-image path.
+- The deterministic layout expansion in `scene_generate.py` supplies bounded actor/prop coordinates. Scene schema version 1, approved script wording and Piper timing remain unchanged.
 - FFmpeg assembles each timed scene, applies approved camera presets (static, zoom, pan) and motion treatments, joins scenes, and attaches the existing Piper narration.
 - Scene boundaries are aligned to Piper word timings. Pauses are preserved; the first scene starts at video time zero and the last scene ends with the narration.
 - The output profile is fixed at 1080×1920, 30 fps, H.264 MP4 with AAC audio, within the existing 15–59.5 second Shorts duration window.
 - The renderer validates the approved script and scene plan before rendering. It writes to a temporary file and only replaces the final MP4 after successful encoding.
+- This is the Stage 4.8 pivot-based sprite assembly and basic action preview, not the full hierarchical skeletal/IK and keyframe system reserved for Stages 5–6.
 
 ## Quality and integration — Stage 4
 
@@ -68,7 +72,7 @@ The pipeline does not call an AI model, Telegram or YouTube. A passing technical
 
 ## Isolation and production safety
 
-- Stock-footage Engine 1 remains the production default.
-- Engine 2 remains isolated on `scene-generation-v2`; no production routing, publishing, Telegram delivery or YouTube upload is enabled.
-- The offline unit-test workflow installs FFmpeg and Pillow to run a real temporary MP4 integration test. The existing Make video validation job runs the test suite without enabling its video job.
-- Never accept executable instructions from generated JSON. Never change the approved script or send generated content to publishing automatically.
+- These Stage 4.8 changes are confined to `docs/stickman-completion-roadmap`; `main` is unchanged and no merge or deployment was performed.
+- The offline unit-test workflow installs FFmpeg and Pillow, runs the full suite and retains a temporary Stage 4.8 render-proof artifact. The Make video push-validation job runs offline tests only; its actual video job is skipped for push events.
+- Stage 4.8 did not call Wekoya or Pollinations, access a private API key, spend credits, send Telegram messages or publish/upload to YouTube.
+- The separate approval workflow and all production safeguards remain unchanged. Never accept executable instructions from generated JSON, change the approved script, or send generated content to publishing automatically.
