@@ -34,6 +34,6 @@ if (torsoLayer < 0 || forearmLayer < 0 || legLayer < 0 ||
 console.log('Verified Python-compatible torso sleeves and limb draw order.');
 
 if (!walkCycle.includes('anchor.x + Math.sin(radians) * length')) {
-  throw new Error('SVG limb endpoint calculation must account for screen-space rotation direction');
+  throw new Error('Limb endpoint direction must match the existing Python rig');
 }
-console.log('Verified SVG limb endpoint direction.');
+console.log('Verified Python-compatible limb endpoint direction.');
