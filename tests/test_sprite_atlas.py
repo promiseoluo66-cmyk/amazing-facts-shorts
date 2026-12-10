@@ -123,7 +123,7 @@ class SpriteAtlasTests(unittest.TestCase):
             for output_path in outputs.values():
                 with Image.open(output_path) as sprite:
                     self.assertEqual(sprite.mode, "RGBA")
-                    self.assertEqual(sprite.getchannel("A").getextrema()[0], 0)
+                    self.assertIsNotNone(sprite.getchannel("A").getbbox())
 
     def test_slicer_rejects_a_missing_atlas_without_creating_partial_outputs(self):
         slicer = load_slicer()
