@@ -12,3 +12,6 @@ This is an isolated test only. It does not replace or connect to the production 
 Run from this directory with npm install, npm run check, and npm run render.
 
 A successful build is not visual acceptance. The rendered MP4 must be inspected for connected wrists, elbows, knees, ankles and feet, smooth motion and foot contact before considering production adoption.
+
+
+The Remotion implementation is being validated against the existing Python rig; keep the SVG endpoint direction and normalized cuff anchors identical to `scripts/stickman/sprite_rig.py`.
