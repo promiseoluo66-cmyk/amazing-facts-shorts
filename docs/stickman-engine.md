@@ -1,6 +1,6 @@
 # Stickman Explainer Engine — Draft Architecture
 
-Status (audited 8 December 2026): Stickman Engine V2 is present on `main` with strict scene planning, deterministic Pillow/FFmpeg rendering, offline media quality checks, and a reusable script/audio handoff. The current character renderer is procedural 2D line-art; it does not yet implement the requested clothed sprite character with a hierarchical skeletal rig. The existing Engine V2 package is the foundation for that upgrade. The scheduled workflow currently creates topics and scripts three times daily; full automatic video production is still gated and is not yet proven to complete three videos per day. See the completion roadmap and current-state audit below.
+Status (updated 10 December 2026): Stickman Engine V2 retains strict scene planning, deterministic Pillow/FFmpeg rendering, offline media quality checks, and the existing script/audio handoff. On `docs/stickman-completion-roadmap`, Stage 4.8 now loads and verifies the 14 approved clothed mascot sprites, assembles them with source-art pivots, and renders deterministic walk/run/wave preview motion. The current rig is a pivot-based sprite assembly; the full hierarchical skeletal/IK and keyframe system remains future Stage 5–6 work. The scheduled workflow currently creates topics and scripts three times daily; full automatic video production is still gated and is not yet proven to complete three videos per day. See the completion roadmap and current-state audit below.
 
 ## 1. Purpose
 
@@ -206,8 +206,8 @@ Pollinations is the approved candidate for generated visual assets. The Seed-tie
 - [ ] 4.4 Apply the requested five-second delay between image requests.
 - [ ] 4.5 Handle HTTP 429 using bounded backoff and provider retry guidance.
 - [x] 4.6 Generate a consistent master character design. Evidence: [Stage 4.6 approved master-stickman reference](stickman-stage-4.6-master-character.md); owner-approved image stored at `assets/stickman/characters/fact-shock-mascot-v1/reference.webp`; prompt, asset integrity and full offline regression tests passed (Make Video Run #574 and Stickman Run #157).
-- [ ] 4.7 Generate separate transparent sprites for head, torso, upper/lower arms, hands, upper/lower legs and feet as required by the rig.
-- [ ] 4.8 Generate clothing pieces and accessories that can be attached to the corresponding body parts.
+- [x] 4.7 Generate separate transparent sprites for head, torso, upper/lower arms, hands, upper/lower legs and feet as required by the rig. Evidence: [Stage 4.7 sprite asset report](stickman-stage-4.7-sprite-assets.md); 14 RGBA PNGs and manifest verified, ZIP integrity/checksums passed, Stage 4.7 workflow Run #48528472455 and repository validation Run #48528472550 passed.
+- [x] 4.8 Attach the approved clothing/accessory details to their corresponding body parts and integrate the 14-part sprite set into the existing renderer with basic 30-fps walk/run/wave preview motion. The Stage 4.7 art already contains the cap, hoodie, gloves and sneakers, so those approved assets were reused instead of generating duplicates. Evidence: [Stage 4.8 sprite integration report](stickman-stage-4.8-sprite-integration.md); Make Video validation Run #48536985282 passed 295 tests and compileall; Stickman unit-test Run #48536985571 passed 295 tests and compileall. Real MP4 proof: 1080×1920, 30 fps, 450 frames, 15 seconds, H.264/AAC.
 - [ ] 4.9 Generate reusable backgrounds, props and environment assets.
 - [ ] 4.10 Validate dimensions, alpha transparency, image format and file integrity.
 - [ ] 4.11 Store asset metadata, prompt/version information and character identity references.
@@ -798,3 +798,16 @@ Evidence and limitations: [Stage 4.2 credential setup](stickman-stage-4.2-pollin
 - Returns image bytes and safe response metadata. Error messages exclude credentials, prompt text, request URLs and raw provider details.
 - Offline tests inject transport and sleep functions. Stickman unit-test Run #148 passed 244 tests in 6.53s and compileall; final Make video validation Run #553 passed 245 unittest tests in 5.707s, including all 20 client tests and 5 credential tests. See [Stage 4.3 verification](stickman-stage-4.3-pollinations-client.md).
 - The client is not connected to a production workflow. No live API call or credit spend occurred. Tasks 4.4 and 4.5 remain separate and planned.
+
+
+## Stage 4.8 implementation record — sprite attachment and action preview
+
+Implemented on `docs/stickman-completion-roadmap` without changing scene schema version 1 or the approved narration/audio handoff.
+
+- `scripts/stickman/sprite_rig.py` loads the exact 14 Stage 4.7 sprites and verifies manifest filenames, dimensions, RGBA mode and SHA-256 before rendering.
+- The torso PNG already includes the hoodie sleeves. The rig therefore anchors each forearm at the sleeve cuff in the torso artwork rather than drawing the separate upper-arm sleeve PNGs over the same pixels. The separate upper-arm PNGs remain checksum-verified as part of the 14-file set.
+- Glove, shoe, sleeve-cuff and limb-segment pivots are tested. Walk/run motion changes leg and forearm angles; wave raises the forearm from the existing sleeve cuff.
+- `scripts/stickman/render.py` keeps the existing render/FFmpeg/QC entry points. Animated scenes use frame sequences; static scenes retain the still-image path.
+- Final offline verification: Make Video validation Run #48536985282 passed 295 unittest tests and `python3 -m compileall -q scripts tests stickman_pipeline`; Stickman Run #48536985571 passed 295 pytest tests and `python -m compileall -q scripts/stickman`. The real MP4 render passed the quality gate.
+- The temporary CI proof artifact is attached to [Stickman Run #48536985571](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48536985571). It is a test proof, not a production Short.
+- This does not complete Stage 5's full hierarchical skeletal rig/IK or Stage 6's reusable keyframe animation engine. Stage 4 remains in progress because 4.2 still requires private owner verification and 4.9–4.12 remain planned.
