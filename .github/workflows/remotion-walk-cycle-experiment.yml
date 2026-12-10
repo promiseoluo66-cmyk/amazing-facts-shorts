@@ -34,6 +34,12 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: TypeScript validation
         run: npm run check
+      - name: Verify mascot sprite assets
+        run: npm run verify-assets
+      - name: Install FFmpeg tools for metadata and frame checks
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
       - name: Render MP4
         run: |
           mkdir -p out
