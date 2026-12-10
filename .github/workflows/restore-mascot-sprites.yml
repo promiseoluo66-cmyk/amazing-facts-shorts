@@ -1,0 +1,55 @@
+name: Restore first three Mascot sprites
+
+on:
+  push:
+    branches:
+      - docs/stickman-completion-roadmap
+    paths:
+      - "scripts/stickman/assets/restore_first_three_sprites.py"
+      - "scripts/stickman/assets/sprite_payloads/*.b64"
+      - ".github/workflows/restore-mascot-sprites.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-mascot-sprites-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out approved branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free image dependency
+        run: python -m pip install "Pillow>=10,<13"
+
+      - name: Restore and verify the three PNG layers
+        run: python scripts/stickman/assets/restore_first_three_sprites.py
+
+      - name: Commit restored sprite PNGs and checksums
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            assets/stickman/characters/fact-shock-mascot-v1/head.png \
+            assets/stickman/characters/fact-shock-mascot-v1/torso.png \
+            assets/stickman/characters/fact-shock-mascot-v1/upper_arm_left.png \
+            assets/stickman/characters/fact-shock-mascot-v1/asset-manifest.json
+          if git diff --cached --quiet; then
+            echo "No sprite changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(stickman): restore first three mascot sprites"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
