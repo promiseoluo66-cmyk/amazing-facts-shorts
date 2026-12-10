@@ -1,0 +1,115 @@
+"""Stage 4.8 tests for the approved 14-part articulated mascot rig."""
+import hashlib
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from scripts.stickman import sprite_rig
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSET_DIR = ROOT / "assets" / "stickman" / "characters" / "fact-shock-mascot-v1"
+EXPECTED = {
+    "head", "torso",
+    "upper_arm_left", "upper_arm_right",
+    "lower_arm_left", "lower_arm_right",
+    "hand_left", "hand_right",
+    "upper_leg_left", "upper_leg_right",
+    "lower_leg_left", "lower_leg_right",
+    "foot_left", "foot_right",
+}
+
+
+def _fixture_assets(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for name in sorted(EXPECTED):
+        image = Image.new("RGBA", (32, 48), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((8, 2, 24, 46), radius=5, fill=(40, 110, 210, 255))
+        path = folder / (name + ".png")
+        image.save(path)
+        entries.append({
+            "file": path.name, "width": 32, "height": 48,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        })
+    (folder / "asset-manifest.json").write_text(json.dumps({
+        "asset_set": "fact-shock-mascot-v1", "sprite_count": 14,
+        "sprites": entries,
+    }), encoding="utf-8")
+
+
+class SpriteRigAssetTests(unittest.TestCase):
+    def test_loads_all_fourteen_manifest_verified_rgba_sprites(self):
+        parts = sprite_rig.load_sprite_parts(ASSET_DIR)
+        self.assertEqual(set(parts), EXPECTED)
+        self.assertEqual(len(parts), 14)
+        for name, image in parts.items():
+            with self.subTest(sprite=name):
+                self.assertEqual(image.mode, "RGBA")
+                self.assertIsNotNone(image.getchannel("A").getbbox())
+                self.assertLess(image.getchannel("A").histogram()[0], image.width * image.height)
+
+    def test_missing_sprite_fails_closed_with_sprite_name(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            _fixture_assets(root)
+            (root / "hand_right.png").unlink()
+            with self.assertRaisesRegex(sprite_rig.SpriteRigError, "hand_right"):
+                sprite_rig.load_sprite_parts(root)
+
+    def test_checksum_mismatch_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            _fixture_assets(root)
+            with (root / "head.png").open("ab") as handle:
+                handle.write(b"tampered")
+            with self.assertRaisesRegex(sprite_rig.SpriteRigError, "head"):
+                sprite_rig.load_sprite_parts(root)
+
+    def test_composed_character_is_transparent_rgba_and_nonempty(self):
+        parts = sprite_rig.load_sprite_parts(ASSET_DIR)
+        character = {
+            "x": 0.5, "y": 0.8, "scale": 0.8, "facing": "right",
+            "pose": "standing", "action": "idle", "expression": "curious",
+        }
+        layer = sprite_rig.render_character_layer(character, 360, 640, sprite_parts=parts)
+        self.assertEqual(layer.mode, "RGBA")
+        self.assertEqual(layer.size, (360, 640))
+        self.assertIsNotNone(layer.getchannel("A").getbbox())
+        self.assertLess(layer.getchannel("A").histogram()[0], 360 * 640)
+
+    def test_idle_pose_is_deterministic_across_frame_indices(self):
+        parts = sprite_rig.load_sprite_parts(ASSET_DIR)
+        character = {"x": 0.5, "y": 0.8, "scale": 0.8, "facing": "right",
+                     "pose": "standing", "action": "idle"}
+        first = sprite_rig.render_character_layer(character, 360, 640, 0, sprite_parts=parts)
+        later = sprite_rig.render_character_layer(character, 360, 640, 23, sprite_parts=parts)
+        self.assertEqual(first.tobytes(), later.tobytes())
+
+    def test_walk_and_wave_actions_change_between_animation_frames(self):
+        parts = sprite_rig.load_sprite_parts(ASSET_DIR)
+        for action in ("walk", "run", "wave"):
+            character = {"x": 0.5, "y": 0.8, "scale": 0.8, "facing": "right",
+                         "pose": "standing", "action": action}
+            first = sprite_rig.render_character_layer(character, 360, 640, 0, sprite_parts=parts)
+            later = sprite_rig.render_character_layer(character, 360, 640, 8, sprite_parts=parts)
+            with self.subTest(action=action):
+                self.assertNotEqual(first.tobytes(), later.tobytes())
+
+    def test_left_facing_character_is_visually_mirrored(self):
+        parts = sprite_rig.load_sprite_parts(ASSET_DIR)
+        base = {"x": 0.5, "y": 0.8, "scale": 0.8, "pose": "standing", "action": "idle"}
+        right = sprite_rig.render_character_layer({**base, "facing": "right"}, 360, 640,
+                                                   sprite_parts=parts)
+        left = sprite_rig.render_character_layer({**base, "facing": "left"}, 360, 640,
+                                                  sprite_parts=parts)
+        self.assertNotEqual(right.tobytes(), left.tobytes())
+
+
+if __name__ == "__main__":
+    unittest.main()
