@@ -1,12 +1,13 @@
-name: Restore first three Mascot sprites
+name: Build and verify all Stage 4.7 mascot sprites
 
 on:
   push:
     branches:
       - docs/stickman-completion-roadmap
     paths:
-      - "scripts/stickman/assets/restore_first_three_sprites.py"
-      - "scripts/stickman/assets/sprite_payloads/*.b64"
+      - "scripts/stickman/assets/build_stage47_assets.py"
+      - "scripts/stickman/assets/sprite_atlas.py"
+      - "tests/test_sprite_atlas.py"
       - ".github/workflows/restore-mascot-sprites.yml"
   workflow_dispatch:
 
@@ -14,15 +15,15 @@ permissions:
   contents: write
 
 concurrency:
-  group: restore-mascot-sprites-${{ github.ref }}
+  group: stage47-sprite-assets-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  restore:
+  build-and-commit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Check out approved branch
+      - name: Check out the approved branch
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
@@ -32,24 +33,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install free image dependency
-        run: python -m pip install "Pillow>=10,<13"
+      - name: Install image and test dependencies
+        run: python -m pip install "Pillow>=10,<13" pytest
 
-      - name: Restore and verify the three PNG layers
-        run: python scripts/stickman/assets/restore_first_three_sprites.py
+      - name: Run sprite slicer regression tests
+        run: python -m pytest -q tests/test_sprite_atlas.py
 
-      - name: Commit restored sprite PNGs and checksums
+      - name: Split existing atlas, verify all sprites, and create ZIP
+        run: python scripts/stickman/assets/build_stage47_assets.py
+
+      - name: Commit the 14 PNGs, manifest, and ZIP to this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
-            assets/stickman/characters/fact-shock-mascot-v1/head.png \
-            assets/stickman/characters/fact-shock-mascot-v1/torso.png \
-            assets/stickman/characters/fact-shock-mascot-v1/upper_arm_left.png \
-            assets/stickman/characters/fact-shock-mascot-v1/asset-manifest.json
+          ASSET_DIR="assets/stickman/characters/fact-shock-mascot-v1"
+          git add "$ASSET_DIR"/*.png "$ASSET_DIR/asset-manifest.json" "$ASSET_DIR/stage47-sprite-assets.zip"
           if git diff --cached --quiet; then
-            echo "No sprite changes to commit."
+            echo "No generated asset changes to commit."
             exit 0
           fi
-          git commit -m "assets(stickman): restore first three mascot sprites"
+          git commit -m "assets(stickman): add verified 14-part mascot sprite set"
           git push origin "HEAD:${GITHUB_REF_NAME}"
