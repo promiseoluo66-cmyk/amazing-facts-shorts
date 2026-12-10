@@ -127,6 +127,12 @@ class SpriteRigAssetTests(unittest.TestCase):
                                                   sprite_parts=parts)
         self.assertNotEqual(right.tobytes(), left.tobytes())
 
+    def test_sleeve_cuff_anchors_match_torso_art_and_mirror_with_facing(self):
+        self.assertEqual(sprite_rig._sleeve_cuff_pivot("left", "right"), (0.09, 0.74))
+        self.assertEqual(sprite_rig._sleeve_cuff_pivot("right", "right"), (0.9, 0.78))
+        self.assertEqual(sprite_rig._sleeve_cuff_pivot("left", "left"), (0.1, 0.78))
+        self.assertEqual(sprite_rig._sleeve_cuff_pivot("right", "left"), (0.91, 0.74))
+
     def test_glove_and_shoe_pivots_use_their_actual_wrist_and_ankle_edges(self):
         self.assertEqual(sprite_rig._attachment_pivot("hand", "left", "right"), (0.5, 0.9))
         self.assertEqual(sprite_rig._attachment_pivot("hand", "right", "right"), (0.36, 0.9))
