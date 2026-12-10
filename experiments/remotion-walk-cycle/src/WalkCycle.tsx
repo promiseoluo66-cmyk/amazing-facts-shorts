@@ -1,5 +1,5 @@
 import React from 'react';
-import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {interpolate, staticFile, useCurrentFrame} from 'remotion';
 
 type Point = {x: number; y: number};
 type Side = 'left' | 'right';
@@ -25,7 +25,6 @@ const SIZE: Record<SpriteName, [number, number]> = {
   lower_leg_left: [56,227], lower_leg_right: [60,226],
   foot_left: [149,108], foot_right: [166,115]
 };
-const imgStyle: React.CSSProperties = {position:'absolute', left:0, top:0, overflow:'visible'};
 
 const limbEnd = (anchor: Point, sprite: SpriteName, pivotY: number, angle: number): Point => {
   const radians = angle * Math.PI / 180;
@@ -39,7 +38,7 @@ const Sprite: React.FC<{name: SpriteName; anchor: Point; pivot: [number,number];
   const height = SIZE[name][1] * SCALE;
   const transform = 'translate(' + anchor.x + ' ' + anchor.y + ') rotate(' + angle + ') translate(' +
     (-width*pivot[0]) + ' ' + (-height*pivot[1]) + ')';
-  return <g transform={transform}><Img src={staticFile(ASSET[name])} width={width} height={height} style={imgStyle}/></g>;
+  return <g transform={transform}><image href={staticFile(ASSET[name])} x={0} y={0} width={width} height={height} preserveAspectRatio="none" /></g>;
 };
 
 export const FactShockWalkCycle: React.FC = () => {
@@ -99,7 +98,7 @@ export const FactShockWalkCycle: React.FC = () => {
       <Sprite name="foot_left" anchor={p.ankle} pivot={[0.78,0.18]} angle={-p.lowerAngle*0.2}/>
     </React.Fragment>)}
 
-    <Sprite name="torso" anchor={{x:cx,y:hipY-torsoH*0.5}} pivot={[0.5,0.5}/>
+    <Sprite name="torso" anchor={{x:cx,y:hipY-torsoH*0.5}} pivot={[0.5,0.5]}/>
     <Sprite name="head" anchor={{x:cx,y:headBottom}} pivot={[0.5,0.96]}/>
 
     {arms.map(p => {
