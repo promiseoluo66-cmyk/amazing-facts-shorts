@@ -188,7 +188,7 @@ def render_character_layer(
     foot_height = max(parts["foot_left"].height, parts["foot_right"].height) * scale
     lower_leg_height = max(parts["lower_leg_left"].height, parts["lower_leg_right"].height) * scale
     upper_leg_height = max(parts["upper_leg_left"].height, parts["upper_leg_right"].height) * scale
-    hip_y = baseline - foot_height - lower_leg_height - upper_leg_height
+    hip_y = baseline - foot_height * 0.5 - lower_leg_height - upper_leg_height
     torso_top = hip_y - torso_height
     shoulder_y = torso_top + torso_height * 0.23
     head_bottom_y = torso_top + torso_height * 0.05
