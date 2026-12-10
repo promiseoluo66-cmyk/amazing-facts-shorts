@@ -32,7 +32,7 @@ if (leftSleeve < 0 || torsoLayer < 0 || forearmLayer < 0 ||
 }
 console.log('Verified asymmetric left sleeve and limb draw order.');
 
-if (!/x:\\s*anchor\\.x\\s*-\\s*Math\\.sin\\(radians\\)/.test(walkCycle)) {
+if (!walkCycle.includes('anchor.x - Math.sin(radians) * length')) {
   throw new Error('SVG limb endpoint calculation must account for screen-space rotation direction');
 }
 console.log('Verified SVG limb endpoint direction.');
