@@ -110,6 +110,14 @@ class SpriteRigAssetTests(unittest.TestCase):
                                                   sprite_parts=parts)
         self.assertNotEqual(right.tobytes(), left.tobytes())
 
+    def test_glove_and_shoe_pivots_use_their_actual_wrist_and_ankle_edges(self):
+        self.assertEqual(sprite_rig._attachment_pivot("hand", "left", "right"), (0.5, 0.9))
+        self.assertEqual(sprite_rig._attachment_pivot("hand", "right", "right"), (0.36, 0.9))
+        self.assertEqual(sprite_rig._attachment_pivot("foot", "left", "right"), (0.78, 0.18))
+        self.assertEqual(sprite_rig._attachment_pivot("foot", "right", "right"), (0.22, 0.18))
+        self.assertEqual(sprite_rig._attachment_pivot("hand", "left", "left"), (0.64, 0.9))
+        self.assertEqual(sprite_rig._attachment_pivot("foot", "left", "left"), (0.78, 0.18))
+
 
 if __name__ == "__main__":
     unittest.main()
