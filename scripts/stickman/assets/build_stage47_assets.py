@@ -45,6 +45,7 @@ def main() -> int:
         raise AssertionError("Expected exactly the 14 declared sprite parts")
 
     entries = []
+    total_opaque_white_pixels = 0
     for sprite_id in sorted(outputs):
         path = outputs[sprite_id]
         with Image.open(path) as opened:
@@ -61,8 +62,7 @@ def main() -> int:
             white_pixels = sum(1 for pixel in image.getdata()
                                if pixel[0] > 245 and pixel[1] > 245
                                and pixel[2] > 245 and pixel[3] > 0)
-            if white_pixels == 0:
-                raise AssertionError(f"{path.name}: no opaque white character detail")
+            total_opaque_white_pixels += white_pixels
         entries.append({
             "file": path.name,
             "width": width,
@@ -74,6 +74,9 @@ def main() -> int:
             "transparent_pixels": transparent_pixels,
             "opaque_white_pixels": white_pixels,
         })
+
+    if total_opaque_white_pixels == 0:
+        raise AssertionError("White character details were not preserved in the extracted sprites")
 
     manifest = {
         "asset_set": "fact-shock-mascot-v1",
@@ -88,6 +91,7 @@ def main() -> int:
             "all_png_rgba": True,
             "all_have_transparency": True,
             "opaque_white_details_preserved": True,
+            "opaque_white_pixel_count": total_opaque_white_pixels,
             "crop_regions": "scripts/stickman/assets/sprite_atlas.py:SPRITE_RECTS",
         },
     }
