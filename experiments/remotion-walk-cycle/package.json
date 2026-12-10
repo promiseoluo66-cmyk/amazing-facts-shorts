@@ -5,8 +5,18 @@
   "description": "Isolated Remotion walk-cycle experiment using the approved Fact Shock mascot sprites.",
   "scripts": {
     "check": "tsc --noEmit",
-    "render": "remotion render src/index.ts FactShockWalkCycle out/fact-shock-walk-cycle.mp4 --codec=h264 --crf=18"
+    "render": "mkdir -p out && remotion render src/index.ts FactShockWalkCycle out/fact-shock-walk-cycle.mp4 --codec=h264 --crf=18",
+    "verify-assets": "node scripts/verify-assets.mjs"
   },
-  "dependencies": {"react": "^18.2.0", "react-dom": "^18.2.0", "remotion": "^4.0.0"},
-  "devDependencies": {"@remotion/cli": "^4.0.0", "@types/react": "^18.2.0", "@types/react-dom": "^18.2.0", "typescript": "^5.4.0"}
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.4.0"
+  }
 }
