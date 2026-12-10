@@ -118,6 +118,14 @@ class SpriteRigAssetTests(unittest.TestCase):
         self.assertEqual(sprite_rig._attachment_pivot("hand", "left", "left"), (0.64, 0.9))
         self.assertEqual(sprite_rig._attachment_pivot("foot", "left", "left"), (0.78, 0.18))
 
+    def test_segment_endpoint_is_measured_from_the_joint_pivot_to_the_distal_edge(self):
+        canvas = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+        sprite = Image.new("RGBA", (20, 100), (30, 60, 90, 255))
+        endpoint = sprite_rig._paste_rotated(
+            canvas, sprite, (50, 20), (0.5, 0.1), 0.0, 1.0,
+        )
+        self.assertEqual(endpoint, (50.0, 110.0))
+
 
 if __name__ == "__main__":
     unittest.main()
