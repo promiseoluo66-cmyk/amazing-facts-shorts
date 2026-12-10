@@ -3,14 +3,15 @@ import {interpolate, staticFile, useCurrentFrame} from 'remotion';
 
 type Point = {x: number; y: number};
 type Side = 'left' | 'right';
-type SpriteName = 'head' | 'torso' | 'lower_arm_left' | 'lower_arm_right' |
-  'hand_left' | 'hand_right' | 'upper_leg_left' | 'upper_leg_right' |
-  'lower_leg_left' | 'lower_leg_right' | 'foot_left' | 'foot_right';
+type SpriteName = 'head' | 'torso' | 'upper_arm_left' |
+  'lower_arm_left' | 'lower_arm_right' | 'hand_left' | 'hand_right' |
+  'upper_leg_left' | 'upper_leg_right' | 'lower_leg_left' | 'lower_leg_right' |
+  'foot_left' | 'foot_right';
 
 const SCALE = 1.18;
 const WALK_PERIOD = 24;
 const ASSET: Record<SpriteName, string> = {
-  head: 'head.png', torso: 'torso.png',
+  head: 'head.png', torso: 'torso.png', upper_arm_left: 'upper_arm_left.png',
   lower_arm_left: 'lower_arm_left.png', lower_arm_right: 'lower_arm_right.png',
   hand_left: 'hand_left.png', hand_right: 'hand_right.png',
   upper_leg_left: 'upper_leg_left.png', upper_leg_right: 'upper_leg_right.png',
@@ -18,7 +19,7 @@ const ASSET: Record<SpriteName, string> = {
   foot_left: 'foot_left.png', foot_right: 'foot_right.png'
 };
 const SIZE: Record<SpriteName, [number, number]> = {
-  head: [293,296], torso: [247,279],
+  head: [293,296], torso: [247,279], upper_arm_left: [84,190],
   lower_arm_left: [75,293], lower_arm_right: [56,294],
   hand_left: [128,149], hand_right: [119,154],
   upper_leg_left: [78,239], upper_leg_right: [79,239],
@@ -56,8 +57,15 @@ export const FactShockWalkCycle: React.FC = () => {
   const hipY = baseline - footH*0.82 - lowerH*0.94 - upperH*0.94;
   const torsoTop = hipY - torsoH;
   const headBottom = torsoTop + torsoH*0.05;
+
+  // The source torso contains its right sleeve, but the left sleeve is a
+  // separate sprite. Attach that sleeve at the left shoulder before the
+  // torso is drawn, then attach the left forearm at its measured cuff end.
+  const leftShoulder = {x:cx - torsoW*0.37, y:torsoTop + torsoH*0.24};
+  const leftUpperAngle = -16 + swing*12;
+  const leftCuff = limbEnd(leftShoulder, 'upper_arm_left', 0.06, leftUpperAngle);
   const cuffs: Record<Side,Point> = {
-    left:{x:cx + (0.09-0.5)*torsoW, y:torsoTop+0.74*torsoH},
+    left:leftCuff,
     right:{x:cx + (0.9-0.5)*torsoW, y:torsoTop+0.78*torsoH}
   };
 
@@ -73,7 +81,7 @@ export const FactShockWalkCycle: React.FC = () => {
     return {side,upperAngle,lowerAngle,hip,knee,ankle};
   });
   const arms = (['left','right'] as Side[]).map((side) => {
-    const angle = (side === 'left' ? -1 : 1)*7 + (side === 'left' ? -swing : swing)*28;
+    const angle = (side === 'left' ? -7 : 7) + (side === 'left' ? -swing : swing)*28;
     const lowerName = ('lower_arm_' + side) as SpriteName;
     return {side,cuff:cuffs[side],angle,wrist:limbEnd(cuffs[side],lowerName,0.06,angle)};
   });
@@ -92,12 +100,21 @@ export const FactShockWalkCycle: React.FC = () => {
     <rect x="0" y="1520" width="1080" height="400" fill="url(#ground)"/>
     {Array.from({length:9},(_,i)=><g key={i} transform={'translate('+((((i*180-scroll)%1260+1260)%1260)-90)+' 1575)'}><path d="M0 0 l-24 30 m24 -30 l25 30" stroke="#83b78d" strokeWidth="5" strokeLinecap="round"/></g>)}
 
-    {legs.filter(p=>p.side==='left').map(p=><React.Fragment key={p.side}>
-      <Sprite name="upper_leg_left" anchor={p.hip} pivot={[0.5,0.06]} angle={p.upperAngle}/>
-      <Sprite name="lower_leg_left" anchor={p.knee} pivot={[0.5,0.06]} angle={p.lowerAngle}/>
-      <Sprite name="foot_left" anchor={p.ankle} pivot={[0.78,0.18]} angle={-p.lowerAngle*0.2}/>
-    </React.Fragment>)}
+    {/* Both legs stay behind the torso, matching the established rig layer order. */}
+    {legs.map(p => {
+      const upperName = ('upper_leg_' + p.side) as SpriteName;
+      const lowerName = ('lower_leg_' + p.side) as SpriteName;
+      const footName = ('foot_' + p.side) as SpriteName;
+      const footPivot: [number,number] = p.side === 'left' ? [0.78,0.18] : [0.22,0.18];
+      return <React.Fragment key={p.side}>
+        <Sprite name={upperName} anchor={p.hip} pivot={[0.5,0.06]} angle={p.upperAngle}/>
+        <Sprite name={lowerName} anchor={p.knee} pivot={[0.5,0.06]} angle={p.lowerAngle}/>
+        <Sprite name={footName} anchor={p.ankle} pivot={footPivot} angle={-p.lowerAngle*0.2}/>
+      </React.Fragment>;
+    })}
 
+    {/* Separate left sleeve: drawn first so its shoulder seam tucks under the hoodie. */}
+    <Sprite name="upper_arm_left" anchor={leftShoulder} pivot={[0.5,0.06]} angle={leftUpperAngle}/>
     <Sprite name="torso" anchor={{x:cx,y:hipY-torsoH*0.5}} pivot={[0.5,0.5]}/>
     <Sprite name="head" anchor={{x:cx,y:headBottom}} pivot={[0.5,0.96]}/>
 
@@ -111,11 +128,6 @@ export const FactShockWalkCycle: React.FC = () => {
       </React.Fragment>;
     })}
 
-    {legs.filter(p=>p.side==='right').map(p=><React.Fragment key={p.side}>
-      <Sprite name="upper_leg_right" anchor={p.hip} pivot={[0.5,0.06]} angle={p.upperAngle}/>
-      <Sprite name="lower_leg_right" anchor={p.knee} pivot={[0.5,0.06]} angle={p.lowerAngle}/>
-      <Sprite name="foot_right" anchor={p.ankle} pivot={[0.22,0.18]} angle={-p.lowerAngle*0.2}/>
-    </React.Fragment>)}
     <text x="540" y="1745" textAnchor="middle" fontSize="30" fontWeight="700" fill="#254b35">WALK • LOOP • 30 FPS</text>
     <text x="540" y="1795" textAnchor="middle" fontSize="22" fill="#42664b">Checking joint alignment, limb continuity and foot contact</text>
   </svg>;
