@@ -277,13 +277,11 @@ def render_character_layer(
             x + (cuff[0] - 0.5) * torso_width,
             torso_top + cuff[1] * torso_height,
         )
-        wrist = _paste_rotated(
-            layer, _part_for(parts, "lower_arm", side, facing),
-            elbow, (0.5, 0.06), lower_angle, scale,
-        )
-        hand_anchors[side] = (wrist, lower_angle)
+        hand_anchors[side] = (elbow, lower_angle)
 
-    # Center body and head on the same vertical axis.
+    # Center body and head on the same vertical axis. The torso contains the
+    # hoodie sleeves, so draw it first, then layer forearms over the cuffs.
+    # Drawing forearms before the torso hides them and leaves floating gloves.
     _paste_rotated(
         layer, torso, (x, hip_y - torso_height * 0.5),
         (0.5, 0.5), 0.0, scale,
@@ -292,7 +290,11 @@ def render_character_layer(
         layer, head, (x, head_bottom_y),
         (0.5, 0.96), 0.0, scale,
     )
-    for side, (wrist, arm_angle) in hand_anchors.items():
+    for side, (elbow, arm_angle) in hand_anchors.items():
+        wrist = _paste_rotated(
+            layer, _part_for(parts, "lower_arm", side, facing),
+            elbow, (0.5, 0.06), arm_angle, scale,
+        )
         _paste_rotated(
             layer, _part_for(parts, "hand", side, facing),
             wrist, _attachment_pivot("hand", side, facing),
