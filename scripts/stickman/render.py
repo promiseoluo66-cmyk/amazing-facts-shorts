@@ -17,6 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from scripts.stickman.validate import SceneValidationError, validate_scene_files
+from scripts.stickman.sprite_rig import SpriteRigError, load_sprite_parts, render_character_layer
 
 WIDTH = 1080
 HEIGHT = 1920
@@ -522,17 +523,23 @@ def _resolve_action_pose(character, target=None):
     return action_poses[action]
 
 
-def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
-    """Render one deterministic RGB scene image at the requested size."""
+def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT,
+                       frame_index=0, sprite_parts=None, include_characters=True):
+    """Render one deterministic RGB scene image, optionally at an animation frame."""
     if scene.get("background") not in BACKGROUND:
         raise RenderError("Scene background is not supported")
     factor = SUPERSAMPLE
     w, h = width * factor, height * factor
-    image = Image.new("RGB", (w, h), BACKGROUND[scene["background"]][0])
+    image = Image.new("RGBA", (w, h), (*BACKGROUND[scene["background"]][0], 255))
     draw = ImageDraw.Draw(image)
     _draw_background(draw, scene, w, h)
     props = scene.get("props", [])
-    characters = scene.get("characters", [])
+    characters = scene.get("characters", []) if include_characters else []
+    if characters and sprite_parts is None:
+        try:
+            sprite_parts = load_sprite_parts()
+        except SpriteRigError as exc:
+            raise RenderError("Approved mascot sprites failed validation: " + str(exc)) from exc
     prop_by_id = {prop.get("id"): prop for prop in props if prop.get("id")}
     # Draw resolved interaction links beneath scene objects.
     prepared_characters = []
@@ -556,7 +563,14 @@ def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
         if kind == "prop":
             _draw_prop(draw, item, w, h)
         elif kind == "character":
-            _draw_character(draw, item, w, h)
+            try:
+                character_layer = render_character_layer(
+                    item, w, h, frame_index=frame_index, fps=FPS,
+                    sprite_parts=sprite_parts,
+                )
+            except SpriteRigError as exc:
+                raise RenderError("Approved mascot sprite rig failed: " + str(exc)) from exc
+            image.alpha_composite(character_layer)
         else:
             color = PALETTE.get(item.get("color", "accent"), ACCENT)
             start_point = (item["from_x"] * w, item["from_y"] * h)
@@ -582,7 +596,8 @@ def render_scene_image(scene, script_scene, width=WIDTH, height=HEIGHT):
     return image.resize((width, height), Image.Resampling.LANCZOS).convert("RGB")
 
 
-def camera_filter(scene, frames, width=WIDTH, height=HEIGHT, fps=FPS):
+def camera_filter(scene, frames, width=WIDTH, height=HEIGHT, fps=FPS,
+                  input_is_sequence=False):
     """Build a filter using only schema-approved camera and motion presets."""
     camera = scene.get("camera")
     if camera not in ("static", "zoom_in", "zoom_out", "pan_left", "pan_right"):
@@ -621,8 +636,9 @@ def camera_filter(scene, frames, width=WIDTH, height=HEIGHT, fps=FPS):
     y_expr = "ih/2-(ih/zoom/2)"
     if motion == "subtle_bob":
         y_expr += "+2*sin(on/8)"
+    frames_per_input = 1 if input_is_sequence else frames
     return "zoompan=z='%s':x='%s':y='%s':d=%d:s=%dx%d:fps=%d,setsar=1,format=yuv420p" % (
-        zoom, x_expr, y_expr, frames, width, height, fps
+        zoom, x_expr, y_expr, frames_per_input, width, height, fps
     )
 
 
@@ -645,6 +661,12 @@ def render_video(script_path="output/script.json", scene_plan_path="output/stick
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
     plan = json.loads(Path(scene_plan_path).read_text(encoding="utf-8"))
     words = json.loads(Path(words_path).read_text(encoding="utf-8"))
+    sprite_parts = None
+    if any(scene.get("characters") for scene in plan.get("scenes", [])):
+        try:
+            sprite_parts = load_sprite_parts()
+        except SpriteRigError as exc:
+            raise RenderError("Approved mascot sprites failed validation: " + str(exc)) from exc
     intervals = scene_intervals(script, words)
     probe = _run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                   "-of", "default=noprint_wrappers=1:nokey=1", str(audio_path)])
@@ -671,15 +693,42 @@ def render_video(script_path="output/script.json", scene_plan_path="output/stick
             frames = max(1, round(duration * fps))
             image_path = temp_path / ("scene-%02d.png" % index)
             segment_path = temp_path / ("segment-%02d.mp4" % index)
-            render_scene_image(scene, script_scene, width, height).save(image_path, format="PNG")
-            filt = camera_filter(scene, frames, width, height, fps)
-            result = _run([
-                "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                "-loop", "1", "-i", str(image_path), "-vf", filt,
+            animated = any(
+                character.get("action") in ("walk", "run", "wave")
+                for character in scene.get("characters", [])
+            )
+            if animated:
+                frame_dir = temp_path / ("scene-%02d-frames" % index)
+                frame_dir.mkdir(parents=True, exist_ok=True)
+                for frame_index in range(frames):
+                    frame_path = frame_dir / ("frame-%05d.png" % frame_index)
+                    render_scene_image(
+                        scene, script_scene, width, height,
+                        frame_index=frame_index, sprite_parts=sprite_parts,
+                    ).save(frame_path, format="PNG")
+            else:
+                render_scene_image(
+                    scene, script_scene, width, height, sprite_parts=sprite_parts,
+                ).save(image_path, format="PNG")
+
+            filt = camera_filter(
+                scene, frames, width, height, fps, input_is_sequence=animated,
+            )
+            command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+            if animated:
+                command.extend([
+                    "-framerate", str(fps), "-i",
+                    str(frame_dir / "frame-%05d.png"), "-vf", filt,
+                ])
+            else:
+                command.extend(["-loop", "1", "-framerate", str(fps),
+                                "-i", str(image_path), "-vf", filt])
+            command.extend([
                 "-frames:v", str(frames), "-an", "-c:v", "libx264",
                 "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                 str(segment_path),
             ])
+            result = _run(command)
             if result.returncode or not segment_path.is_file() or segment_path.stat().st_size == 0:
                 raise RenderError("FFmpeg failed while rendering scene %d" % index,
                                   _process_failure("render_scene_%d" % index, result))
