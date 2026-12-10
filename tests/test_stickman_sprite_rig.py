@@ -24,14 +24,18 @@ EXPECTED = {
 }
 
 
-def _fixture_assets(folder, highlight_upper_arms=False):
+def _fixture_assets(folder, highlight_upper_arms=False, highlight_lower_arms=False):
     folder.mkdir(parents=True, exist_ok=True)
     entries = []
     for name in sorted(EXPECTED):
         image = Image.new("RGBA", (32, 48), (0, 0, 0, 0))
         draw = ImageDraw.Draw(image)
-        color = ((230, 30, 30, 255) if highlight_upper_arms and name.startswith("upper_arm_")
-                 else (40, 110, 210, 255))
+        if highlight_upper_arms and name.startswith("upper_arm_"):
+            color = (230, 30, 30, 255)
+        elif highlight_lower_arms and name.startswith("lower_arm_"):
+            color = (20, 220, 40, 255)
+        else:
+            color = (40, 110, 210, 255)
         draw.rounded_rectangle((8, 2, 24, 46), radius=5, fill=color)
         path = folder / (name + ".png")
         image.save(path)
@@ -84,6 +88,21 @@ class SpriteRigAssetTests(unittest.TestCase):
         self.assertEqual(layer.size, (360, 640))
         self.assertIsNotNone(layer.getchannel("A").getbbox())
         self.assertLess(layer.getchannel("A").histogram()[0], 360 * 640)
+
+    def test_forearms_render_over_torso_instead_of_being_hidden(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            _fixture_assets(root, highlight_lower_arms=True)
+            parts = sprite_rig.load_sprite_parts(root)
+            character = {"x": 0.5, "y": 0.8, "scale": 0.8,
+                         "facing": "right", "pose": "standing", "action": "idle"}
+            layer = sprite_rig.render_character_layer(character, 360, 640,
+                                                       sprite_parts=parts)
+            green_pixels = sum(
+                1 for red, green, blue, alpha in layer.getdata()
+                if alpha and green > 180 and red < 60 and blue < 80
+            )
+            self.assertGreater(green_pixels, 0)
 
     def test_torso_embedded_sleeves_are_not_overlaid_by_duplicate_upper_arm_sprites(self):
         with tempfile.TemporaryDirectory() as folder:
