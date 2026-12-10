@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "repository": "promiseoluo66-cmyk/amazing-facts-shorts",
   "branch": "docs/stickman-completion-roadmap",
   "baseline_head": "38bd8ddcd5cf792b5d288a3206a29dc517562a4d",
@@ -92,7 +92,7 @@
         "3"
       ],
       "exit": "Tasks, acceptance checks and evidence pass; explicit stage gate approval before proceeding.",
-      "evidence": "Stage 4.1 official-source research and CI verified in Make video validation Run #542 (219 tests, compileall, real MP4 render/QC). Stage 4.2 credential reader/tests/docs are implemented; owner reports adding POLLINATIONS_API_KEY privately, but the value was not accessed and configuration is not independently verifiable, so 4.2 remains owner_action_required. Stage 4.3 client implemented and offline-verified: Stickman Run #148 passed 244 pytest tests plus compileall; Make Video Run #553 passed 245 unittest tests. Stage 4.4 shared five-second request pacing complete: Stickman Run #149 and Make Video Run #556 passed 249 tests. Stage 4.5 bounded HTTP 429/Retry-After handling complete: final GREEN Stickman Run #48272060819 passed 263 pytest tests plus compileall; Make Video Run #48272060698 passed 263 unittest tests. Stage 4.6 COMPLETE: owner-approved master stickman concept generated with explicitly authorized ChatGPT ImageGen alternative and stored at assets/stickman/characters/fact-shock-mascot-v1/reference.webp (192x288 RGB WebP, 14,198 bytes; SHA-256 cd4bc42a177844a9474a0ac05665f797c198f4ea22c2e81368373f7ba0d47682). Canonical prompt and asset integrity checks passed. Final GREEN Make Video validation Run #574 passed 275 unittest tests in 8.228s (Python syntax, dependencies and FFmpeg/font setup passed; production jobs skipped); Stickman Run #157 passed 275 pytest tests in 5.62s plus compileall. Evidence: docs/stickman-stage-4.6-master-character.md. No Pollinations request, private key access or credit spend occurred; 4.2 remains owner_action_required. Tasks 4.7–4.12 remain planned. Stage 4 remains in_progress."
+      "evidence": "Stage 4.1 official-source research and CI verified in Make video validation Run #542 (219 tests, compileall, real MP4 render/QC). Stage 4.2 credential reader/tests/docs are implemented; owner reports adding POLLINATIONS_API_KEY privately, but the value was not accessed and configuration is not independently verifiable, so 4.2 remains owner_action_required. Stage 4.3 client implemented and offline-verified: Stickman Run #148 passed 244 pytest tests plus compileall; Make Video Run #553 passed 245 unittest tests. Stage 4.4 shared five-second request pacing complete: Stickman Run #149 and Make Video Run #556 passed 249 tests. Stage 4.5 bounded HTTP 429/Retry-After handling complete: final GREEN Stickman Run #48272060819 passed 263 pytest tests plus compileall; Make Video Run #48272060698 passed 263 unittest tests. Stage 4.6 COMPLETE: owner-approved master stickman concept generated with explicitly authorized ChatGPT ImageGen alternative and stored at assets/stickman/characters/fact-shock-mascot-v1/reference.webp (192x288 RGB WebP, 14,198 bytes; SHA-256 cd4bc42a177844a9474a0ac05665f797c198f4ea22c2e81368373f7ba0d47682). Canonical prompt and asset integrity checks passed. Final GREEN Make Video validation Run #574 passed 275 unittest tests in 8.228s (Python syntax, dependencies and FFmpeg/font setup passed; production jobs skipped); Stickman Run #157 passed 275 pytest tests in 5.62s plus compileall. Evidence: docs/stickman-stage-4.6-master-character.md. No Pollinations request, private key access or credit spend occurred; 4.2 remains owner_action_required. Tasks 4.7–4.12 remain planned. Stage 4 remains in_progress. Stage 4.7 COMPLETE: 14 transparent RGBA sprites and manifest verified; Stage 4.7 workflow Run #48528472455 passed 7 tests and built the 15-entry ZIP (357,490 bytes, SHA-256 a83071745d5697ba0d817da4ff4f1fac5c09560727c12290d42fdb83ed640494); repository validation Run #48528472550 passed. Evidence: docs/stickman-stage-4.7-sprite-assets.md. Stage 4.8 COMPLETE: approved clothing/accessory details reused from the 14 sprites and integrated into a pivot-based sprite rig with deterministic walk/run/wave preview. Make Video validation Run #48536985282 passed 295 unittest tests and compileall; Stickman Run #48536985571 passed 295 pytest tests and compileall. Real proof MP4: 1080x1920, 30 fps, 450 frames, 15 seconds, H.264/AAC; SHA-256 349bb7688d54f60019d951d33217beb08427ceb2c5d60506e03606411156afd0. Evidence: docs/stickman-stage-4.8-sprite-integration.md and docs/stickman-stage-4.8-task-ledger.md. Stage 4 remains in_progress: task 4.2 remains owner_action_required, and 4.9–4.12 remain planned; no live provider calls, credit spend, Telegram, YouTube, merge or deployment occurred."
     },
     {
       "id": "5",
@@ -490,21 +490,23 @@
       "id": "4.7",
       "stage": 4,
       "title": "Generate separate transparent sprites for head, torso, upper/lower arms, hands, upper/lower legs and feet as required by the rig.",
-      "status": "planned",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
-      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
+      "implementation_files": "assets/stickman/characters/fact-shock-mascot-v1/ (14 RGBA PNGs, asset-manifest.json, stage47-sprite-assets.zip); scripts/stickman/assets/build_stage47_assets.py; scripts/stickman/assets/sprite_atlas.py; .github/workflows/restore-mascot-sprites.yml; tests/test_sprite_atlas.py; docs/stickman-stage-4.7-sprite-assets.md; docs/stickman-stage-4.7-task-ledger.md",
+      "test_or_check": "Stage 4.7 workflow Run #48528472455 passed 7 tests; repository validation Run #48528472550 passed. All 14 sprites independently matched manifest SHA-256 values; ZIP contains 14 PNGs plus manifest, passes CRC and image reopen checks; source atlas unchanged.",
+      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval.",
+      "review": "COMPLETE. 14 transparent sprites and manifest were generated from the existing source atlas; white character details were preserved. ZIP SHA-256 a83071745d5697ba0d817da4ff4f1fac5c09560727c12290d42fdb83ed640494. No live image API call or credit spend."
     },
     {
       "id": "4.8",
       "stage": 4,
-      "title": "Generate clothing pieces and accessories that can be attached to the corresponding body parts.",
-      "status": "planned",
+      "title": "Attach the approved clothing/accessory details to their corresponding body parts and integrate the 14-part sprite set into the existing renderer with basic 30-fps walk/run/wave preview motion.",
+      "status": "complete",
       "owner": "Use the existing module owner defined in docs/stickman-master-architecture.md.",
-      "implementation_files": "Resolve against actual repository and architecture target tree before coding; do not create target files blindly.",
-      "test_or_check": "Relevant offline regression tests and stage-specific evidence; CI required.",
-      "approval_gate": "External costs/live provider calls, schedule change, production dispatch, merge/deploy, messages, upload or public publishing require separate explicit approval."
+      "implementation_files": "scripts/stickman/sprite_rig.py; scripts/stickman/render.py; tests/test_stickman_sprite_rig.py; tests/test_stickman_render.py; .github/workflows/stickman-unit-tests.yml; scripts/stickman/README.md; docs/stickman-stage-4.8-sprite-integration.md; docs/stickman-stage-4.8-task-ledger.md; assets/stickman/characters/fact-shock-mascot-v1/",
+      "test_or_check": "Make Video validation Run #48536985282 passed 295 unittest tests including the real animated MP4 render/quality-gate test and python3 -m compileall -q scripts tests stickman_pipeline. Stickman Run #48536985571 passed 295 pytest tests and python -m compileall -q scripts/stickman. FFprobe verified 15.000s, 1080x1920, 30/1 fps, 450 frames, H.264 video and AAC audio. Visual review confirmed visible walk/wave changes and attached clothing, gloves and shoes. Artifact ID 16402080777.",
+      "approval_gate": "No external API call, credit spend, production dispatch, merge/deploy, Telegram message or YouTube upload occurred. The test render is not a published Short.",
+      "review": "COMPLETE. The existing torso art already contains hoodie sleeves, so the separate upper-arm sleeve PNGs are integrity-verified but not overlaid a second time. Forearms attach at the torso sleeve-cuff pivots; gloves and shoes use source-art wrist/ankle pivots. The current rig is pivot-based; full hierarchical skeletal/IK and keyframe systems remain Stage 5–6."
     },
     {
       "id": "4.9",
@@ -1384,6 +1386,9 @@
     "docs/stickman-stage-2-completion.md",
     "docs/stickman-stage-3-completion.md",
     "docs/stickman-stage-4.1-pollinations-verification.md",
-    "tests/test_pollinations_stage_4_1.py"
+    "tests/test_pollinations_stage_4_1.py",
+    "docs/stickman-stage-4.7-sprite-assets.md",
+    "docs/stickman-stage-4.8-sprite-integration.md",
+    "docs/stickman-stage-4.8-task-ledger.md"
   ]
 }
