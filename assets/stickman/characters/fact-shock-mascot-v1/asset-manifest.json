@@ -1,0 +1,152 @@
+{
+  "asset_set": "fact-shock-mascot-v1",
+  "source_atlas": "Mascot Sprite Atlas Character Sheet.png",
+  "source_dimensions": [
+    1536,
+    1024
+  ],
+  "source_version": "atlas v1; crop rectangles at commit e98db472f0be06485da02f048c29d4ba90744893",
+  "sprite_count": 14,
+  "sprites": [
+    {
+      "file": "foot_left.png",
+      "width": 190,
+      "height": 142,
+      "bytes": 38284,
+      "sha256": "0ae059321a00e0ad8dcd69269bd42171f9c0a8ab57526a688b068ef33534aa42",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 8221
+    },
+    {
+      "file": "foot_right.png",
+      "width": 212,
+      "height": 147,
+      "bytes": 44470,
+      "sha256": "544080618ff1c7e08027a44cac6d8400ab9efa0b95f3faf9af66526e5a225ed7",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 9015
+    },
+    {
+      "file": "hand_left.png",
+      "width": 165,
+      "height": 275,
+      "bytes": 55471,
+      "sha256": "f7bc5932b91edb9f0c8b2b98b6da97f9f52cb10b697223d3844377038ff4b14c",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 20921
+    },
+    {
+      "file": "hand_right.png",
+      "width": 159,
+      "height": 276,
+      "bytes": 54391,
+      "sha256": "800a5d6a047b2d7bf82dd54826f2e961fc97f031dc38cfeca0dd008831967ec5",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 21641
+    },
+    {
+      "file": "head.png",
+      "width": 362,
+      "height": 367,
+      "bytes": 151247,
+      "sha256": "3f1d0ff2d31b1c6f0777316c4ddfe00bbd3913de22f5078635cba612b49699d3",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 29680
+    },
+    {
+      "file": "lower_arm_left.png",
+      "width": 103,
+      "height": 370,
+      "bytes": 34635,
+      "sha256": "1e83c4da091b975aee5472b2eb34f21b6ef279f10516de0f95370c7a6430831b",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 21118
+    },
+    {
+      "file": "lower_arm_right.png",
+      "width": 80,
+      "height": 368,
+      "bytes": 28999,
+      "sha256": "3e60288c4075ddc357d16c7ab841854f485e3fe1b07e642234dbe10ebe056011",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 11846
+    },
+    {
+      "file": "lower_leg_left.png",
+      "width": 79,
+      "height": 285,
+      "bytes": 20984,
+      "sha256": "118ad1f398ef4e64b1932ee1c311fbb4fc5274c761be9d9589462160ad2e2447",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 8321
+    },
+    {
+      "file": "lower_leg_right.png",
+      "width": 83,
+      "height": 290,
+      "bytes": 22775,
+      "sha256": "89841ca47e40438f72a0a3778588cfaefa9cdd83fb9f50bce1061446c2395254",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 10434
+    },
+    {
+      "file": "torso.png",
+      "width": 308,
+      "height": 349,
+      "bytes": 108578,
+      "sha256": "6bd619ebaa9f314436e186b2cbc7691f8c61f9979e9fa31374779a787d52ed86",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 26276
+    },
+    {
+      "file": "upper_arm_left.png",
+      "width": 109,
+      "height": 238,
+      "bytes": 27565,
+      "sha256": "e15437dfb9dc498028ec05020f9705838be5ad80f4df340e8328d5395a823400",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 7771
+    },
+    {
+      "file": "upper_arm_right.png",
+      "width": 99,
+      "height": 243,
+      "bytes": 27430,
+      "sha256": "14e7bc074bdec915dc0f4353c35c72c73c3d49441b55e041c4add8f6eeb51df8",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 5845
+    },
+    {
+      "file": "upper_leg_left.png",
+      "width": 103,
+      "height": 298,
+      "bytes": 27180,
+      "sha256": "de64c0c086fa2fb2cd0362f50397be6637d05c2c9cf2b1fdcacdf4a00476ff0d",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 9458
+    },
+    {
+      "file": "upper_leg_right.png",
+      "width": 102,
+      "height": 301,
+      "bytes": 27409,
+      "sha256": "10c1304254870449635a91a95fe701110d8de4161bfde0197123e4ef13b6c8a1",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 8594
+    }
+  ]
+}
