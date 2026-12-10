@@ -20,3 +20,14 @@ for (const sprite of manifest.sprites) {
   if (bytes.toString('ascii', 1, 4) !== 'PNG') throw new Error('Not a PNG file: ' + sprite.file);
 }
 console.log('Verified ' + listed.size + '/14 mascot PNG files: dimensions and SHA-256 checksums match the Stage 4.7 manifest.');
+
+const walkCycle = readFileSync(resolve(process.cwd(), 'src/WalkCycle.tsx'), 'utf8');
+const leftSleeve = walkCycle.indexOf('<Sprite name="upper_arm_left"');
+const torsoLayer = walkCycle.indexOf('<Sprite name="torso"');
+const forearmLayer = walkCycle.indexOf('{arms.map(');
+const legLayer = walkCycle.indexOf('{legs.map(');
+if (leftSleeve < 0 || torsoLayer < 0 || forearmLayer < 0 ||
+    !(legLayer < leftSleeve && leftSleeve < torsoLayer && torsoLayer < forearmLayer)) {
+  throw new Error('Character layer order is invalid: legs and left sleeve must sit behind the torso, forearms in front');
+}
+console.log('Verified asymmetric left sleeve and limb draw order.');
