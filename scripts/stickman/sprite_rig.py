@@ -251,22 +251,25 @@ def render_character_layer(
             -lower_angle * 0.2, scale,
         )
 
-    # Arms are behind the hoodie; hands are placed after the torso.
+    # The torso sprite already contains both hoodie sleeves. Use each upper-arm
+    # sprite only to measure the sleeve-to-elbow reach; drawing it again would
+    # duplicate the sleeves. Separate forearms and gloves remain articulated.
     hand_anchors = {}
     for side, sign in (("left", -1), ("right", 1)):
         upper_angle = sign * 10.0
         lower_angle = sign * 7.0
         if is_walk:
-            upper_angle += (-swing if side == "left" else swing) * 18.0 * run_factor
-            lower_angle += (-swing if side == "left" else swing) * 10.0
+            lower_angle += (-swing if side == "left" else swing) * 28.0 * run_factor
         if action == "wave" and side == wave_side:
-            upper_angle = direction * (150.0 + 10.0 * math.sin(animated_phase))
             lower_angle = direction * (118.0 + 8.0 * math.sin(animated_phase + 0.7))
 
         shoulder = (x + sign * torso_width * 0.39, shoulder_y)
-        elbow = _paste_rotated(
-            layer, _part_for(parts, "upper_arm", side, facing),
-            shoulder, (0.5, 0.06), upper_angle, scale,
+        upper_sleeve = _part_for(parts, "upper_arm", side, facing)
+        upper_reach = upper_sleeve.height * scale * (1.0 - 0.06)
+        radians = math.radians(upper_angle)
+        elbow = (
+            shoulder[0] + math.sin(radians) * upper_reach,
+            shoulder[1] + math.cos(radians) * upper_reach,
         )
         wrist = _paste_rotated(
             layer, _part_for(parts, "lower_arm", side, facing),
