@@ -31,3 +31,8 @@ if (leftSleeve < 0 || torsoLayer < 0 || forearmLayer < 0 ||
   throw new Error('Character layer order is invalid: legs and left sleeve must sit behind the torso, forearms in front');
 }
 console.log('Verified asymmetric left sleeve and limb draw order.');
+
+if (!/x:\\s*anchor\\.x\\s*-\\s*Math\\.sin\\(radians\\)/.test(walkCycle)) {
+  throw new Error('SVG limb endpoint calculation must account for screen-space rotation direction');
+}
+console.log('Verified SVG limb endpoint direction.');
