@@ -78,9 +78,13 @@ class StickmanRenderTests(unittest.TestCase):
         scene["characters"] = [{"pose": "standing", "expression": "neutral", "action": "idle",
             "interaction_target": None, "x": .5, "y": .5, "scale": .5, "facing": "right", "layer": 15}]
         from unittest.mock import patch
+        from PIL import Image
         calls = []
+        def record_character(character, width, height, frame_index=0, fps=30, sprite_parts=None):
+            calls.append(("character", character["layer"], character["pose"]))
+            return Image.new("RGBA", (width, height), (0, 0, 0, 0))
         with patch.object(render, "_draw_prop", side_effect=lambda d, p, w, h: calls.append(("prop", p["id"]))):
-            with patch.object(render, "_draw_character", side_effect=lambda d, c, w, h: calls.append(("character", c["layer"], c["pose"]))):
+            with patch.object(render, "render_character_layer", side_effect=record_character):
                 render.render_scene_image(scene, self.script["scenes"][0], 180, 320)
         self.assertEqual(calls, [("prop", "back"), ("character", 15, "standing"), ("prop", "front")])
     def test_ffmpeg_filter_uses_fixed_fps_and_valid_camera_presets(self):
@@ -105,6 +109,32 @@ class StickmanRenderTests(unittest.TestCase):
         scene = dict(self.plan["scenes"][0], camera="run arbitrary command")
         with self.assertRaises(render.RenderError):
             render.camera_filter(scene, 60, 360, 640, 30)
+
+    def test_image_sequence_camera_filter_consumes_one_output_per_input_frame(self):
+        filt = render.camera_filter(self.plan["scenes"][1], 60, 360, 640, 30,
+                                    input_is_sequence=True)
+        self.assertIn(":d=1:", filt)
+        still = render.camera_filter(self.plan["scenes"][1], 60, 360, 640, 30)
+        self.assertIn(":d=60:", still)
+
+    def test_sprite_rig_scene_frames_animate_walk_and_wave_actions(self):
+        scene = dict(self.plan["scenes"][0])
+        scene["characters"] = [{
+            "pose": "standing", "expression": "curious", "x": 0.5, "y": 0.8,
+            "scale": 0.8, "facing": "right", "action": "walk",
+            "interaction_target": None, "layer": 20,
+        }]
+        first = render.render_scene_image(scene, self.script["scenes"][0], 180, 320,
+                                          frame_index=0)
+        later = render.render_scene_image(scene, self.script["scenes"][0], 180, 320,
+                                          frame_index=8)
+        self.assertNotEqual(first.tobytes(), later.tobytes())
+        scene["characters"][0]["action"] = "wave"
+        wave_first = render.render_scene_image(scene, self.script["scenes"][0], 180, 320,
+                                               frame_index=0)
+        wave_later = render.render_scene_image(scene, self.script["scenes"][0], 180, 320,
+                                               frame_index=8)
+        self.assertNotEqual(wave_first.tobytes(), wave_later.tobytes())
 
 
     def test_domain_specific_props_do_not_fall_back_to_generic_placeholder(self):
@@ -296,7 +326,8 @@ class StickmanRenderIntegrationTests(unittest.TestCase):
                     "camera": "static", "motion": "none",
                     "characters": [{"pose": "explaining", "expression": "curious",
                                     "x": 0.5, "y": 0.52, "scale": 0.8, "facing": "right",
-                                    "action": "idle", "interaction_target": None, "layer": 20}],
+                                    "action": ("walk" if index == 0 else "wave" if index == 1 else "idle"),
+                    "interaction_target": None, "layer": 20}],
                     "props": [{"id": "prop_0", "kind": "book", "x": 0.75, "y": 0.4,
                                "scale": 0.7, "layer": 10}],
                     "connectors": [],
@@ -330,6 +361,10 @@ class StickmanRenderIntegrationTests(unittest.TestCase):
             self.assertEqual(quality["technical"]["width"], 1080)
             self.assertEqual(quality["technical"]["height"], 1920)
             self.assertEqual(json.loads(quality_path.read_text(encoding="utf-8"))["verdict"], "pass")
+            if __import__("os").getenv("STAGE48_KEEP_RENDER") == "1":
+                proof = Path(__file__).parents[1] / "output" / "stage48-render-proof.mp4"
+                proof.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(output, proof)
 
 
 if __name__ == "__main__":
