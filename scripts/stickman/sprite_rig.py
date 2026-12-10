@@ -147,7 +147,7 @@ def _paste_rotated(
     canvas.alpha_composite(rotated, destination)
 
     radians = math.radians(angle)
-    length = height
+    length = height * (1.0 - pivot[1])
     return (
         anchor[0] + math.sin(radians) * length,
         anchor[1] + math.cos(radians) * length,
@@ -204,7 +204,13 @@ def render_character_layer(
     lower_leg_height = max(parts["lower_leg_left"].height, parts["lower_leg_right"].height) * scale
     upper_leg_height = max(parts["upper_leg_left"].height, parts["upper_leg_right"].height) * scale
     foot_ankle_fraction = 0.18
-    hip_y = baseline - foot_height * (1.0 - foot_ankle_fraction) - lower_leg_height - upper_leg_height
+    limb_joint_fraction = 0.06
+    hip_y = (
+        baseline
+        - foot_height * (1.0 - foot_ankle_fraction)
+        - lower_leg_height * (1.0 - limb_joint_fraction)
+        - upper_leg_height * (1.0 - limb_joint_fraction)
+    )
     torso_top = hip_y - torso_height
     shoulder_y = torso_top + torso_height * 0.23
     head_bottom_y = torso_top + torso_height * 0.05
