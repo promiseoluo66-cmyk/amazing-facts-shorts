@@ -72,8 +72,7 @@ class SpriteAtlasTests(unittest.TestCase):
 
     def test_slicer_writes_each_component_as_a_nonempty_rgba_png(self):
         slicer = load_slicer()
-        width = max(rect[2] for rect in slicer.SPRITE_RECTS.values())
-        height = max(rect[3] for rect in slicer.SPRITE_RECTS.values())
+        width, height = slicer.REFERENCE_ATLAS_SIZE
         atlas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         for index, rect in enumerate(slicer.SPRITE_RECTS.values(), start=1):
             ImageDraw.Draw(atlas).rectangle(
@@ -97,6 +96,34 @@ class SpriteAtlasTests(unittest.TestCase):
                     self.assertEqual(sprite.format, "PNG")
                     self.assertEqual(sprite.mode, "RGBA")
                     self.assertIsNotNone(sprite.getchannel("A").getbbox())
+
+
+    def test_slicer_scales_existing_crop_map_to_smaller_atlas(self):
+        slicer = load_slicer()
+        width, height = slicer.REFERENCE_ATLAS_SIZE
+        atlas = Image.new("RGB", (width, height), (255, 255, 255))
+        draw = ImageDraw.Draw(atlas)
+        for index, rect in enumerate(slicer.SPRITE_RECTS.values(), start=1):
+            draw.rectangle(
+                (rect[0] + 2, rect[1] + 2, rect[2] - 2, rect[3] - 2),
+                fill=(index * 10, 80, 180),
+            )
+        atlas = atlas.resize((1247, 832), Image.Resampling.LANCZOS)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            atlas_path = root / "scaled-atlas.jpg"
+            output_dir = root / "sprites"
+            atlas.save(atlas_path, quality=95)
+
+            outputs = slicer.slice_sprite_atlas(atlas_path, output_dir)
+
+            self.assertEqual(set(outputs), EXPECTED_SPRITE_IDS)
+            self.assertEqual(len(list(output_dir.glob("*.png"))), 14)
+            for output_path in outputs.values():
+                with Image.open(output_path) as sprite:
+                    self.assertEqual(sprite.mode, "RGBA")
+                    self.assertEqual(sprite.getchannel("A").getextrema()[0], 0)
 
     def test_slicer_rejects_a_missing_atlas_without_creating_partial_outputs(self):
         slicer = load_slicer()
