@@ -11,7 +11,7 @@ test("turnaround page signals readiness to the Playwright renderer", () => {
 });
 
 test("workflow stages the turnaround page beside the engine modules", () => {
-  assert.match(workflow, /cp\s+tests\/animation-stage1\/turnaround\.html\s+.*web\/turnaround\.html/);
+  assert.match(workflow, /cp\s+.*tests\/animation-stage1\/turnaround\.html.*web\/turnaround\.html/);
 });
 
 test("turnaround imports resolve beside the generated toon modules", () => {
@@ -21,13 +21,14 @@ test("turnaround imports resolve beside the generated toon modules", () => {
 
 test("workflow persists the four-view engine in the maintained source tree", () => {
   assert.match(workflow, /animation_engine\/source3\/engine/);
-  assert.match(workflow, /git add .*animation_engine\/source3\/engine/);
+  assert.match(workflow, /git add animation_engine\/source3/);
   assert.match(workflow, /git commit/);
 });
 
 test("maintained engine is loaded directly on later workflow runs", () => {
-  assert.match(workflow, /if \[ -d .*animation_engine\/source3\/engine/);
-  assert.match(workflow, /ENGINE=.*animation_engine\/source3\/engine/);
+  assert.match(workflow, /MAINTAINED_ENGINE=.*animation_engine\/source3\/engine/);
+  assert.match(workflow, /if \[ -d "\$MAINTAINED_ENGINE\/web" \]/);
+  assert.match(workflow, /ENGINE="\$MAINTAINED_ENGINE"/);
 });
 
 test("maintained cast source exports three-quarter and back drawing functions", () => {
