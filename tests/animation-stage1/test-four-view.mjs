@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";\nimport { execFileSync } from "node:child_process";
+import { readFileSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const page = readFileSync(new URL("./turnaround.html", import.meta.url), "utf8");
 const workflow = readFileSync(new URL("../../.github/workflows/stage1-animation-source-verification.yml", import.meta.url), "utf8");
