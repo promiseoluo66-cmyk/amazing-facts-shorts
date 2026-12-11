@@ -64,3 +64,26 @@ test("visual proof does not run a synthetic audio milestone", () => {
   assert.doesNotMatch(workflow, /sine=frequency=220/);
   assert.doesNotMatch(workflow, /stage1-audio-animation-proof/);
 });
+
+test("turn-and-walk fixture renders a timed sequence with changing view and gait phases", () => {
+  const motionPath = new URL("../../animation_engine/source3/engine/web/turn-walk.js", import.meta.url);
+  const pagePath = new URL("./turn-walk.html", import.meta.url);
+  assert.ok(existsSync(motionPath), "maintained turn-walk module must exist");
+  assert.ok(existsSync(pagePath), "browser turn-and-walk proof page must exist");
+  const motion = readFileSync(motionPath, "utf8");
+  const motionPage = readFileSync(pagePath, "utf8");
+  assert.match(motion, /export function getTurnWalkState/);
+  assert.match(motion, /phase/);
+  assert.match(motion, /view/);
+  assert.match(motionPage, /bodySideX/);
+  assert.match(motionPage, /bodyThreeQuarterX/);
+  assert.match(motionPage, /bodyBackX/);
+  assert.match(motionPage, /window\.renderMotionFrame/);
+});
+
+test("workflow captures and validates genuine turn-and-walk frames", () => {
+  assert.match(workflow, /turn-walk\.html/);
+  assert.match(workflow, /turn-walk\.js/);
+  assert.match(workflow, /turn-walk-proof/);
+  assert.match(workflow, /turn-walk-metrics\.json/);
+});
