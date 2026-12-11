@@ -8,28 +8,28 @@ const engineWeb = new URL("../../animation_engine/source3/engine/web/", import.m
 const upstreamNotice = new URL("../../animation_engine/source3/THIRD_PARTY_LICENSE_claude-animated-shorts.txt", import.meta.url);
 
 test("turnaround page signals readiness to the Playwright renderer", () => {
-  assert.match(page, /window\\.ready\\s*=\\s*true/);
+  assert.match(page, /window\.ready\s*=\s*true/);
 });
 
 test("workflow stages the turnaround page beside the engine modules", () => {
-  assert.match(workflow, /cp\\s+.*tests\\/animation-stage1\\/turnaround\\.html.*web\\/turnaround\\.html/);
+  assert.match(workflow, /cp\s+.*tests\/animation-stage1\/turnaround\.html.*web\/turnaround\.html/);
 });
 
 test("turnaround imports resolve beside the generated toon modules", () => {
-  assert.match(page, /from\\s+["']\\.\\/toon\\.js["']/);
-  assert.match(page, /from\\s+["']\\.\\/castdefs\\.js["']/);
+  assert.match(page, /from\s+["']\.\/toon\.js["']/);
+  assert.match(page, /from\s+["']\.\/castdefs\.js["']/);
 });
 
 test("workflow persists the four-view engine in the maintained source tree", () => {
-  assert.match(workflow, /animation_engine\\/source3\\/engine/);
-  assert.match(workflow, /git add animation_engine\\/source3/);
+  assert.match(workflow, /animation_engine\/source3\/engine/);
+  assert.match(workflow, /git add animation_engine\/source3/);
   assert.match(workflow, /git commit/);
 });
 
 test("maintained engine is loaded directly on later workflow runs", () => {
-  assert.match(workflow, /MAINTAINED_ENGINE=.*animation_engine\\/source3\\/engine/);
-  assert.match(workflow, /if \\[ -d "\\$MAINTAINED_ENGINE\\/web" \\]/);
-  assert.match(workflow, /ENGINE="\\$MAINTAINED_ENGINE"/);
+  assert.match(workflow, /MAINTAINED_ENGINE=.*animation_engine\/source3\/engine/);
+  assert.match(workflow, /if \[ -d "\$MAINTAINED_ENGINE\/web" \]/);
+  assert.match(workflow, /ENGINE="\$MAINTAINED_ENGINE"/);
 });
 
 test("maintained Source 3 third-party license notice is preserved", () => {
@@ -41,8 +41,8 @@ test("maintained cast source exports three-quarter and back drawing functions", 
   const castPath = new URL("cast.js", engineWeb);
   assert.ok(existsSync(castPath), "maintained cast.js must exist");
   const cast = readFileSync(castPath, "utf8");
-  assert.match(cast, /export const bodyThreeQuarterX\\s*=/);
-  assert.match(cast, /export const bodyBackX\\s*=/);
+  assert.match(cast, /export const bodyThreeQuarterX\s*=/);
+  assert.match(cast, /export const bodyBackX\s*=/);
 });
 
 test("maintained main source dispatches all four character views", () => {
@@ -50,13 +50,13 @@ test("maintained main source dispatches all four character views", () => {
   assert.ok(existsSync(mainPath), "maintained main.js must exist");
   const main = readFileSync(mainPath, "utf8");
   for (const view of ["front", "threeQuarter", "side", "back"]) {
-    assert.match(main, new RegExp(view + "\\\\s*:"));
+    assert.match(main, new RegExp(view + "\\s*:"));
   }
 });
 
 test("visual proof creates a 42-second video by looping the rendered one-second clip", () => {
-  assert.match(workflow, /-stream_loop\\s+-1\\s+-i\\s+\\/tmp\\/stage1-animation-proof\\.mp4/);
-  assert.match(workflow, /41\\.9\\s*<=\\s*float\\(p\\["format"\\]\\["duration"\\]\\)\\s*<=\\s*42\\.1/);
+  assert.match(workflow, /-stream_loop\s+-1\s+-i\s+\/tmp\/stage1-animation-proof\.mp4/);
+  assert.match(workflow, /41\.9\s*<=\s*float\(p\["format"\]\["duration"\]\)\s*<=\s*42\.1/);
 });
 
 test("visual proof does not run a synthetic audio milestone", () => {
