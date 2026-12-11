@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 
 const page = readFileSync(new URL("./turnaround.html", import.meta.url), "utf8");
 const workflow = readFileSync(new URL("../../.github/workflows/stage1-animation-source-verification.yml", import.meta.url), "utf8");
+const engineWeb = new URL("../../animation_engine/source3/engine/web/", import.meta.url);
 
 test("turnaround page signals readiness to the Playwright renderer", () => {
   assert.match(page, /window\.ready\s*=\s*true/);
@@ -27,4 +28,21 @@ test("workflow persists the four-view engine in the maintained source tree", () 
 test("maintained engine is loaded directly on later workflow runs", () => {
   assert.match(workflow, /if \[ -d .*animation_engine\/source3\/engine/);
   assert.match(workflow, /ENGINE=.*animation_engine\/source3\/engine/);
+});
+
+test("maintained cast source exports three-quarter and back drawing functions", () => {
+  const castPath = new URL("cast.js", engineWeb);
+  assert.ok(existsSync(castPath), "maintained cast.js must exist");
+  const cast = readFileSync(castPath, "utf8");
+  assert.match(cast, /export const bodyThreeQuarterX\s*=/);
+  assert.match(cast, /export const bodyBackX\s*=/);
+});
+
+test("maintained main source dispatches all four character views", () => {
+  const mainPath = new URL("main.js", engineWeb);
+  assert.ok(existsSync(mainPath), "maintained main.js must exist");
+  const main = readFileSync(mainPath, "utf8");
+  for (const view of ["front", "threeQuarter", "side", "back"]) {
+    assert.match(main, new RegExp(view + "\\s*:"));
+  }
 });
