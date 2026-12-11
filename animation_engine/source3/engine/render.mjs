@@ -35,6 +35,19 @@ if (outArg === "page") {
   await page.locator("canvas").first().screenshot({ path: extra });
   console.log("wrote", extra);
 } else {
+} else if (outArg === "motion") {
+  await page.setViewportSize({ width: 600, height: 1000 });
+  await page.goto(`http://127.0.0.1:${port}/${spec}`);
+  await page.waitForFunction("window.motionReady === true", null, { timeout: 120000 });
+  const total = Number(process.env.MOTION_FRAMES || 120);
+  fs.mkdirSync(extra, { recursive: true });
+  const t0 = Date.now();
+  for (let f = 0; f < total; f++) {
+    const result = await page.evaluate(({ f, total }) => window.renderMotionFrame(f, total), { f, total });
+    fs.writeFileSync(path.join(extra, `f${String(f).padStart(4, "0")}.jpg`), Buffer.from(result.data.split(",")[1], "base64"));
+  }
+  console.log(`DONE ${total} turn-and-walk frames in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+} else {
   const parse = (s) => s.split(",").flatMap((t) => { const m = t.match(/^(\d+)-(\d+)$/); if (!m) return [Number(t)]; const a = []; for (let i = +m[1]; i <= +m[2]; i++) a.push(i); return a; });
   const frames = parse(spec);
   fs.mkdirSync(outArg, { recursive: true });
