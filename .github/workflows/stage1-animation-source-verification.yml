@@ -37,6 +37,22 @@ jobs:
           sha256sum "$ARCHIVE"
           echo "88a5090076f9b2e3486776d996ef243727ee10d61ba827366cd8fc1a92fc40e7  $ARCHIVE" | sha256sum --check -
 
+      - name: Preserve Source 3 third-party license notice
+        id: upstream-notice
+        shell: bash
+        run: |
+          set -euo pipefail
+          NOTICE="animation_engine/source3/THIRD_PARTY_LICENSE_claude-animated-shorts.txt"
+          if [ ! -f "$NOTICE" ]; then
+            ARCHIVE="tests/animation-stage1/cartoon-audio-short111 (1).zip"
+            MEMBER="$(unzip -Z1 "$ARCHIVE" | grep -m1 'THIRD_PARTY_LICENSE_claude-animated-shorts.txt')"
+            test -n "$MEMBER"
+            mkdir -p animation_engine/source3
+            unzip -p "$ARCHIVE" "$MEMBER" > "$NOTICE"
+            test -s "$NOTICE"
+            echo "added=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Load or bootstrap maintained Source 3 engine
         id: prepare-engine
         shell: bash
@@ -83,12 +99,12 @@ jobs:
           set -euo pipefail
           find "$ENGINE" -type f -name '*.js' ! -path '*/node_modules/*' -print0 | while IFS= read -r -d '' f; do node --check "$f"; done
           python - <<'PY'
-          import pathlib, py_compile
+          import ast, pathlib
           root = pathlib.Path("animation_engine/source3/engine")
           files = list(root.rglob("*.py"))
           for path in files:
-              py_compile.compile(str(path), doraise=True)
-          print(f"Python syntax passed: {len(files)} files")
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          print(f"Python syntax passed without generating bytecode: {len(files)} files")
           PY
 
       - name: Install pinned browser renderer dependencies
@@ -162,11 +178,13 @@ jobs:
           retention-days: 7
 
       - name: Commit maintained engine source on the isolated branch
-        if: steps.prepare-engine.outputs.bootstrapped == 'true'
+        if: steps.prepare-engine.outputs.bootstrapped == 'true' || steps.upstream-notice.outputs.added == 'true'
         shell: bash
         run: |
           set -euo pipefail
           rm -rf "$ENGINE/node_modules" "$ENGINE/web/node_modules"
+          find "$ENGINE" -type d -name __pycache__ -prune -exec rm -rf {} +
+          find "$ENGINE" -type f -name '*.pyc' -delete
           rm -f "$ENGINE/package-lock.json" "$ENGINE/web/package-lock.json" "$ENGINE/web/turnaround.html"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
