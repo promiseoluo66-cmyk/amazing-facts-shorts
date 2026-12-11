@@ -183,7 +183,7 @@ jobs:
           python mix.py proof/test-voice.wav proof/music.wav proof/sfx.wav proof/mix.wav
           python finish_audio.py proof/mix.wav ../out/final_audio.wav
           cd "$ENGINE"
-          ffmpeg -hide_banner -loglevel error -y -stream_loop -1 -i /tmp/stage1-animation-proof.mp4 -i out/final_audio.wav -t 42 -map 0:v:0 -map 1:a:0 -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -ar 48000 -shortest /tmp/stage1-audio-animation-proof.mp4
+          ffmpeg -hide_banner -loglevel error -y -stream_loop -1 -i /tmp/stage1-animation-proof.mp4 -i out/final_audio.wav -t 42 -map 0:v:0 -map 1:a:0 -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -ar 48000 -t 1.0 /tmp/stage1-audio-animation-proof.mp4
           ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -show_entries format=duration -of json /tmp/stage1-audio-animation-proof.mp4 | tee /tmp/stage1-audio-video-metadata.json
           python - <<'PY'
           import json
