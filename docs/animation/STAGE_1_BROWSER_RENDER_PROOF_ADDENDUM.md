@@ -4,8 +4,9 @@
 **Status:** Partial render proof passed; Stage 1 remains IN PROGRESS.  
 **Repository:** `promiseoluo66-cmyk/amazing-facts-shorts`  
 **Test branch:** `experiment/stage1-render-proof`  
-**Workflow:** [Run 48760107511](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48760107511)  
-**Test commit:** `4de3e6c702a5ee95312a98557b0e950c55deaab6`
+**Initial browser proof:** [Run 48760107511](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48760107511)  
+**Four-view browser proof:** [Run 48782636596](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48782636596)  
+**Four-view workflow commit:** `47b747b9776454a3a867472c840befc37796c022`
 
 ## What passed
 
@@ -70,3 +71,63 @@ The ZIP contains the character-sheet PNG, 30 rendered JPEG frames, MP4 preview a
 The previous audit's statement that browser/Three.js rendering and MP4 assembly were unverified is superseded by this addendum: a clean GitHub Actions browser render and one-second MP4 proof have now passed.
 
 Do not mark Stage 1 complete. Keep the audit and project ledger open until the remaining view, motion, audio, licensing/dependency, full-length performance and acceptance checks are completed. Do not merge this experiment branch or change the main branch as part of this proof.
+
+
+## 12. Four-view browser fixture proof — 2026-12-11
+
+The four-view test fixture initially failed because the workflow attempted to open `ENGINE/web/turnaround.html`, while the fixture was stored at `tests/animation-stage1/turnaround.html`. The page also set `window.done` but the supplied renderer waits for `window.ready`.
+
+A regression test was added first and run in GitHub Actions. It failed on the missing readiness signal and missing workflow staging command. The fix then:
+- Added `window.ready = true` to the fixture.
+- Copied the fixture into `$ENGINE/web/turnaround.html` before launching the renderer, so its relative imports `./toon.js` and `./castdefs.js` resolve.
+- Changed the renderer argument to the relative page name `turnaround.html`.
+- Kept the regression test in the workflow.
+
+### Verified result
+
+- Workflow run: [48782636596](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48782636596)
+- Workflow conclusion: SUCCESS.
+- Regression fixture tests: PASS.
+- Source archive SHA-256 check: PASS.
+- JavaScript/Python syntax checks: PASS.
+- Character-sheet Chromium render: PASS.
+- Four-view turnaround Chromium render: PASS.
+- 30-frame animation render and MP4 assembly: PASS.
+- Artifact upload: PASS.
+
+Downloaded artifact:
+- Name: `stage1-four-view-render-proof.zip`
+- GitHub artifact ID: `16520718064`
+- Size: 6,785,089 bytes
+- SHA-256: `1430ae42115cb1281bc4262ac4420f990c9f9cf31b9a2a3aa02760305aaa8a8c`
+- Expires: 2026-12-18 12:29:57 UTC.
+- Includes `MANJHI_Y-four-view-turnaround.png`, the character sheet, 30 JPEG frames, a 1-second MP4 and metadata.
+
+The turnaround PNG was opened and visually inspected. It shows labelled front, three-quarter, side and back panels with the same turban palette, cream outfit and character proportions. This proves the test harness can render four labelled drawing variants. It does **not** prove the three-quarter drawing is a fully modelled perspective view: the current test implementation horizontally compresses the front drawing. The back view is a procedural rear-head overlay on the shared body drawing and still needs refinement.
+
+### Scope clarification
+
+The four-view drawing functions are currently applied by `tests/animation-stage1/apply-four-view.py` to the extracted Source 3 test copy during CI. The original ZIP archive and the production renderer files in the repository have not yet been replaced by a packaged, permanent engine update. This is an isolated proof-of-concept, not production integration. No main-branch changes or merge were made.
+
+### MP4 verification for this run
+
+Independent ffprobe inspection of the downloaded MP4 reported:
+- Codec: H.264
+- Dimensions: 1080 × 1920
+- Frame rate: 30/1
+- Frames: 30
+- Duration: 1.000 seconds
+- Size: 177,860 bytes
+
+### Remaining Stage 1/engine gates
+
+- Improve the three-quarter drawing into a genuinely view-aware perspective construction.
+- Refine the back view, especially rear clothing/headwear details.
+- Package the tested functions into the maintained engine source rather than only applying them in CI.
+- Add view-transition tests and validate identity from multiple directions.
+- Test continuous walk/run/turn/gesture cycles.
+- Test narration, music, SFX and audio synchronisation.
+- Test a longer story render and measure runtime/resources.
+- Finish dependency and third-party licence review.
+
+**Decision:** the four-view browser fixture now renders successfully, but Stage 1 remains IN PROGRESS and the four-view feature is not production-ready.
