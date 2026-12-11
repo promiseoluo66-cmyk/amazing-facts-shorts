@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify-source:
@@ -27,9 +27,6 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Test four-view browser fixture contract (expected to fail until fixed)
-        run: node --test tests/animation-stage1/test-four-view.mjs
-
       - name: Verify uploaded archive checksum
         shell: bash
         run: |
@@ -40,42 +37,59 @@ jobs:
           sha256sum "$ARCHIVE"
           echo "88a5090076f9b2e3486776d996ef243727ee10d61ba827366cd8fc1a92fc40e7  $ARCHIVE" | sha256sum --check -
 
-      - name: Extract and inventory source
+      - name: Load or bootstrap maintained Source 3 engine
+        id: prepare-engine
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/cartoon-source
-          unzip -q "tests/animation-stage1/cartoon-audio-short111 (1).zip" -d /tmp/cartoon-source
-          ENGINE="/tmp/cartoon-source/cartoon-audio-short/kit/engine"
+          MAINTAINED_ENGINE="$GITHUB_WORKSPACE/animation_engine/source3/engine"
+          if [ -d "$MAINTAINED_ENGINE/web" ]; then
+            echo "Using committed maintained engine source"
+            ENGINE="$MAINTAINED_ENGINE"
+          else
+            echo "Bootstrapping maintained engine from the verified source archive"
+            mkdir -p /tmp/cartoon-source
+            unzip -q "tests/animation-stage1/cartoon-audio-short111 (1).zip" -d /tmp/cartoon-source
+            SOURCE_ENGINE="/tmp/cartoon-source/cartoon-audio-short/kit/engine"
+            test -f "$SOURCE_ENGINE/render.mjs"
+            test -f "$SOURCE_ENGINE/web/charsheet.html"
+            test -f "$SOURCE_ENGINE/web/main.js"
+            export ENGINE="$SOURCE_ENGINE"
+            python tests/animation-stage1/apply-four-view.py
+            cat "$SOURCE_ENGINE/web/toonbase.js" "$SOURCE_ENGINE/web/cast.js" > "$SOURCE_ENGINE/web/toon.js"
+            mkdir -p "$MAINTAINED_ENGINE"
+            cp -a "$SOURCE_ENGINE"/. "$MAINTAINED_ENGINE"/
+            ENGINE="$MAINTAINED_ENGINE"
+            echo "bootstrapped=true" >> "$GITHUB_OUTPUT"
+            for notice in LICENSE LICENSE.md NOTICE README.md; do
+              if [ -f "/tmp/cartoon-source/cartoon-audio-short/$notice" ]; then
+                mkdir -p animation_engine/source3
+                cp "/tmp/cartoon-source/cartoon-audio-short/$notice" "animation_engine/source3/$notice"
+              fi
+            done
+          fi
           test -f "$ENGINE/render.mjs"
           test -f "$ENGINE/web/charsheet.html"
           test -f "$ENGINE/web/main.js"
-          find /tmp/cartoon-source -type f ! -path '*/__pycache__/*' -printf '%P (%s bytes)\n' | sort
+          find "$ENGINE" -type f ! -path '*/node_modules/*' ! -name 'package-lock.json' -printf '%P (%s bytes)\n' | sort
           echo "ENGINE=$ENGINE" >> "$GITHUB_ENV"
 
-      - name: Validate JavaScript and Python syntax
+      - name: Test four-view fixture and maintained engine contract
+        run: node --test tests/animation-stage1/test-four-view.mjs
+
+      - name: Validate maintained engine JavaScript and Python syntax
         shell: bash
         run: |
           set -euo pipefail
-          find "$ENGINE" -type f -name '*.js' -print0 | while IFS= read -r -d '' f; do node --check "$f"; done
+          find "$ENGINE" -type f -name '*.js' ! -path '*/node_modules/*' -print0 | while IFS= read -r -d '' f; do node --check "$f"; done
           python - <<'PY'
           import pathlib, py_compile
-          root = pathlib.Path("/tmp/cartoon-source")
+          root = pathlib.Path("animation_engine/source3/engine")
           files = list(root.rglob("*.py"))
           for path in files:
               py_compile.compile(str(path), doraise=True)
           print(f"Python syntax passed: {len(files)} files")
           PY
-
-      - name: Apply four-view character extension
-        shell: bash
-        run: |
-          set -euo pipefail
-          python tests/animation-stage1/apply-four-view.py
-          cat "$ENGINE/web/toonbase.js" "$ENGINE/web/cast.js" > "$ENGINE/web/toon.js"
-          node --check "$ENGINE/web/cast.js"
-          node --check "$ENGINE/web/main.js"
-          node --check "$ENGINE/web/toon.js"
 
       - name: Install pinned browser renderer dependencies
         shell: bash
@@ -97,7 +111,7 @@ jobs:
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
 
-      - name: Render MANJHI_Y character sheet in Chromium
+      - name: Render MANJHI_Y character sheet from maintained engine
         shell: bash
         run: |
           set -euo pipefail
@@ -106,18 +120,18 @@ jobs:
           test -s /tmp/MANJHI_Y-character-sheet.png
           file /tmp/MANJHI_Y-character-sheet.png
 
-      - name: Render MANJHI_Y four-view turnaround
+      - name: Render four-view turnaround from maintained engine
         shell: bash
         run: |
           set -euo pipefail
-          cp tests/animation-stage1/turnaround.html "$ENGINE/web/turnaround.html"
+          cp "$GITHUB_WORKSPACE/tests/animation-stage1/turnaround.html" "$ENGINE/web/turnaround.html"
           test -s "$ENGINE/web/turnaround.html"
           cd "$ENGINE"
           node render.mjs page turnaround.html /tmp/MANJHI_Y-four-view-turnaround.png
           test -s /tmp/MANJHI_Y-four-view-turnaround.png
           file /tmp/MANJHI_Y-four-view-turnaround.png
 
-      - name: Render 30 real animation frames
+      - name: Render 30 real animation frames from maintained engine
         shell: bash
         run: |
           set -euo pipefail
@@ -138,7 +152,7 @@ jobs:
       - name: Upload rendered proof and source evidence
         uses: actions/upload-artifact@v4
         with:
-          name: stage1-browser-render-proof
+          name: stage1-maintained-engine-render-proof
           path: |
             /tmp/MANJHI_Y-character-sheet.png
             /tmp/MANJHI_Y-four-view-turnaround.png
@@ -146,3 +160,20 @@ jobs:
             /tmp/stage1-animation-proof.mp4
             /tmp/stage1-video-metadata.json
           retention-days: 7
+
+      - name: Commit maintained engine source on the isolated branch
+        if: steps.prepare-engine.outputs.bootstrapped == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf "$ENGINE/node_modules" "$ENGINE/web/node_modules"
+          rm -f "$ENGINE/package-lock.json" "$ENGINE/web/package-lock.json" "$ENGINE/web/turnaround.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add animation_engine/source3
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(animation): vendor maintained four-view Source 3 engine"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          else
+            echo "Maintained engine already committed; no source changes to persist"
+          fi
