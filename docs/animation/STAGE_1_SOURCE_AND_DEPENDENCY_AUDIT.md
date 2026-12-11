@@ -207,3 +207,14 @@ For reproducibility, pin Node, `three@0.160.0`, Playwright and its browser versi
 - [ ] Measure clean-runner render time and resource use.
 
 **Stage 1 status: IN PROGRESS.** The source and dependency audit is documented, but the full renderer proof is still a required gate. Do not mark Stage 1 complete until the remaining unchecked rendering and clean-runner checks pass.
+
+
+## 10. Free cloud-runner feasibility
+
+The Amazing Facts Shorts repository is currently **public** (verified from its GitHub repository metadata). GitHub's current documentation says standard GitHub-hosted runners are free and unlimited for public repositories. The documented `ubuntu-latest` standard runner has 4 CPUs and 16 GB RAM; do not choose a larger paid runner.
+
+Official references:
+- https://docs.github.com/en/actions/concepts/billing-and-usage
+- https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job
+
+This provides a viable $0 place to run the eventual render proof. No Actions workflow was added or triggered during this audit. The source ZIP has not been copied into the public repository because the licence scope for its custom files is not explicit. Before a workflow can test this exact archive on that runner, either clarify permission to place the kit's code in the public repository, or provide a suitable private/temporary test location with a confirmed no-charge runner configuration. Do not upload the archive or its custom code publicly without resolving that decision.
