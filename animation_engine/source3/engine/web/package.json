@@ -1,0 +1,8 @@
+{
+  "name": "amazing-facts-source3-web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}
