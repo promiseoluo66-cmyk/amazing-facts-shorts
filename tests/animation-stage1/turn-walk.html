@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Character turn and walk proof</title>
+<style>html,body{margin:0;background:#d9e2ed}canvas{display:block;width:600px;height:1000px}</style></head>
+<body><canvas id="motion" width="600" height="1000"></canvas>
+<script type="module">
+import * as T from "./toon.js";
+import * as C from "./castdefs.js";
+import { getTurnWalkState } from "./turn-walk.js";
+const canvas=document.getElementById("motion"), ctx=canvas.getContext("2d");
+const character=C.MANJHI_Y, base={seed:3,light:-Math.PI*2/3,expr:"stubborn",mode:"stand"};
+const views={
+ front:(p,s)=>T.bodyFrontX(p,character,{...base,bob:s.bob,armL:s.phase<.5?"up":"hang",armR:s.phase<.5?"hang":"up"}),
+ threeQuarterRight:(p,s)=>T.bodyThreeQuarterX(p,character,{...base,bob:s.bob,facing:.85}),
+ sideRight:(p,s)=>T.bodySideX(p,character,{...base,mode:"walk",phase:s.phase,stride:1}),
+ back:(p,s)=>T.bodyBackX(p,character,{...base,bob:s.bob}),
+ sideLeft:(p,s)=>{p.g.save();p.g.translate(600,0);p.g.scale(-1,1);T.bodySideX(p,character,{...base,mode:"walk",phase:s.phase,stride:1});p.g.restore();},
+ threeQuarterLeft:(p,s)=>T.bodyThreeQuarterX(p,character,{...base,bob:s.bob,facing:-.85})
+};
+function drawView(name,state,alpha){
+ const layer=document.createElement("canvas");layer.width=600;layer.height=1000;
+ const p=new T.Pen(layer.getContext("2d"));p.g.save();p.g.scale(.92,.92);p.g.translate(18,0);
+ views[name](p,state);p.g.restore();
+ ctx.globalAlpha=alpha;ctx.drawImage(layer,0,0);
+}
+window.renderMotionFrame=(frame,total=120)=>{
+ const state=getTurnWalkState(frame/total);
+ ctx.clearRect(0,0,600,1000);ctx.fillStyle="#d9e2ed";ctx.fillRect(0,0,600,1000);
+ ctx.globalAlpha=1;drawView(state.view,state,1-state.blend);drawView(state.nextView,state,state.blend);
+ ctx.globalAlpha=1;
+ return {data:canvas.toDataURL("image/jpeg",.9),...state};
+};
+window.motionReady=true;
+</script></body></html>
