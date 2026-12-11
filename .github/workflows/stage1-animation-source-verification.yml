@@ -1,0 +1,87 @@
+name: Stage 1 animation source verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out isolated test branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify uploaded archive checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="tests/animation-stage1/cartoon-audio-short111 (1).zip"
+          test -f "$ARCHIVE"
+          echo "Archive size:"
+          wc -c "$ARCHIVE"
+          echo "Archive SHA-256:"
+          sha256sum "$ARCHIVE"
+          echo "Expected SHA-256: 88a5090076f9b2e3486776d996ef243727ee10d61ba827366cd8fc1a92fc40e7"
+          echo "88a5090076f9b2e3486776d996ef243727ee10d61ba827366cd8fc1a92fc40e7  $ARCHIVE" | sha256sum --check -
+
+      - name: Extract and inventory source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cartoon-source
+          unzip -q "tests/animation-stage1/cartoon-audio-short111 (1).zip" -d /tmp/cartoon-source
+          echo "Extracted files:"
+          find /tmp/cartoon-source -type f -printf '%P (%s bytes)\n' | sort
+          echo "Renderer entry point:"
+          find /tmp/cartoon-source -type f -name 'render.mjs' -print
+          test -n "$(find /tmp/cartoon-source -type f -name 'render.mjs' -print -quit)"
+          echo "Character sheet page:"
+          find /tmp/cartoon-source -type f -name 'charsheet.html' -print
+          test -n "$(find /tmp/cartoon-source -type f -name 'charsheet.html' -print -quit)"
+
+      - name: Validate JavaScript and Python syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          find /tmp/cartoon-source -type f -name '*.js' -print0 | while IFS= read -r -d '' f; do
+            node --check "$f"
+          done
+          python - <<'PY'
+          import pathlib, py_compile
+          root = pathlib.Path("/tmp/cartoon-source")
+          files = list(root.rglob("*.py"))
+          for path in files:
+              py_compile.compile(str(path), doraise=True)
+          print(f"Python syntax passed: {len(files)} files")
+          PY
+
+      - name: Inspect renderer invocation and project dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          RENDERER="$(find /tmp/cartoon-source -type f -name 'render.mjs' -print -quit)"
+          echo "===== render.mjs ====="
+          sed -n '1,240p' "$RENDERER"
+          echo "===== setup scripts / package files ====="
+          find /tmp/cartoon-source -type f \( -name 'setup.sh' -o -name 'package.json' -o -name 'requirements.txt' \) -print
+
+      - name: Upload source audit evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage1-source-verification
+          path: |
+            /tmp/cartoon-source/
+          retention-days: 7
