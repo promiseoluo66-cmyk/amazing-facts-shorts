@@ -1,0 +1,52 @@
+name: Stage 2 stationary Fact Shock character
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-2-stationary-character
+  cancel-in-progress: false
+
+jobs:
+  render-stationary-character:
+    name: Verify rig and render still character
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out isolated experiment branch
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/remotion-walk-cycle
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install free image dependency
+        run: python -m pip install --disable-pip-version-check "Pillow>=10,<12"
+      - name: Run existing 14-sprite rig regression suite
+        run: python -m unittest tests.test_stickman_sprite_rig -v
+      - name: Render stationary character
+        run: python scripts/stickman/render_stationary_character.py --output-dir output/stage-2 --scale 1.0
+      - name: Verify PNG outputs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          root = Path("output/stage-2")
+          master = Image.open(root / "fact-shock-stationary-transparent.png")
+          preview = Image.open(root / "fact-shock-stationary-preview.png")
+          assert master.mode == "RGBA" and master.size == (1080, 1920)
+          assert preview.mode == "RGB" and preview.size == (1080, 1920)
+          assert master.getchannel("A").getbbox() is not None
+          print("Stage 2 PNG format, dimensions, alpha and non-empty checks passed.")
+          PY
+      - name: Upload stationary character proofs
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-2-stationary-fact-shock-character
+          path: output/stage-2/
+          if-no-files-found: error
+          retention-days: 7
