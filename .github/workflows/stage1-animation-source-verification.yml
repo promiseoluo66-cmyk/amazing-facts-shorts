@@ -75,6 +75,15 @@ jobs:
           node -e "console.log('Playwright:', require('$ENGINE/node_modules/playwright/package.json').version)"
           node -e "console.log('Three.js:', require('$ENGINE/web/node_modules/three/package.json').version)"
 
+      - name: Install FFmpeg video tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
       - name: Render MANJHI_Y character sheet in Chromium
         shell: bash
         run: |
