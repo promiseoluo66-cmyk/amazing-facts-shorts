@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 const page = readFileSync(new URL("./turnaround.html", import.meta.url), "utf8");
 const workflow = readFileSync(new URL("../../.github/workflows/stage1-animation-source-verification.yml", import.meta.url), "utf8");
 const engineWeb = new URL("../../animation_engine/source3/engine/web/", import.meta.url);
+const upstreamNotice = new URL("../../animation_engine/source3/THIRD_PARTY_LICENSE_claude-animated-shorts.txt", import.meta.url);
 
 test("turnaround page signals readiness to the Playwright renderer", () => {
   assert.match(page, /window\.ready\s*=\s*true/);
@@ -29,6 +30,11 @@ test("maintained engine is loaded directly on later workflow runs", () => {
   assert.match(workflow, /MAINTAINED_ENGINE=.*animation_engine\/source3\/engine/);
   assert.match(workflow, /if \[ -d "\$MAINTAINED_ENGINE\/web" \]/);
   assert.match(workflow, /ENGINE="\$MAINTAINED_ENGINE"/);
+});
+
+test("maintained Source 3 third-party license notice is preserved", () => {
+  assert.ok(existsSync(upstreamNotice), "upstream third-party notice must be kept beside the maintained source");
+  assert.ok(readFileSync(upstreamNotice, "utf8").trim().length > 0, "upstream notice must not be empty");
 });
 
 test("maintained cast source exports three-quarter and back drawing functions", () => {
