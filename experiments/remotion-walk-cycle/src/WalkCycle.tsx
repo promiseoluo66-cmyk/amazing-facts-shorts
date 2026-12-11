@@ -39,7 +39,9 @@ const Sprite: React.FC<{name: SpriteName; anchor: Point; pivot: [number,number];
 ({name, anchor, pivot, angle=0}) => {
   const width = SIZE[name][0] * SCALE;
   const height = SIZE[name][1] * SCALE;
-  const transform = 'translate(' + anchor.x + ' ' + anchor.y + ') rotate(' + angle + ') translate(' +
+  // Pillow's positive angle and SVG's positive angle rotate in opposite visual directions.
+  // Invert the sprite rotation, while keeping limbEnd's Python-compatible +sin endpoint.
+  const transform = 'translate(' + anchor.x + ' ' + anchor.y + ') rotate(' + (-angle) + ') translate(' +
     (-width*pivot[0]) + ' ' + (-height*pivot[1]) + ')';
   return <g transform={transform}><image href={staticFile(ASSET[name])} x={0} y={0} width={width} height={height} preserveAspectRatio="none" /></g>;
 };
@@ -111,8 +113,8 @@ export const FactShockWalkCycle: React.FC = () => {
       </React.Fragment>;
     })}
 
-    {/* Separate left sleeve: drawn first so its shoulder seam tucks under the hoodie. */}
-<Sprite name="torso" anchor={{x:cx,y:hipY-torsoH*0.5}} pivot={[0.5,0.5]}/>
+    {/* Both hoodie sleeves are already part of torso.png. */}
+    <Sprite name="torso" anchor={{x:cx,y:hipY-torsoH*0.5}} pivot={[0.5,0.5]}/>
     <Sprite name="head" anchor={{x:cx,y:headBottom}} pivot={[0.5,0.96]}/>
 
     {arms.map(p => {
