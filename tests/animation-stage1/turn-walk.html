@@ -16,17 +16,16 @@ const views={
  sideLeft:(p,s)=>{p.g.save();p.g.translate(600,0);p.g.scale(-1,1);T.bodySideX(p,character,{...base,mode:"walk",phase:s.phase,stride:1});p.g.restore();},
  threeQuarterLeft:(p,s)=>T.bodyThreeQuarterX(p,character,{...base,bob:s.bob,facing:-.85})
 };
-function drawView(name,state,alpha){
+function drawView(name,state){
  const layer=document.createElement("canvas");layer.width=600;layer.height=1000;
  const p=new T.Pen(layer.getContext("2d"));p.g.save();p.g.scale(.92,.92);p.g.translate(18,0);
  views[name](p,state);p.g.restore();
- ctx.globalAlpha=alpha;ctx.drawImage(layer,0,0);
+ ctx.save();ctx.translate(300,0);ctx.scale(state.turnScale,1);ctx.drawImage(layer,-300,0);ctx.restore();
 }
 window.renderMotionFrame=(frame,total=120)=>{
  const state=getTurnWalkState(frame/total);
  ctx.clearRect(0,0,600,1000);ctx.fillStyle="#d9e2ed";ctx.fillRect(0,0,600,1000);
- ctx.globalAlpha=1;drawView(state.view,state,1-state.blend);drawView(state.nextView,state,state.blend);
- ctx.globalAlpha=1;
+ drawView(state.view,state);
  return {data:canvas.toDataURL("image/jpeg",.9),...state};
 };
 window.motionReady=true;
