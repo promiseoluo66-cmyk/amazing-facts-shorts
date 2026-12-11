@@ -1,4 +1,4 @@
-name: Remotion walk-cycle experiment
+name: Stage 2 stationary character proof
 
 on:
   workflow_dispatch:
@@ -7,54 +7,46 @@ permissions:
   contents: read
 
 concurrency:
-  group: remotion-walk-cycle-experiment
+  group: stage-2-stationary-character
   cancel-in-progress: false
 
 jobs:
-  render:
-    name: Type-check and render isolated mascot walk cycle
+  render-stationary-character:
+    name: Verify rig and render still character
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: experiments/remotion-walk-cycle
+    timeout-minutes: 10
     steps:
-      - name: Check out experiment branch
+      - name: Check out selected experiment branch
         uses: actions/checkout@v4
         with:
           ref: experiment/remotion-walk-cycle
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          node-version: 20
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: TypeScript validation
-        run: npm run check
-      - name: Verify mascot sprite assets
-        run: npm run verify-assets
-      - name: Install FFmpeg tools for metadata and frame checks
+          python-version: "3.11"
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check "Pillow>=10,<12"
+      - name: Run sprite-rig regression suite
+        run: python -m unittest tests.test_stickman_sprite_rig -v
+      - name: Render stationary character
+        run: python scripts/stickman/render_stationary_character.py --output-dir output/stage-2 --scale 1.0
+      - name: Verify PNG outputs
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-      - name: Render MP4
-        run: |
-          mkdir -p out
-          npx remotion render src/index.ts FactShockWalkCycle out/fact-shock-walk-cycle.mp4 --codec=h264 --crf=18
-      - name: Verify video metadata
-        run: |
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -show_entries format=duration -of json out/fact-shock-walk-cycle.mp4 | tee out/video-metadata.json
-          node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('out/video-metadata.json','utf8'));const s=m.streams?.[0];if(!s||s.width!==1080||s.height!==1920||s.r_frame_rate!=='30/1'||Number(m.format?.duration)<7.9||Number(m.format?.duration)>8.1)process.exit(1);console.log('Video metadata checks passed')"
-      - name: Extract visual review frames
-        run: |
-          ffmpeg -y -ss 1 -i out/fact-shock-walk-cycle.mp4 -frames:v 1 out/frame-1s.png
-          ffmpeg -y -ss 2 -i out/fact-shock-walk-cycle.mp4 -frames:v 1 out/frame-2s.png
-          ffmpeg -y -ss 3 -i out/fact-shock-walk-cycle.mp4 -frames:v 1 out/frame-3s.png
-          ffmpeg -y -ss 4 -i out/fact-shock-walk-cycle.mp4 -frames:v 1 out/frame-4s.png
-      - name: Upload video and review frames
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          root = Path("output/stage-2")
+          master = Image.open(root / "fact-shock-stationary-transparent.png")
+          preview = Image.open(root / "fact-shock-stationary-preview.png")
+          assert master.mode == "RGBA" and master.size == (1080, 1920)
+          assert preview.mode == "RGB" and preview.size == (1080, 1920)
+          assert master.getchannel("A").getbbox() is not None
+          print("Stage 2 PNG format, dimensions, alpha and non-empty checks passed.")
+          PY
+      - name: Upload stationary character proofs
         uses: actions/upload-artifact@v4
         with:
-          name: remotion-fact-shock-walk-cycle
-          path: experiments/remotion-walk-cycle/out/
+          name: stage-2-stationary-fact-shock-character
+          path: output/stage-2/
           if-no-files-found: error
-          retention-days: 3
+          retention-days: 7
