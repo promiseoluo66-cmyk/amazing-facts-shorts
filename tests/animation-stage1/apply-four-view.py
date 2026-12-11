@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply the reviewed four-view extension to the unpacked Source 3 test copy."""
-from pathlib import Path\nimport os
+from pathlib import Path
+import os
 
 root = Path(os.environ["ENGINE"]) / "web"
 cast = root / "cast.js"
