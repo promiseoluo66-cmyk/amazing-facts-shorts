@@ -241,3 +241,14 @@ The user has now confirmed that the person who supplied Source 3 is its author a
 - Therefore, browser capture, WebGL scene initialisation, animated frame rendering and MP4 assembly remain unverified. A clean GitHub Actions runner is still the next viable place to test dependencies, but the exact Source 3 archive must first be made available to that runner. No workflow was created or triggered in this follow-up.
 
 **Current decision:** continue with Source 3 and MANJHI_Y for the first renderer test. Permission is no longer the blocker. The remaining blocker is transferring the exact source archive into the isolated test branch/runner without corrupting it, then installing and verifying the pinned dependencies. Stage 1 remains IN PROGRESS.
+
+
+## 12. Clean GitHub Actions browser render follow-up — 2026-12-11
+
+The earlier statements in Sections 7–9 that browser rendering, animated frame rendering and MP4 assembly were unverified are superseded by the two browser-proof addenda and the successful workflow runs. A clean GitHub-hosted runner installed pinned Playwright 1.65.2, Three.js 0.160.0 and Chromium, rendered the character sheet, rendered 30 frames, assembled a 1080 × 1920 / 30 FPS / 1-second H.264 MP4, and uploaded the evidence artifact.
+
+The latest four-view fixture run is [GitHub Actions run 48782636596](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48782636596). It passed the fixture regression tests, archive checksum, syntax checks, Chromium character sheet, four-view turnaround, 30-frame render, MP4 assembly and artifact upload.
+
+**Four-view scope:** the new front/three-quarter/side/back functions are injected into the extracted Source 3 copy by a CI test script. The original source ZIP remains unchanged. The rendered sheet proves the test fixture runs; it does not establish a production-integrated four-view system. The three-quarter view is currently a horizontally compressed front drawing, and the back view is a rear-head overlay. Both need quality refinement and view-transition tests.
+
+**Updated status:** browser/Three.js rendering and short MP4 assembly are now verified in the isolated GitHub Actions environment. Full-length performance, continuous movement, audio, permanent source packaging, complete licence/dependency review and production acceptance remain open. Stage 1 remains IN PROGRESS. The main branch remains untouched.
