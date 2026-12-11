@@ -32,7 +32,9 @@ jobs:
         run: python -m pip install "Pillow>=10,<13" "pytest>=8,<9"
       - name: Run Stage 2 visual-composition regression test
         run: python -m pytest -q tests/test_stage2_stationary_character.py tests/test_stickman_sprite_rig.py
-      - name: Compile Stickman rig modules\n        run: python -m compileall -q scripts/stickman\n      - name: Render full-size transparent and review PNGs
+      - name: Compile Stickman rig modules
+        run: python -m compileall -q scripts/stickman
+      - name: Render full-size transparent and review PNGs
         run: PYTHONPATH=. python scripts/stickman/render_stage2_stationary.py --output-dir output/stage2
       - name: Upload Stage 2 composition previews
         uses: actions/upload-artifact@v4
