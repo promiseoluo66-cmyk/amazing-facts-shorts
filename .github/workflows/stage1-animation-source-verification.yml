@@ -148,6 +148,35 @@ jobs:
           test -s /tmp/MANJHI_Y-four-view-turnaround.png
           file /tmp/MANJHI_Y-four-view-turnaround.png
 
+      - name: Render and validate continuous turn-and-walk proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$GITHUB_WORKSPACE/tests/animation-stage1/turn-walk.html" "$ENGINE/web/turn-walk.html"
+          test -s "$ENGINE/web/turn-walk.js"
+          cd "$ENGINE"
+          MOTION_FRAMES=120 node render.mjs motion turn-walk.html /tmp/turn-walk-proof
+          test "$(find /tmp/turn-walk-proof -maxdepth 1 -name 'f*.jpg' | wc -l)" -eq 120
+          python - <<'PY'
+          import hashlib, json, pathlib
+          files=sorted(pathlib.Path("/tmp/turn-walk-proof").glob("f*.jpg"))
+          hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+          assert len(files)==120, len(files)
+          assert len(hashes)>=40, f"too few visually distinct frames: {len(hashes)}"
+          metrics={"frames":len(files),"unique_frame_hashes":len(hashes),"turn_views":["front","threeQuarterRight","sideRight","back","sideLeft","threeQuarterLeft"],"walk_cycle":"four gait cycles over the turn"}
+          pathlib.Path("/tmp/turn-walk-metrics.json").write_text(json.dumps(metrics,indent=2)+"\\n")
+          print(json.dumps(metrics))
+          PY
+          ffmpeg -hide_banner -loglevel error -y -framerate 30 -i /tmp/turn-walk-proof/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/turn-walk-proof.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration -of json /tmp/turn-walk-proof.mp4 | tee /tmp/turn-walk-video-metadata.json
+          python - <<'PY'
+          import json
+          p=json.load(open("/tmp/turn-walk-video-metadata.json")); s=p["streams"][0]
+          assert (s["width"],s["height"],s["r_frame_rate"],int(s["nb_frames"]))==(600,1000,"30/1",120),s
+          assert 3.9 <= float(p["format"]["duration"]) <= 4.1,p["format"]
+          print("Turn-and-walk MP4 passed: 120 frames, 30 FPS, 4 seconds")
+          PY
+
       - name: Render frames and assemble a 42-second visual proof
         shell: bash
         run: |
