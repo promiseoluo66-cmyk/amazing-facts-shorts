@@ -1,6 +1,9 @@
 name: Stage 1 animation source verification
 
 on:
+  push:
+    branches:
+      - experiment/stage1-render-proof
   workflow_dispatch:
 
 permissions:
@@ -34,7 +37,6 @@ jobs:
           wc -c "$ARCHIVE"
           echo "Archive SHA-256:"
           sha256sum "$ARCHIVE"
-          echo "Expected SHA-256: 88a5090076f9b2e3486776d996ef243727ee10d61ba827366cd8fc1a92fc40e7"
           echo "88a5090076f9b2e3486776d996ef243727ee10d61ba827366cd8fc1a92fc40e7  $ARCHIVE" | sha256sum --check -
 
       - name: Extract and inventory source
@@ -45,12 +47,12 @@ jobs:
           unzip -q "tests/animation-stage1/cartoon-audio-short111 (1).zip" -d /tmp/cartoon-source
           echo "Extracted files:"
           find /tmp/cartoon-source -type f -printf '%P (%s bytes)\n' | sort
-          echo "Renderer entry point:"
-          find /tmp/cartoon-source -type f -name 'render.mjs' -print
-          test -n "$(find /tmp/cartoon-source -type f -name 'render.mjs' -print -quit)"
-          echo "Character sheet page:"
-          find /tmp/cartoon-source -type f -name 'charsheet.html' -print
-          test -n "$(find /tmp/cartoon-source -type f -name 'charsheet.html' -print -quit)"
+          RENDERER="$(find /tmp/cartoon-source -type f -name 'render.mjs' -print -quit)"
+          CHARSHEET="$(find /tmp/cartoon-source -type f -name 'charsheet.html' -print -quit)"
+          test -n "$RENDERER"
+          test -n "$CHARSHEET"
+          echo "Renderer found: $RENDERER"
+          echo "Character sheet found: $CHARSHEET"
 
       - name: Validate JavaScript and Python syntax
         shell: bash
@@ -68,7 +70,7 @@ jobs:
           print(f"Python syntax passed: {len(files)} files")
           PY
 
-      - name: Inspect renderer invocation and project dependencies
+      - name: Inspect renderer invocation and dependencies
         shell: bash
         run: |
           set -euo pipefail
@@ -78,10 +80,9 @@ jobs:
           echo "===== setup scripts / package files ====="
           find /tmp/cartoon-source -type f \( -name 'setup.sh' -o -name 'package.json' -o -name 'requirements.txt' \) -print
 
-      - name: Upload source audit evidence
+      - name: Upload source verification evidence
         uses: actions/upload-artifact@v4
         with:
           name: stage1-source-verification
-          path: |
-            /tmp/cartoon-source/
+          path: /tmp/cartoon-source/
           retention-days: 7
