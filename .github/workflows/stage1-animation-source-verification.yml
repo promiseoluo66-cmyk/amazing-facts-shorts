@@ -204,6 +204,10 @@ jobs:
           path: |
             /tmp/MANJHI_Y-character-sheet.png
             /tmp/MANJHI_Y-four-view-turnaround.png
+            /tmp/turn-walk-proof/
+            /tmp/turn-walk-proof.mp4
+            /tmp/turn-walk-metrics.json
+            /tmp/turn-walk-video-metadata.json
             /tmp/stage1-frames/
             /tmp/stage1-animation-proof.mp4
             /tmp/stage1-animation-proof-42s.mp4
