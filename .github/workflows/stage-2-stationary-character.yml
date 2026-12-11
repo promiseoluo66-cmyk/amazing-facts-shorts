@@ -2,6 +2,9 @@ name: Stage 2 stationary Fact Shock character
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - experiment/remotion-walk-cycle
 
 permissions:
   contents: read
