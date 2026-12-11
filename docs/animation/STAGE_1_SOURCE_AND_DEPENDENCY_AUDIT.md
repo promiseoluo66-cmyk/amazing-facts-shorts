@@ -218,3 +218,26 @@ Official references:
 - https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job
 
 This provides a viable $0 place to run the eventual render proof. No Actions workflow was added or triggered during this audit. The source ZIP has not been copied into the public repository because the licence scope for its custom files is not explicit. Before a workflow can test this exact archive on that runner, either clarify permission to place the kit's code in the public repository, or provide a suitable private/temporary test location with a confirmed no-charge runner configuration. Do not upload the archive or its custom code publicly without resolving that decision.
+
+
+## 11. Follow-up test run and permission clarification — 2026-12-11
+
+The user has now confirmed that the person who supplied Source 3 is its author and gave permission to use and adapt it. This resolves the earlier permission question for this project's use and adaptation. It does not change the need to preserve third-party notices or verify licences for separately bundled dependencies/assets. The user has authorised testing on the isolated roadmap branch; the main branch remains untouched.
+
+### Additional character-specific drawing test
+
+- Test character: `MANJHI_Y` from `castdefs.js`.
+- Executed the supplied `bodyFrontX` and `bodySideX` drawing functions directly with the included `toon.js` and `castdefs.js`.
+- Result: PASS — generated a 1200 × 900 PNG showing the same character in front and side poses, including his turban, beard, cream clothing and hammer prop.
+- Output: `MANJHI_Y-front-side-test.png`.
+- SHA-256: `3d347bdca6ba9106ecda43ebe1841f0b2f29369697fed14a528dd137ad16a6df`.
+- This remains a Canvas 2D drawing-layer test. It is not a browser/Three.js animation render.
+
+### Additional syntax and dependency-install attempt
+
+- JavaScript syntax check: PASS for the renderer and all 9 web JavaScript files.
+- Python compile check: PASS for all 8 Python files.
+- Attempted to install pinned Playwright `1.65.2` in a clean local test copy using npm. The command exceeded the 120-second execution limit; Playwright and Three.js were not installed. No package install or browser render is claimed as successful.
+- Therefore, browser capture, WebGL scene initialisation, animated frame rendering and MP4 assembly remain unverified. A clean GitHub Actions runner is still the next viable place to test dependencies, but the exact Source 3 archive must first be made available to that runner. No workflow was created or triggered in this follow-up.
+
+**Current decision:** continue with Source 3 and MANJHI_Y for the first renderer test. Permission is no longer the blocker. The remaining blocker is transferring the exact source archive into the isolated test branch/runner without corrupting it, then installing and verifying the pinned dependencies. Stage 1 remains IN PROGRESS.
