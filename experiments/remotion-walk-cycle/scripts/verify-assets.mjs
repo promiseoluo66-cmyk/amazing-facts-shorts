@@ -37,3 +37,8 @@ if (!walkCycle.includes('anchor.x + Math.sin(radians) * length')) {
   throw new Error('Limb endpoint direction must match the existing Python rig');
 }
 console.log('Verified Python-compatible limb endpoint direction.');
+
+if (!walkCycle.includes("' rotate(' + (-angle) + ') translate(' +")) {
+  throw new Error('SVG sprite rotation must invert Pillow angles to preserve Python rig visual direction');
+}
+console.log('Verified SVG sprite rotation is inverted to match the Python rig visual direction.');
