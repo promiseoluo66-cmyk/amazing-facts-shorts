@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Apply the reviewed four-view extension to the unpacked Source 3 test copy."""
-from pathlib import Path
+from pathlib import Path\nimport os
 
-root = Path(__file__).resolve().parents[2] / "cartoon-audio-short" / "kit" / "engine" / "web"
+root = Path(os.environ["ENGINE"]) / "web"
 cast = root / "cast.js"
 main = root / "main.js"
 if not cast.is_file() or not main.is_file():
