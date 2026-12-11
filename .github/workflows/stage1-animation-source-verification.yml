@@ -12,7 +12,7 @@ permissions:
 jobs:
   verify-source:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - name: Check out isolated test branch
         uses: actions/checkout@v4
@@ -33,9 +33,7 @@ jobs:
           set -euo pipefail
           ARCHIVE="tests/animation-stage1/cartoon-audio-short111 (1).zip"
           test -f "$ARCHIVE"
-          echo "Archive size:"
           wc -c "$ARCHIVE"
-          echo "Archive SHA-256:"
           sha256sum "$ARCHIVE"
           echo "88a5090076f9b2e3486776d996ef243727ee10d61ba827366cd8fc1a92fc40e7  $ARCHIVE" | sha256sum --check -
 
@@ -45,22 +43,18 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/cartoon-source
           unzip -q "tests/animation-stage1/cartoon-audio-short111 (1).zip" -d /tmp/cartoon-source
-          echo "Extracted files:"
-          find /tmp/cartoon-source -type f -printf '%P (%s bytes)\n' | sort
-          RENDERER="$(find /tmp/cartoon-source -type f -name 'render.mjs' -print -quit)"
-          CHARSHEET="$(find /tmp/cartoon-source -type f -name 'charsheet.html' -print -quit)"
-          test -n "$RENDERER"
-          test -n "$CHARSHEET"
-          echo "Renderer found: $RENDERER"
-          echo "Character sheet found: $CHARSHEET"
+          ENGINE="/tmp/cartoon-source/cartoon-audio-short/kit/engine"
+          test -f "$ENGINE/render.mjs"
+          test -f "$ENGINE/web/charsheet.html"
+          test -f "$ENGINE/web/main.js"
+          find /tmp/cartoon-source -type f ! -path '*/__pycache__/*' -printf '%P (%s bytes)\n' | sort
+          echo "ENGINE=$ENGINE" >> "$GITHUB_ENV"
 
       - name: Validate JavaScript and Python syntax
         shell: bash
         run: |
           set -euo pipefail
-          find /tmp/cartoon-source -type f -name '*.js' -print0 | while IFS= read -r -d '' f; do
-            node --check "$f"
-          done
+          find "$ENGINE" -type f -name '*.js' -print0 | while IFS= read -r -d '' f; do node --check "$f"; done
           python - <<'PY'
           import pathlib, py_compile
           root = pathlib.Path("/tmp/cartoon-source")
@@ -70,19 +64,51 @@ jobs:
           print(f"Python syntax passed: {len(files)} files")
           PY
 
-      - name: Inspect renderer invocation and dependencies
+      - name: Install pinned browser renderer dependencies
         shell: bash
         run: |
           set -euo pipefail
-          RENDERER="$(find /tmp/cartoon-source -type f -name 'render.mjs' -print -quit)"
-          echo "===== render.mjs ====="
-          sed -n '1,240p' "$RENDERER"
-          echo "===== setup scripts / package files ====="
-          find /tmp/cartoon-source -type f \( -name 'setup.sh' -o -name 'package.json' -o -name 'requirements.txt' \) -print
+          npm install --prefix "$ENGINE" --no-save --no-audit --no-fund playwright@1.65.2
+          npm install --prefix "$ENGINE/web" --no-save --no-audit --no-fund three@0.160.0
+          cat "$ENGINE/web/toonbase.js" "$ENGINE/web/cast.js" > "$ENGINE/web/toon.js"
+          npx --prefix "$ENGINE" playwright install --with-deps chromium
+          node -e "console.log('Playwright:', require('$ENGINE/node_modules/playwright/package.json').version)"
+          node -e "console.log('Three.js:', require('$ENGINE/web/node_modules/three/package.json').version)"
 
-      - name: Upload source verification evidence
+      - name: Render MANJHI_Y character sheet in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$ENGINE"
+          node render.mjs page charsheet.html /tmp/MANJHI_Y-character-sheet.png
+          test -s /tmp/MANJHI_Y-character-sheet.png
+          file /tmp/MANJHI_Y-character-sheet.png
+
+      - name: Render 30 real animation frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$ENGINE"
+          node render.mjs /tmp/stage1-frames 0-29
+          test "$(find /tmp/stage1-frames -maxdepth 1 -name 'f*.jpg' | wc -l)" -eq 30
+          ffmpeg -hide_banner -loglevel error -y -framerate 30 -i /tmp/stage1-frames/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/stage1-animation-proof.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -show_entries format=duration -of json /tmp/stage1-animation-proof.mp4 | tee /tmp/stage1-video-metadata.json
+          python - <<'PY'
+          import json
+          p=json.load(open("/tmp/stage1-video-metadata.json"))
+          s=p["streams"][0]
+          assert (s["width"],s["height"],s["r_frame_rate"]) == (1080,1920,"30/1"), s
+          assert 0.9 <= float(p["format"]["duration"]) <= 1.1, p["format"]
+          print("MP4 technical checks passed")
+          PY
+
+      - name: Upload rendered proof and source evidence
         uses: actions/upload-artifact@v4
         with:
-          name: stage1-source-verification
-          path: /tmp/cartoon-source/
+          name: stage1-browser-render-proof
+          path: |
+            /tmp/MANJHI_Y-character-sheet.png
+            /tmp/stage1-frames/
+            /tmp/stage1-animation-proof.mp4
+            /tmp/stage1-video-metadata.json
           retention-days: 7
