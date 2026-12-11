@@ -64,6 +64,16 @@ jobs:
           print(f"Python syntax passed: {len(files)} files")
           PY
 
+      - name: Apply four-view character extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/animation-stage1/apply-four-view.py
+          cat "$ENGINE/web/toonbase.js" "$ENGINE/web/cast.js" > "$ENGINE/web/toon.js"
+          node --check "$ENGINE/web/cast.js"
+          node --check "$ENGINE/web/main.js"
+          node --check "$ENGINE/web/toon.js"
+
       - name: Install pinned browser renderer dependencies
         shell: bash
         run: |
@@ -93,6 +103,15 @@ jobs:
           test -s /tmp/MANJHI_Y-character-sheet.png
           file /tmp/MANJHI_Y-character-sheet.png
 
+      - name: Render MANJHI_Y four-view turnaround
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$ENGINE"
+          node render.mjs page "$ENGINE/web/turnaround.html" /tmp/MANJHI_Y-four-view-turnaround.png
+          test -s /tmp/MANJHI_Y-four-view-turnaround.png
+          file /tmp/MANJHI_Y-four-view-turnaround.png
+
       - name: Render 30 real animation frames
         shell: bash
         run: |
@@ -117,6 +136,7 @@ jobs:
           name: stage1-browser-render-proof
           path: |
             /tmp/MANJHI_Y-character-sheet.png
+            /tmp/MANJHI_Y-four-view-turnaround.png
             /tmp/stage1-frames/
             /tmp/stage1-animation-proof.mp4
             /tmp/stage1-video-metadata.json
