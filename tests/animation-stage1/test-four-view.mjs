@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";\nimport { execFileSync } from "node:child_process";
 
 const page = readFileSync(new URL("./turnaround.html", import.meta.url), "utf8");
 const workflow = readFileSync(new URL("../../.github/workflows/stage1-animation-source-verification.yml", import.meta.url), "utf8");
@@ -86,4 +86,9 @@ test("workflow captures and validates genuine turn-and-walk frames", () => {
   assert.match(workflow, /turn-walk\.js/);
   assert.match(workflow, /turn-walk-proof/);
   assert.match(workflow, /turn-walk-metrics\.json/);
+});
+
+test("Playwright renderer supports motion mode without JavaScript syntax errors", () => {
+  const rendererPath = new URL("../../animation_engine/source3/engine/render.mjs", import.meta.url);
+  assert.doesNotThrow(() => execFileSync(process.execPath, ["--check", rendererPath.pathname]));
 });
