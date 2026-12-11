@@ -34,7 +34,6 @@ if (outArg === "page") {
   await page.waitForFunction("window.done === true", null, { timeout: 120000 });
   await page.locator("canvas").first().screenshot({ path: extra });
   console.log("wrote", extra);
-} else {
 } else if (outArg === "motion") {
   await page.setViewportSize({ width: 600, height: 1000 });
   await page.goto(`http://127.0.0.1:${port}/${spec}`);
