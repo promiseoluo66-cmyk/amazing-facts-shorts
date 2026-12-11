@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>MANJHI_Y four-view turnaround</title></head>
+<body style="margin:0;background:#9fb7d6">
+<canvas id="c" width="2400" height="1200"></canvas>
+<script type="module">
+import * as T from "./toon.js";
+import * as C from "./castdefs.js";
+const g = document.getElementById("c").getContext("2d");
+const L = -Math.PI * 2 / 3;
+const cell = (i, fn) => {
+  g.save();
+  g.translate(i * 600, 80);
+  g.scale(0.92, 0.92);
+  fn(new T.Pen(g));
+  g.restore();
+  g.save();
+  g.fillStyle = "#241726";
+  g.font = "bold 28px sans-serif";
+  g.textAlign = "center";
+  g.fillText(["FRONT", "3/4 VIEW", "SIDE", "BACK"][i], i * 600 + 276, 55);
+  g.restore();
+};
+const base = { seed: 3, light: L, expr: "stubborn", mode: "stand" };
+cell(0, p => T.bodyFrontX(p, C.MANJHI_Y, base));
+cell(1, p => T.bodyThreeQuarterX(p, C.MANJHI_Y, base));
+cell(2, p => T.bodySideX(p, C.MANJHI_Y, { ...base, mode: "stand" }));
+cell(3, p => T.bodyBackX(p, C.MANJHI_Y, base));
+window.done = true;
+</script></body></html>
