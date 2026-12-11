@@ -16,7 +16,8 @@ Stage 2 assembles one motionless full-body character using the existing, manifes
 - The character uses `action=idle`, `facing=right`, center placement and a 1.0 scale.
 - The script rejects an empty render or a character clipped by the canvas.
 - `.github/workflows/stage-2-stationary-character.yml` runs the existing sprite-rig unit suite, generates both PNGs, validates format/dimensions/alpha, and uploads the review artifact.
-- The workflow is temporarily configured to run on pushes to this isolated branch to obtain a test result. It must be restored to manual-only after validation.
+- The existing visible Actions entry `Remotion walk-cycle experiment` has been repurposed on this branch as a manual Stage 2 proof workflow, so the user can launch it without adding anything to the production branch.
+- Both Stage 2 workflows are manual-only; no automatic push trigger remains.
 
 ## Assembly rules
 
