@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Test four-view browser fixture contract (expected to fail until fixed)
+        run: node --test tests/animation-stage1/test-four-view.mjs
+
       - name: Verify uploaded archive checksum
         shell: bash
         run: |
