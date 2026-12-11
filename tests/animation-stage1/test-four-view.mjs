@@ -93,3 +93,15 @@ test("Playwright renderer supports motion mode without JavaScript syntax errors"
   const rendererPath = new URL("../../animation_engine/source3/engine/render.mjs", import.meta.url);
   assert.doesNotThrow(() => execFileSync(process.execPath, ["--check", rendererPath.pathname]));
 });
+
+test("turn transitions use a single opaque authored view with a horizontal turn squeeze", () => {
+  const motionPath = new URL("../../animation_engine/source3/engine/web/turn-walk.js", import.meta.url);
+  const pagePath = new URL("./turn-walk.html", import.meta.url);
+  const motion = readFileSync(motionPath, "utf8");
+  const motionPage = readFileSync(pagePath, "utf8");
+  assert.match(motion, /turnScale/);
+  assert.match(motion, /blend:\s*0/);
+  assert.match(motionPage, /turnScale/);
+  assert.doesNotMatch(motionPage, /drawView\(state\.view,state,1-state\.blend\)/);
+  assert.doesNotMatch(motionPage, /drawView\(state\.nextView,state,state\.blend\)/);
+});
