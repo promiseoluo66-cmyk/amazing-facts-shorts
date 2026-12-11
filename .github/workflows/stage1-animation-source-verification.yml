@@ -110,8 +110,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          cp tests/animation-stage1/turnaround.html "$ENGINE/web/turnaround.html"
+          test -s "$ENGINE/web/turnaround.html"
           cd "$ENGINE"
-          node render.mjs page "$ENGINE/web/turnaround.html" /tmp/MANJHI_Y-four-view-turnaround.png
+          node render.mjs page turnaround.html /tmp/MANJHI_Y-four-view-turnaround.png
           test -s /tmp/MANJHI_Y-four-view-turnaround.png
           file /tmp/MANJHI_Y-four-view-turnaround.png
 
