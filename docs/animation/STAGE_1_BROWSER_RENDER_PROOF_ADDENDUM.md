@@ -131,3 +131,48 @@ Independent ffprobe inspection of the downloaded MP4 reported:
 - Finish dependency and third-party licence review.
 
 **Decision:** the four-view browser fixture now renders successfully, but Stage 1 remains IN PROGRESS and the four-view feature is not production-ready.
+
+
+## 13. Maintained four-view engine integration — 2026-12-11
+
+The four-view implementation is now present in a maintained engine source tree rather than existing only as a temporary CI-modified extraction.
+
+### Source integration
+
+- Maintained engine path: `animation_engine/source3/engine/`.
+- Character drawing additions: `animation_engine/source3/engine/web/cast.js` exports `bodyThreeQuarterX` and `bodyBackX`.
+- View dispatch: `animation_engine/source3/engine/web/main.js` maps `front`, `threeQuarter`, `side` and `back` to the corresponding drawing functions.
+- Combined drawing module: `animation_engine/source3/engine/web/toon.js`.
+- The original user-supplied ZIP remains unchanged at `tests/animation-stage1/cartoon-audio-short111 (1).zip`.
+- The maintained copy was bootstrapped from the archive only when the maintained directory did not exist. Subsequent workflow runs select the committed engine directory directly and do not execute the patch script.
+
+### Verification
+
+- Maintained-engine workflow run: [48784258994](https://github.com/promiseoluo66-cmyk/amazing-facts-shorts/actions/runs/48784258994).
+- Workflow conclusion: SUCCESS.
+- Archive SHA-256 verification: PASS.
+- Maintained engine four-view contract tests: PASS.
+- JavaScript syntax checks: PASS.
+- Python syntax checks: PASS.
+- Playwright/Chromium character-sheet render: PASS.
+- Four-view turnaround render from the maintained engine path: PASS.
+- 30 animation frames rendered from the maintained engine path: PASS.
+- MP4 technical checks (1080 × 1920, 30 FPS, 1 second): PASS.
+- Artifact upload: PASS.
+- Maintained engine bootstrap commit: `5ba6b5cc097d8c9d8faa599d9750a9170aca38d9`.
+
+Artifact:
+- Name: `stage1-maintained-engine-render-proof`
+- ID: `16521859852`
+- SHA-256: `75fdd1f96815b7062155c14824eea4072d9b2ce8fb5d2a567769d429cb63afac`
+- Expiry: 2026-12-18 12:41 UTC.
+
+Generated Python bytecode files were identified in the initial vendor commit and removed in follow-up cleanup commits. They are not source files and are not part of the maintained engine deliverable.
+
+### Important remaining proof
+
+This successful run bootstrapped the maintained directory from the archive and then rendered from that directory in the same run. A separate subsequent run must still verify that the workflow reads the already-committed engine directly, with no archive patch step. That follow-up is pending.
+
+The current three-quarter view remains a horizontally compressed front drawing; the back view is a procedural rear-head overlay. The code is now maintained, but these drawings are prototypes and do not yet meet the full visual quality/identity-transition acceptance bar.
+
+**Decision:** the code is now packaged in the isolated branch's maintained engine source tree. Stage 1 remains IN PROGRESS until a clean subsequent run verifies direct-source use, view quality and transitions are improved, and the remaining motion, audio, dependency/licence and production acceptance checks are completed. Main remains untouched; no merge has occurred.
