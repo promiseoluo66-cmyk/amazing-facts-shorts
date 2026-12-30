@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T14:45:36.444235Z",
+ "generated": "2026-12-30T13:53:36.357309Z",
  "channel": {
   "title": "FactShock",
   "subscribers": "0",
@@ -7,11 +7,11 @@
   "video_count": "0"
  },
  "periods": {
-  "end_date": "2026-12-27",
+  "end_date": "2026-12-28",
   "last_7_days": {
    "available": true,
-   "start_date": "2026-12-21",
-   "end_date": "2026-12-27",
+   "start_date": "2026-12-22",
+   "end_date": "2026-12-28",
    "videos": [],
    "views": 0,
    "estimatedMinutesWatched": 0,
@@ -21,8 +21,8 @@
   },
   "last_28_days": {
    "available": true,
-   "start_date": "2026-11-30",
-   "end_date": "2026-12-27",
+   "start_date": "2026-12-01",
+   "end_date": "2026-12-28",
    "videos": [],
    "views": 0,
    "estimatedMinutesWatched": 0,
